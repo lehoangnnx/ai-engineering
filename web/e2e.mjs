@@ -1,0 +1,108 @@
+// node web/e2e.mjs http://localhost:8000/ai-engineering/
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright-core';
+
+const home = new URL(process.argv[2]);
+const map = await readFile(new URL('../practice/map.md', import.meta.url), 'utf8');
+const count = map.match(/^\| \[[^|\n]+? · /gm)?.length;
+assert.ok(count > 1, 'No lesson rows found in practice/map.md');
+
+async function checkWidth(page) {
+  const { width, viewport } = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth, viewport: innerWidth
+  }));
+  assert.equal(viewport, page.viewportSize().width, 'Wrong viewport, check the viewport meta tag');
+  assert.ok(width <= viewport + 1, `Horizontal overflow at ${page.url()}: ${width} > ${viewport}`);
+}
+
+async function follow(page, link, expected) {
+  await link.waitFor();
+  const target = await link.evaluate(a => a.href);
+  assert.ok(target.startsWith(home.href), `Link left the course: ${target}`);
+  if (expected) assert.equal(target.split('#')[0], expected.split('#')[0]);
+  await link.click();
+  await page.waitForURL(target);
+  await page.locator('article').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await checkWidth(page);
+}
+
+async function exercise(context, mobile) {
+  const errors = [];
+  context.on('page', tab => tab.on('pageerror', e => errors.push(e.message)));
+  context.on('response', response => {
+    if (response.url().startsWith(home.href) && response.status() >= 400)
+      errors.push(`${response.status()} ${response.url()}`);
+  });
+
+  let page = await context.newPage();
+  await page.goto(home.href);
+  await page.locator('a[data-start]').waitFor();
+  await checkWidth(page);
+  const links = await page.locator('main a[data-lesson]').evaluateAll(as => as.map(a => a.href));
+  assert.equal(links.length, count);
+  assert.equal(new Set(links).size, count);
+  assert.equal(await page.locator('details[data-chapter]').first().evaluate(el => el.open), true);
+  await follow(page, page.locator('a[data-start]'), links[0]);
+
+  // Closing the tab rules out the browser's own back/forward scroll restoration.
+  const headings = page.locator('article h2[id]');
+  const middle = headings.nth(Math.floor(await headings.count() / 2));
+  const snapshot = await middle.evaluate(el => {
+    const previous = localStorage.getItem('ae.v1');
+    scrollTo({ top: scrollY + el.getBoundingClientRect().top - 96, behavior: 'instant' });
+    return { id: el.id, top: el.getBoundingClientRect().top, y: scrollY, previous };
+  });
+  assert.ok(snapshot.y > 300, 'Scroll test must leave the top of the lesson');
+  await page.waitForFunction(old => localStorage.getItem('ae.v1') !== old, snapshot.previous);
+  await page.close();
+
+  page = await context.newPage();
+  await page.goto(home.href);
+  await follow(page, page.locator('a[data-start]'), links[0]);
+  await page.waitForFunction(({ id, top }) =>
+    Math.abs(document.getElementById(id).getBoundingClientRect().top - top) <= 80,
+    { id: snapshot.id, top: snapshot.top });
+  const restored = await page.evaluate(() => scrollY);
+  const complete = page.locator('button[data-complete]:visible').first();
+  assert.equal(await complete.getAttribute('aria-pressed'), 'false');
+  await complete.click();
+  await page.locator('button[data-complete][aria-pressed="true"]:visible').first().waitFor();
+  await page.reload();
+  await page.locator('button[data-complete][aria-pressed="true"]:visible').first().waitFor();
+  await follow(page, page.locator('a[data-next]:visible').first(), links[1]);
+
+  await page.locator('[data-search]:visible').first().click();
+  await page.locator('input[type=search]:visible').first().fill('Transformer');
+  const result = page.locator('a[data-result]').filter({ hasText: /transformer/i }).first();
+  await result.waitFor();
+  await follow(page, result);
+  if (mobile) {
+    await page.locator('[data-menu]:visible').first().click();
+    await page.waitForFunction(() => {
+      const drawer = document.querySelector('[data-drawer]');
+      const rect = drawer?.getBoundingClientRect();
+      return rect?.height && Math.min(innerWidth, rect.right) - Math.max(0, rect.left) > 160;
+    });
+    await checkWidth(page);
+  }
+  assert.deepEqual(errors, []);
+  console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+try {
+  for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 }]) {
+    const mobile = viewport.width < 600;
+    const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
+    context.setDefaultTimeout(15000);
+    try {
+      await exercise(context, mobile);
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+}
