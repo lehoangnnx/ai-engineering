@@ -1,7 +1,8 @@
 """Full-duplex WebRTC on one machine, using synthetic speech. Python 3.12."""
 import asyncio
 import audioop
-from fractions import Fraction
+from unittest.mock import patch
+import logging
 import re
 import subprocess
 import tempfile
@@ -9,12 +10,12 @@ import time
 import wave
 
 from aiortc import AudioStreamTrack, RTCConfiguration, RTCPeerConnection
-from av import AudioFrame
+from aiortc import RTCRtpSender
 import numpy as np
 from media import load_model
 
-RATE = 48000
-N = 960
+RATE = 8000
+N = 160
 
 
 def speak(text):
@@ -32,8 +33,7 @@ class Speaker(AudioStreamTrack):
     def __init__(self):
         super().__init__()
         self.samples = b""
-        self.pts = 0
-        self.clock = None
+        self.count = 0
         self.epoch = 0
         self.rejected = 0
 
@@ -50,16 +50,11 @@ class Speaker(AudioStreamTrack):
         return discarded
 
     async def recv(self):
-        if self.clock is None:
-            self.clock = time.monotonic()
-        await asyncio.sleep(max(0,self.clock+self.pts/RATE-time.monotonic()))
+        frame = await super().recv()
+        assert frame.sample_rate == RATE and frame.samples == N
         chunk,self.samples = self.samples[:N*2], self.samples[N*2:]
-        frame = AudioFrame(format="s16",layout="mono",samples=N)
-        frame.planes[0].update(chunk.ljust(N*2,b"\0"))
-        frame.pts = self.pts
-        frame.sample_rate = RATE
-        frame.time_base = Fraction(1,RATE)
-        self.pts += N
+        frame.planes[0].update(chunk.ljust(frame.planes[0].buffer_size,b"\0"))
+        self.count += 1
         return frame
 
 
@@ -92,13 +87,24 @@ async def session(model,out):
     agent.addTrack(rx)
     caller.on("track",lambda track: tasks.append(asyncio.create_task(collect(track,outgoing))))
     agent.on("track",lambda track: tasks.append(asyncio.create_task(collect(track,incoming))))
+    pcmu = [c for c in RTCRtpSender.getCapabilities("audio").codecs if c.mimeType.lower()=="audio/pcmu"]
+    assert pcmu
+    for pc in (caller, agent):
+        pc.getTransceivers()[0].setCodecPreferences(pcmu)
     try:
         await caller.setLocalDescription(await caller.createOffer())
         await agent.setRemoteDescription(caller.localDescription)
         await agent.setLocalDescription(await agent.createAnswer())
         await caller.setRemoteDescription(agent.localDescription)
-        print("RTC negotiated")
-        while min(len(incoming),len(outgoing)) < 19200:
+        print("RTC negotiated",len(tasks),"tracks")
+        until = time.monotonic()+12
+        while min(len(incoming),len(outgoing)) < 3200:
+            if time.monotonic()>until:
+                for pc in (caller,agent):
+                    print("RTC state",pc.connectionState,pc.iceConnectionState,pc.signalingState)
+                    for stat in (await pc.getStats()).values():
+                        print(stat.type,getattr(stat,"packetsSent",0),getattr(stat,"packetsReceived",0))
+                raise RuntimeError(("Missing PCM",tx.count,rx.count,len(incoming),len(outgoing)))
             for task in tasks:
                 if task.done():
                     task.result()
@@ -143,7 +149,7 @@ async def session(model,out):
         stats = await caller.getStats()
         packets = [s.packetsReceived for s in stats.values() if s.type=="inbound-rtp"]
         assert packets and min(packets)>0
-        return dict(transcript=transcript,decision=answer,reply_asr=reply,order_intent=intent,
+        return dict(codec="PCMU",transcript=transcript,decision=answer,reply_asr=reply,order_intent=intent,
                     reply_ok=bool(re.search(r"\bnumber\b",reply,re.I)),received_packets=packets,
                     asr_ms=asr_ms,after_capture_to_audio_ms=latency,
                     cancelled_seconds=round(removed,3),stale_chunks_rejected=rx.rejected)
@@ -160,4 +166,7 @@ def run(out):
         print("Preparing Whisper")
         model = load_model(tmp)
         print("Whisper ready")
-        return asyncio.run(asyncio.wait_for(session(model,out),90))
+        # Limit candidate discovery to the local machine. Frames still go over UDP/DTLS-SRTP.
+        logging.basicConfig(level=logging.WARNING)
+        with patch("aioice.ice.get_host_addresses",return_value=["127.0.0.1"]):
+            return asyncio.run(asyncio.wait_for(session(model,out),55))

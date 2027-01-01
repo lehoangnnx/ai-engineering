@@ -55,7 +55,10 @@ def run(out,db):
             # Predict metric; resolve the city from typed catalog entries rather than an LLM guess.
             metric = choose("PAID means total value of orders already paid (đã thanh toán). "
                             "For inventory, explanations or anything else return OTHER.",
-                            {"question":text},["PAID","OTHER"])
+                            {"examples":[["Giá trị đã thanh toán theo nhóm?", "PAID"],
+                                         ["Tồn kho theo mặt hàng?", "OTHER"],
+                                         ["Do đâu doanh thu thay đổi?", "OTHER"]],
+                             "question":text},["PAID","OTHER"])
             words = set(re.findall(r"\w+", text.casefold()))
             aliases = {"hcm":"HCM","hue":"Hue","huế":"Hue"}
             scope = {v for k,v in aliases.items() if k in words}

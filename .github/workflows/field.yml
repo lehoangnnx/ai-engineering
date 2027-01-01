@@ -24,9 +24,9 @@ jobs:
     timeout-minutes: 18
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 7
       matrix:
-        project: ${{ fromJSON(inputs.project == 'D1' && '["D1"]' || inputs.project == 'D2' && '["D2"]' || inputs.project == 'D3' && '["D3"]' || inputs.project == 'D4' && '["D4"]' || inputs.project == 'D5' && '["D5"]' || inputs.project == 'D6' && '["D6"]' || inputs.project == 'D7' && '["D7"]' || '["D1","D2","D3","D4","D5","D6","D7"]') }}
+        project: ${{ fromJSON(inputs.project == 'D1' && '["D1"]' || inputs.project == 'D2' && '["D2"]' || inputs.project == 'D3' && '["D3"]' || inputs.project == 'D4' && '["D4"]' || inputs.project == 'D5' && '["D5"]' || inputs.project == 'D6' && '["D6"]' || inputs.project == 'D7' && '["D7"]' || '["D6","D1","D2","D3","D4","D5","D7"]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
