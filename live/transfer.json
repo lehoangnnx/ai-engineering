@@ -1,0 +1,74 @@
+[
+  {
+    "id": "T01",
+    "query": "Phí ship ở nội thành bao nhiêu vậy?",
+    "gold": "P4",
+    "split": "transfer"
+  },
+  {
+    "id": "T02",
+    "query": "Bao giờ hoàn tiền về thẻ sau khi đã duyệt?",
+    "gold": "P5",
+    "split": "transfer"
+  },
+  {
+    "id": "T03",
+    "query": "Khắc tên lên bàn phím rồi thì trả lại được chứ?",
+    "gold": "P2",
+    "split": "transfer"
+  },
+  {
+    "id": "T04",
+    "query": "Hóa đơn điện tử có thể tải ở đâu?",
+    "gold": "P3",
+    "split": "transfer"
+  },
+  {
+    "id": "T05",
+    "query": "Mấy giờ bộ phận kỹ thuật gói cơ bản nghỉ?",
+    "gold": "P8",
+    "split": "transfer"
+  },
+  {
+    "id": "T06",
+    "query": "Lỗi E317 cần làm sao?",
+    "gold": "P6",
+    "split": "transfer"
+  },
+  {
+    "id": "T07",
+    "query": "Muốn sửa nơi nhận khi đơn chưa giao thì vào đâu?",
+    "gold": "P7",
+    "split": "transfer"
+  },
+  {
+    "id": "T08",
+    "query": "Đổi trả bàn phím tiêu chuẩn trong thời hạn nào?",
+    "gold": "P1",
+    "split": "transfer"
+  },
+  {
+    "id": "T09",
+    "query": "Bên mình có xuất hóa đơn điện tử bằng đô la Mỹ không?",
+    "gold": null,
+    "split": "transfer"
+  },
+  {
+    "id": "T10",
+    "query": "Tôi muốn mua bảo hiểm du lịch, giá bao nhiêu?",
+    "gold": null,
+    "split": "transfer"
+  },
+  {
+    "id": "T11",
+    "query": "Cho tôi biết hạn đổi trả tai nghe.",
+    "gold": null,
+    "split": "transfer"
+  },
+  {
+    "id": "T12",
+    "query": "Phí giao hàng nội thành của cửa hàng Mây là bao nhiêu?",
+    "gold": null,
+    "split": "transfer"
+  }
+]

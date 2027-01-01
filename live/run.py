@@ -87,7 +87,7 @@ def main():
         settings = {"OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
                     "OLLAMA_MAX_LOADED_MODELS": "2"}
         with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
-                                        "-d", "course_lab"]) as (_, port), \
+                                        "-d", "course_lab"]) as (pg_cid, port), \
                 container(OLLAMA, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
             for model in MODELS:
                 print("Pull", model, flush=True)
@@ -110,6 +110,15 @@ def main():
             if args.smoke:
                 return
             command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
+            # Chỉ bộ dựng môi trường có quyền thao tác với container tạm.
+            command(py, "-B", "live/revoke.py", "before", env=common)
+            changed = command("docker", "exec", pg_cid, "psql", "-U", "postgres",
+                              "-d", "course_lab", "-v", "ON_ERROR_STOP=1", "-XAtq", "-c",
+                              "UPDATE course.documents SET active=false WHERE tenant='sen' "
+                              "AND id='P4' AND active RETURNING id", quiet=True, timeout=20)
+            if changed.strip() != "P4":
+                raise RuntimeError("Chưa xác nhận thu hồi đúng một tài liệu")
+            command(py, "-B", "live/revoke.py", "after", env=common)
 
 
 if __name__ == "__main__":

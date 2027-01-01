@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import traceback
 import unicodedata
 import wave
 
@@ -96,28 +97,48 @@ def ocr():
         yield score(case, reference, text)
 
 
-def asr(tmp):
-    # Các biến của Hub phải được đặt trước lần import đầu tiên.
-    os.environ.update(HF_HOME=tmp, HF_HUB_DISABLE_IMPLICIT_TOKEN="1", HF_HUB_DISABLE_TELEMETRY="1",
-                      HF_HUB_DISABLE_PROGRESS_BARS="1", HF_HUB_DISABLE_XET="1",
-                      HF_HUB_VERBOSITY="error", HF_HUB_DOWNLOAD_TIMEOUT="60")
-    from huggingface_hub import snapshot_download
-    from faster_whisper import WhisperModel
-
-    wav = Path(tmp) / "speech.wav"
+def synthesize(tmp):
+    wav = str(Path(tmp) / "speech.wav")
     command("espeak-ng", "-v", "vi", "-s", "140", "-w", wav, "--stdin", data=SPEECH.encode())
-    with wave.open(str(wav), "rb") as audio:
+    with wave.open(wav, "rb") as audio:
         hz = audio.getframerate()
         source = {"hz": hz, "channels": audio.getnchannels(),
                   "seconds": round(audio.getnframes() / hz, 3)}
-    folder = snapshot_download(MODEL, revision=REVISION, cache_dir=tmp, token=False,
-                               endpoint="https://huggingface.co",
-                               allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"])
-    model = WhisperModel(folder, device="cpu", compute_type="int8", cpu_threads=2,
-                         local_files_only=True)
-    segments, _ = model.transcribe(str(wav), language="vi", beam_size=5, temperature=0.0)
+    return wav, source
+
+
+def load_model(tmp):
+    # Các biến của Hub phải được đặt trước lần import đầu tiên.
+    os.environ.update(HF_HOME=tmp, HF_ENDPOINT="https://huggingface.co",
+                      HF_HUB_DISABLE_IMPLICIT_TOKEN="1", HF_HUB_DISABLE_TELEMETRY="1",
+                      HF_HUB_DISABLE_PROGRESS_BARS="1", HF_HUB_DISABLE_XET="1",
+                      HF_HUB_VERBOSITY="error", HF_HUB_DOWNLOAD_TIMEOUT="60")
+    from huggingface_hub import hf_hub_download
+    from faster_whisper import WhisperModel
+
+    folder = str(Path(tmp) / "model")
+    for name in ("config.json", "tokenizer.json", "vocabulary.txt", "model.bin"):
+        hf_hub_download(MODEL, name, revision=REVISION, local_dir=folder, token=False)
+    return WhisperModel(folder, device="cpu", compute_type="int8", cpu_threads=2,
+                        local_files_only=True)
+
+
+def asr(tmp):
+    wav, source = synthesize(tmp)
+    model = load_model(tmp)
+    segments, _ = model.transcribe(wav, language="vi", beam_size=5, temperature=0.0)
     text = "".join(s.text for s in segments).strip()
     return {**score("asr-vi", SPEECH, text, speech=True), "audio": source}
+
+
+def diagnostic(stage, error):
+    # Chỉ ghi vị trí mã nguồn, không ghi nội dung ngoại lệ, đường dẫn hay giá trị biến.
+    frames = []
+    for frame, line in traceback.walk_tb(error.__traceback__):
+        code = frame.f_code
+        frames.append(f"{Path(code.co_filename).name}:{line} {code.co_name}")
+    return json.dumps({"stage": stage, "error": type(error).__name__, "frames": frames},
+                      ensure_ascii=False)
 
 
 def main():
@@ -137,13 +158,13 @@ def main():
         for result in ocr():
             print(json.dumps({**result, "version": versions}, ensure_ascii=False), flush=True)
         stage = "asr"
-        versions = {k: version(k) for k in ("faster-whisper", "ctranslate2", "huggingface-hub")}
+        versions = {k: version(k) for k in ("faster-whisper", "ctranslate2", "huggingface-hub",
+                                            "av", "tokenizers")}
         versions.update({"espeak-ng": package("espeak-ng"), "model": MODEL, "revision": REVISION})
         with tempfile.TemporaryDirectory(prefix="media-") as tmp:
             print(json.dumps({**asr(tmp), "version": versions}, ensure_ascii=False), flush=True)
     except Exception as error:
-        # Không ghi traceback có thể chứa đường dẫn riêng hoặc URL tải tạm.
-        raise SystemExit(f"Lỗi {stage}: {type(error).__name__}. Xem live/media.md.") from None
+        raise SystemExit(diagnostic(stage, error)) from None
 
 
 if __name__ == "__main__":

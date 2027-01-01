@@ -4,7 +4,8 @@ on:
   push:
     branches: [main, course/live-rag-20270101]
     paths:
-      - 'live/**.py'
+      - 'live/*.py'
+      - 'live/*.json'
       - 'live/requirements*.txt'
       - '.github/workflows/live.yml'
       - 'practice/solutions/sdk_trial.py'
@@ -42,7 +43,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-vie fonts-dejavu-core espeak-ng
-          python -m pip install --only-binary=:all: Pillow==12.2.0 faster-whisper==1.2.1
+          python -m pip install --only-binary=:all: Pillow==12.2.0 faster-whisper==1.2.1 huggingface-hub==0.36.2 av==16.1.0 ctranslate2==4.6.3 tokenizers==0.22.2 setuptools==80.9.0
           python -m pip check
       - name: Read synthetic Vietnamese speech and receipts
         run: python -B -u live/media.py --live

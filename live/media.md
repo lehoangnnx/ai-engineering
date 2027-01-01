@@ -20,7 +20,8 @@ sudo apt-get install -y --no-install-recommends python3-venv fonts-dejavu-core \
   tesseract-ocr tesseract-ocr-vie espeak-ng
 env_dir="$(mktemp -d)"
 python3.12 -m venv "$env_dir"
-"$env_dir/bin/python" -m pip install --only-binary=:all: Pillow==12.2.0 faster-whisper==1.2.1
+"$env_dir/bin/python" -m pip install --only-binary=:all: Pillow==12.2.0 faster-whisper==1.2.1 \
+  huggingface-hub==0.36.2 av==16.1.0 ctranslate2==4.6.3 tokenizers==0.22.2 setuptools==80.9.0
 "$env_dir/bin/python" -m pip check
 "$env_dir/bin/python" -B live/media.py --live
 ```
@@ -52,7 +53,10 @@ Dòng đủ sai 1/11 ký tự, khoảng 9,09%. Nếu chỉ xét trường mã, s
 
 ## Khi kết quả khác dự kiến
 
-Điểm thấp hoặc bản chép rỗng vẫn là kết quả đo. Nếu chương trình dừng với lỗi `ocr`, kiểm tra `tesseract --list-langs` có `vie` và máy có phông `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`. Nếu lỗi `asr`, kiểm tra `espeak-ng --voices=vi`, môi trường Python và khả năng tải mô hình công khai. Nếu mới có hai dòng JSON, phần âm thanh chưa hoàn tất.
+Điểm thấp hoặc bản chép rỗng vẫn là kết quả đo. Khi gặp lỗi thực thi, chương trình dừng với mã khác 0. Dòng JSON trên stderr cho biết bước `stage`, loại lỗi `error` và danh sách `frames` gồm tên tệp, số dòng và tên hàm. Đọc từ cuối danh sách để tìm vị trí phát sinh lỗi. Chương trình bỏ nội dung ngoại lệ vì thông báo tải tệp có thể chứa URL tạm.
+
+- Nếu lỗi ở `ocr`, kiểm tra `tesseract --list-langs` có `vie` và máy có phông `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`.
+- Nếu chỉ có hai dòng kết quả, phần âm thanh chưa hoàn tất. Với lỗi trong `synthesize`, kiểm tra `espeak-ng --voices=vi`. Với lỗi trong `load_model`, kiểm tra khả năng tải bốn tệp công khai từ bản mô hình bên dưới. Với lỗi trong `transcribe`, đối chiếu phiên bản các gói đã cài với lệnh cài đặt. Các phiên bản trên giúp giảm khác biệt giữa các máy, chưa khóa toàn bộ phụ thuộc gián tiếp.
 
 ## Tài liệu đối chiếu
 
