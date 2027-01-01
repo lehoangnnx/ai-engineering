@@ -1,5 +1,7 @@
 # 09 · Đánh giá AI và quyết định phát hành
 
+**Học sâu** · [Chấm theo biên nhận và tác động thật](../agents/08-evals.md)
+
 [Trang chủ](../README.md) · Nên học sau phân loại và retrieval.
 
 **Mục tiêu.** Từ một lỗi của người dùng, tạo một ca kiểm tra có thể chạy lại. Đọc bảng kết quả mà không bị đánh lừa bởi một chỉ số tổng.

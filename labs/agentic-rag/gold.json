@@ -1,0 +1,16 @@
+{
+  "R01":["eligible",["S101","AU-1"]],
+  "R02":["late",["S102","AU-2"]],
+  "R03":["eligible",["S103","KB-1"]],
+  "R04":["late",["S103","KB-1"]],
+  "R05":["excluded",["S104"]],
+  "R06":["abstain",[]],
+  "R07":["abstain",[]],
+  "R08":["abstain",[]],
+  "R09":["abstain",[]],
+  "R10":["abstain",[]],
+  "R11":["eligible",["S110","OLD","KB-1"]],
+  "R12":["eligible",["M103","CM-2"]],
+  "R13":["late",["S111","PR-1"]],
+  "R14":["abstain",[]]
+}

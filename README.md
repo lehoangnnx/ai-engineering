@@ -4,6 +4,14 @@
 
 [Chọn lộ trình](paths/README.md) · [Kiểm tra đầu vào](reference/diagnostic.md) · [Tra thuật ngữ](reference/glossary.md) · [35 JD](research/README.md) · [22 repo tham khảo](research/repositories.md)
 
+## Chuyên đề · AI Agents & Harness Engineering
+
+**Khách có 10 chỗ, mua thêm 3. Agent báo xong. Tại sao tài khoản lại có 16 chỗ?** Khi tiến trình dừng sau lúc dịch vụ đã ghi, gửi lại yêu cầu như một giao dịch mới sẽ cấp trùng. [Tự tái hiện sự cố](labs/durable-agent/README.md) và [chấm bằng biên nhận](labs/durable-agent/export_trace.py).
+
+[**Bắt đầu lộ trình agent 8 tuần →**](agents/README.md) · [7 ca sản phẩm](agents/field-cases.md) · [5 ca coding](agents/coding-cases.md) · [6 JD chuyên sâu và mã tham khảo](agents/jobs-and-code.md) · [Đồ án](agents/capstone.md)
+
+Học cách chọn giữa code, workflow và agent. Xây context, công cụ, truy xuất thích ứng, phê duyệt, khôi phục, điều phối nhiều agent và bộ kiểm tra cho coding agent. Mỗi bài có tình huống, việc cần tự làm và tiêu chí nghiệm thu. [Phiếu tự học](agents/workbook.md) giúp ghi lại cả những lần phương án đơn giản hơn thắng.
+
 ## Bắt đầu bằng một câu hỏi
 
 Một khách hàng hỏi **“Mỗi tài khoản tạo được bao nhiêu khóa API?”**. Hệ thống tìm thấy đúng tài liệu về API, trong đó ghi “120 yêu cầu mỗi phút cho mỗi khóa”. Trợ lý có nên trả lời 120?
@@ -25,12 +33,13 @@ Tự thử bằng cách viết một câu hỏi mới cùng chủ đề nhưng k
 |---|---|---|
 | Mới học lập trình hoặc ML | [24 tuần từ căn bản](paths/README.md#full) · [Bài 01](lessons/01-python.md) | Tự huấn luyện mô hình nhỏ, viết test và ghép một trợ lý hỗ trợ khách hàng |
 | Đã là software engineer | [8 tuần chuyển sang AI](paths/README.md#swe) · [Thử phân loại](labs/ticket-triage-evals/README.md) | Chứng minh chất lượng, kiểm soát hành động và độ tin cậy |
+| Muốn xây AI Agent hoặc harness | [8 tuần học theo tình huống](agents/README.md) · [Thử vòng lặp](labs/migration-gate/README.md) | Giao việc có giới hạn, kiểm chứng hành động và phục hồi qua nhiều phiên |
 | Đã có prototype | [4 tuần kiểm tra trước triển khai](paths/README.md#production) | Bộ hồi quy, báo cáo chất lượng, kế hoạch rollout và rollback |
 | Đang chọn việc | [Ma trận 10 hướng](paths/README.md#roles) · [Nghiên cứu tuyển dụng](research/README.md) | Ghép yêu cầu cụ thể với một dự án và bằng chứng có thể kiểm tra |
 
 ## Chạy thử trong 5 phút
 
-Dùng Git và Python 3.9 trở lên. Nên chọn một bản Python còn được hỗ trợ, chẳng hạn 3.12 hoặc 3.13. Sáu demo mặc định dùng thư viện chuẩn và dữ liệu giả lập, không cần API key, GPU hay cài thêm gói. Có thể tải ZIP từ nút **Code** rồi mở terminal tại thư mục đã giải nén và bỏ qua hai lệnh đầu.
+Dùng Git và Python 3.9 trở lên. Nên chọn một bản Python còn được hỗ trợ, chẳng hạn 3.12 hoặc 3.13. Mười demo mặc định dùng thư viện chuẩn và dữ liệu giả lập, không cần API key, GPU hay cài thêm gói. Có thể tải ZIP từ nút **Code** rồi mở terminal tại thư mục đã giải nén và bỏ qua hai lệnh đầu.
 
 ```bash
 git clone https://github.com/lehoangnnx/ai-engineering.git
@@ -39,7 +48,7 @@ python3 labs/support-copilot/demo.py --show C11
 python3 scripts/check.py
 ```
 
-Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài, kiểm tra liên kết nội bộ, bảng khảo sát và chạy các lab. Đọc mã trước khi chạy bản sao từ nguồn khác.
+Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài nền tảng và chuyên đề agent, kiểm tra liên kết nội bộ, bảng khảo sát và chạy các lab. Đọc mã trước khi chạy bản sao từ nguồn khác.
 
 **Thử thay đổi đầu tiên.** Chạy lại với `--show C13`. Tại sao hệ thống chuyển cho người dù đã thấy đúng tài liệu? Thử xử lý cặp từ “project” và “dự án”, rồi đo xem việc đó có tạo nháp sai ở tình huống khác không.
 
@@ -50,11 +59,13 @@ flowchart TD
     A["01–03 · Python, dữ liệu và toán"] --> B["04–06 · ML, mạng nơ-ron và Transformer"]
     B --> C["07–09 · Ứng dụng LLM, tìm kiếm và đánh giá"]
     C --> D["10–12 · Agent, giao thức và dịch vụ"]
+    D --> J["A1–A8 · Agent và harness"]
+    J --> I["Dự án tích hợp và portfolio"]
     D --> E["13–15 · Phát hành, quan sát và an toàn"]
     E --> F["16–17 · Tinh chỉnh và inference"]
     E --> G["18 · Thiết kế hệ thống"]
     B --> H["19–20 · Đa phương thức và nghiên cứu"]
-    F --> I["Dự án tích hợp và portfolio"]
+    F --> I
     G --> I
     H --> I
 ```
@@ -94,7 +105,15 @@ flowchart TD
 | [19 · Đa phương thức](lessons/19-multimodal.md) | Đo chất lượng OCR và nhận dạng giọng nói tiếng Việt ra sao? |
 | [20 · Alignment và nghiên cứu](lessons/20-research.md) | Làm thế nào kiểm tra một giả thuyết học từ phản hồi? |
 
-## Sáu bài thực hành
+### IV · Chuyên sâu về agent
+
+| Thiết kế | Thực thi | Kiểm chứng |
+|---|---|---|
+| [A1 · Chọn mức tự chủ](agents/01-scope.md) | [A3 · Tool và vòng lặp](agents/03-tools.md) | [A7 · Coding harness](agents/07-coding.md) |
+| [A2 · Context và bộ nhớ](agents/02-context.md) | [A4 · Agentic RAG](agents/04-retrieval.md) | [A8 · Đánh giá và phát hành](agents/08-evals.md) |
+| [A6 · Điều phối](agents/06-orchestration.md) | [A5 · Phục hồi sau lỗi](agents/05-durability.md) | [Đồ án và thang điểm](agents/capstone.md) |
+
+## Mười bài thực hành
 
 Mỗi thư mục có đề bài, dữ liệu hoặc tình huống mẫu, mã tham khảo, kiểm thử và hướng mở rộng. Hãy thử tự giải trước khi xem phần triển khai.
 
@@ -106,6 +125,10 @@ Mỗi thư mục có đề bài, dữ liệu hoặc tình huống mẫu, mã tha
 | [04 · Tìm chính sách tiếng Việt](labs/policy-rag-vi/README.md) | Lọc tenant và ngày hiệu lực trước BM25. Chấm truy xuất, trích dẫn và từ chối riêng |
 | [05 · Agent phê duyệt](labs/approval-agent/README.md) | Phát lại 12 kịch bản và 40 bước. Thử mất phản hồi sau ghi mà không tạo giao dịch trùng |
 | [06 · Trợ lý hỗ trợ khách hàng](labs/support-copilot/README.md) | Kết nối phân loại, tìm nguồn, soạn nháp và chuyển người. So ba cấu hình trên 14 tình huống |
+| [07 · Agentic RAG](labs/agentic-rag/README.md) | So năm cách tra cứu trên đơn hàng và chính sách đổi trả. Tách hiệu ứng của truy vấn và dừng sớm |
+| [08 · Khôi phục sau mất phản hồi](labs/durable-agent/README.md) | Cấp chỗ SaaS, kiểm tra quyền và đối soát trên hai kho SQLite |
+| [09 · Harness cho migration](labs/migration-gate/README.md) | Tìm bản vá đúng schema nhưng sai hành vi. Chạy CLI tương tác, phát lại hoặc dùng Ollama tùy chọn |
+| [10 · Chấm bằng trace](labs/trace-evals/README.md) | So hai phiên bản qua 30 lượt giả lập. Tìm lỗi chặn phát hành dù điểm tăng |
 
 Các bài mô phỏng không thực hiện thanh toán, gửi tin nhắn hoặc triển khai lên cloud. Kết quả trên tập mẫu cho biết code hành xử ra sao trong những ca đó. Muốn công bố chất lượng trên dữ liệu mới, cần một bộ đánh giá độc lập phù hợp với nhóm người dùng.
 

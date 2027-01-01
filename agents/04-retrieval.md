@@ -1,0 +1,69 @@
+# A4 · Agentic RAG và cách chứng minh có cần thêm một lượt tìm kiếm
+
+[← Tool](03-tools.md) · [Chuyên đề](README.md) · [Phục hồi →](05-durability.md)
+
+**Cần biết** · [Retrieval và reranking](../lessons/08-retrieval.md), [đánh giá](../lessons/09-evaluation.md).  
+**Đầu ra** · So sánh năm chiến lược trên cùng câu hỏi, tách lợi ích của dừng sớm khỏi lợi ích chọn truy vấn, xử lý được nguồn thiếu và nguồn xung đột.
+
+## 1. Theo dấu một câu khó
+
+Ngày 17/07/2026, khách hỏi “Hôm nay tôi trả món này còn kịp không?”. Chỉ tìm từ “đổi trả” là thiếu dữ kiện. Phải biết đang nói về đơn nào, chính sách nào có hiệu lực lúc mua và ngày cuối được tính thế nào. Trong bài mô phỏng, ngày mua là ngày 0, giới hạn 14 ngày chấp nhận cả ngày 14. Đây là quy tắc giả định của cửa hàng trong bài.
+
+```sh
+python3 labs/agentic-rag/demo.py --show R03
+python3 labs/agentic-rag/demo.py --show R11 --budget 3
+```
+
+R03 ở tenant `sen` trả về đơn `S103` mua ngày 03/07/2026 với mã `KB`. Tra đúng mã cho `KB-1`. Đã qua 14 ngày, nên đủ điều kiện. R11 trả về mã cũ `OLD`. Tìm mã cũ chỉ gặp chỉ dẫn chuyển sang `KB`, cần lượt thứ ba nếu chỉ tra theo mã. Đọc [hồ sơ, câu hỏi và nhãn](../labs/agentic-rag/README.md) trước khi tự đổi thuật toán.
+
+```mermaid
+flowchart TD
+  A["Phiên, đơn và ngày hỏi"] --> B{"Xác định được đơn trong phạm vi?"}
+  B -->|Không| C["Hỏi lại hoặc từ chối"]
+  B -->|Có| D["Tìm chính sách theo dữ kiện"]
+  D --> E{"Đủ nguồn đúng hiệu lực?"}
+  E -->|Có| F["Áp quy tắc và dẫn căn cứ"]
+  E -->|Xung đột| C
+  E -->|Thiếu| G{"Còn lượt và có manh mối mới?"}
+  G -->|Có| D
+  G -->|Không| C
+```
+
+Trong RAG đơn giản, hệ thống thu thập trước một tập ngữ cảnh rồi tạo câu trả lời. Khi bộ điều khiển có thể chọn nguồn tiếp theo, đổi truy vấn, kiểm tra thiếu dữ kiện và dừng theo quan sát, ta có cơ chế truy xuất thích ứng. Lab này dùng code để cô lập cơ chế. Phiên bản có model tự chọn hành động là bài mở rộng. [Self-RAG](https://arxiv.org/abs/2310.11511) nghiên cứu cách huấn luyện model tự quyết định truy xuất và phản tư bằng token đặc biệt. Bài thực hành không tái hiện thuật toán huấn luyện đó.
+
+## 2. Đọc kết quả như một thí nghiệm
+
+Bảng đo từ 14 câu giả lập, trần 2 lượt/câu. “Đúng” tính cả quyết định phải từ chối. “Hồ sơ” là lượng hồ sơ truy xuất trong lab, chưa quy đổi ra token hay chi phí tiền.
+
+| Cách | Quyết định đúng | Lượt gọi | Hồ sơ |
+|---|---:|---:|---:|
+| Một lượt `one` | 10/14 | 14 | 28 |
+| Lịch cố định `fixed` | 12/14 | 28 | 41 |
+| Lịch cố định có dừng `fixed_stop` | 12/14 | 24 | 33 |
+| Dựa vào tên sản phẩm `by_name` | 14/14 | 24 | 33 |
+| Dựa vào mã `adaptive` | 13/14 | 24 | 22 |
+
+**Ba phép so sánh trả lời ba câu khác nhau.**
+
+1. `fixed → fixed_stop` giữ nguyên điểm, tiết kiệm 4 lượt. Gọi ít đi có thể chỉ vì dừng sớm.
+2. `fixed_stop → by_name` cùng 24 lượt và 33 hồ sơ, thêm hai quyết định đúng. Trên bộ này, dữ kiện lấy từ đơn giúp truy vấn sau hữu ích hơn.
+3. `by_name → adaptive` giảm 11 hồ sơ nhưng mất một ca đúng. R11 là lý do. Đổi tên sản phẩm có thể làm cách tìm theo tên mất ưu thế. Hãy chạy test biến đổi tên trong lab.
+
+Với trần 3, `fixed`, `fixed_stop`, `by_name` và `adaptive` đều đạt 14/14, lần lượt dùng 42, 27, 25, 25 lượt. Đối chiếu hai mốc 42 và 25 mà không thử dừng sớm sẽ gán quá nhiều lợi ích cho chiến lược truy xuất. Truy vấn theo mã còn dùng ít hồ sơ hơn tìm theo tên. Muốn kết luận về latency, cần đo từng dịch vụ, cache và thời gian sinh câu trả lời thực tế.
+
+## 3. Khi nào nên giao lựa chọn cho model?
+
+Nếu đã có khóa chính đáng tin cậy, hãy thử truy vấn quan hệ có kiểm tra hiệu lực hoặc giải bí danh tại nguồn. Nếu người dùng không có mã đơn, dữ kiện nằm rải ở nhiều nguồn hoặc thuật ngữ mơ hồ, có thể thử model chọn giữa `ask_user`, `search_by_name`, `lookup_code` và `stop`. Giữ quyền ở server. Bộ kiểm tra quyết định đủ nguồn phải độc lập với model. Tài liệu chuyển hướng phải có giới hạn số bước và kiểm tra vòng lặp.
+
+### Bài nộp
+
+Giữ nguyên 14 ca làm tập phát triển. Soạn trước 8 ca mới gồm hai ca cho mỗi nhóm đổi tên, mã cũ, chính sách chồng lấn và cùng mã đơn khác tenant. Ghi rõ nhãn, nguồn được phép và ca cần dừng. Chốt bộ điều khiển rồi mới chấm. Báo riêng tỷ lệ trả lời có căn cứ, tỷ lệ từ chối đúng, số câu đáng lẽ trả được nhưng bỏ qua, lượt và hồ sơ. Không công bố tỷ lệ 14/14 như dự báo chất lượng trên dữ liệu mới.
+
+<details>
+<summary>Vì sao “trích dẫn đúng 100%” có thể đi với một trợ lý kém?</summary>
+
+Bản một lượt dẫn nguồn đúng trong 4/4 lần trả lời, nhưng có 8 ca trả lời được. Nó bỏ qua một nửa nhóm đó. Nếu một hệ thống từ chối hết, tỷ lệ nguồn đúng trên nhóm đã trả lời không có mẫu số, không được tính là 100%.
+
+</details>
+
+**Qua bài khi** giải thích được R03 và R11 bằng trace, nêu ít nhất một điều kiện đổi thứ hạng chiến lược và đề xuất đối chứng không dùng model.

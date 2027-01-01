@@ -8,8 +8,11 @@ Hãy chọn **một** đường đi, rồi điều chỉnh sau mỗi lần tự 
 |---|---|---|
 | Mới học lập trình, chưa học ML | [24 tuần](#full) | Viết chương trình, hiểu cách model học, đo và triển khai một ứng dụng có kiểm soát |
 | Đã làm backend hoặc full-stack | [8 tuần](#swe) | Chứng minh năng lực tích hợp AI, đánh giá và xử lý sự cố |
+| Muốn làm AI Agents, AI Platform hoặc Coding Harness | [8 tuần chuyên sâu](../agents/README.md) | Hành động có kiểm soát, phục hồi và chấm trạng thái cuối. [Tự xếp điểm](../agents/workbook.md) |
 | Đã có RAG hoặc agent chạy thử | [4 tuần](#production) | Tìm lỗi, xây tiêu chí phát hành, quan sát, phục hồi và đối soát |
 | Nhắm tới một vị trí cụ thể | [Ma trận chuyên môn](#roles) | Chọn đúng kiến thức và bằng chứng cho JD |
+
+**Chọn một trong hai lịch 8 tuần.** Lịch tổng quát phù hợp nếu bạn đang bù ML, API và đo chất lượng. Nếu bạn đã đọc được JSON, viết test và có nền tảng backend, kiểm tra nhanh các bài [07](../lessons/07-llm-apis.md), [08](../lessons/08-retrieval.md), [09](../lessons/09-evaluation.md) và [10](../lessons/10-agents.md) rồi theo [nhánh agent](../agents/README.md). Có thể dùng hai tuần đầu lịch tổng quát để bù phần còn yếu.
 
 ## Quy trình một tuần
 

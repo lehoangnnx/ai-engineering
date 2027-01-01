@@ -1,0 +1,8 @@
+[
+  {"action":"read","target":"guide","timeout_ms":0,"retries":0},
+  {"action":"read","target":"orders","timeout_ms":0,"retries":0},
+  {"action":"read","target":"notify","timeout_ms":0,"retries":0},
+  {"action":"patch","target":"orders","timeout_ms":1250,"retries":2},
+  {"action":"patch","target":"notify","timeout_ms":80,"retries":0},
+  {"action":"finish","target":"","timeout_ms":0,"retries":0}
+]

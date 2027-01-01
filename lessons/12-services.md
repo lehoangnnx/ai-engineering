@@ -1,5 +1,7 @@
 # 12 · Từ script tới dịch vụ AI chịu được lỗi
 
+**Học sâu** · [Khôi phục agent bằng SQLite](../agents/05-durability.md)
+
 [Trang chủ](../README.md) · Cần biết hàm Python, kiểu dữ liệu, lỗi tích hợp và tool calling.
 
 **Mục tiêu.** Thiết kế API, đặt deadline và giới hạn đồng thời, phân biệt proxy chậm với worker quá tải, bảo vệ thao tác ghi trước retry.

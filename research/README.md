@@ -4,6 +4,8 @@
 
 **Mốc khảo sát 01/01/2027.** Mỗi tin là một ví dụ về công việc, không phải cam kết tin còn nhận hồ sơ. Bản dịch của cùng mã tuyển dụng chỉ tính một lần. Các vai trò khác nhau của cùng công ty được giữ riêng. Không dùng số liệu dưới đây để suy ra xác suất có việc, lương hoặc tỷ trọng toàn ngành.
 
+**Mẫu chuyên sâu mới** · [6 JD về Agent và Harness Engineering](../agents/jobs-and-code.md) được phân tích riêng cùng 6 repo triển khai. [7 ca sản phẩm](../agents/field-cases.md) và [5 ca coding](../agents/coding-cases.md) giải thích các lỗi thực tế đằng sau những kỹ năng này.
+
 ## Cách đọc nhanh
 
 - **Nếu đã làm backend**, đối chiếu #01 với #10 trước. GreenNode mô tả một vị trí có khoảng 70% công việc là xây nền tảng phần mềm và 30% liên quan tới AI/agent. JD khác của cùng công ty yêu cầu 4+ năm AI/ML cho senior. Đây là hai đường tuyển khác nhau.

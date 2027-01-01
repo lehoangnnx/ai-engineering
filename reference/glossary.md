@@ -11,6 +11,7 @@ Tìm nhanh bằng `Ctrl+F` hoặc `⌘F` với từ tiếng Anh. Mỗi nhóm x�
 | [Mạng nơ-ron và ngôn ngữ](#neural-networks-and-transformers) | Attention, embedding, logits, token | 05–06 |
 | [Ứng dụng LLM và truy xuất](#llm-apps-and-retrieval) | BM25, RAG, RRF, schema | 07–08 |
 | [Đánh giá và agent](#evaluation-and-agents) | Hit@k, MRR, tool calling, workflow | 09–10 |
+| [Agent và harness](#agent-harness) | Agentic RAG, checkpoint, context engineering, harness, verifier | A1–A8 |
 | [Giao thức và dịch vụ](#protocols-and-services) | A2A, async, idempotency, MCP | 11–12 |
 | [Phát hành và vận hành](#mlops-and-observability) | Canary, drift, SLO, span | 13–14 |
 | [Quyền và kiến trúc](#safety-and-system-design) | Approval, outbox, tenant | 15, 18 |
@@ -207,3 +208,24 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Policy | Trong học tăng cường, phân phối chọn hành động theo trạng thái. Với mô hình sinh, hành động có thể là chọn token tiếp theo. |
 | RLHF · Reinforcement learning from human feedback | Học tăng cường từ phản hồi con người. Một cách làm là học hàm thưởng từ xếp hạng rồi tối ưu policy. |
 | Vision-language model | Mô hình xử lý kết hợp hình ảnh và ngôn ngữ, ví dụ đọc ảnh tài liệu và trả lời một câu hỏi về ảnh. |
+
+<a id="agent-harness"></a>
+
+## Agent và harness
+
+[Đọc chuyên đề](../agents/README.md) · [Thử tín hiệu đánh giá](../labs/trace-evals/README.md)
+
+| Thuật ngữ | Cách hiểu khi làm việc |
+|---|---|
+| Agentic RAG | Thay đổi kế hoạch tìm nguồn theo những gì vừa quan sát. Có thể hỏi lại, tra tiếp hoặc dừng |
+| Checkpoint | Trạng thái bền để khôi phục công việc. Chưa chứng minh thao tác ở dịch vụ khác đã hoàn tất |
+| Compaction | Thu gọn ngữ cảnh, giữ ràng buộc, quyết định và tham chiếu có thể kiểm tra lại |
+| Context engineering | Chọn dữ kiện, nguồn, quyền và thời điểm nạp cho từng lượt |
+| Eval harness | Môi trường chạy ca thử, thu bằng chứng và chấm kết quả |
+| Handoff | Bàn giao trách nhiệm cho tác nhân hoặc người khác với phạm vi và đầu ra rõ |
+| Harness engineering | Thiết kế, cài đặt và đo phần mềm bao quanh model để agent nhận việc, hành động, kiểm tra và phục hồi trong giới hạn |
+| Outcome | Trạng thái cuối có thể đối chiếu ở nguồn độc lập, chẳng hạn số chỗ sau giao dịch |
+| Reconciliation | Kiểm tra lại kết quả chưa rõ bằng biên nhận và dữ liệu của hệ thống thực thi |
+| Replay | Phát lại quan sát hoặc hành động đã ghi để kiểm tra một phần hệ thống, khác với để model chọn lại |
+| Skill | Hướng dẫn công việc và tài nguyên có thể nạp theo nhu cầu. Quyền hành động thuộc về môi trường cấp |
+| Verifier | Thành phần kiểm tra một điều kiện cụ thể, ví dụ tổng số lần gửi được giữ nguyên qua migration |

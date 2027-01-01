@@ -1,5 +1,7 @@
 # 18 · Thiết kế hệ thống AI phục vụ nhiều tổ chức
 
+**Học sâu** · [Chọn kiến trúc điều phối](../agents/06-orchestration.md)
+
 [← Mục lục](../README.md)
 
 **Mục tiêu.** Thiết kế luồng xử lý có thể phục hồi khi thông điệp lặp, tách dữ liệu giữa các tổ chức và dự toán công suất.

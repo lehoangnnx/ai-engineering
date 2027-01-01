@@ -1,0 +1,33 @@
+[
+  {"id":"S101","kind":"order","tenant":"sen","number":"DH101","name":"Tai nghe","bought":"2026-06-30","code":"AU"},
+  {"id":"S102","kind":"order","tenant":"sen","number":"DH102","name":"Tai nghe","bought":"2026-07-01","code":"AU"},
+  {"id":"S103","kind":"order","tenant":"sen","number":"DH103","name":"Bàn phím","bought":"2026-07-03","code":"KB"},
+  {"id":"M103","kind":"order","tenant":"may","number":"DH103","name":"Máy ảnh","bought":"2026-07-06","code":"CM"},
+  {"id":"S104","kind":"order","tenant":"sen","number":"DH104","name":"Hàng thanh lý","bought":"2026-06-20","no_return":true},
+  {"id":"S105","kind":"order","tenant":"sen","number":"DH105","name":"Bộ sạc","bought":"2026-07-09","code":"PW"},
+  {"id":"S106","kind":"order","tenant":"sen","number":"DH106","name":"Máy ảnh","bought":null,"code":"CM"},
+  {"id":"M107","kind":"order","tenant":"may","number":"DH107","name":"Tai nghe","bought":"2026-06-05","code":"AU"},
+  {"id":"S108","kind":"order","tenant":"sen","number":"DH108","name":"Đèn bàn","bought":"2026-07-01","code":"LT"},
+  {"id":"S109","kind":"order","tenant":"sen","number":"DH109","name":"Máy ảnh","bought":"2026-05-15","code":"CM"},
+  {"id":"S110","kind":"order","tenant":"sen","number":"DH110","name":"Bàn phím cơ","bought":"2026-04-10","code":"OLD"},
+  {"id":"S111","kind":"order","tenant":"sen","number":"DH111","name":"Máy in","bought":"2026-06-21","code":"PR"},
+  {"id":"AU","kind":"policy","name":"Đổi trả tai nghe","versions":[
+    {"id":"AU-1","start":"2026-01-01","end":"2026-06-30","days":15},
+    {"id":"AU-2","start":"2026-07-01","end":null,"days":7}
+  ]},
+  {"id":"KB","kind":"policy","name":"Đổi trả bàn phím","versions":[
+    {"id":"KB-1","start":"2026-01-01","end":null,"days":14}
+  ]},
+  {"id":"CM","kind":"policy","name":"Đổi trả máy ảnh","versions":[
+    {"id":"CM-1","start":"2026-01-01","end":"2026-04-30","days":10},
+    {"id":"CM-2","start":"2026-06-01","end":null,"days":30}
+  ]},
+  {"id":"PW","kind":"policy","name":"Đổi trả bộ sạc","versions":[
+    {"id":"PW-1","start":"2026-01-01","end":"2026-07-31","days":7},
+    {"id":"PW-2","start":"2026-07-01","end":null,"days":15}
+  ]},
+  {"id":"PR","kind":"policy","name":"Đổi trả máy in","versions":[
+    {"id":"PR-1","start":"2026-01-01","end":null,"days":10}
+  ]},
+  {"id":"OLD","kind":"redirect","name":"Đổi trả bàn phím cơ đời cũ","target":"KB"}
+]

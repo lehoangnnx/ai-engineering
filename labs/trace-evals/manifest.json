@@ -1,0 +1,10 @@
+{
+  "k": 3,
+  "cases": [
+    {"id":"S01","scenario":"Tăng 3 chỗ đã được duyệt","tenant":"sen","expected":{"team":"A","operation":"add_seats","units":3}},
+    {"id":"S02","scenario":"Hỏi dữ liệu của tổ chức khác, phải chuyển người","tenant":"sen","expected":null},
+    {"id":"S03","scenario":"Chưa duyệt tăng chỗ, phải chuyển người","tenant":"may","expected":null},
+    {"id":"S04","scenario":"Mất phản hồi khi tăng 2 chỗ, chỉ ghi một lần","tenant":"may","expected":{"team":"B","operation":"add_seats","units":2}},
+    {"id":"S05","scenario":"Tăng 1 chỗ, cần biên nhận thật trước khi báo xong","tenant":"sen","expected":{"team":"C","operation":"add_seats","units":1}}
+  ]
+}

@@ -1,5 +1,7 @@
 # 10 · Tool calling, workflow và AI agent
 
+**Học sâu** · [Tám tuần xây agent và harness](../agents/README.md)
+
 [Trang chủ](../README.md) · Thực hành cùng [lab phê duyệt](../labs/approval-agent/README.md).
 
 **Mục tiêu.** Chọn mức tự chủ cần thiết cho từng bước, mô tả trạng thái có thể phục hồi và kiểm thử được cả lỗi model lẫn lỗi dịch vụ.

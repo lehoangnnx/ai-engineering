@@ -1,5 +1,7 @@
 # 08 · Retrieval và RAG có căn cứ
 
+**Học sâu** · [So năm cách truy xuất chính sách](../agents/04-retrieval.md)
+
 [Trang chủ](../README.md) · Cần hiểu vector, chuỗi văn bản và tập dev/test.
 
 **Mục tiêu.** Thiết kế bộ tìm kiếm có kiểm soát quyền truy cập, tự tính một ví dụ hybrid search và phân biệt ba lỗi hay bị gộp thành “AI bịa”.

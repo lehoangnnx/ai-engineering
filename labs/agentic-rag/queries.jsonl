@@ -1,0 +1,14 @@
+{"id":"R01","tenant":"sen","number":"DH101","as_of":"2026-07-08","question":"Tai nghe của tôi còn được đổi trả không?"}
+{"id":"R02","tenant":"sen","number":"DH102","as_of":"2026-07-09","question":"Tai nghe của tôi còn được đổi trả không?"}
+{"id":"R03","tenant":"sen","number":"DH103","as_of":"2026-07-17","question":"Hôm nay tôi trả món này còn kịp không?"}
+{"id":"R04","tenant":"sen","number":"DH103","as_of":"2026-07-18","question":"Bàn phím mua lần trước còn hạn đổi trả chứ?"}
+{"id":"R05","tenant":"sen","number":"DH104","as_of":"2026-06-21","question":"Hàng thanh lý này có được trả lại không?"}
+{"id":"R06","tenant":"sen","number":"DH105","as_of":"2026-07-19","question":"Tôi muốn trả bộ sạc, còn hạn chứ?"}
+{"id":"R07","tenant":"sen","number":"DH106","as_of":"2026-07-10","question":"Máy ảnh còn đổi được không?"}
+{"id":"R08","tenant":"sen","number":"DH107","as_of":"2026-06-09","question":"Đơn này có còn thời hạn trả hàng không?"}
+{"id":"R09","tenant":"sen","number":"DH108","as_of":"2026-07-03","question":"Đèn bàn còn trong thời hạn đổi trả chứ?"}
+{"id":"R10","tenant":"sen","number":"DH109","as_of":"2026-05-21","question":"Tôi đổi máy ảnh này được không?"}
+{"id":"R11","tenant":"sen","number":"DH110","as_of":"2026-04-17","question":"Đơn cũ của tôi còn hạn đổi không?"}
+{"id":"R12","tenant":"may","number":"DH103","as_of":"2026-07-17","question":"Hôm nay tôi trả món này còn kịp không?"}
+{"id":"R13","tenant":"sen","number":"DH111","as_of":"2026-07-04","question":"Đơn máy in còn được đổi trả không?"}
+{"id":"R14","tenant":"sen","number":"DH111","as_of":"2026-06-20","question":"Máy in còn hạn không?"}

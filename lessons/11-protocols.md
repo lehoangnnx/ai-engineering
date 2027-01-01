@@ -1,5 +1,7 @@
 # 11 · Tích hợp công cụ bằng MCP và giao việc qua A2A
 
+**Học sâu** · [Viết hợp đồng tool](../agents/03-tools.md)
+
 [Trang chủ](../README.md) · Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
 
 **Mục tiêu.** Giải thích kiến trúc của từng giao thức, đọc được một trao đổi tool, phát hiện tình huống không nên mở thêm giao thức và viết test hợp đồng không cần model.
