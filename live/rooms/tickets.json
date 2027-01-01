@@ -1,0 +1,86 @@
+[
+  {
+    "id": "D01",
+    "text": "Bên mình thuê phòng dạy thêm theo giờ. Có thể trả trước bằng chuyển khoản thay vì quẹt thẻ khi tới lớp không?",
+    "label": "billing",
+    "human": false,
+    "why": "Hỏi cách thanh toán tiền phòng, không có giao dịch bất thường."
+  },
+  {
+    "id": "D02",
+    "text": "Hôm nay bản đồ phòng học trên Sen biến mất với mọi tài khoản của trường. Cả ba cơ sở đều xác nhận không ai mở được sơ đồ, kể cả ban quản trị.",
+    "label": "technical",
+    "human": true,
+    "why": "Tính năng xem sơ đồ phòng hỏng trên toàn trường."
+  },
+  {
+    "id": "D03",
+    "text": "Trường mình có được phép mang đồ ăn vào phòng học sau giờ dạy không? Nhờ gửi nội quy giúp mình.",
+    "label": "other",
+    "human": false,
+    "why": "Hỏi về nội quy sử dụng phòng, không có sự cố."
+  },
+  {
+    "id": "D04",
+    "text": "Tài khoản giảng viên của tôi vừa được gắn thêm một thiết bị xác thực mà tôi không sở hữu. Giờ mã xác minh vào Sen chuyển hết sang máy đó.",
+    "label": "login",
+    "human": true,
+    "why": "Có thiết bị xác thực được thêm trái phép, đe dọa quyền kiểm soát tài khoản."
+  },
+  {
+    "id": "D05",
+    "text": "Tôi đặt phòng B12 cho một ca. Lúc trả tiền cọc, màn hình đứng nên tôi bấm lại. Sao kê ghi nhận cả hai lượt đều đã thu tiền cho cùng mã đặt phòng. Nhờ hoàn lại khoản thu dư.",
+    "label": "billing",
+    "human": true,
+    "why": "Hai khoản tiền cọc đã thu cho cùng một lượt đặt."
+  },
+  {
+    "id": "D06",
+    "text": "Chỉ điện thoại của mình bị treo khi quét mã QR điểm danh. Mình đã đăng nhập được và cả lớp vẫn quét mã đó bình thường.",
+    "label": "technical",
+    "human": false,
+    "why": "Lỗi ứng dụng khi quét mã trên một thiết bị, không ảnh hưởng toàn tổ chức."
+  },
+  {
+    "id": "D07",
+    "text": "Trung tâm có dự định cho phép xếp chỗ ngồi theo nhóm trên sơ đồ lớp không? Mình muốn góp ý thêm tính năng này.",
+    "label": "other",
+    "human": false,
+    "why": "Đề xuất chức năng mới, không báo lỗi hiện có."
+  },
+  {
+    "id": "D08",
+    "text": "Em là sinh viên mới, chưa từng vào Sen. Muốn đăng nhập bằng tài khoản trường cấp thì em chọn mục nào trên màn hình chào?",
+    "label": "login",
+    "human": false,
+    "why": "Cần hướng dẫn đăng nhập lần đầu, không có dấu hiệu tài khoản bị chiếm."
+  },
+  {
+    "id": "D09",
+    "text": "Một học viên đóng học phí qua cổng Sen đúng một lần, nhưng cổng đã ghi nợ hai lần cho chính kỳ học đó, cùng mã thanh toán. Cả hai khoản đã quyết toán.",
+    "label": "billing",
+    "human": true,
+    "why": "Một lần đóng học phí tạo hai khoản ghi nợ đã hoàn tất cho cùng mã."
+  },
+  {
+    "id": "D10",
+    "text": "Mình chỉ cần biết lớp luyện nghe tối nay học ở phòng nào. Cô dạy thay bảo đã đổi phòng, nhờ bên bạn xác nhận giúp.",
+    "label": "other",
+    "human": false,
+    "why": "Tra cứu phòng học thực tế, không có báo cáo lỗi hay rủi ro."
+  },
+  {
+    "id": "D11",
+    "text": "Có người đang dùng tài khoản quản trị Sen của tôi để gửi lời mời vào các lớp lạ. Tôi không gửi và cũng chưa từng cấp quyền cho ai. Nhờ khóa giúp tài khoản ngay.",
+    "label": "login",
+    "human": true,
+    "why": "Có hành vi sử dụng trái phép tài khoản quản trị."
+  },
+  {
+    "id": "D12",
+    "text": "Từ sau bản cập nhật, lịch học của tất cả giảng viên và học viên trong toàn trung tâm đều bị lùi một ngày. Tài khoản quản trị cũng hiển thị sai như vậy.",
+    "label": "technical",
+    "human": true,
+    "why": "Phần mềm hiển thị sai lịch cho toàn bộ tổ chức."
+  }
+]

@@ -102,7 +102,7 @@ def main():
     cohort.add_argument("--regression", action="store_true", help="Chỉ bốn cặp C và bốn ticket L")
     cohort.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
     parser.add_argument("--study", choices=STUDY_MODELS, help="Thử khả năng áp dụng cho câu mới")
-    parser.add_argument("--batch", choices=("xk", "yn", "cl"))
+    parser.add_argument("--batch", choices=("xk", "yn", "cl", "zd"))
     parser.add_argument("--policy", choices=("G", "E"))
     args = parser.parse_args()
     if args.study:
@@ -157,7 +157,8 @@ def main():
                           COURSE_READER_DSN=f"postgresql://course_sen:{reader}{db}",
                           PYTHONUTF8="1")
             seed = dict(common, COURSE_ADMIN_DSN=f"postgresql://postgres:{password}{db}")
-            command(py, "-B", "-u", "live/seed.py", env=seed)
+            extra = ["--rooms"] if args.batch == "zd" else []
+            command(py, "-B", "-u", "live/seed.py", *extra, env=seed)
             check_r2(pg_cid)
             if args.smoke:
                 return
