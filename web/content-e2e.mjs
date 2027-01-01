@@ -41,7 +41,7 @@ try {
   await page.goto(urls[0]);
   await page.locator('[data-save]').click();
   await page.locator('[data-theme]').click();
-  await page.locator('[data-font]').click();
+  await page.locator('button[data-font]').click();
   await page.goto(base.href);
   assert.equal(await page.locator('[data-saved] a').count(),1);
   assert.equal(await page.locator('html').getAttribute('data-mode'),'dark');

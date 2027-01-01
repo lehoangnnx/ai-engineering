@@ -30,7 +30,7 @@ async function follow(page, link, expected) {
 
 async function exercise(context, mobile) {
   const errors = [];
-  context.on('page', tab => tab.on('pageerror', e => errors.push(e.message)));
+  context.on('page', tab => tab.on('pageerror', e => errors.push(e.stack || e.message)));
   context.on('response', response => {
     if (response.url().startsWith(home.href) && response.status() >= 400)
       errors.push(`${response.status()} ${response.url()}`);

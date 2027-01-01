@@ -162,7 +162,7 @@
     html.dataset.mode=html.dataset.mode==='dark'?'light':'dark';
     storage.write('ae.theme',html.dataset.mode);
   });
-  on('[data-font]',()=>{
+  on('button[data-font]',()=>{
     const before=position();
     html.dataset.font=({normal:'large',large:'small',small:'normal'})[html.dataset.font]||'normal';
     storage.write('ae.font',html.dataset.font);
