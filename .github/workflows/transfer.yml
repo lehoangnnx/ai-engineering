@@ -1,0 +1,33 @@
+name: Evaluate transfer
+on:
+  push:
+    branches: [course/generalization-20270101]
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    name: ${{ matrix.arm }} ${{ matrix.model }} ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: 'qwen3.5:4b', arm: G, batch: xk}
+          - {model: 'qwen3.5:9b', arm: G, batch: xk}
+          - {model: 'gemma3:4b', arm: G, batch: xk}
+          - {model: 'qwen3:0.6b', arm: G, batch: xk}
+          - {model: 'qwen3.5:4b', arm: E, batch: xk}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Study with Ollama, MCP and pgvector
+        env:
+          MODEL: ${{ matrix.model }}
+          ARM: ${{ matrix.arm }}
+          BATCH: ${{ matrix.batch }}
+        run: python -B live/run.py --live --study "$MODEL" --batch "$BATCH" --policy "$ARM"

@@ -11,7 +11,7 @@ import tempfile
 import time
 import venv
 
-from roster import CHAT_MODELS, EMBED
+from roster import CHAT_MODELS, EMBED, STUDY_MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "live"
@@ -101,7 +101,15 @@ def main():
     cohort.add_argument("--semantic", action="store_true", help="Thử một nguồn và phân loại lý do")
     cohort.add_argument("--regression", action="store_true", help="Chỉ bốn cặp C và bốn ticket L")
     cohort.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
+    parser.add_argument("--study", choices=STUDY_MODELS, help="Thử khả năng áp dụng cho câu mới")
+    parser.add_argument("--batch", choices=("xk", "yn", "cl"))
+    parser.add_argument("--policy", choices=("G", "E"))
     args = parser.parse_args()
+    if args.study:
+        if args.compare or args.smoke or args.repeat != 1 or not args.batch or not args.policy:
+            parser.error("--study cần --batch và --policy, chạy độc lập.")
+    elif args.batch or args.policy:
+        parser.error("--batch và --policy cần --study.")
     if (args.extension or args.regression or args.semantic or args.exam) and not args.compare:
         parser.error("Chọn --compare trước khi chọn bộ câu hỏi.")
     if args.compare and (args.smoke or args.repeat != 1):
@@ -126,11 +134,11 @@ def main():
         config = {"POSTGRES_DB": "course_lab", "POSTGRES_PASSWORD": password}
         settings = {"OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
                     "OLLAMA_MAX_LOADED_MODELS": "2"}
-        runtime = GEMMA_RUNTIME if args.compare == "gemma3:1b" else OLLAMA
+        runtime = GEMMA_RUNTIME if args.study or args.compare == "gemma3:1b" else OLLAMA
         with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
                                         "-d", "course_lab"]) as (pg_cid, port), \
                 container(runtime, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
-            chat = args.compare or CHAT_MODELS[0]
+            chat = args.study or args.compare or CHAT_MODELS[0]
             for model in (chat, EMBED):
                 print("Pull", model, flush=True)
                 for attempt in range(3):
@@ -153,7 +161,10 @@ def main():
             check_r2(pg_cid)
             if args.smoke:
                 return
-            if args.compare:
+            if args.study:
+                command(py, "-B", "-u", "live/transfer_study.py", args.batch, args.policy,
+                        env=common, timeout=2700)
+            elif args.compare:
                 phase = "extension" if args.extension else "validation"
                 if args.exam:
                     phase = "exam"
