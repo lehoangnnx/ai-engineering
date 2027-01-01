@@ -168,5 +168,6 @@ def run(out):
         print("Whisper ready")
         # Limit candidate discovery to the local machine. Frames still go over UDP/DTLS-SRTP.
         logging.basicConfig(level=logging.WARNING)
+        logging.getLogger("aiortc.rtcdtlstransport").setLevel(logging.DEBUG)
         with patch("aioice.ice.get_host_addresses",return_value=["127.0.0.1"]):
             return asyncio.run(asyncio.wait_for(session(model,out),55))

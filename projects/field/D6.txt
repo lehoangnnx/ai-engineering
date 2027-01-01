@@ -6,3 +6,6 @@ ctranslate2==4.6.3
 tokenizers==0.22.2
 setuptools==80.9.0
 numpy==2.2.6
+aioice==0.10.2
+pyOpenSSL==25.3.0
+cryptography==46.0.5
