@@ -100,3 +100,5 @@ Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. P
 **Kiểm tra sau bài** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng. [Tự ôn 09](../practice/README.md) với lệnh `python3 practice/study.py --topic 09 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-09) hoặc chạy `python3 practice/solutions/run.py --topic 09` từ thư mục gốc.
+
+**Chấm một thay đổi** · [Xem lần chạy thực tế](../live/measurements/README.md). Hai hệ thống cùng đạt 23/24 nhưng mắc hai lỗi khác nhau. Tự đặt chi phí, chọn một phương án rồi thử đảo trọng số như trong [bài phân tích](../live/improvement.md).

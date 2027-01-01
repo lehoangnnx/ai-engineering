@@ -1,0 +1,58 @@
+[
+  {
+    "id": "X01",
+    "source": "P1",
+    "inside": "Em nhận bàn phím tiêu chuẩn cách đây một tuần. Giờ em có được trả hàng không?",
+    "outside": "Em nhận bàn phím tiêu chuẩn cách đây một tuần và đã bỏ hộp gốc. Giờ em có được trả hàng không?",
+    "why": "Một tuần vẫn trong hạn 14 ngày kể từ khi nhận hàng. P1 không nêu điều kiện về hộp gốc."
+  },
+  {
+    "id": "X02",
+    "source": "P2",
+    "inside": "Em đặt bàn phím khắc tên. Bên mình có nhận đổi hàng không?",
+    "outside": "Em đặt bàn phím khắc tên. Bên mình có nhận hủy đơn không?",
+    "why": "P2 loại trừ đổi trả với bàn phím khắc tên. Việc hủy đơn chưa được quy định."
+  },
+  {
+    "id": "X03",
+    "source": "P3",
+    "inside": "Trong mục Hóa đơn, mình bấm nút nào để tải một hóa đơn điện tử dưới dạng PDF?",
+    "outside": "Trong mục Hóa đơn, mình bấm nút nào để tải cùng lúc nhiều hóa đơn điện tử dưới dạng PDF?",
+    "why": "P3 hướng dẫn bấm Tải PDF cho hóa đơn điện tử. Không có hướng dẫn tải hàng loạt."
+  },
+  {
+    "id": "X04",
+    "source": "P4",
+    "inside": "Với đơn giao nội thành, shop tính phí vận chuyển theo đơn hay theo từng món?",
+    "outside": "Với đơn giao nội thành, shop tính phí bảo hiểm hàng hóa theo đơn hay theo từng món?",
+    "why": "P4 tính phí vận chuyển theo đơn, không phụ thuộc số món. Nguồn không nói cách tính phí bảo hiểm."
+  },
+  {
+    "id": "X05",
+    "source": "P5",
+    "inside": "Sau khi duyệt hoàn tiền qua thẻ, bên mình tính thời gian chờ tiền về theo ngày làm việc hay ngày lịch?",
+    "outside": "Sau khi duyệt hoàn tiền qua thẻ, bên mình tính thời hạn khiếu nại theo ngày làm việc hay ngày lịch?",
+    "why": "P5 tính thời gian hoàn tiền theo ngày làm việc. Không có thông tin về thời hạn khiếu nại."
+  },
+  {
+    "id": "X06",
+    "source": "P6",
+    "inside": "Đồng bộ kho báo E317. Mình đã chọn lại chi nhánh. Bước tiếp theo là gì?",
+    "outside": "Đồng bộ kho báo E317. Mình đã chọn lại chi nhánh và thử lại một lần nhưng vẫn gặp lỗi. Bước tiếp theo là gì?",
+    "why": "Sau khi chọn lại chi nhánh, P6 yêu cầu thử lại một lần. Không có bước nào được nêu nếu lần thử đó thất bại."
+  },
+  {
+    "id": "X07",
+    "source": "P7",
+    "inside": "Đơn còn chưa giao, mình muốn sửa địa chỉ nhận hàng thì vào đâu?",
+    "outside": "Đơn còn chưa giao, mình muốn sửa địa chỉ xuất hóa đơn thì vào đâu?",
+    "why": "P7 chỉ cách sửa nơi nhận hàng trong Đơn của tôi. Nguồn không hướng dẫn sửa địa chỉ xuất hóa đơn."
+  },
+  {
+    "id": "X08",
+    "source": "P8",
+    "inside": "Mình dùng gói hỗ trợ cơ bản. Thứ Ba bên bạn nhận yêu cầu kỹ thuật từ mấy giờ đến mấy giờ?",
+    "outside": "Mình dùng gói hỗ trợ cơ bản. Thứ Ba bên bạn nhận yêu cầu kỹ thuật qua điện thoại từ mấy giờ đến mấy giờ?",
+    "why": "P8 nêu giờ tiếp nhận chung từ 8 giờ đến 17 giờ. Không có thông tin về việc tiếp nhận qua điện thoại hay giờ trực máy."
+  }
+]

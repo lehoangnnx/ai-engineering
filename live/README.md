@@ -6,6 +6,17 @@
 
 Trong buổi này, bạn theo một câu hỏi qua PostgreSQL, máy chủ MCP, mô hình ngôn ngữ và bước kiểm tra cuối. Mỗi bước để lại bằng chứng riêng. Dữ liệu là tình huống bán hàng giả lập bằng tiếng Việt. Mô hình và cơ sở dữ liệu chạy thật trên máy thực hiện lệnh.
 
+## Từ lỗi đầu tiên đến một lần kiểm tra trên câu mới
+
+Mở [bài cải tiến RAG và phân loại ticket](improvement.md) nếu bạn đã thấy kết quả 0/4, 1/4. Bài có [bảng so sánh và log](measurements/README.md) cùng [hướng dẫn chạy từng mô hình](workshop.md). Luồng mặc định bên dưới giữ mốc cũ để đối chiếu. Dùng `--compare` để chạy cả mốc cũ lẫn bản sửa. Không có thay đổi nào tự gửi trả lời hoặc phân công ticket cho người thật.
+
+```sh
+python3 -B live/score.py --log live/measurements/qwen-small.txt --errors
+python3.12 live/run.py --live --compare qwen3:0.6b --regression
+```
+
+Lệnh đầu không cần mạng. Lệnh thứ hai cần Docker, mạng và Python 3.12 như hướng dẫn bên dưới. Dùng [workflow so sánh](../.github/workflows/compare.yml) nếu muốn chạy trên GitHub.
+
 ## Chọn cách học
 
 | Bạn đang có | Bắt đầu tại đây | Kết quả cần tự giải thích |

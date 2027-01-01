@@ -86,3 +86,5 @@ Không. Một timeout ở bản cũ đã biến thành ghi thiếu phê duyệt 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a8) hoặc chạy `python3 practice/solutions/run.py --topic A8` từ thư mục gốc.
 
 **Thực hành mở rộng** · [Đọc 24 ca chạy thật](../live/results.md). Tách số câu chọn sai khỏi số câu người duyệt phải xử lý. [Tạo một cặp câu hỏi](../live/challenge.json) chỉ khác mã lỗi để đo xem mô hình có phân biệt được giới hạn của nguồn không.
+
+**Sau khi làm bài** · [Chấm cùng một đầu ra với hai phiên bản harness](../live/workshop.md). Xác định lúc nào một bộ xác nhận đã trở thành dữ liệu phát triển và chỉ ra bằng chứng trên [từng job](../live/measurements/README.md).

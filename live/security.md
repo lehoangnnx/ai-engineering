@@ -121,3 +121,5 @@ Chạy `python3.12 live/run.py --live` sau khi đọc [điều kiện cài đặ
 - [PostgreSQL · Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) mô tả chính sách lọc dòng và các vai trò có thể bỏ qua RLS.
 - [OWASP · Transaction Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html) hướng dẫn bảo vệ dữ liệu đã duyệt, xác minh lại trước thực thi và giới hạn thời gian.
 - [OWASP · Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) nêu các trường cần loại khỏi log và cách kiểm thử.
+
+**Tình huống tiếp theo.** Trường hợp hỏi về cửa hàng khác nhưng nhận chính sách của Sen có thể xảy ra dù không đọc sai một hàng nào. [Đối chiếu điều kiện áp dụng](improvement.md) với [phạm vi tài khoản](scoped.py). Một bộ lọc từ vựng không được cấp hoặc mở rộng quyền trong DB.
