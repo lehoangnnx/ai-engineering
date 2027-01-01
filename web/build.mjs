@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { source, parseCourse, cleanLesson } from './catalog.mjs';
+import { source, extension, parseCourse, cleanLesson } from './catalog.mjs';
 import { render } from './render.mjs';
 import { views } from './views.mjs';
 
@@ -13,7 +13,7 @@ const read = p => fs.readFileSync(p,'utf8');
 const write = (p, text) => fs.writeFileSync(out+'/'+p, text);
 const copy = (p,dst) => fs.copyFileSync(p,out+'/'+dst);
 const repo = 'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'lehoangnnx/ai-engineering');
-const course = parseCourse(read(source));
+const course = parseCourse(read(source), read(extension));
 const { lessons } = course;
 const routes = new Map(lessons.map(l=>[l.file,l.url]));
 const pages = [...lessons];
@@ -50,7 +50,7 @@ for (const page of pages) {
     assert(!body.includes('** · [←') && !body.includes('practice/map.md#chang-'),page.file);
     for (const [,id] of page.md.matchAll(/<a id="([\w-]+)">/g)) assert(body.includes('id="'+id+'"'), page.file+'#'+id);
     const {id,title,url,chapter,index} = page;
-    catalog.push({id,title,url,chapter,index,headings:toc.map(h=>h.title)});
+    catalog.push({id,title,url,chapter,index,headings:toc.map(h=>h.title), text:page.md.replace(/```[\s\S]*?```/g," ").replace(/\]\([^)]+\)/g,"]").replace(/\s+/g," ")});
     diagrams += (body.match(/class="mermaid"/g)||[]).length;
     math += (body.match(/class="formula/g)||[]).length;
   }

@@ -2,14 +2,17 @@ import { posix as path } from 'node:path';
 
 export const source = 'practice/map.md';
 
+export const extension = 'paths/master/README.md';
+
 // The GitHub-friendly syllabus is also the manifest. URLs and progress use the
 // stable ID (not the ordinal, file name, accent marks, or chapter position).
-export function parseCourse(markdown) {
+export function parseCourse(markdown, extra = "") {
   const chapters = [];
   const lessons = [];
   let section;
   const ids = new Set(), paths = new Set();
-  for (const line of markdown.split(/\r?\n/)) {
+  const lines = (file, text) => text.split(/\r?\n/).map(line=>[file,line]);
+  for (const [manifest,line] of [...lines(source,markdown),...lines(extension,extra)]) {
     if (line.startsWith('## ')) {
       section = { title: line.slice(3).replace(/^\d+[–-]\d+ · /, '').trim(), items: [] };
       continue;
@@ -18,7 +21,7 @@ export function parseCourse(markdown) {
     const match = line.match(/^\| \[([a-zA-Z0-9_-]+) · ([^\]]+)\]\(([^)#]+\.md)\)\s*(?:· [0-9/]+\s*)?\|/);
     if (!match || !section?.title) throw new Error('Vui lòng kiểm tra dòng mục lục ' + line);
     const [, id, title, href] = match;
-    const file = path.join(path.dirname(source), href);
+    const file = path.join(path.dirname(manifest), href);
     const url = 'bai-' + id.toLowerCase() + '.html';
     if (!title.trim() || ids.has(url) || paths.has(file) || file.startsWith('../') ||
         path.isAbsolute(href) || href.includes('\\') || !/^[\w./-]+$/.test(file)) {

@@ -281,3 +281,6 @@ if __name__ == "__main__":
     check_agent_examples()
     check_practice()
     check_live()
+    output = run(["projects/systems/grade.py", "--reference", "--strict"], ROOT)
+    assert output.splitlines() == [f"D{i} {n}/{n}" for i,n in enumerate([5,6,7,6,6,6,6],1)], output
+    print("Verified 42 system contracts across D1-D7")

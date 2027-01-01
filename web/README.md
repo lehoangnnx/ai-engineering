@@ -2,6 +2,8 @@
 
 [Website](https://lehoangnnx.github.io/ai-engineering/) · [Mục lục gốc](../practice/map.md) · [Quy trình xuất bản](../.github/workflows/pages.yml)
 
+Hai mục lục hợp thành khóa học. [40 bài gốc](../practice/map.md) giữ nguyên mã và đường dẫn. [Phần mở rộng](../paths/master/README.md) khai báo H1–H6 và D1–D7, đường dẫn tương đối tính từ thư mục của chính tệp đó. Chỉ các dòng bảng mở đầu bằng liên kết mã bài và dấu · được dùng làm bài học. Không đổi mã nếu muốn giữ tiến độ. Các ví dụ hồi quy trong E2E kiểm tra D1, D2 và tìm HyDE ở H3.
+
 ## Muốn sửa một bài
 
 Mở liên kết **Xem bản Markdown trên GitHub** ở cuối trang học. Chỉnh tệp đó và đưa thay đổi vào `main`. Nếu muốn sửa cả tiêu đề hiển thị trong mục lục, sửa cột đầu của [bảng bài học](../practice/map.md). Không sửa HTML trong `web/dist/` vì mỗi lần dựng, chương trình tạo lại thư mục này.

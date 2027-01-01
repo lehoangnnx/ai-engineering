@@ -2,6 +2,8 @@
 
 [Trang chủ](../README.md) · [Bắt đầu từ bài 01](../lessons/01-python.md) · [Cách lưu tiến độ](#tien-do)
 
+**Sau 40 bài** · [H1–H6 và D1–D7](../paths/master/README.md) · [Thực hành bảy hệ thống](../projects/systems/README.md)
+
 **Học qua dự án** · [Báo giá B2B](../projects/quotes/README.md) · [Tra 40 tình huống theo công việc](../projects/quotes/cases.md)
 
 **Tìm lại bài đang học** bằng mã bài hoặc tên chủ đề. Các hàng được xếp theo thứ tự học. Bấm vào cột đầu để mở bài. Cột giữa dùng khi bạn muốn ôn lại. Cột cuối là việc cần tự làm trước khi đi tiếp.

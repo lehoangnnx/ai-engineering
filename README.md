@@ -1,10 +1,14 @@
-# AI Engineering · 40 bài thực hành bằng tiếng Việt
+# AI Engineering · 53 bài học và thực hành bằng tiếng Việt
 
 ## [Mở website học AI Engineering](https://lehoangnnx.github.io/ai-engineering/)
 
 Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học tiếp** để quay lại đoạn đang đọc trên cùng trình duyệt. Khi làm xong bài tập, chọn **Đánh dấu đã học xong**. Nếu đổi máy, dùng mục **Chuyển tiến độ** để tải và nhập tệp JSON.
 
 **Đọc ngay trên GitHub** · [Bài 01 · Viết chương trình Python đầu tiên](lessons/01-python.md) · [Mục lục 40 bài](practice/map.md)
+
+**[Bản đồ kiến thức AI Software Engineer](paths/master/README.md)** · [6 bài chuyên sâu](paths/master/H1.md) · [7 hệ thống doanh nghiệp](projects/systems/README.md)
+
+Nếu đã quen Python và SQL, thử ngay [D1 · Nối hai nguồn thông tin khác quyền](paths/master/D1.md). Mỗi bài D có dữ liệu giả, một hàm cần viết và bộ kiểm tra chạy tại máy.
 
 **Bạn đã biết lập trình?** [Bắt đầu dự án trợ lý báo giá B2B](projects/quotes/README.md). Tái hiện một báo giá hụt 300.000 đồng, sửa ba hàm, chạy thử khi mất kết nối và quyết định có nên triển khai. [40 tình huống theo bài](projects/quotes/cases.md) · [Từ JD và hệ thống doanh nghiệp đến bài tập](research/industry.md)
 
@@ -30,6 +34,8 @@ Học từ trên xuống. Sau bài 20 là A1, tức bài thứ 21. Các mã ch�
 | 21–28 | [Agent và harness](practice/map.md#chang-4) | Giới hạn quyền của agent, phục hồi sau lỗi và phát hiện thao tác bị lặp |
 | 29–34 | [Bộ nhớ, MCP và truy xuất](practice/map.md#chang-5) | Tái hiện lỗi dữ liệu cũ, chạy hai tiến trình và kiểm tra kết quả tìm kiếm |
 | 35–40 | [Giao dịch, hiệu năng và đánh giá](practice/map.md#chang-6) | Thử gửi lại sự kiện, đo độ trễ và tìm lỗi bộ chấm bỏ lọt |
+| 41–46 | [Cơ chế bên trong hệ thống AI](paths/master/README.md) | Chẩn đoán lỗi ML, chọn cách truy xuất, thiết kế harness và đánh giá |
+| 47–53 | [Bảy hệ thống doanh nghiệp](projects/systems/README.md) | Viết bảy hàm, chạy 42 ca kiểm tra và bảo vệ một dự án |
 
 ## Khi cần thực hành thêm
 

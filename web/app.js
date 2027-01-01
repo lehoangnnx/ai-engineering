@@ -198,13 +198,14 @@
 
   const search=$('#search'), input=$('input',search), results=$('[data-results]');
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
+  const bodies = lessons.map(l=>fold(l.text || ""));
   function showResults(){
     const q=fold(input.value.trim());
     results.replaceChildren();
     const matches=lessons.map(l=>{
       const label=fold(l.id+' '+l.title);
       const sub=l.headings.find(s=>fold(s).includes(q));
-      return {l,sub,score:label.startsWith(q)?3:label.includes(q)?2:sub?1:0};
+      return {l,sub,score:label.startsWith(q)?3:label.includes(q)?2:sub?1:bodies[l.index].includes(q)?0.5:0};
     }).filter(x=>x.score).sort((a,b)=>b.score-a.score);
     for(const {l,score,sub} of matches){
       const a=document.createElement('a');

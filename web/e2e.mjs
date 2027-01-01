@@ -5,7 +5,9 @@ import { chromium } from 'playwright-core';
 
 const home = new URL(process.argv[2]);
 const map = await readFile(new URL('../practice/map.md', import.meta.url), 'utf8');
-const count = map.match(/^\| \[[^|\n]+? · /gm)?.length;
+const master = await readFile(new URL("../paths/master/README.md", import.meta.url), "utf8");
+const coreCount = map.match(/^\| \[[^|\n]+? · /gm)?.length;
+const count = (map+"\n"+master).match(/^\| \[[^|\n]+? · /gm)?.length;
 assert.ok(count > 1, 'No lesson rows found in practice/map.md');
 
 async function checkWidth(page) {
@@ -101,10 +103,20 @@ async function exercise(context, mobile) {
   await page.waitForSelector('article .diagram svg');
   await follow(page,page.locator('article a[href="doc-projects-quotes-cases.html"]').first());
   const cases=page.locator('article a[href$="#bao-gia"]');
-  assert.equal(await cases.count(),count);
+  assert.equal(await cases.count(),coreCount);
   await follow(page,cases.first(),links[0]);
   await page.locator('article #bao-gia').waitFor({state:'attached'});
-  console.log('Quote project and',count,'cases OK');
+  console.log('Quote project and',coreCount,'cases OK');
+  await page.goto(home.href);
+  await follow(page,page.locator('[data-master]'));
+  await follow(page,page.locator('article a[href="bai-d1.html"]').first());
+  await page.locator('button[data-complete]:visible').first().click();
+  await page.goto(home.href);
+  assert.equal(await page.locator('a[data-start]').getAttribute('href'),'bai-d2.html');
+  await page.locator('[data-search]:visible').first().click();
+  await page.locator('input[type=search]:visible').first().fill('HyDE');
+  await follow(page,page.locator('a[data-result="H3"]'));
+  console.log('Master map, D1 to D2, HyDE search OK');
   assert.deepEqual(errors, []);
   console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
 }

@@ -1,5 +1,7 @@
 # Lộ trình học từ nền tảng đến chuyên sâu
 
+[Bản đồ 53 bài và 7 hệ thống doanh nghiệp](master/README.md) · [Thực hành có bộ chấm](../projects/systems/README.md)
+
 **[Bắt đầu khóa học · 01 · Python và kiểm thử →](../lessons/01-python.md)** · [Mục lục 40 bài](../practice/map.md)
 
 [Trang chủ](../README.md) · [18 câu xếp điểm xuất phát](../reference/diagnostic.md) · [Tra thuật ngữ](../reference/glossary.md) · [Phân tích JD](../research/README.md)

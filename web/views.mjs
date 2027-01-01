@@ -26,10 +26,10 @@ export function views({chapters, lessons}, repo) {
         <div>
           <div class="meta">${i('layers')} ${chapters.length} chặng<span></span>${i('book')} ${lessons.length} bài học</div>
           <h1>AI Engineering</h1>
-          <p>Từ Python đến RAG và AI agent. Thử xây trợ lý báo giá, tìm nguyên nhân báo sai 300.000 đồng và quyết định khi nào có thể dùng thử.</p>
+          <p>Từ Python đến hệ thống AI trong doanh nghiệp. Thử sức với RAG, agent, hóa đơn, SQL, trợ lý lập trình, hội thoại và gợi ý sản phẩm.</p>
           ${primary(lessons[0].url, 'Bắt đầu học', 'play', 'data-start')}
           <span class="last" data-last></span>
-          <div class="project-links"><a href="doc-projects-quotes-readme.html" data-project>Thực hành báo giá B2B →</a><a href="doc-research-industry.html">Từ JD đến bài học</a></div>
+          <div class="project-links"><a href="doc-paths-master-readme.html" data-master>Bản đồ kiến thức →</a><a href="bai-d1.html">7 hệ thống thực hành</a><a href="doc-projects-quotes-readme.html" data-project>Dự án báo giá</a></div>
         </div>
         <img src="cover.svg" alt="Gà con màu tím đeo tai nghe, gõ máy tính trên chồng sách." width="520" height="330" fetchpriority="high">
       </section>
@@ -37,7 +37,7 @@ export function views({chapters, lessons}, repo) {
         <section aria-labelledby="outline" class="syllabus">
           <div class="bar"><h2 id="outline">Nội dung khóa học</h2><button data-expand>Mở tất cả ${i('down')}</button></div>
           <div class="list">${chapterRows(0,true)}</div>
-          <p class="subtle">Thời gian đọc ước tính, chưa tính phần tự thực hành.</p>
+          <p class="subtle"><a class="link" href="doc-research-industry.html">Từ JD đến bài học</a> · Thời gian đọc ước tính, chưa tính phần tự thực hành.</p>
         </section>
         <aside class="personal">
           <section class="stat">
