@@ -115,3 +115,7 @@ Trong [bài tập về phạm vi](scoped.py), giả sử khách đã chọn mộ
 ## 7. Đo phần việc của harness
 
 Ở [thí nghiệm so sánh](improvement.md), chỉ dẫn A và B thấy cùng ba đoạn. C lọc kết quả A với RAG nhưng dùng đầu ra B với ticket. Hãy đọc [mã chọn và xác nhận](compare.py), tìm điểm kiểm tra cuối cùng trước khi ghi kết quả và giải thích vì sao không được chuyển một lỗi timeout thành `ABSTAIN`. Sau đó tính số lần gọi chat của [từng chế độ](workshop.md) trước khi xem bảng.
+
+## 8. Tách quyền quyết định theo tác vụ
+
+Ở [bài thử hai mô hình](study_lab.md), tiến trình phân loại ticket nhận riêng nội dung cần xử lý và không được cấp DSN. Hãy tìm chỗ [trình dựng](run.py) truyền biến môi trường và chỗ [trình nhận](transfer_study.py) kiểm tra thứ tự mã. Nếu hai ticket cùng mã nhưng khác phiên bản thì phép kiểm tra nào còn thiếu? Thử thiết kế trường phiên bản và điều kiện từ chối kết quả cũ trước khi nối hàng đợi thật.

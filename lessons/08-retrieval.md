@@ -117,3 +117,5 @@ Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../pract
 **Thực hành mở rộng** · [Chạy RAG trên pgvector](../live/retrieval.md). So vị trí P2 trong R02 với ID cuối mà LLM chọn. Nếu P2 đã đứng đầu thì cần thay đổi gì trước khi đổi embedding?
 
 **Bài tập theo cặp** · [Giữ nguyên chủ đề và đổi một điều kiện](../live/improvement.md). Điều gì xảy ra với thứ hạng và quyết định trả lời khi đổi E317 thành E318?
+
+**Khi đổi miền.** Đọc [ca báo hỏng máy chiếu](../live/study_lab.md) rồi xác định bước nào đã loại nguồn B6. Nếu chỉ đo Recall@3, bạn có phát hiện được lỗi này không? Chọn thêm một vế thiếu nguồn và giải thích vì sao vế đó cần một thước đo khác Recall@3.

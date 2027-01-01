@@ -1,20 +1,42 @@
 name: Evaluate transfer
 on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama model
+        required: true
+        type: choice
+        options: ['qwen3.5:4b', 'qwen3.5:9b', 'qwen3:4b-instruct', 'gemma3:4b', 'qwen3:0.6b']
+      batch:
+        description: Dataset
+        required: true
+        type: choice
+        options: [cl, xk, yn, zd, mt]
+      policy:
+        description: Method (P uses fixed 9B and 4B regardless of model)
+        required: true
+        type: choice
+        options: [G, E, H, I, P]
   push:
-    branches: [course/generalization-20270101]
+    branches: [main]
+    paths:
+      - 'live/general.py'
+      - 'live/ticket_worker.py'
+      - 'live/joint.py'
+      - 'live/mixed/*.json'
+      - 'live/counterfactual.py'
+      - 'live/transfer_study.py'
+      - 'live/study_spec.py'
+      - 'live/study_report.py'
+      - 'live/transfer_check/*.json'
+      - 'live/rooms/*.json'
+      - '.github/workflows/transfer.yml'
 permissions:
   contents: read
 jobs:
   evaluate:
-    name: ${{ matrix.arm }} ${{ matrix.model }} ${{ matrix.batch }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {model: 'qwen3.5:9b', arm: P, batch: xk}
-          - {model: 'qwen3.5:9b', arm: P, batch: mt}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -24,7 +46,13 @@ jobs:
           python-version: '3.12'
       - name: Study with Ollama, MCP and pgvector
         env:
-          MODEL: ${{ matrix.model }}
-          ARM: ${{ matrix.arm }}
-          BATCH: ${{ matrix.batch }}
-        run: python -B live/run.py --live --specialists --batch "$BATCH"
+          MODEL: ${{ inputs.model || 'qwen3.5:4b' }}
+          ARM: ${{ inputs.policy || 'G' }}
+          BATCH: ${{ inputs.batch || 'cl' }}
+        run: |
+          set -euo pipefail
+          result="$RUNNER_TEMP/study.log"
+          options=(--study "$MODEL" --policy "$ARM")
+          if [[ "$ARM" == P ]]; then options=(--specialists); fi
+          python -B live/run.py --live "${options[@]}" --batch "$BATCH" | tee "$result"
+          python -B live/study_report.py --log "$result"

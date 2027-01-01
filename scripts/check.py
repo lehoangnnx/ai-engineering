@@ -175,6 +175,11 @@ def check_live():
     assert tables == (ROOT / "live/measurements/README.md").read_text(encoding="utf-8"), (
         "Rebuild comparison tables with python3 -B live/tables.py")
     print("Verified all nine recorded model runs, selected sources, ticket flags and score tables")
+    report = run(["live/study_report.py"], ROOT)
+    folder = ROOT / "live/studies"
+    assert report == (folder / "README.md").read_text(encoding="utf-8"), (
+        "Rebuild the transfer study with python3 -B live/study_report.py")
+    print(f"Replayed {len(list(folder.glob('*.txt')))} transfer runs and checked all tables")
     assert "Chưa chạy model" in run(["live/media.py"], ROOT)
     assert "Chạy với --live" in run(["live/run.py"], ROOT)
     print(f"Live lab offline checks: {found[1]} tests passed, verified recorded RAG, OCR and ASR")

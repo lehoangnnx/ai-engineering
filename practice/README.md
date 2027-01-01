@@ -148,3 +148,7 @@ Hai lượt thử giúp phát hiện đề thiếu rõ ràng. **Chưa có khảo
 ## Bài thực hành sau 07, 08, 09 và A8
 
 Làm [thí nghiệm với trợ lý hỗ trợ khách hàng](../live/improvement.md) sau khi tự giải bốn bài trên. Có thể [chấm lại bằng log hoặc chạy model thật](../live/workshop.md). Chọn một lỗi, gửi kèm mã thử, mẫu số và giới hạn nếu dùng cho portfolio.
+
+### Bài tiếp theo · Đổi nghiệp vụ mà không viết thêm luật cho từng câu
+
+Đọc [bảy lỗi còn lại](../live/generalization.md) rồi [tự chạy với dữ liệu mới](../live/study_lab.md). Trước khi xem bảng, chọn một đầu ra mà bạn dự đoán sẽ sai khi chuyển từ bán hàng sang đặt phòng. Ghi lại dự đoán, mã sai, tầng gây lỗi và một phép thử có thể bác bỏ cách giải thích của bạn. Với hai model, tính riêng lỗi sửa được, lỗi mới và khối lượng phải chuyển người.

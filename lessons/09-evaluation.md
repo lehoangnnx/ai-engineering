@@ -102,3 +102,5 @@ Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. P
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-09) hoặc chạy `python3 practice/solutions/run.py --topic 09` từ thư mục gốc.
 
 **Chấm một thay đổi** · [Xem lần chạy thực tế](../live/measurements/README.md). Hai hệ thống cùng đạt 23/24 nhưng mắc hai lỗi khác nhau. Tự đặt chi phí, chọn một phương án rồi thử đảo trọng số như trong [bài phân tích](../live/improvement.md).
+
+**Khi mô hình từ chối mọi câu** · Tự tính độ phủ và rủi ro có điều kiện trong [bài kiểm tra chuyển miền](../live/generalization.md). Giải thích vì sao 0 lần trả lời sai trên 0 lần trả lời không cho ta tỷ lệ lỗi bằng 0.

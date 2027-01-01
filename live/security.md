@@ -123,3 +123,5 @@ Chạy `python3.12 live/run.py --live` sau khi đọc [điều kiện cài đặ
 - [OWASP · Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) nêu các trường cần loại khỏi log và cách kiểm thử.
 
 **Tình huống tiếp theo.** Trường hợp hỏi về cửa hàng khác nhưng nhận chính sách của Sen có thể xảy ra dù không đọc sai một hàng nào. [Đối chiếu điều kiện áp dụng](improvement.md) với [phạm vi tài khoản](scoped.py). Một bộ lọc từ vựng không được cấp hoặc mở rộng quyền trong DB.
+
+**Giới hạn phạm vi của bản chạy P** · [Tiến trình ticket](ticket_worker.py) không được cấp quyền đọc DB. [Luồng chính](transfer_study.py) chỉ đọc lại dự đoán từ thư mục tạm do cùng ứng dụng tạo ra. Kiểm tra tên model, mã và thứ tự là kiểm tra tính nhất quán. Một dịch vụ tách máy cần tự xác thực người gọi và quyền trên từng tài nguyên. Kết quả phân loại không cấp quyền khóa tài khoản hoặc hoàn tiền.

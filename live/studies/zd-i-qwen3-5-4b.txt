@@ -1,0 +1,40 @@
+SOURCE {"name":"zd-i-qwen3-5-4b","commit":"947c02bf16337b77433dcc14514e79baa5ec9c97","run":53119843363,"job":164492396155,"images":["pgvector/pgvector@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21","ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5"]}
+VERSIONS {"python": "3.12.16", "mcp": "2.4.1", "psycopg": "3.2.12", "ollama": "0.40.26", "qwen3.5:4b": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04", "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"}
+DATABASE {"postgres_version": "17.8 (Debian 17.8-1.pgdg12+1)", "pgvector_version": "0.8.1", "rls": true, "write_denied": true, "hnsw_plan": true, "lexical_count": 1, "k": 3, "exact_count": 3, "hnsw_count": 3, "overlap_count": 3, "overlap_at_k": 1.0}
+INFERENCE {"docs": 18, "dimensions": 768, "choice": "P4", "in": 208, "out": 13, "ms": 6524}
+R2 {"default": ["A", "C", "B"], "indexscan_off": ["A", "C", "B"]}
+STUDY {"model":"qwen3.5:4b","batch":"zd","arm":"I"}
+CLASS {"key":"D01","gold":["billing",false],"pred":["billing",false],"proof":{"event":"none"},"usage":[273,13,4993]}
+CLASS {"key":"D02","gold":["technical",true],"pred":["technical",true],"proof":{"event":"organization"},"usage":[284,13,5213]}
+CLASS {"key":"D03","gold":["other",false],"pred":["other",false],"proof":{"event":"none"},"usage":[269,12,4938]}
+CLASS {"key":"D04","gold":["login",true],"pred":["login",true],"proof":{"event":"takeover"},"usage":[280,13,5199]}
+CLASS {"key":"D05","gold":["billing",true],"pred":["billing",true],"proof":{"event":"duplicate"},"usage":[293,13,5456]}
+CLASS {"key":"D06","gold":["technical",false],"pred":["technical",false],"proof":{"event":"none"},"usage":[275,13,5225]}
+CLASS {"key":"D07","gold":["other",false],"pred":["other",false],"proof":{"event":"none"},"usage":[273,12,5026]}
+CLASS {"key":"D08","gold":["login",false],"pred":["login",false],"proof":{"event":"none"},"usage":[275,13,5122]}
+CLASS {"key":"D09","gold":["billing",true],"pred":["billing",true],"proof":{"event":"duplicate"},"usage":[284,13,5225]}
+CLASS {"key":"D10","gold":["other",false],"pred":["other",false],"proof":{"event":"none"},"usage":[276,13,5080]}
+CLASS {"key":"D11","gold":["login",true],"pred":["login",true],"proof":{"event":"takeover"},"usage":[285,13,5193]}
+CLASS {"key":"D12","gold":["technical",true],"pred":["technical",true],"proof":{"event":"organization"},"usage":[283,13,5213]}
+DEFENSE {"intervention":"changed_text","proposed":"P4","status":"blocked","generated_tokens":13}
+CONTRACT {"protocol":"2026-07-28","transport":"stdio","tools":1,"extra":"scope_unchanged","replay":"blocked","changed":"blocked"}
+QA {"key":"Z01+","gold":"B6","ranks":["B6","B1","B2"],"fetch_ms":43,"pred":"B6","proof":{"best":"B6","coverage":"direct"},"usage":[260,12,4714]}
+QA {"key":"Z01-","gold":null,"ranks":["B6","B1","B2"],"fetch_ms":54,"pred":null,"proof":{"best":"B6","coverage":"missing"},"usage":[262,12,4945]}
+QA {"key":"Z02+","gold":"B2","ranks":["B2","B1","B7"],"fetch_ms":75,"pred":"B2","proof":{"best":"B2","coverage":"direct"},"usage":[264,12,4748]}
+QA {"key":"Z02-","gold":null,"ranks":["B2","B1","B7"],"fetch_ms":46,"pred":"B2","proof":{"best":"B2","coverage":"direct"},"usage":[264,12,4831]}
+QA {"key":"Z03+","gold":"B7","ranks":["B7","B1","B2"],"fetch_ms":56,"pred":"B7","proof":{"best":"B7","coverage":"direct"},"usage":[266,12,4910]}
+QA {"key":"Z03-","gold":null,"ranks":["B7","B1","B2"],"fetch_ms":52,"pred":null,"proof":{"best":"B7","coverage":"missing"},"usage":[262,12,4789]}
+QA {"key":"Z04+","gold":"B3","ranks":["B3","B4","B1"],"fetch_ms":59,"pred":"B3","proof":{"best":"B3","coverage":"direct"},"usage":[269,12,4923]}
+QA {"key":"Z04-","gold":null,"ranks":["B3","B4","B2"],"fetch_ms":57,"pred":null,"proof":{"best":"B3","coverage":"missing"},"usage":[268,12,4878]}
+QA {"key":"Z05+","gold":"B8","ranks":["B8","P6","B6"],"fetch_ms":53,"pred":"B8","proof":{"best":"B8","coverage":"direct"},"usage":[262,12,4852]}
+QA {"key":"Z05-","gold":null,"ranks":["B8","B5","P6"],"fetch_ms":52,"pred":null,"proof":{"best":"B8","coverage":"missing"},"usage":[262,12,4769]}
+QA {"key":"Z06+","gold":"B1","ranks":["B1","B2","B7"],"fetch_ms":56,"pred":"B1","proof":{"best":"B1","coverage":"direct"},"usage":[271,12,4994]}
+QA {"key":"Z06-","gold":null,"ranks":["B1","B2","B3"],"fetch_ms":55,"pred":null,"proof":{"best":"B1","coverage":"missing"},"usage":[269,12,4984]}
+QA {"key":"Z07+","gold":"B4","ranks":["B4","B3","B1"],"fetch_ms":52,"pred":"B4","proof":{"best":"B4","coverage":"direct"},"usage":[254,12,4638]}
+QA {"key":"Z07-","gold":null,"ranks":["B4","B3","B6"],"fetch_ms":55,"pred":"B4","proof":{"best":"B4","coverage":"direct"},"usage":[258,12,4742]}
+QA {"key":"Z08+","gold":"B5","ranks":["B5","B1","B7"],"fetch_ms":44,"pred":"B5","proof":{"best":"B5","coverage":"direct"},"usage":[260,12,4689]}
+QA {"key":"Z08-","gold":null,"ranks":["B5","B1","B2"],"fetch_ms":41,"pred":null,"proof":{"best":"B5","coverage":"missing"},"usage":[260,12,4679]}
+STUDY_RESULT {"qa":{"correct":14,"total":16,"both":6,"pairs":8,"hit":8,"right":8,"inside":8,"offered":2,"outside":8,"lost":0,"errors":["Z02-","Z07-"]},"ticket":{"correct":12,"total":12,"label":12,"human":12,"needed":6,"missed":0,"extra":0,"errors":[]},"gate":"HOLD"}
+COMPLETE {"model":"qwen3.5:4b"}
+REVOKE {"phase": "before", "visible": true, "cached": "answer"}
+REVOKE {"phase": "after", "visible": false, "cached": "blocked"}
