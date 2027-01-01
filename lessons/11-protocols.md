@@ -131,3 +131,5 @@ Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gử
 **Kiểm tra sau bài** · Bọc hàm đọc và chứng minh tenant không do model truyền vào. [Tự ôn 11](../practice/README.md) với lệnh `python3 practice/study.py --topic 11 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-11) hoặc chạy `python3 practice/solutions/run.py --topic 11` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Kiểm tra bằng SDK chính thức](../live/harness.md). Hãy so một kiểu trả về `dict` với `dict[str, str]` bằng `tools/list` và `structured_content`.

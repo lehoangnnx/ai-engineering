@@ -1,0 +1,144 @@
+"""Dựng môi trường tạm, chạy demo và chỉ xóa những container vừa tạo."""
+import argparse
+import contextlib
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tempfile
+import time
+import venv
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE = ROOT / "live"
+PG = "pgvector/pgvector:0.8.1-pg17"
+OLLAMA = "ollama/ollama:0.13.5"
+MODELS = ("qwen3:0.6b", "embeddinggemma:300m")
+
+
+def command(*args, env=None, timeout=600, quiet=False):
+    return subprocess.run(args, cwd=ROOT, check=True, env=env, timeout=timeout,
+                          stdout=subprocess.PIPE if quiet else None, text=True,
+                          stderr=subprocess.PIPE if quiet else None).stdout
+
+
+@contextlib.contextmanager
+def container(image, port, variables, ready):
+    # Không tái sử dụng hoặc dọn container/volume sẵn có. Không gắn thư mục host.
+    env = {**os.environ, **variables}
+    name = "course-" + secrets.token_hex(12)
+    opts = [arg for key in variables for arg in ("--env", key)]
+    print("Starting", image, flush=True)
+    try:
+        cid = command("docker", "run", "--detach", "--name", name,
+                      "--publish", f"127.0.0.1::{port}", *opts, image, env=env, quiet=True).strip()
+    except subprocess.CalledProcessError as failure:
+        # Mật khẩu được chuyển qua môi trường, không ghi lên dòng lệnh.
+        safe = failure.stderr[-380:]
+        for value in variables.values():
+            safe = safe.replace(value, "***")
+        raise RuntimeError(f"Docker {image}: {safe}") from None
+    try:
+        digest = command("docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}",
+                         image, quiet=True).strip()
+        print("IMAGE", digest, flush=True)
+        for _ in range(60):
+            try:
+                command("docker", "exec", cid, *ready, timeout=6, quiet=True)
+                break
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                time.sleep(1)
+        else:
+            raise RuntimeError(f"Dịch vụ chưa sẵn sàng: {image}")
+        address = command("docker", "port", cid, f"{port}/tcp", quiet=True).strip()
+        if not address.startswith("127.0.0.1:"):
+            raise RuntimeError("Cổng thử nghiệm phải giới hạn ở loopback")
+        yield cid, int(address.split(":")[1])
+    finally:
+        command("docker", "rm", "-f", "-v", cid, quiet=True, timeout=45)
+        print("Removed", name, flush=True)
+
+
+def check_r2(pg_cid):
+    """Chạy đúng bài SQL sáu dòng trong DB tạm, sau khi đã cài vector."""
+    fixture = (LIVE / "r2.sql").read_text(encoding="utf-8")
+    result = subprocess.run(
+        ["docker", "exec", "-i", pg_cid, "psql", "-XqAt", "-v", "ON_ERROR_STOP=1",
+         "-U", "postgres", "-d", "course_lab"],
+        input=fixture, check=True, timeout=30, capture_output=True, text=True,
+    )
+    version, *lines = result.stdout.splitlines()
+    ids = [row.split("|", 1)[0] for row in lines]
+    if version != "0.8.1" or len(ids) != 6 or ids[3:] != ["A", "C", "B"]:
+        raise RuntimeError("Bài R2 không trả đủ hai bộ kết quả hoặc sai thứ tự mốc.")
+    if len(set(ids[:3])) != 3 or not set(ids[:3]) <= {"A", "B", "C", "D"}:
+        raise RuntimeError("Bài R2 trả hàng ngoài phạm vi hoặc lặp ID.")
+    print("R2", json.dumps({"default": ids[:3], "indexscan_off": ids[3:]}), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help="Tải model và chạy container tạm")
+    parser.add_argument("--smoke", action="store_true", help="Chỉ kiểm tra SDK, model, kết nối DB")
+    parser.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1)
+    args = parser.parse_args()
+    if not args.live:
+        print("Chạy với --live để bật Docker, tải model và gọi SDK.")
+        return
+    if sys.version_info[:2] != (3, 12) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
+        parser.error("Dùng Python 3.12, bỏ cờ tối ưu để giữ các kiểm tra.")
+    try:
+        command("docker", "info", timeout=15, quiet=True)
+    except (FileNotFoundError, subprocess.SubprocessError):
+        parser.error("Cần Docker đang chạy và có quyền tạo container tạm.")
+    with tempfile.TemporaryDirectory(prefix="ai-course-") as tmp:
+        venv.create(tmp, with_pip=True)
+        py = Path(tmp) / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        command(py, "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:",
+                "-q", "-r", LIVE / "requirements.txt")
+        command(py, "-m", "pip", "check")
+        command(py, "-B", "practice/solutions/sdk_trial.py")
+        password, reader = secrets.token_hex(24), secrets.token_hex(24)
+        config = {"POSTGRES_DB": "course_lab", "POSTGRES_PASSWORD": password}
+        settings = {"OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
+                    "OLLAMA_MAX_LOADED_MODELS": "2"}
+        with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
+                                        "-d", "course_lab"]) as (pg_cid, port), \
+                container(OLLAMA, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
+            for model in MODELS:
+                print("Pull", model, flush=True)
+                for attempt in range(3):
+                    try:
+                        command("docker", "exec", cid, "ollama", "pull", model, quiet=True)
+                        break
+                    except subprocess.CalledProcessError as failure:
+                        if attempt == 2:
+                            raise RuntimeError(f"Không tải được {model}") from None
+                        time.sleep(3)
+            common = {k: v for k, v in os.environ.items() if k in
+                      {"PATH", "HOME", "LANG", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR"}}
+            db = f"@127.0.0.1:{port}/course_lab?sslmode=disable"
+            common.update(COURSE_OLLAMA_PORT=str(llm_port),
+                          COURSE_READER_DSN=f"postgresql://course_sen:{reader}{db}",
+                          PYTHONUTF8="1")
+            seed = dict(common, COURSE_ADMIN_DSN=f"postgresql://postgres:{password}{db}")
+            command(py, "-B", "-u", "live/seed.py", env=seed)
+            check_r2(pg_cid)
+            if args.smoke:
+                return
+            command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
+            # Chỉ bộ dựng môi trường có quyền thao tác với container tạm.
+            command(py, "-B", "live/revoke.py", "before", env=common)
+            changed = command("docker", "exec", pg_cid, "psql", "-U", "postgres",
+                              "-d", "course_lab", "-v", "ON_ERROR_STOP=1", "-XAtq", "-c",
+                              "UPDATE course.documents SET active=false WHERE tenant='sen' "
+                              "AND id='P4' AND active RETURNING id", quiet=True, timeout=20)
+            if changed.strip() != "P4":
+                raise RuntimeError("Chưa xác nhận thu hồi đúng một tài liệu")
+            command(py, "-B", "live/revoke.py", "after", env=common)
+
+
+if __name__ == "__main__":
+    main()

@@ -206,7 +206,7 @@ Nếu đã tự giải được ba biến thể, hãy [viết ca kiểm thử đ
 
 Dùng một phiên PostgreSQL riêng cho bài tập, đã có extension `vector` và quyền tạo bảng tạm. Mẫu SQL tạo sáu hàng như thí nghiệm đầu, lập chỉ mục HNSW trên bảng tạm rồi hoàn tác toàn bộ giao dịch. Dừng và kết thúc giao dịch bằng `ROLLBACK` nếu có lỗi. Giá trị `sen` chỉ là hằng số cho dữ liệu giả. Với ứng dụng thật, tham số phải đến từ phiên có thẩm quyền. Xem thêm [chính sách bảo vệ hàng của PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), nhất là trường hợp chủ bảng hoặc vai trò có quyền bỏ qua chính sách.
 
-Đoạn SQL dưới đây lấy hai kết quả trên cùng một ảnh chụp dữ liệu. Đây là bài mở rộng chưa được kiểm thử trên máy chủ PostgreSQL. Mọi thay đổi thiết lập đều giới hạn trong giao dịch. Thêm `EXPLAIN (ANALYZE, BUFFERS)` trước từng câu truy vấn xếp hạng để kiểm tra kế hoạch, rồi chạy riêng câu truy vấn lấy ID.
+Đoạn SQL dưới đây lấy hai kết quả trên cùng một ảnh chụp dữ liệu. Chạy `python3.12 live/run.py --live --smoke` từ thư mục gốc để thực thi [bản SQL của bài](../live/r2.sql) trên PostgreSQL tạm. Xem dòng `R2` và [yêu cầu cài đặt](../live/README.md). Bộ kiểm tra ngoại tuyến so khớp hai bản SQL. Phiên này tạo bảng tạm bằng tài khoản dựng lab, tách biệt với kết nối chỉ đọc của agent. Mọi thay đổi thiết lập đều giới hạn trong giao dịch. Thêm `EXPLAIN (ANALYZE, BUFFERS)` trước từng câu truy vấn xếp hạng để kiểm tra kế hoạch, rồi chạy riêng câu truy vấn lấy ID.
 
 ```sql
 BEGIN ISOLATION LEVEL REPEATABLE READ;
@@ -237,7 +237,7 @@ LIMIT 3;
 ROLLBACK;
 ```
 
-Toán tử `<=>` trả khoảng cách cosine nên sắp tăng dần. Với sáu hàng, truy vấn đầu cũng có thể quét tuần tự. Nếu cả hai đều tính chính xác, A, C, B là thứ tự mong đợi. Hãy báo “chưa so được HNSW” trong trường hợp đó. [Hướng dẫn đo recall của pgvector](https://github.com/pgvector/pgvector#monitoring) giải thích cách tạm tắt quét chỉ mục cho mốc chính xác. Luôn xác nhận bằng kế hoạch thực thi.
+Toán tử `<=>` trả khoảng cách cosine nên sắp tăng dần. [Lần chạy trên PostgreSQL](https://github.com/lehoangnnx/ai-engineering/actions/runs/53114198813/job/164474635917) trả A, C, B ở cả hai lượt. Với sáu hàng, truy vấn đầu cũng có thể quét tuần tự. Nếu cả hai đều tính chính xác, A, C, B là thứ tự mong đợi. Hãy báo “chưa so được HNSW” trong trường hợp đó. [Hướng dẫn đo recall của pgvector](https://github.com/pgvector/pgvector#monitoring) giải thích cách tạm tắt quét chỉ mục cho mốc chính xác. Luôn xác nhận bằng kế hoạch thực thi.
 
 Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp bộ lọc. Đo cả truy vấn hiếm gặp và truy vấn phổ biến, lượt đầu và sau khi làm nóng, p50/p95, RAM, tốc độ cập nhật và chất lượng trên từng nhóm. Dùng các câu hỏi khác tập chỉnh tham số để chốt lựa chọn. Hai mô phỏng Python ở trên chưa đo hiệu năng của PostgreSQL, Elasticsearch hay Qdrant.
 
@@ -246,3 +246,5 @@ Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp b�
 **Tự ôn R2** · So kết quả sau lọc với tìm chính xác trong phạm vi được phép. Chạy `python3 practice/study.py --topic R2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r2) hoặc chạy `python3 practice/solutions/run.py --topic R2` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Từ mô phỏng sang PostgreSQL thật](../live/retrieval.md). Hãy đọc kế hoạch thực thi và xác nhận cơ sở dữ liệu đã dùng chỉ mục trước khi báo độ trùng HNSW.

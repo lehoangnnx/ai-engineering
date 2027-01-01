@@ -115,3 +115,5 @@ Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu 
 **Kiểm tra sau bài** · Viết test chặn trường thừa, kiểu sai và đối tượng hợp kiểu ngoài phạm vi. [Tự ôn 07](../practice/README.md) với lệnh `python3 practice/study.py --topic 07 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-07) hoặc chạy `python3 practice/solutions/run.py --topic 07` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Thử Qwen3 với bốn ticket](../live/results.md). Với L01, kiểm tra riêng dự đoán nhãn và cờ chuyển người trước khi đổi prompt.

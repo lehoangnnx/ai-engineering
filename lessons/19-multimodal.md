@@ -106,3 +106,5 @@ WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả
 **Kiểm tra sau bài** · Tạo mẫu tiếng Việt sai dấu và xem CER thay đổi sau chuẩn hóa. [Tự ôn 19](../practice/README.md) với lệnh `python3 practice/study.py --topic 19 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-19) hoặc chạy `python3 practice/solutions/run.py --topic 19` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Làm tiếp với Tesseract và Whisper](../live/media.md). So ảnh đủ, ảnh bị cắt và giọng nói tiếng Việt tổng hợp. Đừng sửa nhãn chuẩn sau khi xem kết quả.

@@ -128,3 +128,5 @@ Mỗi đề nghị đọc hợp lệ đều mất một lượt, kể cả khi c
 **Kiểm tra sau bài** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp. [Tự ôn A3](../practice/README.md) với lệnh `python3 practice/study.py --topic A3 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a3) hoặc chạy `python3 practice/solutions/run.py --topic A3` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Chạy công cụ MCP qua stdio](../live/harness.md) rồi đặt ngân sách về 0 trước khi gọi. Dùng test để xác nhận không có lần gọi nào bị tính sau khi đã thực hiện.

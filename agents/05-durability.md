@@ -81,3 +81,5 @@ Không thể chỉ dựa vào đồng hồ để trả lời. Nếu người dù
 **Kiểm tra sau bài** · Giải bài máy chiếu, thử biên nhận cũ và quyền bị thu hồi. [Tự ôn A5](../practice/README.md) với lệnh `python3 practice/study.py --topic A5 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a5) hoặc chạy `python3 practice/solutions/run.py --topic A5` từ thư mục gốc.
+
+**Thực hành mở rộng** · [So hai thời điểm trước và sau thu hồi](../live/results.md). Việc giữ nguyên khóa có đủ để tiếp tục trả nội dung đã lưu không?

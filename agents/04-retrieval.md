@@ -79,3 +79,5 @@ Cách tìm một lượt chỉ trả lời 4 câu, cả 4 đều dẫn nguồn �
 **Kiểm tra sau bài** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả. [Tự ôn A4](../practice/README.md) với lệnh `python3 practice/study.py --topic A4 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a4) hoặc chạy `python3 practice/solutions/run.py --topic A4` từ thư mục gốc.
+
+**Thực hành mở rộng** · [So luồng cố định với agent chọn bước tiếp theo](../live/harness.md). Đếm số lần gọi thêm ở R01, R03, R05 và chỉ ra lúc nào không thể tìm thêm bằng chứng trong kho.

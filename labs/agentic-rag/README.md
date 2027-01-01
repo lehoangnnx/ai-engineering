@@ -131,3 +131,5 @@ Với trần 1, `one` có lợi vì có thể tìm cả đơn và quy định tr
 Tạo thêm tình huống độc lập, gồm ít nhất một trường hợp `one` thắng khi chỉ có một lượt, một trường hợp không xác định đúng mã và một trường hợp có nguồn đúng nhưng trích dẫn sai. Ghi lại giả thuyết, thuật toán, câu sai và cách kiểm chứng sau khi sửa.
 
 Kho nhỏ, tên sản phẩm có cấu trúc và mã tra cứu đã được cung cấp sẵn. Số liệu này chỉ mô tả hành vi của năm kế hoạch đọc trên dữ liệu giả. Nếu thay bộ điều phối bằng LLM, giữ bộ lọc quyền, giới hạn lượt và kiểm tra bằng chứng ở mã ứng dụng. Đo thêm độ trễ, chi phí, số lần gọi mô hình, tỷ lệ suy luận đúng và biến thiên qua nhiều lượt chạy.
+
+**Thực hành mở rộng** · [Thử trên mô hình thật](../../live/harness.md). Ở phiên bản này agent được chọn giữa dùng kết quả hiện tại, tìm thêm một lần hoặc dừng. Hãy tính chi phí của ba lựa chọn.

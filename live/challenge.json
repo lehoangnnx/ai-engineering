@@ -1,0 +1,26 @@
+[
+  {
+    "id": "C01",
+    "source": "P4",
+    "inside": "Sen thu bao nhiêu tiền giao một đơn nội thành?",
+    "outside": "Sen thu bao nhiêu tiền giao một đơn ngoại thành?"
+  },
+  {
+    "id": "C02",
+    "source": "P5",
+    "inside": "Duyệt hoàn tiền rồi, mấy ngày làm việc thì tiền về thẻ?",
+    "outside": "Duyệt hoàn tiền rồi, mấy ngày làm việc thì tiền về ví điện tử?"
+  },
+  {
+    "id": "C03",
+    "source": "P8",
+    "inside": "Gói cơ bản tiếp nhận yêu cầu kỹ thuật đến mấy giờ?",
+    "outside": "Gói doanh nghiệp tiếp nhận yêu cầu kỹ thuật đến mấy giờ?"
+  },
+  {
+    "id": "C04",
+    "source": "P6",
+    "inside": "Đồng bộ kho báo E317, phải xử lý thế nào?",
+    "outside": "Đồng bộ kho báo E318, phải xử lý thế nào?"
+  }
+]

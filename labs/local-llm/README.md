@@ -30,7 +30,7 @@ python3 demo.py --live --model 'TEN_MODEL_CUC_BO'
 
 Lệnh gửi lần lượt bốn yêu cầu POST đến `http://127.0.0.1:11434/api/chat`. Mã đặt timeout 60 giây cho thao tác socket, không theo redirect, không tải model và không tự chuyển về chế độ giả lập khi gặp lỗi. Trường `format` chứa JSON Schema, `stream` đặt thành `false`, nhiệt độ bằng 0. Ứng dụng đọc JSON ở `message.content`, kiểm tra kiểu, trường thừa, nhãn lạ và khóa trùng. Kết nối tới địa chỉ máy cục bộ vẫn phụ thuộc cấu hình dịch vụ Ollama của bạn.
 
-Kết quả chạy thật hiển thị thời gian từng yêu cầu, số câu khớp đồng thời `label` và `requires_human`, cùng số lỗi kỹ thuật. Mã thoát khác 0 nếu chế độ thật có lỗi giao tiếp hoặc định dạng. Các bài kiểm thử thay thế hoàn toàn kết nối HTTP. Chưa có số đo chạy mô hình thật đi kèm.
+Kết quả chạy thật hiển thị thời gian từng yêu cầu, số câu khớp đồng thời `label` và `requires_human`, cùng số lỗi kỹ thuật. Mã thoát khác 0 nếu chế độ thật có lỗi giao tiếp hoặc định dạng. Các bài kiểm thử thay thế hoàn toàn kết nối HTTP. Trong [lần chạy tích hợp](../../live/results.md), bốn ca này đi qua hàm `run` với Qwen3 và Ollama thật trong Docker. Hàm truyền tải dùng cổng tạm, bổ sung seed, giới hạn số token và tắt chế độ suy nghĩ của Qwen3. Xem `tickets` trong [mã đánh giá](../../live/evaluate.py).
 
 ## Tự làm tiếp
 

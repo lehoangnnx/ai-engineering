@@ -113,3 +113,5 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 **Kiểm tra sau bài** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi. [Tự ôn 08](../practice/README.md) với lệnh `python3 practice/study.py --topic 08 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-08) hoặc chạy `python3 practice/solutions/run.py --topic 08` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Chạy RAG trên pgvector](../live/retrieval.md). So vị trí P2 trong R02 với ID cuối mà LLM chọn. Nếu P2 đã đứng đầu thì cần thay đổi gì trước khi đổi embedding?
