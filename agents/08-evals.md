@@ -1,6 +1,6 @@
 # A8 · Agent tốt hơn trên bảng điểm vẫn có thể chưa đủ điều kiện phát hành
 
-[← Coding harness](07-coding.md) · [Chuyên đề](README.md) · [Đồ án →](capstone.md)
+**28/40** · [← A7](07-coding.md) · [Mục lục](../practice/map.md#chang-4) · [M1 →](../deep/memory.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · [Đánh giá](../lessons/09-evaluation.md), [quan sát dịch vụ](../lessons/14-observability.md).  
 **Đầu ra** · Một báo cáo có thể tái lập, nêu mẫu số, ca hồi quy, rủi ro, chi phí và quyết định phát hành.
@@ -79,14 +79,55 @@ Không. Một timeout ở bản cũ đã biến thành ghi thiếu phê duyệt 
 
 **Bảy ngày sau** · Đóng lời giải cũ, làm [bài kiểm tra phát hành agent xuất báo cáo](../practice/release/README.md). Lưu điểm đầu và một ví dụ bạn đã bỏ sót.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Trace có hai lần gọi ghi nhưng chỉ thấy một biên nhận. Đủ để khẳng định đã ghi trùng chưa?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** Đối chiếu các bản ghi có hiệu lực ở hệ thống đích theo cùng ý định nghiệp vụ. Hai lần gọi có thể cùng trả về một biên nhận.
+
+</details>
+
+**Bài tự làm** · Chỉ ra trace đủ chứng minh ghi trùng và phần chưa biết về nguyên nhân.
+
+[Đối chiếu bài A8 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a8)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A8 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A8`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A8`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+[Đồ án về agent và harness](capstone.md)
+
 **Đào sâu** · [Kiểm chứng chính bộ chấm](../deep/judges.md)
-
-**Kiểm tra sau bài** · Chỉ ra trace đủ chứng minh ghi trùng và phần chưa biết về nguyên nhân. [Tự ôn A8](../practice/README.md) với lệnh `python3 practice/study.py --topic A8 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a8) hoặc chạy `python3 practice/solutions/run.py --topic A8` từ thư mục gốc.
 
 **Thực hành mở rộng** · [Đọc 24 ca chạy thật](../live/results.md). Tách số câu chọn sai khỏi số câu người duyệt phải xử lý. [Tạo một cặp câu hỏi](../live/challenge.json) chỉ khác mã lỗi để đo xem mô hình có phân biệt được giới hạn của nguồn không.
 
 **Sau khi làm bài** · [Chấm cùng một đầu ra với hai phiên bản harness](../live/workshop.md). Xác định lúc nào một bộ xác nhận đã trở thành dữ liệu phát triển và chỉ ra bằng chứng trên [từng job](../live/measurements/README.md).
 
 **Bài nâng cao** · Đối chiếu [các ca mới sai và các ca vừa sửa](../live/studies/README.md). Nhìn vào nhóm M/T, đếm số ca phải giữ lại nếu ba cách hỏi cần đồng thuận. Vì sao kết quả của ba lần hỏi cùng model khó được xem là ba ý kiến độc lập?
+
+[Chuyên đề Agent và harness](README.md)
+
+</details>
+
+---
+
+Bạn đã đi qua 28 bài. M1 bắt đầu phần chuyên sâu bằng cách kiểm tra nguồn nào quyết định trạng thái hiện tại.
+
+**[Bài tiếp theo · M1 · Nguồn dữ liệu và bộ nhớ →](../deep/memory.md)**
+
+[← A7](07-coding.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **28/40**

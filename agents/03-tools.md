@@ -1,6 +1,6 @@
 # A3 · Từ một đề nghị gọi tool đến một vòng lặp có thể kiểm tra
 
-[← Context](02-context.md) · [Chuyên đề](README.md) · [Agentic RAG →](04-retrieval.md)
+**23/40** · [← A2](02-context.md) · [Mục lục](../practice/map.md#chang-4) · [A4 →](04-retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · [Tool calling](../lessons/10-agents.md), [MCP và A2A](../lessons/11-protocols.md).  
 **Đầu ra** · Thiết kế một công cụ chỉ đọc, kiểm thử cả trường hợp phải từ chối và chạy một vòng lặp có phản hồi. Giải thích điều gì xảy ra khi mô hình cứ lặp lại một đề nghị sai.
@@ -123,10 +123,49 @@ Mỗi đề nghị đọc hợp lệ đều mất một lượt, kể cả khi c
 
 **Qua bài khi** bạn viết được bốn kiểm thử cho đầu vào hợp lệ, sai kiểu, thiếu quyền và trường hợp phải dừng dù mô hình chưa chịu kết thúc. Chương trình điều khiển phải tự kiểm tra quyền và điều kiện hoàn thành.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Một công cụ chỉ nhận số lượng nguyên từ 1 đến 5. Vì sao `isinstance(value, int)` và kiểm tra khoảng vẫn có thể cho `True` lọt qua trong Python?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**`bool` là lớp con của `int`.** Nếu hợp đồng chỉ nhận số nguyên thuần, dùng `type(value) is int` rồi kiểm tra khoảng.
+
+</details>
+
+**Bài tự làm** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp.
+
+[Đối chiếu bài A3 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a3)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A3 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A3`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A3`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [Khi hai yêu cầu trả lời theo thứ tự đảo ngược](../deep/protocols.md)
 
-**Kiểm tra sau bài** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp. [Tự ôn A3](../practice/README.md) với lệnh `python3 practice/study.py --topic A3 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a3) hoặc chạy `python3 practice/solutions/run.py --topic A3` từ thư mục gốc.
-
 **Thực hành mở rộng** · [Chạy công cụ MCP qua stdio](../live/harness.md) rồi đặt ngân sách về 0 trước khi gọi. Dùng test để xác nhận không có lần gọi nào bị tính sau khi đã thực hiện.
+
+[Chuyên đề Agent và harness](README.md)
+
+</details>
+
+---
+
+A4 áp dụng vòng lặp có giới hạn vào việc tìm thêm bằng chứng cho câu trả lời.
+
+**[Bài tiếp theo · A4 · Agentic RAG →](04-retrieval.md)**
+
+[← A2](02-context.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **23/40**

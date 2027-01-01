@@ -1,6 +1,6 @@
-# Thực hành MCP qua stdio với hai tiến trình Python
+# P2 · Thực hành MCP qua stdio với hai tiến trình Python
 
-[Chuyên đề](../README.md) · [Bài trước](../protocols.md) · [Bài 11](../../lessons/11-protocols.md)
+**32/40** · [← P1](../protocols.md) · [Mục lục](../../practice/map.md#chang-5) · [R1 →](../retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Trong 40 phút**, bạn sẽ đọc dữ liệu thực sự đi qua stdin và stdout, phân biệt lỗi giao thức với lỗi công cụ và kiểm tra một đề nghị truy cập sai tổ chức. Chạy tại thư mục gốc với Python 3.9 trở lên. Không cần cài SDK, tải mô hình hoặc mở cổng mạng.
 
@@ -86,8 +86,47 @@ Bài tập chỉ cài đặt một phần của MCP. Không có xác thực th�
 
 Nếu chuyển sang dự án thật, dùng [SDK chính thức](https://github.com/modelcontextprotocol/python-sdk), ghi phiên bản SDK cùng đặc tả hỗ trợ và thử lại danh sách ca bằng một client độc lập phù hợp phiên bản. So cách triển khai với [bài thiết kế công cụ của Anthropic](https://www.anthropic.com/research/writing-tools-for-agents). Điểm đánh giá cuối vẫn là người dùng nhận thông tin đúng, trong phạm vi được phép và với chi phí hợp lý.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Máy chủ ghi câu “đã khởi động” ra stdout trước phản hồi JSON-RPC. Vì sao phía client có thể báo lỗi dù dữ liệu nghiệp vụ đúng?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Client đọc stdout như luồng thông điệp.** Một dòng log tự do có thể làm hỏng quá trình đọc. Ghi log chẩn đoán sang stderr.
+
+</details>
+
+**Bài tự làm** · Phân biệt sai giao thức, sai tham số công cụ và không tìm thấy đơn.
+
+[Đối chiếu bài P2 và xem các ca kiểm tra](../../practice/solutions/advanced.md#bai-p2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic P2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic P2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done P2`. [Cách học tiếp lần sau](../../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Bài 11](../../lessons/11-protocols.md)
+
+[Sáu cặp bài chuyên sâu](../README.md)
+
+</details>
+
 ---
 
-**Tự ôn P2** · Phân biệt sai giao thức, sai tham số công cụ và không tìm thấy đơn. Chạy `python3 practice/study.py --topic P2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](../README.md)
+Ở R1, công cụ đã trả dữ liệu đúng định dạng. Việc tiếp theo là chọn được tài liệu chứa ngoại lệ quan trọng.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../../practice/solutions/advanced.md#bai-p2) hoặc chạy `python3 practice/solutions/run.py --topic P2` từ thư mục gốc.
+**[Bài tiếp theo · R1 · BM25, vector và RRF →](../retrieval.md)**
+
+[← P1](../protocols.md) · [Mục lục](../../practice/map.md#chang-5) · [Thuật ngữ](../../reference/glossary.md) · **32/40**

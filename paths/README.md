@@ -1,8 +1,10 @@
 # Lộ trình học từ nền tảng đến chuyên sâu
 
+**[Bắt đầu khóa học · 01 · Python và kiểm thử →](../lessons/01-python.md)** · [Mục lục 40 bài](../practice/map.md)
+
 [Trang chủ](../README.md) · [18 câu xếp điểm xuất phát](../reference/diagnostic.md) · [Tra thuật ngữ](../reference/glossary.md) · [Phân tích JD](../research/README.md)
 
-Hãy chọn **một** đường đi, rồi điều chỉnh sau mỗi lần tự kiểm tra. Các tuần là ước lượng theo nhịp 8–10 giờ mỗi tuần. Người chưa từng viết code có thể dành thêm 2–4 tuần cho Python và công cụ dòng lệnh. Kết quả cần có là bài làm có thể giải thích và kiểm tra lại. Thời gian học không phải cam kết đạt một cấp bậc nghề nghiệp.
+Các lịch dưới đây chọn bài theo mục tiêu và có thể bỏ qua một số chủ đề. Nếu muốn học đủ 40 bài, cứ theo nút **Bài tiếp theo** trong mỗi bài học. Các tuần là ước lượng theo nhịp 8–10 giờ mỗi tuần. Người chưa từng viết code có thể dành thêm 2–4 tuần cho Python và công cụ dòng lệnh. Kết quả cần có là bài làm có thể giải thích và kiểm tra lại. Thời gian học không phải cam kết đạt một cấp bậc nghề nghiệp.
 
 | Nền tảng | Lộ trình | Đích đến |
 |---|---|---|

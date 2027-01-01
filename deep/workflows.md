@@ -1,6 +1,6 @@
-# Khi agent đã cấp đủ chỗ nhưng báo cáo vẫn sai
+# W1 · Khi agent đã cấp đủ chỗ nhưng báo cáo vẫn sai
 
-[Chuyên đề](README.md) · [Bài 12 · Dịch vụ](../lessons/12-services.md) · [A5 · Phục hồi](../agents/05-durability.md) · [Tiếp theo · Thử gây lỗi với SQLite](workflows-lab.md)
+**35/40** · [← R2](retrieval-lab.md) · [Mục lục](../practice/map.md#chang-6) · [W2 →](workflows-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Thời lượng gợi ý 60 phút.** Bạn cần biết giao dịch SQL, khóa duy nhất và cách xử lý khi gọi API bị mất phản hồi. Học xong, bạn sẽ chỉ ra được chỗ có thể mất sự kiện, chỗ có thể nhận trùng và bằng chứng cần có trước khi agent báo hoàn tất.
 
@@ -157,8 +157,47 @@ WAL còn chứa thay đổi từ giao dịch khác cùng nhiều thông tin ph�
 
 **Trước khi sang bài sau**, hãy ghi riêng ba câu trả lời. Ai có thể xác nhận đã cấp chỗ? Ai biết sự kiện còn chờ gửi? Ai biết báo cáo đã cộng chỗ? Trong [bài thực hành SQLite](workflows-lab.md), bạn sẽ lần lượt làm hỏng từng bước để kiểm tra câu trả lời của mình.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Thay đổi đơn hàng đã commit. Tiến trình dừng trước khi gửi sự kiện. Nếu đã lưu dòng outbox trong cùng giao dịch, làm sao biết còn gì cần gửi?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Đọc các dòng outbox chưa được xác nhận.** Chúng tồn tại cùng thay đổi đơn hàng. Cần tính đến khả năng một sự kiện được gửi nhiều lần.
+
+</details>
+
+**Bài tự làm** · Vẽ ranh giới giao dịch của bên gửi và bên nhận.
+
+[Đối chiếu bài W1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-w1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic W1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic W1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done W1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Bài 12 · Dịch vụ](../lessons/12-services.md) · [A5 · Phục hồi](../agents/05-durability.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn W1** · Vẽ ranh giới giao dịch của bên gửi và bên nhận. Chạy `python3 practice/study.py --topic W1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+W2 cho bạn dừng tiến trình ở từng thời điểm để kiểm tra giả định đó.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-w1) hoặc chạy `python3 practice/solutions/run.py --topic W1` từ thư mục gốc.
+**[Bài tiếp theo · W2 · Phục hồi với SQLite →](workflows-lab.md)**
+
+[← R2](retrieval-lab.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **35/40**

@@ -1,6 +1,6 @@
 # A5 · Agent chạy dài, phê duyệt và phục hồi sau sự cố
 
-[← Truy xuất](04-retrieval.md) · [Chuyên đề](README.md) · [Điều phối →](06-orchestration.md)
+**25/40** · [← A4](04-retrieval.md) · [Mục lục](../practice/map.md#chang-4) · [A6 →](06-orchestration.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · [Dịch vụ và retry](../lessons/12-services.md) cùng [bài an toàn](../lessons/15-safety.md).  
 **Đầu ra** · Tái hiện sự cố mất phản hồi, tiếp tục công việc trong tiến trình mới và dùng biên nhận độc lập để xác định dữ liệu đã thay đổi bao nhiêu lần.
@@ -76,10 +76,49 @@ Không thể chỉ dựa vào đồng hồ để trả lời. Nếu người dù
 
 **Tự viết code trước khi đọc lời giải** · [Máy chiếu đã được giữ cho ai?](../practice/workflow/README.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Sau khi kết nối bị ngắt, bạn tìm thấy biên nhận cùng khóa nhưng số lượng khác yêu cầu. Có nên coi đây là lần ghi thành công?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** Dừng để đối soát xung đột. Biên nhận phải khớp cả phạm vi, ý định và tham số của lần ghi.
+
+</details>
+
+**Bài tự làm** · Giải bài máy chiếu, thử biên nhận cũ và quyền bị thu hồi.
+
+[Đối chiếu bài A5 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a5)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A5 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A5`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A5`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [Điều gì xảy ra sau giao dịch đầu tiên?](../deep/workflows.md)
 
-**Kiểm tra sau bài** · Giải bài máy chiếu, thử biên nhận cũ và quyền bị thu hồi. [Tự ôn A5](../practice/README.md) với lệnh `python3 practice/study.py --topic A5 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a5) hoặc chạy `python3 practice/solutions/run.py --topic A5` từ thư mục gốc.
-
 **Thực hành mở rộng** · [So hai thời điểm trước và sau thu hồi](../live/results.md). Việc giữ nguyên khóa có đủ để tiếp tục trả nội dung đã lưu không?
+
+[Chuyên đề Agent và harness](README.md)
+
+</details>
+
+---
+
+A6 mở rộng bài toán từ một tiến trình sang nhiều nhánh cùng làm việc.
+
+**[Bài tiếp theo · A6 · Điều phối nhiều agent →](06-orchestration.md)**
+
+[← A4](04-retrieval.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **25/40**

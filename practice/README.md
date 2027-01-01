@@ -1,10 +1,12 @@
 # Tự học AI Engineering qua bài làm
 
+**[Bắt đầu khóa học · 01 · Python và kiểm thử →](../lessons/01-python.md)** · [Mục lục 40 bài](map.md)
+
 Sau khi tự giải các bài bằng thư viện chuẩn, chuyển sang [phòng thực hành có LLM thật](../live/README.md). Dùng [kết quả đã lưu](../live/results.md) nếu chưa có Docker.
 
-[Trang chủ](../README.md) · [Bản đồ 40 bài](map.md) · [8 tuần Agent & Harness](../agents/README.md) · [24 tuần từ cơ bản](../paths/README.md#full) · [Tra thuật ngữ](../reference/glossary.md)
+[Trang chủ](../README.md) · [8 tuần Agent & Harness](../agents/README.md) · [24 tuần từ cơ bản](../paths/README.md#full) · [Tra thuật ngữ](../reference/glossary.md)
 
-**Mục tiêu của buổi đầu** là tự tái hiện một lần agent báo thành công nhưng ghi sai, giải thích nguyên nhân bằng dữ liệu, rồi viết một test có thể phát hiện lỗi. Nếu bạn đã làm backend, hãy bắt đầu ở đây. Nếu chưa từng viết hàm hay chạy test, mở [bài 01](../lessons/01-python.md) và dùng `--track core` khi ôn.
+**Mục tiêu của buổi thực hành về agent** là tự tái hiện một lần agent báo thành công nhưng ghi sai, giải thích nguyên nhân bằng dữ liệu, rồi viết một test có thể phát hiện lỗi. Đây là buổi tự chọn nếu bạn đã làm backend. Nếu chưa từng viết hàm hay chạy test, mở [bài 01](../lessons/01-python.md) và dùng `--track core` khi ôn.
 
 ## Tự kiểm tra ở ba mức
 

@@ -1,6 +1,6 @@
-# Agent tăng 20 điểm phần trăm. Kết quả ấy chắc đến đâu?
+# E1 · Agent tăng 20 điểm phần trăm. Kết quả ấy chắc đến đâu?
 
-[Chuyên đề](README.md) · [Ôn bài 09](../lessons/09-evaluation.md) · [A8 về đánh giá agent](../agents/08-evals.md) · [Bài kế tiếp về bộ chấm →](judges.md)
+**39/40** · [← I2](serving-lab.md) · [Mục lục](../practice/map.md#chang-6) · [E2 →](judges.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **60–90 phút** · Bạn phụ trách quyết định có nên đưa bản mới vào thử nghiệm giới hạn. Đồng nghiệp đưa ra hai số, 8/15 và 11/15. Hãy viết một câu giải thích bạn biết chắc điều gì và một câu về điều chưa biết. Giữ lại để so sau khi chạy bài.
 
@@ -109,8 +109,47 @@ Theo lưu lượng, thay đổi bằng 0,8 × 10 − 0,2 × 2 = +7,6 điểm ph�
 
 [Kiểm tra xem chính bộ chấm có đáng tin →](judges.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Một tổ chức đạt 9/10 việc, tổ chức còn lại đạt 0/1. Tính theo từng việc và tính trung bình đều theo tổ chức cho kết quả nào?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Khoảng 81,8% và 45%.** Cách thứ nhất là 9/11. Cách thứ hai lấy trung bình của 90% và 0%. Phải chọn đơn vị phù hợp trước khi so hai bản.
+
+</details>
+
+**Bài tự làm** · Tính lại mức thay đổi khi chuyển từ trọng số theo việc sang theo tổ chức.
+
+[Đối chiếu bài E1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-e1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic E1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic E1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done E1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Ôn bài 09](../lessons/09-evaluation.md) · [A8 về đánh giá agent](../agents/08-evals.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn E1** · Tính lại mức thay đổi khi chuyển từ trọng số theo việc sang theo tổ chức. Chạy `python3 practice/study.py --topic E1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+E2 kiểm tra một giả định còn lại. Liệu chính bộ chấm có phát hiện được lỗi mà bạn quan tâm?
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-e1) hoặc chạy `python3 practice/solutions/run.py --topic E1` từ thư mục gốc.
+**[Bài tiếp theo · E2 · Kiểm chứng bộ chấm →](judges.md)**
+
+[← I2](serving-lab.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **39/40**

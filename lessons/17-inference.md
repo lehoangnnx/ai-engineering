@@ -1,6 +1,6 @@
 # 17 · Phục vụ mô hình và tính dung lượng GPU
 
-[← Mục lục](../README.md)
+**17/40** · [← 16](16-finetuning.md) · [Mục lục](../practice/map.md#chang-3) · [18 →](18-system-design.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Ước lượng dung lượng bộ nhớ GPU cần có và thiết kế phép đo để cân bằng thời gian chờ, thông lượng và chất lượng đầu ra.
 
@@ -95,14 +95,45 @@ Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cầ
 - [Kwon và cộng sự – PagedAttention](https://arxiv.org/abs/2309.06180)
 - [Hugging Face – Quantization](https://huggingface.co/docs/transformers/en/quantization/overview)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 16](16-finetuning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 18 →](18-system-design.md)
+Nếu gấp đôi số phiên có cùng độ dài ngữ cảnh, dùng chung trọng số và mỗi phiên giữ KV riêng, phần bộ nhớ nào tăng gấp đôi?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Phần KV của các phiên.** Chỉ có một bản trọng số. Không thể suy ra tổng bộ nhớ cũng tăng gấp đôi.
+
+</details>
+
+**Bài tự làm** · Tính dung lượng ở hai mức đồng thời, tách trọng số khỏi KV.
+
+[Đối chiếu bài 17 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-17)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 17 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 17`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 17`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Đào sâu** · [Tính bộ nhớ khi nhiều phiên dùng chung tiền tố](../deep/serving.md)
 
-**Kiểm tra sau bài** · Tính dung lượng ở hai mức đồng thời, tách trọng số khỏi KV. [Tự ôn 17](../practice/README.md) với lệnh `python3 practice/study.py --topic 17 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-17) hoặc chạy `python3 practice/solutions/run.py --topic 17` từ thư mục gốc.
+---
+
+Bài 18 dùng giới hạn tài nguyên này để quyết định cách xếp hàng khi tải tăng.
+
+**[Bài tiếp theo · 18 · Thiết kế hệ thống →](18-system-design.md)**
+
+[← 16](16-finetuning.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **17/40**

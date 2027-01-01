@@ -1,10 +1,12 @@
 # Sáu nhánh chuyên sâu về hệ thống AI
 
+**[Học tiếp từ bài 29/40 · M1 · Nguồn dữ liệu và bộ nhớ →](memory.md)** · [Mục lục 40 bài](../practice/map.md)
+
 [Chạy hệ thống tích hợp](../live/README.md) sau khi học P2 và R2. Thử đối chiếu vai trò PostgreSQL trước khi truy xuất và ngay trước lúc trả đoạn đã lưu.
 
-[Trang chủ](../README.md) · [Bản đồ 40 bài](../practice/map.md) · [Nhánh Agent & Harness](../agents/README.md) · [Đồ án](../agents/capstone.md)
+[Trang chủ](../README.md) · [Nhánh Agent & Harness](../agents/README.md) · [Đồ án](../agents/capstone.md)
 
-**Hãy chọn một lỗi bạn muốn giải thích.** Mỗi hàng dưới đây là một cặp bài. Bài đầu giải thích cơ chế và chỉ ra chỗ dễ nhầm. Bài sau cho bạn thay dữ liệu, gây lỗi có chủ đích hoặc đo lại kết quả. Nếu gặp thuật ngữ lạ, xem [bảng tra nhanh](../reference/glossary.md) và cột “Ôn trước” trong bản đồ 40 bài.
+**Nếu muốn ôn theo tình huống, hãy chọn một lỗi bạn muốn giải thích.** Mỗi hàng dưới đây là một cặp bài. Bài đầu giải thích cơ chế và chỉ ra chỗ dễ nhầm. Bài sau cho bạn thay dữ liệu, gây lỗi có chủ đích hoặc đo lại kết quả. Nếu gặp thuật ngữ lạ, xem [bảng tra nhanh](../reference/glossary.md) và cột “Ôn trước” trong bản đồ 40 bài.
 
 | Hiện tượng | Hiểu cơ chế | Thực hành | Bằng chứng nên giữ |
 |---|---|---|---|

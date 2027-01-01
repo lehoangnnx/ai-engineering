@@ -1,6 +1,6 @@
-# Máy sinh nhiều token hơn, vì sao ít người nhận được câu trả lời đúng hạn?
+# I2 · Máy sinh nhiều token hơn, vì sao ít người nhận được câu trả lời đúng hạn?
 
-[Chuyên đề](README.md) · [Phần 1 · Dung lượng GPU và KV cache](serving.md) · [Ôn phép đo và mục tiêu dịch vụ](../lessons/14-observability.md)
+**38/40** · [← I1](serving.md) · [Mục lục](../practice/map.md#chang-6) · [E1 →](evidence.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 Tám người ở hai tổ chức cùng gửi yêu cầu. Mỗi đầu vào dài 4.096 token, trong đó 3.072 token đầu có thể dùng chung trong từng tổ chức. Ở phần 1, bạn đã dành chỗ cho tối đa 2.048 token đầu ra mỗi phiên. Trong đợt thử này **mỗi câu trả lời thực tế dài đúng 64 token**.
 
@@ -226,8 +226,47 @@ Kết quả còn cho thấy một điểm dễ bỏ qua. Ở mức 1.024, khoả
 
 **Bài nộp** · Một bảng gồm số phiên cũ và mới đạt, lần ngắt dài nhất, thông lượng và lý do chọn hoặc loại từng cấu hình. Đính kèm mã chạy lại, nêu một giả định cần kiểm chứng trên máy thật và giải thích dữ liệu nào có thể khiến bạn đổi quyết định. [Mẫu báo cáo thí nghiệm](../projects/experiment.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Hệ thống sinh 6 token. Từ token đầu đến token cuối mất 100 ms. Trung bình mỗi khoảng giữa hai token liên tiếp mất bao lâu?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**20 ms.** Sáu token tạo năm khoảng. Con số này chưa cho biết người dùng phải chờ bao lâu mới thấy token đầu.
+
+</details>
+
+**Bài tự làm** · Tìm cấu hình tăng thông lượng nhưng giảm số yêu cầu đúng hạn.
+
+[Đối chiếu bài I2 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-i2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic I2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic I2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done I2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Ôn phép đo và mục tiêu dịch vụ](../lessons/14-observability.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn I2** · Tìm cấu hình tăng thông lượng nhưng giảm số yêu cầu đúng hạn. Chạy `python3 practice/study.py --topic I2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+E1 chỉ ra cách đánh giá một thay đổi khi có nhóm người dùng nhanh hơn và nhóm khác chậm đi.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-i2) hoặc chạy `python3 practice/solutions/run.py --topic I2` từ thư mục gốc.
+**[Bài tiếp theo · E1 · So sánh hai phiên bản →](evidence.md)**
+
+[← I1](serving.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **38/40**

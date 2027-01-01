@@ -1,6 +1,6 @@
 # 05 · Mạng nơ-ron, kích thước tensor và lan truyền ngược
 
-[← Mục lục](../README.md)
+**05/40** · [← 04](04-ml.md) · [Mục lục](../practice/map.md#chang-1) · [06 →](06-transformers.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 Giả sử hai công cụ kiểm tra độc lập cho kết quả 0 hoặc 1. Ta muốn chuyển yêu cầu cho người kiểm tra khi hai công cụ bất đồng. Một mô hình tuyến tính xử lý tốt nhiều bài toán nhưng gặp khó ở quy tắc đơn giản này. Thử xây một mạng có tầng ẩn để hiểu vì sao.
 
@@ -141,12 +141,38 @@ Bạn có thể tự lập bảng kích thước, tính gradient qua hai tầng 
 - [PyTorch · Embedding](https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html)
 - [PyTorch · Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Một trọng số có gradient là −0,4. Nếu dùng gradient descent với bước học 0,1 và không có thành phần khác, trọng số thay đổi thế nào?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Tăng 0,04.** Ta trừ đi tích của 0,1 và −0,4. Dấu của gradient quyết định chiều cập nhật.
+
+</details>
+
+**Bài tự làm** · Tự kiểm một phần tử gradient của mạng XOR.
+
+[Đối chiếu bài 05 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-05)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 05 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 05`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 05`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
 
 ---
 
-[← Bài 04](04-ml.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 06 →](06-transformers.md)
+Bài 06 chuyển từ các lớp của mạng nhỏ sang cách Transformer kết hợp thông tin giữa các token.
 
-**Kiểm tra sau bài** · Tự kiểm một phần tử gradient của mạng XOR. [Tự ôn 05](../practice/README.md) với lệnh `python3 practice/study.py --topic 05 --quiz` từ gốc repo.
+**[Bài tiếp theo · 06 · Transformer →](06-transformers.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-05) hoặc chạy `python3 practice/solutions/run.py --topic 05` từ thư mục gốc.
+[← 04](04-ml.md) · [Mục lục](../practice/map.md#chang-1) · [Thuật ngữ](../reference/glossary.md) · **05/40**

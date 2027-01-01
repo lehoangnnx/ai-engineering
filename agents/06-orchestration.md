@@ -1,6 +1,6 @@
 # A6 · Một agent, nhiều agent hay workflow có nhánh?
 
-[← Phục hồi](05-durability.md) · [Chuyên đề](README.md) · [Coding harness →](07-coding.md)
+**26/40** · [← A5](05-durability.md) · [Mục lục](../practice/map.md#chang-4) · [A7 →](07-coding.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · Công cụ, giới hạn quyền và trạng thái. **Đầu ra** · Vẽ sơ đồ cho thấy bước nào phụ thuộc vào bước nào, xác định cách bàn giao và thiết kế phép so sánh để quyết định có cần thêm agent hay không.
 
@@ -96,8 +96,47 @@ Nếu người dùng cần so sánh, có thể trả phần đã có, ghi rõ ph
 
 **Qua bài khi** chỉ ra ít nhất một nhánh nên là hàm, một nhánh có thể cần agent và cách xử lý kết quả cũ khi quyền hoặc trạng thái đã đổi. [Đọc mã tham khảo](jobs-and-code.md) để so sánh routing và handoff.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Hai nhánh đều báo xong nhưng dùng hai phiên bản chính sách khác nhau. Có thể ghép ngay kết quả không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** Kiểm tra phiên bản mà công việc yêu cầu. Chạy lại nhánh lệch phiên bản hoặc chuyển người xử lý nếu không xác định được bản đúng.
+
+</details>
+
+**Bài tự làm** · Thiết kế cách ghép kết quả có nhánh trả sai phiên bản.
+
+[Đối chiếu bài A6 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a6)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A6 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A6`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A6`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [Đo độ nhạy với cách chọn công việc](../deep/evidence.md)
 
-**Kiểm tra sau bài** · Thiết kế cách ghép kết quả có nhánh trả sai phiên bản. [Tự ôn A6](../practice/README.md) với lệnh `python3 practice/study.py --topic A6 --quiz` từ gốc repo.
+[Chuyên đề Agent và harness](README.md)
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a6) hoặc chạy `python3 practice/solutions/run.py --topic A6` từ thư mục gốc.
+</details>
+
+---
+
+A7 áp dụng cách kiểm tra đầu ra này cho agent sửa mã.
+
+**[Bài tiếp theo · A7 · Harness cho coding agent →](07-coding.md)**
+
+[← A5](05-durability.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **26/40**

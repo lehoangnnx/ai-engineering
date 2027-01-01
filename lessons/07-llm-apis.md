@@ -1,6 +1,8 @@
 # 07 · Từ một câu hỏi tới hợp đồng đầu ra
 
-[Trang chủ](../README.md) · Cần biết JSON, hàm Python và token. Dành 2 buổi, mỗi buổi 60–90 phút.
+**07/40** · [← 06](06-transformers.md) · [Mục lục](../practice/map.md#chang-2) · [08 →](08-retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
+
+Cần biết JSON, hàm Python và token. Dành 2 buổi, mỗi buổi 60–90 phút.
 
 **Mục tiêu.** Xác định bước nào cần đến mô hình ngôn ngữ lớn (LLM), viết bộ kiểm tra đầu ra và giải thích vì sao một phản hồi đúng cú pháp vẫn có thể dẫn đến quyết định sai.
 
@@ -106,18 +108,49 @@ Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu 
 - [OpenAI · Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Python · JSON decoder và tên trường lặp](https://docs.python.org/3/library/json.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 06](06-transformers.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 08 →](08-retrieval.md)
+JSON hợp lệ, đúng kiểu và chứa một mã đơn hàng có thật. Đã đủ để cho người hỏi xem đơn chưa?
 
-**Kiểm tra sau bài** · Viết test chặn trường thừa, kiểu sai và đối tượng hợp kiểu ngoài phạm vi. [Tự ôn 07](../practice/README.md) với lệnh `python3 practice/study.py --topic 07 --quiz` từ gốc repo.
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-07) hoặc chạy `python3 practice/solutions/run.py --topic 07` từ thư mục gốc.
+**Chưa.** Dịch vụ phải xác minh quyền truy cập của người đang đăng nhập đối với đơn đó. Kiểm tra kiểu dữ liệu không xác nhận quyền.
+
+</details>
+
+**Bài tự làm** · Viết test chặn trường thừa, kiểu sai và đối tượng hợp kiểu ngoài phạm vi.
+
+[Đối chiếu bài 07 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-07)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 07 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 07`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 07`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Thực hành mở rộng** · [Thử Qwen3 với bốn ticket](../live/results.md). Với L01, kiểm tra riêng dự đoán nhãn và cờ chuyển người trước khi đổi prompt.
 
 **Tự kiểm tra** · [Một ticket đúng nhãn vẫn có thể bị chuyển nhầm](../live/improvement.md). Chấm lại riêng L01 và L03 rồi đếm số ca cần nhân viên mà mô hình bỏ sót.
 
 **Thử thay schema.** Đối chiếu [ticket K04 ở G](../live/studies/xk-g-qwen3-5-4b.txt) với [cùng ticket ở I](../live/studies/xk-i-qwen3-5-4b.txt). Cả hai đầu ra đều hợp lệ theo kiểu dữ liệu. Đọc [danh mục hành động](../live/joint.py) và chỉ ra cặp giá trị mâu thuẫn mà danh mục loại bỏ. Sau đó xét tình huống một ticket có nhiều sự cố cùng lúc.
+
+</details>
+
+---
+
+Trong bài 08, chính ranh giới quyền đọc này sẽ quyết định tài liệu nào được đưa vào RAG.
+
+**[Bài tiếp theo · 08 · Retrieval và RAG →](08-retrieval.md)**
+
+[← 06](06-transformers.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **07/40**

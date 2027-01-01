@@ -1,6 +1,6 @@
-# Một GPU có đủ cho tám phiên làm việc cùng lúc?
+# I1 · Một GPU có đủ cho tám phiên làm việc cùng lúc?
 
-[Chuyên đề](README.md) · [Ôn attention](../lessons/06-transformers.md) · [Ôn cách tính bộ nhớ](../lessons/17-inference.md) · [Phần 2 · Thử các cách xếp lịch](serving-lab.md)
+**37/40** · [← W2](workflows-lab.md) · [Mục lục](../practice/map.md#chang-6) · [I2 →](serving-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 Tám nhân viên mở trợ lý cùng lúc. Mỗi người gửi 4.096 token, trong đó 3.072 token đầu mô tả công cụ và quy định của tổ chức. Phần còn lại là nội dung riêng của từng yêu cầu. Mỗi câu trả lời được phép dài đến 2.048 token. Máy có một GPU 24 GiB.
 
@@ -199,8 +199,47 @@ Không chèn thêm văn bản vô ích để đạt con số này. Phép tính g
 
 **Qua bài khi** bạn phân biệt được số token theo từng phiên với số khối thực sự chiếm bộ nhớ, nêu được điều kiện dùng chung và có phương án xử lý khi dự đoán sai. Sang [phần 2](serving-lab.md) để kiểm tra liệu đủ bộ nhớ có đồng nghĩa với trả lời đúng hạn hay không.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Mỗi khối chứa 16 token. Một phiên có 17 token, không dùng chung khối. Cần mấy khối và còn trống bao nhiêu vị trí?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**2 khối và 15 vị trí trống.** Phải cấp cả khối thứ hai cho token thứ 17.
+
+</details>
+
+**Bài tự làm** · Dự toán bộ nhớ KV và đo phần dư do cấp phát theo khối.
+
+[Đối chiếu bài I1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-i1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic I1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic I1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done I1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Ôn attention](../lessons/06-transformers.md) · [Ôn cách tính bộ nhớ](../lessons/17-inference.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn I1** · Dự toán bộ nhớ KV và đo phần dư do cấp phát theo khối. Chạy `python3 practice/study.py --topic I1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+I2 dùng giới hạn bộ nhớ và thời gian chờ để so các cách xếp lịch.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-i1) hoặc chạy `python3 practice/solutions/run.py --topic I1` từ thư mục gốc.
+**[Bài tiếp theo · I2 · Lập lịch phục vụ mô hình →](serving-lab.md)**
+
+[← W2](workflows-lab.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **37/40**

@@ -1,6 +1,6 @@
 # A1 · Quyết định phần việc nên giao cho agent
 
-[Chuyên đề](README.md) · [Tiếp theo → Context](02-context.md)
+**21/40** · [← 20](../lessons/20-research.md) · [Mục lục](../practice/map.md#chang-4) · [A2 →](02-context.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Đầu vào** · Biết viết hàm và kiểm thử kết quả. Nếu chưa quen phân loại văn bản, xem [bài 04](../lessons/04-ml.md).  
 **Đầu ra** · Viết một trang mô tả công việc, cách đơn giản nhất để làm mốc so sánh và điều kiện dừng. Giải thích bước nào có thể giao cho mô hình lựa chọn và bước nào phải do chương trình quyết định.
@@ -77,6 +77,45 @@ Với mỗi tình huống, ghi bốn cột gồm đầu vào, kết quả mong �
 
 **Qua bài khi** một người khác có thể lấy cùng đầu vào, chấm được kết quả và biết khi nào bạn sẽ bỏ phương án dùng agent.
 
-**Kiểm tra sau bài** · Đo một việc thật hoặc ghi rõ dữ kiện giả. Đề xuất điều kiện giữ bản thủ công. [Tự ôn A1](../practice/README.md) với lệnh `python3 practice/study.py --topic A1 --quiz` từ gốc repo.
+<a id="tu-kiem-tra"></a>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a1) hoặc chạy `python3 practice/solutions/run.py --topic A1` từ thư mục gốc.
+## Trước khi sang bài tiếp theo
+
+Mọi bước xử lý đều đã biết, quy tắc ổn định và có thể kiểm tra bằng mã. Nên lấy gì làm mốc so sánh với agent?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Một hàm hoặc workflow cố định.** Đo cùng kết quả, thời gian và số lần cần người sửa trước khi tăng mức tự chủ.
+
+</details>
+
+**Bài tự làm** · Đo một việc thật hoặc ghi rõ dữ kiện giả. Đề xuất điều kiện giữ bản thủ công.
+
+[Đối chiếu bài A1 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+[Chuyên đề Agent và harness](README.md)
+
+</details>
+
+---
+
+A2 đặt câu hỏi tiếp theo. Agent cần biết gì để làm đúng phần việc đã giao?
+
+**[Bài tiếp theo · A2 · Ngữ cảnh và bộ nhớ →](02-context.md)**
+
+[← 20](../lessons/20-research.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **21/40**

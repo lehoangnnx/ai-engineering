@@ -22,6 +22,8 @@ Tự làm từng bài rồi mở phần đối chiếu. Chạy `python3 practice
 
 </details>
 
+[← Quay lại bài A1](../../agents/01-scope.md#tu-kiem-tra) · [Bài tiếp theo · A2 · Ngữ cảnh và bộ nhớ →](../../agents/02-context.md)
+
 <a id="bai-a2"></a>
 ## A2 · [Chọn ngữ cảnh](../../agents/02-context.md)
 
@@ -44,6 +46,8 @@ Báo giá phải khớp tổ chức, nhóm và phiên bản do dịch vụ xác 
 
 </details>
 
+[← Quay lại bài A2](../../agents/02-context.md#tu-kiem-tra) · [Bài tiếp theo · A3 · Công cụ và vòng lặp →](../../agents/03-tools.md)
+
 <a id="bai-a3"></a>
 ## A3 · [Giới hạn vòng lặp](../../agents/03-tools.md)
 
@@ -59,6 +63,8 @@ Bộ điều khiển tự viết bỏ lượt đọc hướng dẫn nên gặp l
 **Tự ôn.** `DENY` vì boolean không phải số ghế hợp lệ. Chỉ còn 6 − 4 − 1 = 1 lượt đọc.
 
 </details>
+
+[← Quay lại bài A3](../../agents/03-tools.md#tu-kiem-tra) · [Bài tiếp theo · A4 · Agentic RAG →](../../agents/04-retrieval.md)
 
 <a id="bai-a4"></a>
 ## A4 · [Chi phí của việc tìm thêm](../../agents/04-retrieval.md)
@@ -92,6 +98,7 @@ Hàm `retrieval` thêm tám đơn vào bản sao trong bộ nhớ, chốt nhãn 
 
 </details>
 
+[← Quay lại bài A4](../../agents/04-retrieval.md#tu-kiem-tra) · [Bài tiếp theo · A5 · Phục hồi sau sự cố →](../../agents/05-durability.md)
 
 <a id="bai-a5"></a>
 ## A5 · [Khôi phục và đối soát](../../agents/05-durability.md)
@@ -117,6 +124,8 @@ Bản khởi đầu đạt 5/18. Hàm `decide` tự viết đạt 18/18 trong l�
 **Tự ôn.** Đã đối soát khớp thì thêm 0 lệnh ghi. Chưa ghi và đã hết hạn duyệt thì `REAPPROVE`.
 
 </details>
+
+[← Quay lại bài A5](../../agents/05-durability.md#tu-kiem-tra) · [Bài tiếp theo · A6 · Điều phối nhiều agent →](../../agents/06-orchestration.md)
 
 <a id="bai-a6"></a>
 ## A6 · [Tách nhánh công việc](../../agents/06-orchestration.md)
@@ -161,6 +170,8 @@ Mỗi nhóm có sáu việc với cùng điều kiện lần lượt là bình t
 
 </details>
 
+[← Quay lại bài A6](../../agents/06-orchestration.md#tu-kiem-tra) · [Bài tiếp theo · A7 · Harness cho coding agent →](../../agents/07-coding.md)
+
 <a id="bai-a7"></a>
 ## A7 · [Bàn giao bản sửa](../../agents/07-coding.md)
 
@@ -180,6 +191,8 @@ Mỗi nhóm có sáu việc với cùng điều kiện lần lượt là bình t
 **Tự ôn.** 5 lần gửi gồm 1 lần đầu và 4 retry. Với 0,5 ms chọn `STOP`.
 
 </details>
+
+[← Quay lại bài A7](../../agents/07-coding.md#tu-kiem-tra) · [Bài tiếp theo · A8 · Đánh giá và phát hành agent →](../../agents/08-evals.md)
 
 <a id="bai-a8"></a>
 ## A8 · [Quyết định phát hành](../../agents/08-evals.md)
@@ -205,3 +218,5 @@ Mỗi nhóm có sáu việc với cùng điều kiện lần lượt là bình t
 **Tự ôn.** Dãy 3, 2, 0 có 1 việc đạt cả ba lần. Dãy 0, 1, 2 có 2 việc đạt ít nhất một lần.
 
 </details>
+
+[← Quay lại bài A8](../../agents/08-evals.md#tu-kiem-tra) · [Bài tiếp theo · M1 · Nguồn dữ liệu và bộ nhớ →](../../deep/memory.md)

@@ -1,8 +1,8 @@
 # 12 · Từ script tới dịch vụ AI chịu được lỗi
 
-**Học sâu** · [Khôi phục agent bằng SQLite](../agents/05-durability.md)
+**12/40** · [← 11](11-protocols.md) · [Mục lục](../practice/map.md#chang-2) · [13 →](13-mlops.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-[Trang chủ](../README.md) · Cần biết hàm Python, kiểu dữ liệu, lỗi tích hợp và tool calling.
+Cần biết hàm Python, kiểu dữ liệu, lỗi tích hợp và tool calling.
 
 **Mục tiêu.** Thiết kế API, phân bổ thời gian cho từng bước và giới hạn số yêu cầu xử lý cùng lúc. Bạn sẽ học cách xác định nơi gây chậm và tránh ghi trùng khi gửi lại yêu cầu.
 
@@ -103,14 +103,47 @@ Có thể lên tới 3 × 3 × 3 = 27. Chỉ cho phép một tầng thử lại 
 - [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
 - [AWS · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 11](11-protocols.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 13 →](13-mlops.md)
+Client hết thời gian chờ ngay sau khi gửi yêu cầu. Ta có thể kết luận giao dịch đã thất bại không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa thể kết luận.** Máy chủ có thể đã ghi xong. Tra biên nhận hoặc đối soát theo khóa nghiệp vụ trước khi quyết định thử lại.
+
+</details>
+
+**Bài tự làm** · Mô phỏng lỗi trước và sau commit trên cùng một đầu vào.
+
+[Đối chiếu bài 12 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-12)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 12 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 12`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 12`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [Khôi phục agent bằng SQLite](../agents/05-durability.md)
 
 **Đào sâu** · [Giữ nhất quán giữa cơ sở dữ liệu và hàng đợi](../deep/workflows.md)
 
-**Kiểm tra sau bài** · Mô phỏng lỗi trước và sau commit trên cùng một đầu vào. [Tự ôn 12](../practice/README.md) với lệnh `python3 practice/study.py --topic 12 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-12) hoặc chạy `python3 practice/solutions/run.py --topic 12` từ thư mục gốc.
+---
+
+Từ một lần gọi, bài 13 mở rộng sang cách quản lý cả phiên bản dịch vụ khi cần quay lui.
+
+**[Bài tiếp theo · 13 · Quản lý phiên bản và phát hành →](13-mlops.md)**
+
+[← 11](11-protocols.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **12/40**

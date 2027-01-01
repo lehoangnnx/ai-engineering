@@ -1,6 +1,6 @@
 # 03 · Toán để đọc một bước học của mô hình
 
-[← Mục lục](../README.md)
+**03/40** · [← 02](02-data.md) · [Mục lục](../practice/map.md#chang-1) · [04 →](04-ml.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 Giả sử mỗi tin nhắn đã được chuyển thành hai con số. Làm sao kết hợp chúng thành một dự đoán? Làm sao biết dự đoán đáng tin đến đâu? Nếu đoán sai, nên thay đổi các hệ số theo hướng nào? Ba câu hỏi này lần lượt cần đại số tuyến tính, xác suất và đạo hàm.
 
@@ -138,12 +138,38 @@ Bốn chương trong giáo trình *Dive into Deep Learning* có cả phần toá
 - [Calculus](https://d2l.ai/chapter_preliminaries/calculus.html)
 - [Landscapes and Gradient Descent](https://d2l.ai/chapter_optimization/gd.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Nếu gấp đôi mọi tọa độ của một vector khác 0, độ tương đồng cosine với một vector khác 0 cố định thay đổi ra sao?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Giữ nguyên.** Tích vô hướng và tích hai độ dài cùng tăng gấp đôi. Hướng của vector được giữ nguyên.
+
+</details>
+
+**Bài tự làm** · Tính tay một gradient rồi đối chiếu với sai phân ở hai điểm.
+
+[Đối chiếu bài 03 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-03)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 03 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 03`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 03`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
 
 ---
 
-[← Bài 02](02-data.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 04 →](04-ml.md)
+Bài 04 dùng các phép tính trên vector để học cách phân loại ticket.
 
-**Kiểm tra sau bài** · Tính tay một gradient rồi đối chiếu với sai phân ở hai điểm. [Tự ôn 03](../practice/README.md) với lệnh `python3 practice/study.py --topic 03 --quiz` từ gốc repo.
+**[Bài tiếp theo · 04 · Huấn luyện và chọn ngưỡng →](04-ml.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-03) hoặc chạy `python3 practice/solutions/run.py --topic 03` từ thư mục gốc.
+[← 02](02-data.md) · [Mục lục](../practice/map.md#chang-1) · [Thuật ngữ](../reference/glossary.md) · **03/40**

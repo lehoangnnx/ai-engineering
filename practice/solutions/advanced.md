@@ -25,6 +25,8 @@ Việc tìm lại đúng câu của thứ ba vào thứ tư có thể làm rò d
 
 </details>
 
+[← Quay lại bài M1](../../deep/memory.md#tu-kiem-tra) · [Bài tiếp theo · M2 · Cập nhật đến trễ →](../../deep/memory-lab.md)
+
 <a id="bai-m2"></a>
 
 ## M2 · Dữ liệu có thể quay về sau khi xóa
@@ -49,6 +51,8 @@ Thêm bốn chuỗi độc lập. Mỗi chuỗi bắt đầu từ kho rỗng, th
 Ở phút 100, v2 vẫn còn hạn riêng tới phút 180. Nếu đã quên v3 lúc 90, v2 dễ được nhận như bản đầu tiên. Giữ mốc phiên bản giúp từ chối v2. Trên SQLite, hai kết nối cùng đọc 4, kết nối B ghi 6 rồi A thử ghi 5. Điều kiện đặt trong lệnh cập nhật giữ được 6. Cùng phiên bản nhưng khác nội dung vẫn phải đối soát. Phép so `>` một mình không phân biệt trùng lặp hợp lệ với xung đột. Xem [mã xử lý xung đột](../../deep/memory-lab.md).
 
 </details>
+
+[← Quay lại bài M2](../../deep/memory-lab.md#tu-kiem-tra) · [Bài tiếp theo · P1 · MCP và JSON-RPC →](../../deep/protocols.md)
 
 <a id="bai-p1"></a>
 
@@ -80,6 +84,8 @@ Nếu tra K trên bản sao chậm, “chưa thấy” chưa đủ để tạo v
 
 </details>
 
+[← Quay lại bài P1](../../deep/protocols.md#tu-kiem-tra) · [Bài tiếp theo · P2 · Thực hành MCP qua stdio →](../../deep/mcp/README.md)
+
 <a id="bai-p2"></a>
 
 ## P2 · Đơn chưa có lịch giao
@@ -101,6 +107,8 @@ Hai lượt còn lại kiểm tra danh sách có đúng hai công cụ và tra c
 
 </details>
 
+[← Quay lại bài P2](../../deep/mcp/README.md#tu-kiem-tra) · [Bài tiếp theo · R1 · BM25, vector và RRF →](../../deep/retrieval.md)
+
 <a id="bai-r1"></a>
 
 ## R1 · Có thật sự cần đổi embedding?
@@ -121,6 +129,8 @@ Giữ thứ tự vector `ACBD`. Với phần thân `CADB`, cả độ sâu 2 và
 
 </details>
 
+[← Quay lại bài R1](../../deep/retrieval.md#tu-kiem-tra) · [Bài tiếp theo · R2 · Tìm kiếm gần đúng và bộ lọc →](../../deep/retrieval-lab.md)
+
 <a id="bai-r2"></a>
 
 ## R2 · Đúng thứ hạng vẫn có thể tư vấn sai
@@ -138,6 +148,8 @@ Giữ thứ tự vector `ACBD`. Với phần thân `CADB`, cả độ sâu 2 và
 Bốn truy vấn trên không trả mã ngoài quyền, tức 0/4 lỗi truy cập trong thí nghiệm. Khi B bị thu hồi sau bước lấy ứng viên, `deliver` phải hủy cả câu trả lời đã lưu dựa trên A và B. Không giữ lời hứa “được trả trong 14 ngày” sau khi mất điều khoản ngoại lệ. Nếu tập chuẩn rỗng, để trống tỷ lệ trùng và chấm quyết định riêng. Chưa đo PostgreSQL hay HNSW trên kho thực.
 
 </details>
+
+[← Quay lại bài R2](../../deep/retrieval-lab.md#tu-kiem-tra) · [Bài tiếp theo · W1 · Giao dịch và outbox →](../../deep/workflows.md)
 
 <a id="bai-w1"></a>
 
@@ -170,6 +182,8 @@ Dừng 600 giây ở 30 sự kiện mỗi giây tạo 18.000 sự kiện, tươn
 
 </details>
 
+[← Quay lại bài W1](../../deep/workflows.md#tu-kiem-tra) · [Bài tiếp theo · W2 · Phục hồi với SQLite →](../../deep/workflows-lab.md)
+
 <a id="bai-w2"></a>
 
 ## W2 · Số cuối đúng nhưng đã có lúc trả sai
@@ -191,6 +205,8 @@ Giữ khóa theo cặp tổ chức và tài liệu. Một câu trả lời đã 
 
 </details>
 
+[← Quay lại bài W2](../../deep/workflows-lab.md#tu-kiem-tra) · [Bài tiếp theo · I1 · KV cache và PagedAttention →](../../deep/serving.md)
+
 <a id="bai-i1"></a>
 
 ## I1 · Cần bao nhiêu token chung?
@@ -207,6 +223,8 @@ Mỗi token cần $2 × 32 × 8 × 128 × 2 = 131072$ byte KV theo giả định
 Các con số trên giả định cách cấp phát đã cho, chưa đo bộ nhớ thực hay tốc độ trên GPU.
 
 </details>
+
+[← Quay lại bài I1](../../deep/serving.md#tu-kiem-tra) · [Bài tiếp theo · I2 · Lập lịch phục vụ mô hình →](../../deep/serving-lab.md)
 
 <a id="bai-i2"></a>
 
@@ -226,6 +244,8 @@ Với tám người mới và không có phiên cũ, tăng ngân sách từ 1.02
 
 </details>
 
+[← Quay lại bài I2](../../deep/serving-lab.md#tu-kiem-tra) · [Bài tiếp theo · E1 · So sánh hai phiên bản →](../../deep/evidence.md)
+
 <a id="bai-e1"></a>
 
 ## E1 · Tăng 20 điểm phần trăm có đủ để phát hành?
@@ -240,6 +260,8 @@ Trong [30 lượt mô phỏng](../../labs/trace-evals/traces.jsonl), chênh lệ
 Ở bài chuyển giao, tính theo lưu lượng được $0,8 × 10 - 0,2 × 2 = 7,6$ điểm. Tính đều theo khách được $(10 - 9 × 2)/10 = -0,8$ điểm. Cần đánh giá riêng nhóm khách nhỏ, chốt trước ngưỡng suy giảm và có đường quay lại bản cũ cho nhóm bị ảnh hưởng. Không dùng số trung bình để bù một lần vi phạm quyền.
 
 </details>
+
+[← Quay lại bài E1](../../deep/evidence.md#tu-kiem-tra) · [Bài tiếp theo · E2 · Kiểm chứng bộ chấm →](../../deep/judges.md)
 
 <a id="bai-e2"></a>
 
@@ -266,3 +288,5 @@ Trong bài tệp, cả A, B, C đều báo xong. A không có tệp, B có tệp
 Chạy E2 sẽ chép hàm tự viết vào thư mục tạm và chấm bằng 23 ca công khai. Tệp khởi đầu của người học vẫn giữ nguyên. Một lần làm ngay trong buổi này chưa kiểm tra được khả năng vận dụng sau một tuần.
 
 </details>
+
+[← Quay lại bài E2](../../deep/judges.md#tu-kiem-tra) · [Bài thực hành cuối khóa →](../release/README.md)

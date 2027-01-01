@@ -1,5 +1,7 @@
 # 40 bài đối chiếu sau khi tự làm
 
+**[Bắt đầu khóa học · 01 · Python và kiểm thử →](../../lessons/01-python.md)** · [Mục lục 40 bài](../map.md)
+
 [Trang chủ](../../README.md) · [Chọn bài và xem đề](../map.md) · [Kiểm tra đầu vào](../../reference/diagnostic.md)
 
 **Đang mắc ở bài nào?** Chọn nhóm [01–10](basics.md), [11–20](systems.md), [A1–A8](agents.md) hoặc [M1–E2](advanced.md). Từng hàng trong bảng dưới đây cũng dẫn thẳng đến bài tương ứng. Trước khi mở lời giải, ghi lại dự đoán, chạy bài của bạn và giữ nguyên kết quả đầu tiên. Nếu hai cách giải cho cùng con số, hãy tìm một đầu vào khiến chúng trả lời khác nhau. Đó thường là lúc bạn hiểu mình đã ngầm giả định điều gì.

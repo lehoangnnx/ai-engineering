@@ -1,6 +1,6 @@
 # 20 · Nhánh nghiên cứu về alignment và học từ phản hồi
 
-[← Mục lục](../README.md)
+**20/40** · [← 19](19-multimodal.md) · [Mục lục](../practice/map.md#chang-3) · [A1 →](../agents/01-scope.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Phân biệt RLHF và DPO, tính giá trị hàm mất mát (loss) cho một cặp phản hồi và thiết kế thí nghiệm kiểm tra hành vi trên dữ liệu độc lập.
 
@@ -90,12 +90,45 @@ Chưa nên phát hành khi tiêu chí trả lời có căn cứ thất bại. Ch
 - [Rafailov và cộng sự – Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 - [PyTorch – Reproducibility](https://docs.pytorch.org/docs/2.16/notes/randomness.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Bạn đổi cả mô hình lẫn prompt và thấy tỷ lệ đúng tăng. Đã chứng minh prompt mới tốt hơn chưa?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** Hãy cố định mô hình rồi so hai prompt trên cùng tập đánh giá. Nếu đủ ngân sách, đo cả bốn tổ hợp để kiểm tra tương tác.
+
+</details>
+
+**Bài tự làm** · Đặt giả thuyết có thể bị bác bỏ, định trước nhãn, đối chứng và ngân sách.
+
+[Đối chiếu bài 20 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-20)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 20 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 20`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 20`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+[Dự án tích hợp · Trợ lý hỗ trợ khách hàng](../labs/support-copilot/README.md)
+
+</details>
 
 ---
 
-[← Bài 19](19-multimodal.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Dự án tích hợp →](../labs/support-copilot/README.md)
+Bạn đã hết phần nền tảng. Ở A1, hãy áp dụng cách so sánh này để quyết định có nên giao việc cho agent.
 
-**Kiểm tra sau bài** · Đặt giả thuyết có thể bị bác bỏ, định trước nhãn, đối chứng và ngân sách. [Tự ôn 20](../practice/README.md) với lệnh `python3 practice/study.py --topic 20 --quiz` từ gốc repo.
+**[Bài tiếp theo · A1 · Chọn mức tự chủ →](../agents/01-scope.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-20) hoặc chạy `python3 practice/solutions/run.py --topic 20` từ thư mục gốc.
+[← 19](19-multimodal.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **20/40**

@@ -1,8 +1,8 @@
 # 11 · Tích hợp công cụ bằng MCP và giao việc qua A2A
 
-**Học sâu** · [Thiết kế công cụ cho agent](../agents/03-tools.md) · [Hai thế hệ MCP](../deep/protocols.md) · [Chạy client và server qua stdio](../deep/mcp/README.md)
+**11/40** · [← 10](10-agents.md) · [Mục lục](../practice/map.md#chang-2) · [12 →](12-services.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-[Trang chủ](../README.md) · Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
+Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
 
 **Mục tiêu.** Đọc được một cặp yêu cầu và phản hồi, biết khi nào nên dùng MCP hoặc A2A và tự kiểm tra hợp đồng của công cụ mà chưa cần gọi mô hình.
 
@@ -122,14 +122,47 @@ Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gử
 - [MCP · Python SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [A2A · Core concepts](https://a2a-protocol.org/latest/topics/key-concepts/)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Một yêu cầu ghi bị mất phản hồi. Đổi ID của lời gọi JSON-RPC khi thử lại có giúp chống ghi trùng không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** ID dùng để ghép phản hồi với yêu cầu. Muốn chống ghi trùng, dịch vụ cần nhận diện cùng một ý định nghiệp vụ khi thử lại.
+
+</details>
+
+**Bài tự làm** · Bọc hàm đọc và chứng minh tenant không do model truyền vào.
+
+[Đối chiếu bài 11 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-11)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 11 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 11`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 11`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [Thiết kế công cụ cho agent](../agents/03-tools.md) · [Hai thế hệ MCP](../deep/protocols.md) · [Chạy client và server qua stdio](../deep/mcp/README.md)
+
+**Thực hành mở rộng** · [Kiểm tra bằng SDK chính thức](../live/harness.md). Hãy so một kiểu trả về `dict` với `dict[str, str]` bằng `tools/list` và `structured_content`.
+
+</details>
 
 ---
 
-[← Bài 10](10-agents.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 12 →](12-services.md)
+Bài 12 đặt dịch vụ vào tình huống không biết lần ghi trước đã thành công hay chưa.
 
-**Kiểm tra sau bài** · Bọc hàm đọc và chứng minh tenant không do model truyền vào. [Tự ôn 11](../practice/README.md) với lệnh `python3 practice/study.py --topic 11 --quiz` từ gốc repo.
+**[Bài tiếp theo · 12 · Dịch vụ và khả năng chịu lỗi →](12-services.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-11) hoặc chạy `python3 practice/solutions/run.py --topic 11` từ thư mục gốc.
-
-**Thực hành mở rộng** · [Kiểm tra bằng SDK chính thức](../live/harness.md). Hãy so một kiểu trả về `dict` với `dict[str, str]` bằng `tools/list` và `structured_content`.
+[← 10](10-agents.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **11/40**

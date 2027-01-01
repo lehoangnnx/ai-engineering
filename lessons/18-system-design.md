@@ -1,8 +1,6 @@
 # 18 · Thiết kế hệ thống AI phục vụ nhiều tổ chức
 
-**Học sâu** · [Chọn kiến trúc điều phối](../agents/06-orchestration.md)
-
-[← Mục lục](../README.md)
+**18/40** · [← 17](17-inference.md) · [Mục lục](../practice/map.md#chang-3) · [19 →](19-multimodal.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Thiết kế luồng xử lý có thể phục hồi khi thông điệp lặp, tách dữ liệu giữa các tổ chức và dự toán công suất.
 
@@ -125,14 +123,47 @@ Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng 
 - [PostgreSQL – Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 - [Azure Architecture Center – Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 17](17-inference.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 19 →](19-multimodal.md)
+Một khách gửi 1.000 việc trước khi khách khác gửi một việc. Hàng đợi FIFO chung có bảo đảm khách thứ hai được phục vụ sớm không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** Có thể tách hàng đợi theo khách và luân phiên cấp lượt, kết hợp giới hạn tải để kiểm soát thời gian chờ.
+
+</details>
+
+**Bài tự làm** · Vẽ luồng khi hàng đợi đầy và chính sách công bằng giữa các tổ chức.
+
+[Đối chiếu bài 18 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-18)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 18 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 18`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 18`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [Chọn kiến trúc điều phối](../agents/06-orchestration.md)
 
 **Đào sâu** · [Đối soát sau khi nhận sự kiện sai thứ tự](../deep/workflows-lab.md)
 
-**Kiểm tra sau bài** · Vẽ luồng khi hàng đợi đầy và chính sách công bằng giữa các tổ chức. [Tự ôn 18](../practice/README.md) với lệnh `python3 practice/study.py --topic 18 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-18) hoặc chạy `python3 practice/solutions/run.py --topic 18` từ thư mục gốc.
+---
+
+Bài 19 thêm hai loại đầu vào có thể làm thay đổi cả chi phí và cách chấm kết quả.
+
+**[Bài tiếp theo · 19 · Ảnh và giọng nói →](19-multimodal.md)**
+
+[← 17](17-inference.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **18/40**

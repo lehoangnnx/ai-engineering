@@ -1,6 +1,6 @@
-# Khi một lệnh gọi công cụ đi qua nhiều hệ thống
+# P1 · Khi một lệnh gọi công cụ đi qua nhiều hệ thống
 
-[Chuyên đề](README.md) · [Ôn bài 11](../lessons/11-protocols.md) · [Thực hành với hai tiến trình →](mcp/README.md)
+**31/40** · [← M2](memory-lab.md) · [Mục lục](../practice/map.md#chang-5) · [P2 →](mcp/README.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Tình huống** · Khách muốn tra hai đơn hàng. Đơn thứ hai trả kết quả trước. Ứng dụng báo sai trạng thái dù cả hai lệnh đều trả dữ liệu hợp lệ. Một đồng nghiệp đề nghị lưu kết nối lâu hơn. Người khác muốn đổi SDK. Bạn cần xem bằng chứng gì để biết nên sửa ở đâu?
 
@@ -115,8 +115,47 @@ Dù chọn đường nào, lưu khóa ý định trước khi tạo việc, ánh
 
 **Qua bài khi** bạn chỉ đúng lớp phát sinh lỗi từ một cặp thông điệp, biết trường nào bắt buộc và chứng minh được hai phản hồi đảo thứ tự vẫn tới đúng người gọi. [Mở bài thực hành →](mcp/README.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Client gửi hai yêu cầu có ID 12 và 13. Phản hồi cho 13 về trước. Có thể giao nó cho yêu cầu đang chờ lâu nhất không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** Ghép theo ID, hoàn thành 13 và tiếp tục chờ 12. Thứ tự đến không cho biết phản hồi thuộc lời gọi nào.
+
+</details>
+
+**Bài tự làm** · Ghép đúng hai phản hồi trả về theo thứ tự đảo ngược.
+
+[Đối chiếu bài P1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-p1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic P1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic P1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done P1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Ôn bài 11](../lessons/11-protocols.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn P1** · Ghép đúng hai phản hồi trả về theo thứ tự đảo ngược. Chạy `python3 practice/study.py --topic P1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+P2 cho bạn nhìn thấy từng thông điệp đi qua hai tiến trình Python.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-p1) hoặc chạy `python3 practice/solutions/run.py --topic P1` từ thư mục gốc.
+**[Bài tiếp theo · P2 · Thực hành MCP qua stdio →](mcp/README.md)**
+
+[← M2](memory-lab.md) · [Mục lục](../practice/map.md#chang-5) · [Thuật ngữ](../reference/glossary.md) · **31/40**

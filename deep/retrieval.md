@@ -1,6 +1,6 @@
-# Vì sao tìm đúng sản phẩm mà vẫn tư vấn sai?
+# R1 · Vì sao tìm đúng sản phẩm mà vẫn tư vấn sai?
 
-[Chuyên đề](README.md) · [Ôn bài 08](../lessons/08-retrieval.md) · [Ôn A4](../agents/04-retrieval.md) · [Sang phòng thực hành →](retrieval-lab.md)
+**33/40** · [← P2](mcp/README.md) · [Mục lục](../practice/map.md#chang-5) · [R2 →](retrieval-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Dành 75–90 phút.** Bạn sẽ lần theo một câu hỏi từ lúc chia tài liệu thành đoạn đến lúc chọn bằng chứng cho câu trả lời. Sau bài này, bạn cần xác định được bước làm mất điều khoản quan trọng và viết một phép thử để kiểm chứng cách sửa.
 
@@ -204,8 +204,47 @@ Phép nối giữ các mã xuất hiện ở một hoặc cả hai phía. Đóng
 
 **Sang bài tiếp theo** · Nếu cơ sở dữ liệu chỉ trả về một trong hai đoạn cần thiết dù vector đúng, hãy kiểm tra [chỉ mục gần đúng và bộ lọc](retrieval-lab.md).
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Một tài liệu đứng đầu tìm kiếm từ khóa nhưng vắng ở tìm kiếm vector. Tài liệu khác đứng thứ hai ở cả hai danh sách. Với RRF dùng hằng số 60, tài liệu nào thắng?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Tài liệu thứ hai.** Hai đóng góp cho tổng 2/62, lớn hơn 1/61. Một ngoại lệ chỉ khớp từ khóa có thể rơi khỏi vị trí đầu.
+
+</details>
+
+**Bài tự làm** · Tìm ca hợp nhất thứ hạng làm mất một ngoại lệ quan trọng.
+
+[Đối chiếu bài R1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-r1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic R1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic R1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done R1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Ôn bài 08](../lessons/08-retrieval.md) · [Ôn A4](../agents/04-retrieval.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn R1** · Tìm ca hợp nhất thứ hạng làm mất một ngoại lệ quan trọng. Chạy `python3 practice/study.py --topic R1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+R2 kiểm tra xem danh sách gần đúng có làm mất tài liệu ngay cả trước khi gộp hạng hay không.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r1) hoặc chạy `python3 practice/solutions/run.py --topic R1` từ thư mục gốc.
+**[Bài tiếp theo · R2 · Tìm kiếm gần đúng và bộ lọc →](retrieval-lab.md)**
+
+[← P2](mcp/README.md) · [Mục lục](../practice/map.md#chang-5) · [Thuật ngữ](../reference/glossary.md) · **33/40**

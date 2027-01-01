@@ -1,6 +1,6 @@
 # 19 · Nhánh thực hành đa phương thức với ảnh, OCR và giọng nói
 
-[← Mục lục](../README.md)
+**19/40** · [← 18](18-system-design.md) · [Mục lục](../practice/map.md#chang-3) · [20 →](20-research.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Tách lỗi nhận dạng khỏi lỗi trích xuất, tự tính tỷ lệ lỗi theo từ (WER) và theo ký tự (CER), rồi thiết kế bước xác nhận khi ảnh và lời nói không khớp.
 
@@ -97,14 +97,45 @@ WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả
 - [TorchMetrics – Word Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate)
 - [TorchMetrics – Char Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/char_error_rate)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Bản chép lời đúng gần hết nhưng sai một chữ số trong mã đơn. Có thể tự mở đơn dựa trên tỷ lệ lỗi từ thấp không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa đủ căn cứ.** Chấm riêng mã đơn. Nếu mã chưa được xác nhận, yêu cầu người dùng kiểm tra trước khi tra cứu và vẫn phải kiểm tra quyền.
+
+</details>
+
+**Bài tự làm** · Tạo mẫu tiếng Việt sai dấu và xem CER thay đổi sau chuẩn hóa.
+
+[Đối chiếu bài 19 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-19)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 19 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 19`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 19`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Thực hành mở rộng** · [Làm tiếp với Tesseract và Whisper](../live/media.md). So ảnh đủ, ảnh bị cắt và giọng nói tiếng Việt tổng hợp. Đừng sửa nhãn chuẩn sau khi xem kết quả.
+
+</details>
 
 ---
 
-[← Bài 18](18-system-design.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 20 →](20-research.md)
+Bài 20 chuyển một quan sát về lỗi thành giả thuyết có thể kiểm chứng.
 
-**Kiểm tra sau bài** · Tạo mẫu tiếng Việt sai dấu và xem CER thay đổi sau chuẩn hóa. [Tự ôn 19](../practice/README.md) với lệnh `python3 practice/study.py --topic 19 --quiz` từ gốc repo.
+**[Bài tiếp theo · 20 · Alignment và thí nghiệm →](20-research.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-19) hoặc chạy `python3 practice/solutions/run.py --topic 19` từ thư mục gốc.
-
-**Thực hành mở rộng** · [Làm tiếp với Tesseract và Whisper](../live/media.md). So ảnh đủ, ảnh bị cắt và giọng nói tiếng Việt tổng hợp. Đừng sửa nhãn chuẩn sau khi xem kết quả.
+[← 18](18-system-design.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **19/40**

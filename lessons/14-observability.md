@@ -1,6 +1,6 @@
 # 14 · Quan sát chất lượng, độ trễ và chi phí
 
-[← Mục lục](../README.md)
+**14/40** · [← 13](13-mlops.md) · [Mục lục](../practice/map.md#chang-3) · [15 →](15-safety.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Đọc được trace, đặt mục tiêu dịch vụ và biết tính chi phí trên mỗi tác vụ có kết quả đúng.
 
@@ -129,14 +129,45 @@ Hai tốc độ là 16 và 0,4. Luật này không gọi người trực. Điề
 - [Google SRE – Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
 - [Google SRE – Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 13](13-mlops.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 15 →](15-safety.md)
+Hai lần xử lý tốn 3 và 5 đơn vị chi phí. Chỉ lần thứ hai thành công. Chi phí trên một việc hoàn tất là bao nhiêu?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**8 đơn vị.** Cộng chi phí của cả lượt thất bại rồi chia cho một việc hoàn tất. Chỉ lấy 5 sẽ khiến dự toán thấp hơn thực tế.
+
+</details>
+
+**Bài tự làm** · Thêm một lượt thất bại vào báo cáo, tính lại chi phí và p95.
+
+[Đối chiếu bài 14 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-14)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 14 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 14`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 14`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Đào sâu** · [Vì sao thông lượng tăng nhưng nhiều yêu cầu bị trễ?](../deep/serving-lab.md)
 
-**Kiểm tra sau bài** · Thêm một lượt thất bại vào báo cáo, tính lại chi phí và p95. [Tự ôn 14](../practice/README.md) với lệnh `python3 practice/study.py --topic 14 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-14) hoặc chạy `python3 practice/solutions/run.py --topic 14` từ thư mục gốc.
+---
+
+Bài 15 xem xét dữ liệu nào được phép đi vào log và công cụ của agent.
+
+**[Bài tiếp theo · 15 · An toàn hệ thống AI →](15-safety.md)**
+
+[← 13](13-mlops.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **14/40**

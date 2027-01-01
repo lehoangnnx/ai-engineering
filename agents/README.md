@@ -1,5 +1,7 @@
 # AI Agents & Harness Engineering
 
+**[Học tiếp từ bài 21/40 · A1 · Chọn mức tự chủ →](01-scope.md)** · [Mục lục 40 bài](../practice/map.md)
+
 **Thử trên mô hình thật** · [Đo lúc nào agent cần tìm thêm](../live/harness.md), [kiểm tra quyền và chống phát lại](../live/security.md), [đọc lại từng ca](../live/results.md).
 
 [Trang chủ](../README.md) · [Phiếu tự học](workbook.md) · [6 JD và 6 kho mã](jobs-and-code.md) · [Đồ án](capstone.md)

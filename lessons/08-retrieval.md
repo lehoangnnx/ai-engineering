@@ -1,8 +1,8 @@
 # 08 · Retrieval và RAG có căn cứ
 
-**Học sâu** · [So năm cách truy xuất chính sách](../agents/04-retrieval.md)
+**08/40** · [← 07](07-llm-apis.md) · [Mục lục](../practice/map.md#chang-2) · [09 →](09-evaluation.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-[Trang chủ](../README.md) · Cần hiểu vector, chuỗi văn bản và tập dev/test.
+Cần hiểu vector, chuỗi văn bản và tập dev/test.
 
 **Mục tiêu.** Thiết kế bộ tìm kiếm có kiểm soát quyền truy cập, tự tính kết quả khi kết hợp nhiều cách tìm kiếm (hybrid search) và phân biệt ba lỗi dễ bị gộp chung thành “AI bịa”.
 
@@ -102,20 +102,53 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 - [Sentence Transformers · Retrieve & Re-Rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - [Elastic · RRF](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 07](07-llm-apis.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 09 →](09-evaluation.md)
+Khách hỏi thời hạn đổi hàng. Đoạn được tìm thấy ghi “giao hàng trong 3 ngày”. Có thể trả lời 3 ngày không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa đủ bằng chứng.** Hai mốc thời gian đo hai việc khác nhau. Hãy tìm chính sách đổi hàng hoặc báo thiếu thông tin.
+
+</details>
+
+**Bài tự làm** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi.
+
+[Đối chiếu bài 08 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-08)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 08 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 08`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 08`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [So năm cách truy xuất chính sách](../agents/04-retrieval.md)
 
 **Đào sâu** · [Từ BM25 đến hợp nhất thứ hạng và xếp hạng lại](../deep/retrieval.md)
-
-**Kiểm tra sau bài** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi. [Tự ôn 08](../practice/README.md) với lệnh `python3 practice/study.py --topic 08 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-08) hoặc chạy `python3 practice/solutions/run.py --topic 08` từ thư mục gốc.
 
 **Thực hành mở rộng** · [Chạy RAG trên pgvector](../live/retrieval.md). So vị trí P2 trong R02 với ID cuối mà LLM chọn. Nếu P2 đã đứng đầu thì cần thay đổi gì trước khi đổi embedding?
 
 **Bài tập theo cặp** · [Giữ nguyên chủ đề và đổi một điều kiện](../live/improvement.md). Điều gì xảy ra với thứ hạng và quyết định trả lời khi đổi E317 thành E318?
 
 **Khi đổi miền.** Đọc [ca báo hỏng máy chiếu](../live/study_lab.md) rồi xác định bước nào đã loại nguồn B6. Nếu chỉ đo Recall@3, bạn có phát hiện được lỗi này không? Chọn thêm một vế thiếu nguồn và giải thích vì sao vế đó cần một thước đo khác Recall@3.
+
+</details>
+
+---
+
+Bài 09 tách điểm tìm đúng nguồn khỏi điểm trả lời đúng và biết từ chối.
+
+**[Bài tiếp theo · 09 · Đánh giá ứng dụng AI →](09-evaluation.md)**
+
+[← 07](07-llm-apis.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **08/40**

@@ -1,6 +1,6 @@
 # 02 · Dữ liệu và SQL cho một phép thử đáng tin
 
-[← Mục lục](../README.md)
+**02/40** · [← 01](01-python.md) · [Mục lục](../practice/map.md#chang-1) · [03 →](03-math.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 Một yêu cầu hỗ trợ có thể gồm mười tin nhắn. Giả sử ta đưa chín tin đầu vào tập huấn luyện và tin cuối vào tập kiểm tra. Khi gặp tin cuối, mô hình có thể nhận ra cuộc hội thoại đã học. Nếu đạt điểm cao, liệu mô hình cũng xử lý tốt yêu cầu từ một cuộc hội thoại hoàn toàn mới?
 
@@ -141,12 +141,38 @@ Bạn đã sẵn sàng học tiếp khi mô tả được mỗi hàng đại di�
 - [scikit-learn · Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
 - [scikit-learn · Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Ticket A có hai tin, B chưa có tin nào. Sau khi nối trái từ bảng ticket sang bảng tin nhắn, `COUNT(*)` và `COUNT(message.id)` có bằng nhau không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**3 và 2.** B đóng góp một hàng có mã tin nhắn là `NULL`. Muốn đếm ticket, hãy đếm các mã ticket phân biệt.
+
+</details>
+
+**Bài tự làm** · Tạo dữ liệu SQLite có ticket chưa có tin. So ba cách đếm và giải thích.
+
+[Đối chiếu bài 02 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-02)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 02 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 02`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 02`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
 
 ---
 
-[← Bài 01](01-python.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 03 →](03-math.md)
+Mỗi ticket giờ là một quan sát. Bài 03 sẽ biểu diễn các đặc trưng của nó bằng số.
 
-**Kiểm tra sau bài** · Tạo dữ liệu SQLite có ticket chưa có tin. So ba cách đếm và giải thích. [Tự ôn 02](../practice/README.md) với lệnh `python3 practice/study.py --topic 02 --quiz` từ gốc repo.
+**[Bài tiếp theo · 03 · Vector và gradient →](03-math.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-02) hoặc chạy `python3 practice/solutions/run.py --topic 02` từ thư mục gốc.
+[← 01](01-python.md) · [Mục lục](../practice/map.md#chang-1) · [Thuật ngữ](../reference/glossary.md) · **02/40**

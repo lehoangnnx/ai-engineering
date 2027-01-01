@@ -1,6 +1,6 @@
 # 13 · MLOps và phát hành một hệ thống AI
 
-[← Mục lục](../README.md)
+**13/40** · [← 12](12-services.md) · [Mục lục](../practice/map.md#chang-3) · [14 →](14-observability.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Lập bản kê khai phiên bản cho một hệ thống RAG, chặn hồi quy và hoàn tác cả phần mềm lẫn chỉ mục khi cần.
 
@@ -104,14 +104,45 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 - [Kubernetes – Deployments và rollback](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Google Cloud – Model Monitoring và drift](https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 12](12-services.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 14 →](14-observability.md)
+Đã quay về mã nguồn cũ nhưng chỉ mục tìm kiếm vừa được xây lại. Có thể coi như đã khôi phục toàn bộ phiên bản trước chưa?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** Cùng truy vấn có thể lấy ra dữ liệu khác. Kiểm tra phiên bản dữ liệu, chỉ mục, mô hình và prompt rồi chạy lại bộ hồi quy.
+
+</details>
+
+**Bài tự làm** · Lập manifest phiên bản, thử quay lại một bản đo đã biết.
+
+[Đối chiếu bài 13 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-13)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 13 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 13`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 13`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Đào sâu** · [Kiểm tra sai số của chính bộ chấm](../deep/judges.md)
 
-**Kiểm tra sau bài** · Lập manifest phiên bản, thử quay lại một bản đo đã biết. [Tự ôn 13](../practice/README.md) với lệnh `python3 practice/study.py --topic 13 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-13) hoặc chạy `python3 practice/solutions/run.py --topic 13` từ thư mục gốc.
+---
+
+Bài 14 giúp phát hiện dấu hiệu chất lượng suy giảm ngay khi dịch vụ vẫn trả về thành công.
+
+**[Bài tiếp theo · 14 · Quan sát dịch vụ →](14-observability.md)**
+
+[← 12](12-services.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **13/40**

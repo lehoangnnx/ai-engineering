@@ -1,6 +1,6 @@
-# Tại sao agent nhớ đúng một câu mà vẫn làm sai?
+# M1 · Tại sao agent nhớ đúng một câu mà vẫn làm sai?
 
-[Chuyên đề](README.md) · [A2 về ngữ cảnh](../agents/02-context.md) · [Thực hành sửa bộ nhớ →](memory-lab.md)
+**29/40** · [← A8](../agents/08-evals.md) · [Mục lục](../practice/map.md#chang-5) · [M2 →](memory-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **60 phút** · Thứ hai, Mai nói “Các báo cáo sau cứ viết tiếng Việt nhé”. Thứ ba, Mai đổi ý “Từ nay dùng tiếng Anh cho nhóm Sen. Riêng bản gửi hôm nay cứ để tiếng Việt”. Thứ tư, Mai không còn trong nhóm Sen. Trợ lý tìm lại chính xác cả hai câu. Nó có thể viết báo cáo cho Mai vào thứ tư không?
 
@@ -130,8 +130,47 @@ Thứ ba, dùng tiếng Việt cho đúng bản có ngoại lệ, còn ngôn ng�
 
 [Tiếp theo · Khi một bản ghi đã xóa xuất hiện trở lại](memory-lab.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Cả nhóm nhận báo cáo bằng tiếng Anh. Hôm nay một người xin riêng bản tiếng Việt. Lần gửi cho cả nhóm ngày mai dùng ngôn ngữ nào?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Tiếng Anh**, nếu chưa có thay đổi nào khác. Yêu cầu tiếng Việt chỉ áp dụng cho một người và một lần gửi.
+
+</details>
+
+**Bài tự làm** · Phân biệt mặc định của nhóm với ngoại lệ trong một yêu cầu.
+
+[Đối chiếu bài M1 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-m1)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic M1 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic M1`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done M1`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [A2 về ngữ cảnh](../agents/02-context.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn M1** · Phân biệt mặc định của nhóm với ngoại lệ trong một yêu cầu. Chạy `python3 practice/study.py --topic M1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+M2 cho thấy vì sao một thông tin cũ đã bị xóa vẫn có thể xuất hiện trở lại.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-m1) hoặc chạy `python3 practice/solutions/run.py --topic M1` từ thư mục gốc.
+**[Bài tiếp theo · M2 · Cập nhật đến trễ →](memory-lab.md)**
+
+[← A8](../agents/08-evals.md) · [Mục lục](../practice/map.md#chang-5) · [Thuật ngữ](../reference/glossary.md) · **29/40**

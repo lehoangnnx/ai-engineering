@@ -1,8 +1,8 @@
 # 09 · Đánh giá AI và quyết định phát hành
 
-**Học sâu** · [Chấm theo biên nhận và tác động thật](../agents/08-evals.md)
+**09/40** · [← 08](08-retrieval.md) · [Mục lục](../practice/map.md#chang-2) · [10 →](10-agents.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-[Trang chủ](../README.md) · Nên học sau phân loại và retrieval.
+Nên học sau phân loại và retrieval.
 
 **Mục tiêu.** Từ một lỗi của người dùng, tạo một ca kiểm tra có thể chạy lại. Đọc bảng kết quả mà không bị đánh lừa bởi một chỉ số tổng.
 
@@ -89,18 +89,51 @@ Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. P
 - [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [Sentence Transformers · Information retrieval evaluation](https://www.sbert.net/docs/package_reference/sentence_transformer/evaluation.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 08](08-retrieval.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 10 →](10-agents.md)
+Hệ thống trả lời đúng 8 câu, sai 2 câu và từ chối 10 câu còn lại. Tỷ lệ đúng trong số câu đã trả lời và tỷ lệ được trả lời là bao nhiêu?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**80% và 50%.** Phép đo đầu dùng 8/10, phép đo sau dùng 10/20. Cần xem thêm từng câu bị từ chối để biết hệ thống có quá dè dặt hay không.
+
+</details>
+
+**Bài tự làm** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng.
+
+[Đối chiếu bài 09 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-09)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 09 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 09`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 09`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [Chấm theo biên nhận và tác động thật](../agents/08-evals.md)
 
 **Đào sâu** · [Đo độ bất định của chênh lệch giữa hai phiên bản](../deep/evidence.md)
-
-**Kiểm tra sau bài** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng. [Tự ôn 09](../practice/README.md) với lệnh `python3 practice/study.py --topic 09 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-09) hoặc chạy `python3 practice/solutions/run.py --topic 09` từ thư mục gốc.
 
 **Chấm một thay đổi** · [Xem lần chạy thực tế](../live/measurements/README.md). Hai hệ thống cùng đạt 23/24 nhưng mắc hai lỗi khác nhau. Tự đặt chi phí, chọn một phương án rồi thử đảo trọng số như trong [bài phân tích](../live/improvement.md).
 
 **Khi mô hình từ chối mọi câu** · Tự tính độ phủ và rủi ro có điều kiện trong [bài kiểm tra chuyển miền](../live/generalization.md). Giải thích vì sao 0 lần trả lời sai trên 0 lần trả lời không cho ta tỷ lệ lỗi bằng 0.
+
+</details>
+
+---
+
+Khi mô hình có thể gọi công cụ ở bài 10, bạn còn phải kiểm tra hành động và trạng thái sau cùng.
+
+**[Bài tiếp theo · 10 · Công cụ và agent →](10-agents.md)**
+
+[← 08](08-retrieval.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **09/40**

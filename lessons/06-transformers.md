@@ -1,6 +1,6 @@
 # 06 · Transformer dự đoán token tiếp theo như thế nào?
 
-[← Mục lục](../README.md)
+**06/40** · [← 05](05-deep-learning.md) · [Mục lục](../practice/map.md#chang-1) · [07 →](07-llm-apis.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 “Hóa đơn chưa gửi” và “chưa gửi hóa đơn” có thể diễn đạt cùng một ý. Nhưng trong hai câu “khách gọi nhân viên” và “nhân viên gọi khách”, chỉ cần đổi vị trí các từ là người gọi và người nhận cuộc gọi đã đổi vai. Làm thế nào để mô hình nhận biết cả nội dung, vị trí và quan hệ giữa các phần của câu?
 
@@ -136,14 +136,45 @@ Bạn có thể mô tả đường đi từ chuỗi đến logits, tính một h
 - [Hugging Face · Generation strategies](https://huggingface.co/docs/transformers/generation_strategies)
 - [Ouyang và cộng sự · Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 05](05-deep-learning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 07 →](07-llm-apis.md)
+Trong causal attention chuẩn, token thứ ba có thể dùng thông tin từ token thứ tư khi dự đoán token tiếp theo không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** Mặt nạ chặn vị trí tương lai. Nếu bỏ lớp bảo vệ này khi huấn luyện, mô hình có thể nhìn thấy đáp án.
+
+</details>
+
+**Bài tự làm** · Vẽ mặt nạ cho một chuỗi có padding và chỉ ra ô bị chặn.
+
+[Đối chiếu bài 06 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-06)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 06 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 06`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 06`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Đào sâu** · [Từ attention đến dung lượng KV cache](../deep/serving.md)
 
-**Kiểm tra sau bài** · Vẽ mặt nạ cho một chuỗi có padding và chỉ ra ô bị chặn. [Tự ôn 06](../practice/README.md) với lệnh `python3 practice/study.py --topic 06 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-06) hoặc chạy `python3 practice/solutions/run.py --topic 06` từ thư mục gốc.
+---
+
+Bài 07 đặt mô hình sau một API và kiểm tra dữ liệu trước khi ứng dụng sử dụng.
+
+**[Bài tiếp theo · 07 · LLM API và đầu ra có cấu trúc →](07-llm-apis.md)**
+
+[← 05](05-deep-learning.md) · [Mục lục](../practice/map.md#chang-1) · [Thuật ngữ](../reference/glossary.md) · **06/40**

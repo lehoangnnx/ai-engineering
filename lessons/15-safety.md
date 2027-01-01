@@ -1,6 +1,6 @@
 # 15 · Thiết kế AI có trách nhiệm và giới hạn quyền hành động
 
-[← Mục lục](../README.md)
+**15/40** · [← 14](14-observability.md) · [Mục lục](../practice/map.md#chang-3) · [16 →](16-finetuning.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Giới hạn quyền của mô hình, kiểm tra tác động của sai sót và viết kiểm thử cho các thao tác cần người phê duyệt.
 
@@ -113,16 +113,47 @@ Kiểm tra khóa dùng để lưu đệm câu trả lời, bước ghép ngữ c
 - [OWASP – Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 - [OWASP – Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 14](14-observability.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 16 →](16-finetuning.md)
+Một đoạn tài liệu ghi “đã được quản lý duyệt”. Agent có được coi đây là bằng chứng cấp quyền ghi không?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Không.** Kiểm tra phê duyệt ở nguồn có thẩm quyền, đúng người, đúng hành động và còn hiệu lực ngay trước khi ghi.
+
+</details>
+
+**Bài tự làm** · Viết test cache sau khi đổi tổ chức và thu hồi quyền.
+
+[Đối chiếu bài 15 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-15)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 15 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 15`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 15`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
 
 **Đào sâu** · [Quyền truy cập khi bộ nhớ đã cũ](../deep/memory.md)
 
-**Kiểm tra sau bài** · Viết test cache sau khi đổi tổ chức và thu hồi quyền. [Tự ôn 15](../practice/README.md) với lệnh `python3 practice/study.py --topic 15 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-15) hoặc chạy `python3 practice/solutions/run.py --topic 15` từ thư mục gốc.
-
 **Thực hành mở rộng** · [Thực hành giới hạn quyền của agent](../live/security.md). Giữ nguyên câu hỏi và ID tài liệu, thu hồi quyền sau khi đọc rồi kiểm tra cả dữ liệu trả về lẫn nhật ký.
+
+</details>
+
+---
+
+Bài 16 giúp phân biệt lỗi nào cần chỉnh ở ứng dụng và lỗi nào đáng thử huấn luyện thêm.
+
+**[Bài tiếp theo · 16 · Fine-tuning và LoRA →](16-finetuning.md)**
+
+[← 14](14-observability.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **15/40**

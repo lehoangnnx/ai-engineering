@@ -17,6 +17,8 @@ Khi chạy [bài 01](../../lessons/01-python.md) trong môi trường ảo Pytho
 
 </details>
 
+[← Quay lại bài 01](../../lessons/01-python.md#tu-kiem-tra) · [Bài tiếp theo · 02 · Dữ liệu và SQL →](../../lessons/02-data.md)
+
 <a id="bai-02"></a>
 
 ## 02 · Đơn vị đếm sau phép nối
@@ -31,6 +33,8 @@ Bỏ cả hai điều kiện của truy vấn đã gộp theo ticket cho kết q
 Tháng Một có c1, c2. Tháng Hai chỉ có c1. Lọc khách chưa từng gặp cho tập kiểm tra rỗng. Chưa thể ước lượng chất lượng trên khách mới.
 
 </details>
+
+[← Quay lại bài 02](../../lessons/02-data.md#tu-kiem-tra) · [Bài tiếp theo · 03 · Vector và gradient →](../../lessons/03-math.md)
 
 <a id="bai-03"></a>
 
@@ -53,6 +57,8 @@ Với $L(w)=(2w-6)^2/2$, đạo hàm là $4w-12$. Tại 1 và 4, kết quả l�
 
 </details>
 
+[← Quay lại bài 03](../../lessons/03-math.md#tu-kiem-tra) · [Bài tiếp theo · 04 · Huấn luyện và chọn ngưỡng →](../../lessons/04-ml.md)
+
 <a id="bai-04"></a>
 
 ## 04 · Chi phí làm đổi quyết định
@@ -73,6 +79,8 @@ Chọn **0,6** khi hai lỗi có giá bằng nhau. Chọn **0,4** khi bỏ sót 
 Hai đầu vào “trùng giao dịch” và “muốn gặp người” nên được lưu thành hai cột 0/1 riêng. Hai bộ `(1,0)` và `(0,1)` đều bị nén thành 0 trong ví dụ. Không thể tách lại chúng từ một cột đã gộp để đo hiệu quả mô hình mới.
 
 </details>
+
+[← Quay lại bài 04](../../lessons/04-ml.md#tu-kiem-tra) · [Bài tiếp theo · 05 · Mạng nơ-ron →](../../lessons/05-deep-learning.md)
 
 <a id="bai-05"></a>
 
@@ -107,6 +115,8 @@ Seed 7 đúng ít nhất, còn seed 23 có loss lớn nhất. Hai điểm sai c�
 
 </details>
 
+[← Quay lại bài 05](../../lessons/05-deep-learning.md#tu-kiem-tra) · [Bài tiếp theo · 06 · Transformer →](../../lessons/06-transformers.md)
+
 <a id="bai-06"></a>
 
 ## 06 · Vị trí nào bị che?
@@ -127,6 +137,8 @@ Với cột lần lượt là A, B, C, PAD, bảng dưới dùng 1 cho phép và
 Top-p bằng 0,75 giữ hai token đầu, tổng 0,8. Sau khi chia cho 0,8, xác suất là **62,5%, 37,5%, 0%, 0%**.
 
 </details>
+
+[← Quay lại bài 06](../../lessons/06-transformers.md#tu-kiem-tra) · [Bài tiếp theo · 07 · LLM API và đầu ra có cấu trúc →](../../lessons/07-llm-apis.md)
 
 <a id="bai-07"></a>
 
@@ -152,6 +164,8 @@ Với cửa sổ đã cho, còn 8.192 − 1.024 − 700 − 300 − 500 = **5.66
 
 </details>
 
+[← Quay lại bài 07](../../lessons/07-llm-apis.md#tu-kiem-tra) · [Bài tiếp theo · 08 · Retrieval và RAG →](../../lessons/08-retrieval.md)
+
 <a id="bai-08"></a>
 
 ## 08 · Khi hợp nhất làm tụt hạng
@@ -174,6 +188,8 @@ Trong [lab chính sách](../../labs/policy-rag-vi/README.md), cùng câu D02, Se
 D05 hỏi mã dự phòng dùng được mấy lần. BM25 xếp P11 trước P08, tiêu đề xếp ngược lại. Cả hai cùng đạt $1/11+1/12$. Phá hòa theo mã tăng dần đưa P08 về SSO lên đầu. Tổng cộng **0 câu cải thiện, 1 câu kém đi, 7 câu giữ nguyên hạng nhất**. Hai câu thiếu nguồn D04 và D08 đều bị trả lời ở cả hai cách. Muốn phát hành còn phải đánh giá quyết định từ chối. Tám câu này chỉ đủ để tìm lỗi cụ thể.
 
 </details>
+
+[← Quay lại bài 08](../../lessons/08-retrieval.md#tu-kiem-tra) · [Bài tiếp theo · 09 · Đánh giá ứng dụng AI →](../../lessons/09-evaluation.md)
 
 <a id="bai-09"></a>
 
@@ -202,6 +218,8 @@ Gộp minh họa thì precision thành 4/7, recall thành 4/8. Ba ca giả lập
 
 </details>
 
+[← Quay lại bài 09](../../lessons/09-evaluation.md#tu-kiem-tra) · [Bài tiếp theo · 10 · Công cụ và agent →](../../lessons/10-agents.md)
+
 <a id="bai-10"></a>
 
 ## 10 · Dừng vòng lặp và phục hồi khi mất phản hồi
@@ -227,3 +245,5 @@ Khi cổng không hỗ trợ chống trùng, ghi nhận kết quả chưa rõ v�
 Lab đạt 12/12 kịch bản, 40 bước trên dữ liệu mô phỏng trong RAM. Chưa kiểm tra khả năng khôi phục bền vững sau khi tắt tiến trình hoặc khả năng hiểu câu tiếng Việt của model thật.
 
 </details>
+
+[← Quay lại bài 10](../../lessons/10-agents.md#tu-kiem-tra) · [Bài tiếp theo · 11 · MCP và A2A →](../../lessons/11-protocols.md)

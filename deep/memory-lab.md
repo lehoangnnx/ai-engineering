@@ -1,6 +1,6 @@
-# Thực hành bộ nhớ khi các bản cập nhật đến sai thứ tự
+# M2 · Thực hành bộ nhớ khi các bản cập nhật đến sai thứ tự
 
-[Chuyên đề](README.md) · [Bài trước](memory.md) · [Liên hệ với thứ tự sự kiện](workflows-lab.md)
+**30/40** · [← M1](memory.md) · [Mục lục](../practice/map.md#chang-5) · [P1 →](protocols.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **75 phút** · Bạn sẽ tái hiện một lỗi, sửa nó và tìm một giới hạn của chính bản sửa. Mỗi đoạn Python chạy độc lập. Lưu đoạn muốn thử vào tệp riêng rồi chạy với Python 3.9 trở lên. Không cần mô hình, dịch vụ đám mây hoặc cơ sở dữ liệu ngoài.
 
@@ -152,8 +152,47 @@ Tạo bộ dữ liệu giả gồm cập nhật đến trễ, trùng lặp, đ�
 
 **Bài nộp** · Một bảng có đầu vào, dữ liệu được phép đọc, kết quả mong đợi, kết quả thực tế và test tái hiện. Ghi rõ phần nào đã kiểm tra bằng chương trình, phần nào còn là giả định về dịch vụ. Sáu hoán vị kiểm tra thứ tự nhận của ba sự kiện tuần tự trong một tiến trình. Chúng chưa kiểm tra tính nguyên tử khi ghi đồng thời hoặc việc xóa ở các bản sao khác.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Bản số 7 xóa dữ liệu. Xóa luôn dấu xóa rồi mới nhận lại bản số 5. Nếu chỉ so với bản hiện có, điều gì có thể xảy ra?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Dữ liệu cũ có thể xuất hiện lại.** Cần giữ mốc phiên bản hoặc chứng minh rằng các bản cũ không thể đến muộn nữa trước khi dọn dấu xóa.
+
+</details>
+
+**Bài tự làm** · Tái hiện lỗi dữ liệu quay lại sau khi dọn dấu xóa quá sớm.
+
+[Đối chiếu bài M2 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-m2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic M2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic M2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done M2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Liên hệ với thứ tự sự kiện](workflows-lab.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn M2** · Tái hiện lỗi dữ liệu quay lại sau khi dọn dấu xóa quá sớm. Chạy `python3 practice/study.py --topic M2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+P1 chuyển sang một tình huống khác cũng dễ nhầm khi dữ liệu đến sai thứ tự. Đó là ghép phản hồi với lời gọi công cụ.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-m2) hoặc chạy `python3 practice/solutions/run.py --topic M2` từ thư mục gốc.
+**[Bài tiếp theo · P1 · MCP và JSON-RPC →](protocols.md)**
+
+[← M1](memory.md) · [Mục lục](../practice/map.md#chang-5) · [Thuật ngữ](../reference/glossary.md) · **30/40**

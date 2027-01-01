@@ -1,8 +1,8 @@
 # 10 · Tool calling, workflow và AI agent
 
-**Học sâu** · [Tám tuần xây agent và harness](../agents/README.md)
+**10/40** · [← 09](09-evaluation.md) · [Mục lục](../practice/map.md#chang-2) · [11 →](11-protocols.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-[Trang chủ](../README.md) · Thực hành cùng [lab phê duyệt](../labs/approval-agent/README.md).
+Thực hành cùng [lab phê duyệt](../labs/approval-agent/README.md).
 
 **Mục tiêu.** Chọn mức tự chủ phù hợp cho từng bước, xác định dữ liệu cần lưu để tiếp tục sau sự cố và kiểm tra riêng lỗi của mô hình với lỗi của dịch vụ.
 
@@ -132,14 +132,47 @@ Số tiền có thể là đề xuất cho bản nháp. Câu khẳng định đ�
 - [OpenAI · Function calling](https://developers.openai.com/api/docs/guides/function-calling)
 - [LangGraph · Interrupts và resume](https://docs.langchain.com/oss/python/langgraph/interrupts)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
 
----
+## Trước khi sang bài tiếp theo
 
-[← Bài 09](09-evaluation.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 11 →](11-protocols.md)
+Agent cứ tra cùng một mã đơn và nhận cùng một kết quả. Làm sao tránh vòng lặp vô hạn mà vẫn cho phép thử lại khi có lỗi tạm thời?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Đặt giới hạn bước và kiểm tra tiến triển.** Theo dõi tham số cùng kết quả, dừng hoặc chuyển người khi lặp vô ích. Chỉ thử lại trong ngân sách cho phép.
+
+</details>
+
+**Bài tự làm** · Thêm test một model lặp truy vấn không tiến triển.
+
+[Đối chiếu bài 10 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-10)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 10 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 10`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 10`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Học sâu** · [Tám tuần xây agent và harness](../agents/README.md)
 
 **Đào sâu** · [Ghép phản hồi với đúng lượt gọi](../deep/protocols.md)
 
-**Kiểm tra sau bài** · Thêm test một model lặp truy vấn không tiến triển. [Tự ôn 10](../practice/README.md) với lệnh `python3 practice/study.py --topic 10 --quiz` từ gốc repo.
+</details>
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-10) hoặc chạy `python3 practice/solutions/run.py --topic 10` từ thư mục gốc.
+---
+
+Bài 11 đưa lời gọi công cụ qua ranh giới giữa hai chương trình.
+
+**[Bài tiếp theo · 11 · MCP và A2A →](11-protocols.md)**
+
+[← 09](09-evaluation.md) · [Mục lục](../practice/map.md#chang-2) · [Thuật ngữ](../reference/glossary.md) · **10/40**

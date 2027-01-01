@@ -1,6 +1,6 @@
-# Khi bộ chấm đồng ý 95% nhưng bỏ lọt mọi lỗi nghiêm trọng
+# E2 · Khi bộ chấm đồng ý 95% nhưng bỏ lọt mọi lỗi nghiêm trọng
 
-[Chuyên đề](README.md) · [Bài trước](evidence.md) · [Làm bài phát hành](../practice/release/README.md)
+**40/40** · [← E1](evidence.md) · [Mục lục](../practice/map.md#chang-6) · [Bài thực hành cuối khóa →](../practice/release/README.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **45–60 phút** · Bạn có 100 lượt xử lý báo cáo, 95 lượt bình thường và 5 lượt có lỗi cần chặn. Một bộ chấm luôn cho qua đạt 95% nếu chỉ tính tỷ lệ đồng ý với nhãn chuẩn. Trước khi đổi mô hình chấm, hãy xác định chính xác bằng chứng cần đo.
 
@@ -98,8 +98,45 @@ Nếu chỉ dựa vào lời báo giống nhau, không đủ căn cứ phân bi�
 
 **Qua bài khi** bạn đưa ra một bộ chấm có tỷ lệ đúng rất cao nhưng vô dụng, tìm ngưỡng đổi quyết định giữa B và C, và thiết kế được thử nghiệm tách thiên lệch vị trí khỏi dao động ngẫu nhiên.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi kết thúc khóa học
+
+Có 98 lượt tốt và 2 lượt vi phạm. Bộ chấm luôn cho qua. Tỷ lệ đồng ý với nhãn chuẩn và tỷ lệ phát hiện vi phạm là bao nhiêu?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**98% và 0%.** Hai lỗi quan trọng đều lọt qua. Hãy báo cáo riêng khả năng phát hiện từng loại lỗi cần chặn.
+
+</details>
+
+**Bài tự làm** · Đảo thứ tự đáp án để đo độ ổn định của giám khảo.
+
+[Đối chiếu bài E2 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-e2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic E2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic E2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done E2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn E2** · Đảo thứ tự đáp án để đo độ ổn định của giám khảo. Chạy `python3 practice/study.py --topic E2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+Đây là bài 40. Hãy giữ lại một ca bộ chấm bỏ sót, cách tái hiện và quyết định phát hành của bạn. Sau một tuần, thử tự đánh giá agent xuất báo cáo mà chưa xem lời giải.
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-e2) hoặc chạy `python3 practice/solutions/run.py --topic E2` từ thư mục gốc.
+**[Bài thực hành cuối khóa →](../practice/release/README.md)**
+
+[← E1](evidence.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **40/40**

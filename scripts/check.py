@@ -105,7 +105,8 @@ def check_labs():
     labs = sorted(folder for folder in (ROOT / "labs").iterdir()
                   if folder.is_dir() and not folder.name.startswith((".", "_")))
     assert len(labs) == 10
-    toc = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "RESOURCES.md" in LINK.findall((ROOT / "README.md").read_text(encoding="utf-8"))
+    toc = (ROOT / "RESOURCES.md").read_text(encoding="utf-8")
     assert all(f"](labs/{lab.name}/README.md)" in toc for lab in labs)
     for folder in labs:
         assert (folder / "README.md").is_file()
@@ -185,12 +186,49 @@ def check_live():
     print(f"Live lab offline checks: {found[1]} tests passed, verified recorded RAG, OCR and ASR")
 
 
+def check_navigation(cards, pages, syllabus):
+    """Follow both lesson links and solution detours in the order used for practice."""
+    index = ROOT / "practice/map.md"
+    home = ROOT / "README.md"
+    start = LINK.findall(home.read_text(encoding="utf-8"))
+    assert start[:2] == [pages[0].relative_to(ROOT).as_posix(), "practice/map.md"]
+    assert re.findall(r"^\| \[(\w{2}) · ", syllabus, re.M) == [row["id"] for row in cards]
+    final = ROOT / "practice/release/README.md"
+
+    def destinations(page, line):
+        return [(page.parent / url.split("#")[0]).resolve() if not url.startswith("#") else page
+                for url in LINK.findall(line)]
+
+    for i, (card, page) in enumerate(zip(cards, pages)):
+        key = card["id"]
+        before = pages[i - 1] if i else home
+        after = pages[i + 1] if i + 1 < len(pages) else final
+        body = page.read_text(encoding="utf-8")
+        top, bottom = body.splitlines()[2], body.strip().splitlines()[-1]
+        assert f"{i+1:02}/40" in top and f"{i+1:02}/40" in bottom, key
+        assert destinations(page, top) == [before, index, after, page], key
+        assert destinations(page, bottom)[:2] == [before, index], key
+        assert top.endswith("](#tu-kiem-tra)") and f"learn.py --done {key}`" in body, key
+        assert body.count('<details>') == body.count('</details>'), key
+        footer = body.split('<a id="tu-kiem-tra"></a>')[1]
+        assert destinations(page, footer.split("</details>")[-1])[:3] == [after, before, index], key
+        answer, = [u for u in LINK.findall(footer) if u.endswith("#bai-" + key.lower())]
+        path, anchor = answer.split("#")
+        solution = (page.parent / path).resolve()
+        section = solution.read_text(encoding="utf-8").split(f'<a id="{anchor}"></a>')[1]
+        section = section.split('<a id="bai-')[0].rstrip()
+        back = section.splitlines()[-1]
+        assert "#tu-kiem-tra)" in back and destinations(solution, back) == [page, after], key
+    print("Verified course navigation from home through 40 lessons and 40 solution detours")
+
+
+
 def check_practice():
     practice = ROOT / "practice"
     with (practice / "checkpoints.csv").open(encoding="utf-8", newline="") as f:
         cards = list(csv.DictReader(f))
     syllabus = (practice / "map.md").read_text(encoding="utf-8")
-    linked = set()
+    linked = []
     deep = (ROOT / "deep/README.md").read_text(encoding="utf-8")
     for row in cards:
         key = row["id"]
@@ -205,8 +243,9 @@ def check_practice():
         assert all((practice / p.split("#")[0]).resolve() in linked for p in dependencies), key
         if ROOT / "deep" in page.parents:
             assert f"]({page.relative_to(ROOT / 'deep').as_posix()})" in deep, key
-        linked.add(page)
-    assert len(linked) == 40
+        linked.append(page)
+    assert len(set(linked)) == len(linked) == 40
+    check_navigation(cards, linked, syllabus)
     check_solutions(cards)
     wire = run(["deep/mcp/demo.py", "--wire"], ROOT)
     assert "JSON-RPC -32602" in wire and "JSON-RPC -32022" in wire and "tool_error" in wire

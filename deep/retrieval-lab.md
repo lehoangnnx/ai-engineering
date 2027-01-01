@@ -1,6 +1,6 @@
-# Phòng thực hành · Bộ lọc đã đúng, vì sao vẫn thiếu tài liệu?
+# R2 · Phòng thực hành · Bộ lọc đã đúng, vì sao vẫn thiếu tài liệu?
 
-[Chuyên đề](README.md) · [← Tìm kiếm kết hợp](retrieval.md) · [Đánh giá hệ thống](../lessons/09-evaluation.md)
+**34/40** · [← R1](retrieval.md) · [Mục lục](../practice/map.md#chang-5) · [W1 →](workflows.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Thời lượng** · 90 phút với Python 3.9 trở lên. Phần PostgreSQL là bài mở rộng nếu đã có môi trường thử riêng. Hai chương trình Python dưới đây độc lập, chỉ dùng thư viện chuẩn. Lưu mỗi chương trình vào một tệp và chạy bằng `python3 ten_tep.py`.
 
@@ -241,10 +241,49 @@ Toán tử `<=>` trả khoảng cách cosine nên sắp tăng dần. [Lần ch�
 
 Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp bộ lọc. Đo cả truy vấn hiếm gặp và truy vấn phổ biến, lượt đầu và sau khi làm nóng, p50/p95, RAM, tốc độ cập nhật và chất lượng trên từng nhóm. Dùng các câu hỏi khác tập chỉnh tham số để chốt lựa chọn. Hai mô phỏng Python ở trên chưa đo hiệu năng của PostgreSQL, Elasticsearch hay Qdrant.
 
----
+<a id="tu-kiem-tra"></a>
 
-**Tự ôn R2** · So kết quả sau lọc với tìm chính xác trong phạm vi được phép. Chạy `python3 practice/study.py --topic R2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+## Trước khi sang bài tiếp theo
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r2) hoặc chạy `python3 practice/solutions/run.py --topic R2` từ thư mục gốc.
+Hệ thống trả đủ 3 kết quả được phép xem. Đã đủ để nói tìm kiếm gần đúng đạt Recall@3 bằng 100% so với tìm kiếm chính xác chưa?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** So các ID với top 3 tìm chính xác trong cùng phạm vi quyền. Có đủ ba kết quả vẫn có thể thiếu tài liệu gần nhất.
+
+</details>
+
+**Bài tự làm** · So kết quả sau lọc với tìm chính xác trong phạm vi được phép.
+
+[Đối chiếu bài R2 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-r2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic R2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic R2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done R2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [Đánh giá hệ thống](../lessons/09-evaluation.md)
 
 **Thực hành mở rộng** · [Từ mô phỏng sang PostgreSQL thật](../live/retrieval.md). Hãy đọc kế hoạch thực thi và xác nhận cơ sở dữ liệu đã dùng chỉ mục trước khi báo độ trùng HNSW.
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
+---
+
+Sau khi tìm được căn cứ cho một hành động, W1 xem cách ghi thay đổi và gửi sự kiện một cách nhất quán.
+
+**[Bài tiếp theo · W1 · Giao dịch và outbox →](workflows.md)**
+
+[← R1](retrieval.md) · [Mục lục](../practice/map.md#chang-5) · [Thuật ngữ](../reference/glossary.md) · **34/40**

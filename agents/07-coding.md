@@ -1,6 +1,6 @@
 # A7 · Thiết kế harness cho coding agent
 
-[← Điều phối](06-orchestration.md) · [Chuyên đề](README.md) · [Đánh giá →](08-evals.md)
+**27/40** · [← A6](06-orchestration.md) · [Mục lục](../practice/map.md#chang-4) · [A8 →](08-evals.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · Git, kiểm thử đơn vị (unit test), JSON. **Đầu ra** · Giao việc cho lập trình viên hoặc agent, kiểm tra bản sửa và bàn giao đủ thông tin để người khác tiếp tục trong phiên mới. Đọc song song [năm ca kỹ thuật](coding-cases.md).
 
@@ -95,8 +95,47 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 
 **Bài đổi bối cảnh** · [Dùng kiểm thử tương đương hành vi khi chuyển hệ thống](../practice/december.md).
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Bản vá vẫn qua kiểm tra kiểu nhưng đổi “5 lần thử tổng cộng” thành “thử lại 5 lần”. Test nào bắt được lỗi?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Giả lập dịch vụ luôn lỗi tạm thời và đếm số lần gọi.** Kỳ vọng 5 lần gồm lần đầu. Bản vá sai có thể gọi tới 6 lần.
+
+</details>
+
+**Bài tự làm** · Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi.
+
+[Đối chiếu bài A7 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a7)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A7 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A7`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A7`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [Kiểm thử ranh giới giữa client và máy chủ](../deep/mcp/README.md)
 
-**Kiểm tra sau bài** · Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi. [Tự ôn A7](../practice/README.md) với lệnh `python3 practice/study.py --topic A7 --quiz` từ gốc repo.
+[Chuyên đề Agent và harness](README.md)
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a7) hoặc chạy `python3 practice/solutions/run.py --topic A7` từ thư mục gốc.
+</details>
+
+---
+
+A8 đưa ca hồi quy này vào quyết định có nên phát hành phiên bản mới.
+
+**[Bài tiếp theo · A8 · Đánh giá và phát hành agent →](08-evals.md)**
+
+[← A6](06-orchestration.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **27/40**

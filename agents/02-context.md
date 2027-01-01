@@ -1,6 +1,6 @@
 # A2 · Prompt, context, bộ nhớ và kỹ năng nạp theo nhu cầu
 
-[← Phạm vi](01-scope.md) · [Chuyên đề](README.md) · [Công cụ →](03-tools.md)
+**22/40** · [← A1](01-scope.md) · [Mục lục](../practice/map.md#chang-4) · [A3 →](03-tools.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · JSON, [LLM API](../lessons/07-llm-apis.md). **Mục tiêu** · Chọn thông tin cần thiết cho một quyết định, xác định nguồn nào có thể thay đổi và viết kiểm thử để phát hiện việc dùng dữ liệu cũ hoặc hiểu sai quyền.
 
@@ -80,8 +80,47 @@ Khi khách nói “Thêm 3 chỗ… khoan, chỉ xem giá”, hệ thống chỉ
 
 **Qua bài khi** bạn chỉ ra nguồn và hạn dùng của từng trường quan trọng, xử lý được hai bản ghi mâu thuẫn và chứng minh tóm tắt không tạo ra phê duyệt mới.
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Đầu phiên khách muốn gửi báo cáo. Cuối phiên khách đổi ý, chỉ muốn xem nháp. Tóm tắt “khách muốn báo cáo” đã đủ chưa?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Chưa.** Cần giữ thay đổi mới nhất và giới hạn “chỉ xem nháp”. Thiếu chúng có thể khiến agent gửi thật.
+
+</details>
+
+**Bài tự làm** · Cho người dùng đổi ý cuối phiên, kiểm tra bản tóm tắt không làm mất phủ định.
+
+[Đối chiếu bài A2 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [Bộ nhớ, thời gian hiệu lực và quyền truy cập](../deep/memory.md)
 
-**Kiểm tra sau bài** · Cho người dùng đổi ý cuối phiên, kiểm tra bản tóm tắt không làm mất phủ định. [Tự ôn A2](../practice/README.md) với lệnh `python3 practice/study.py --topic A2 --quiz` từ gốc repo.
+[Chuyên đề Agent và harness](README.md)
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a2) hoặc chạy `python3 practice/solutions/run.py --topic A2` từ thư mục gốc.
+</details>
+
+---
+
+A3 biến những giới hạn này thành điều kiện mà chương trình kiểm tra trước mỗi lần gọi công cụ.
+
+**[Bài tiếp theo · A3 · Công cụ và vòng lặp →](03-tools.md)**
+
+[← A1](01-scope.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **22/40**

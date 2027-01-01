@@ -1,8 +1,21 @@
 # 01 · Từ một dòng Python đến chương trình có kiểm thử
 
-[← Mục lục](../README.md)
+**01/40** · [← Trang chủ](../README.md) · [Mục lục](../practice/map.md#chang-1) · [02 →](02-data.md) · [Tự kiểm tra](#tu-kiem-tra)
 
-Nhóm hỗ trợ muốn biết trong ngày có bao nhiêu yêu cầu nhắc đến “hoàn tiền”. Ở bài đầu tiên, ta giả sử mỗi yêu cầu chỉ có một tin nhắn. Khách có thể viết hoa, gõ thừa khoảng trắng hoặc nhắc lại cùng một cụm từ. Hãy viết một chương trình đơn giản để đồng đội có thể chạy lại và kiểm tra cách đếm.
+**Thử ngay trên GitHub.** Một *ticket* là một yêu cầu hỗ trợ. Trong bài này, mỗi ticket chỉ có một tin. Hãy đọc ba tin sau và đoán có bao nhiêu ticket nhắc đến cụm “hoàn tiền”.
+
+1. “Hoàn tiền giúp mình”
+2. “Giá gói tháng?”
+3. “HOÀN   TIỀN, hoàn tiền”
+
+<details>
+<summary>Đã đoán xong? Mở để kiểm tra</summary>
+
+**Hai ticket**, ở dòng 1 và 3. Cụm từ xuất hiện ba lần, nhưng khách ở dòng 3 chỉ gửi một tin. Hãy giữ dự đoán này để kiểm tra đoạn Python ở mục 2.
+
+</details>
+
+**Nếu đang đọc trên điện thoại**, bạn có thể đọc mục 2 và lần theo từng dòng của vòng lặp. Khi có máy tính, quay lại mục 1. Sau buổi này, bạn sẽ có tệp `count_tickets.py`, bốn kiểm thử mẫu và một kiểm thử do bạn tự viết. Nếu đã quen Python, hãy thử tự viết hàm trước khi xem mục 3.
 
 ## Mục tiêu
 
@@ -12,7 +25,11 @@ Nhóm hỗ trợ muốn biết trong ngày có bao nhiêu yêu cầu nhắc đ�
 
 ## 1. Chuẩn bị chỗ thực hành
 
-Dùng một thư mục thực hành riêng. Các ví dụ dùng Python 3.9 trở lên và thư viện chuẩn. Nếu cài mới, chọn bản Python 3 còn được hỗ trợ. Trên macOS hoặc Linux, mở terminal rồi chạy các lệnh sau.
+Mở một thư mục dành cho việc học, chẳng hạn `projects`. Nếu bạn đã tải giáo trình vào `projects/ai-engineering`, hãy đứng ở `projects` trước khi chạy các lệnh dưới đây. Như vậy `support-lab` là thư mục riêng nằm cạnh `ai-engineering`. Chỉ chạy `git init` trong thư mục thực hành.
+
+Kiểm tra `python3 --version` và `git --version` (trên Windows dùng `py -3 --version` cho Python). Nếu thiếu, xem hướng dẫn cài [Python](https://www.python.org/downloads/) và [Git](https://git-scm.com/downloads).
+
+Các ví dụ dùng Python 3.9 trở lên và thư viện chuẩn. Nếu cài mới, chọn bản Python 3 còn được hỗ trợ. Trên macOS hoặc Linux, mở terminal rồi chạy các lệnh sau.
 
 ```bash
 mkdir -p support-lab
@@ -28,7 +45,7 @@ Kiểm tra đường dẫn vừa in ra có trỏ tới `.venv` của đúng dự
 
 ## 2. Xác định đơn vị đếm
 
-Trong Python, biến là tên tham chiếu đến một giá trị. Một tin nhắn có kiểu chuỗi `str`. Danh sách `list[str]` giữ nhiều tin theo thứ tự và có thể chứa phần tử trùng. Một số nguyên `int` đủ để lưu kết quả đếm. Thử chạy đoạn sau trong một tệp hoặc trình thông dịch.
+Trong Python, biến là tên tham chiếu đến một giá trị. Một tin nhắn có kiểu chuỗi `str`. Danh sách `list[str]` giữ nhiều tin theo thứ tự và có thể chứa phần tử trùng. Một số nguyên `int` đủ để lưu kết quả đếm. Trong thư mục `support-lab`, tạo tệp `first.py`, chép đoạn dưới vào rồi chạy `python first.py` trong terminal đã kích hoạt môi trường ảo. Đối chiếu kết quả với dự đoán ở đầu bài.
 
 ```python
 messages = ["Hoàn tiền giúp mình", "Giá gói tháng?", "HOÀN   TIỀN, hoàn tiền"]
@@ -149,7 +166,9 @@ git commit -m "Count support messages matching a normalized phrase"
 
 ## Khi nào học tiếp?
 
-Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ được đếm một lần rồi viết một kiểm thử mà chương trình hiện tại chưa vượt qua. Ví dụ, bổ sung yêu cầu báo `TypeError` với thông điệp “Cần chuỗi” nếu một phần tử là `None`. Dùng `self.assertRaisesRegex(TypeError, "Cần chuỗi")` trong khối `with`. Nếu chỉ kiểm tra loại lỗi, thư viện Unicode đã ném `TypeError` và test sẽ qua ngay cả khi bạn chưa xử lý đầu vào. Khi bạn sửa được lỗi và chỉ ra chính xác những gì sắp lưu trong lần commit tiếp theo, bạn đã sẵn sàng học bài 02.
+Chạy lại `python -m unittest -v count_tickets` sau khi thêm kiểm thử ở bài tập 1. Nếu cả năm kiểm thử đều đạt và bạn giải thích được vì sao hai tin giống nhau vẫn được tính hai lần, hãy chuyển đến [câu tự kiểm tra](#tu-kiem-tra). Lưu ý rằng lệnh Git ở mục 4 chỉ lưu phiên bản bốn kiểm thử. Nhớ xem lại thay đổi và lưu thêm lần nữa nếu muốn giữ cả bài làm.
+
+**Thử thách thêm nếu còn thời gian.** Viết một kiểm thử mà chương trình hiện tại chưa vượt qua. Ví dụ, bổ sung yêu cầu báo `TypeError` với thông điệp “Cần chuỗi” nếu một phần tử là `None`. Dùng `self.assertRaisesRegex(TypeError, "Cần chuỗi")` trong khối `with`. Nếu chỉ kiểm tra loại lỗi, thư viện Unicode đã ném `TypeError` và test sẽ qua ngay cả khi bạn chưa xử lý đầu vào.
 
 ## Đọc thêm
 
@@ -158,12 +177,38 @@ Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ đ�
 - [Python · unittest](https://docs.python.org/3/library/unittest.html)
 - [Pro Git · Recording Changes to the Repository](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Khách gửi hai tin giống hệt nhau, mỗi tin nhắc “hoàn tiền” hai lần. Hàm đếm theo tin phải trả về mấy?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**2 tin.** Đếm số lần xuất hiện sẽ ra 4. Loại trùng theo nội dung sẽ chỉ còn 1 tin.
+
+</details>
+
+**Bài tự làm** · Thêm test khoảng trắng, chữ hoa và ticket nhắc cùng từ hai lần.
+
+[Đối chiếu bài 01 và xem các ca kiểm tra](../practice/solutions/basics.md#bai-01)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do). Nếu đang ở `support-lab`, mở terminal thứ hai trong `ai-engineering`. Lệnh kiểm thử ở mục 3 vẫn chạy trong `support-lab`.
+
+- Ôn nhanh với `python3 practice/study.py --topic 01 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 01`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 01`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
 
 ---
 
-[← Tự đánh giá](../reference/diagnostic.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 02 →](02-data.md)
+Hai tin này có thể thuộc cùng một yêu cầu hỗ trợ. Sang bài 02, bạn sẽ dùng SQL để đếm đúng số yêu cầu.
 
-**Kiểm tra sau bài** · Thêm test khoảng trắng, chữ hoa và ticket nhắc cùng từ hai lần. [Tự ôn 01](../practice/README.md) với lệnh `python3 practice/study.py --topic 01 --quiz` từ gốc repo.
+**[Bài tiếp theo · 02 · Dữ liệu và SQL →](02-data.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-01) hoặc chạy `python3 practice/solutions/run.py --topic 01` từ thư mục gốc.
+[← Trang chủ](../README.md) · [Mục lục](../practice/map.md#chang-1) · [Thuật ngữ](../reference/glossary.md) · **01/40**

@@ -1,6 +1,6 @@
 # 16 · Khi nào nên fine-tune? Từ dữ liệu SFT đến LoRA
 
-[← Mục lục](../README.md)
+**16/40** · [← 15](15-safety.md) · [Mục lục](../practice/map.md#chang-3) · [17 →](17-inference.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Mục tiêu.** Xác định khi nào nên tinh chỉnh mô hình, tạo mẫu hội thoại để huấn luyện có giám sát (SFT) và tính số tham số cần học thêm khi dùng LoRA.
 
@@ -112,12 +112,38 @@ Recall giảm từ 98% xuống 92%, không đủ điều kiện. Xem các trư�
 - [Hugging Face PEFT – LoRA](https://huggingface.co/docs/peft/en/developer_guides/lora)
 - [scikit-learn – Chia dữ liệu theo nhóm](https://scikit-learn.org/stable/modules/cross_validation.html)
 
-<!-- nav -->
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Giá dịch vụ thay đổi hằng ngày. Để trả lời giá hôm nay, nên bắt đầu bằng cách nào?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**Tra nguồn giá còn hiệu lực.** Kiểm tra ngày áp dụng và quyền đọc. Huấn luyện lại theo từng lần đổi giá sẽ nhanh lạc hậu.
+
+</details>
+
+**Bài tự làm** · So retrieval và SFT trên lỗi dữ kiện với lỗi định dạng.
+
+[Đối chiếu bài 16 và xem các ca kiểm tra](../practice/solutions/systems.md#bai-16)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic 16 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic 16`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done 16`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
 
 ---
 
-[← Bài 15](15-safety.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 17 →](17-inference.md)
+Bài 17 tính chi phí bộ nhớ để phục vụ mô hình sau khi chọn phương án triển khai.
 
-**Kiểm tra sau bài** · So retrieval và SFT trên lỗi dữ kiện với lỗi định dạng. [Tự ôn 16](../practice/README.md) với lệnh `python3 practice/study.py --topic 16 --quiz` từ gốc repo.
+**[Bài tiếp theo · 17 · Inference và bộ nhớ GPU →](17-inference.md)**
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-16) hoặc chạy `python3 practice/solutions/run.py --topic 16` từ thư mục gốc.
+[← 15](15-safety.md) · [Mục lục](../practice/map.md#chang-3) · [Thuật ngữ](../reference/glossary.md) · **16/40**

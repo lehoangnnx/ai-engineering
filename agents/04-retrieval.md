@@ -1,6 +1,6 @@
 # A4 · Agentic RAG và cách chứng minh có cần thêm một lượt tìm kiếm
 
-[← Tool](03-tools.md) · [Chuyên đề](README.md) · [Phục hồi →](05-durability.md)
+**24/40** · [← A3](03-tools.md) · [Mục lục](../practice/map.md#chang-4) · [A5 →](05-durability.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Cần biết** · [Retrieval và reranking](../lessons/08-retrieval.md), [đánh giá](../lessons/09-evaluation.md).  
 **Đầu ra** · So sánh năm chiến lược trên cùng câu hỏi, tách lợi ích của dừng sớm khỏi lợi ích chọn truy vấn, xử lý được nguồn thiếu và nguồn xung đột.
@@ -74,10 +74,49 @@ Cách tìm một lượt chỉ trả lời 4 câu, cả 4 đều dẫn nguồn �
 
 **Thử chuyển từ tìm tài liệu sang tìm tool** · [Đủ một kết quả hay đủ cả bộ?](../practice/frontier.md)
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Cấu hình mới vừa đổi cách viết truy vấn vừa dừng sớm. Làm sao biết riêng việc dừng sớm đã tiết kiệm bao nhiêu lượt?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**So hai cấu hình cùng cách viết truy vấn.** Chỉ bật hoặc tắt dừng sớm, giữ nguyên bộ câu hỏi, rồi so số lượt gọi và độ đúng.
+
+</details>
+
+**Bài tự làm** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả.
+
+[Đối chiếu bài A4 và xem các ca kiểm tra](../practice/solutions/agents.md#bai-a4)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic A4 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic A4`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done A4`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
 **Đào sâu** · [HNSW và giới hạn khi lọc kết quả](../deep/retrieval-lab.md)
 
-**Kiểm tra sau bài** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả. [Tự ôn A4](../practice/README.md) với lệnh `python3 practice/study.py --topic A4 --quiz` từ gốc repo.
-
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a4) hoặc chạy `python3 practice/solutions/run.py --topic A4` từ thư mục gốc.
-
 **Thực hành mở rộng** · [So luồng cố định với agent chọn bước tiếp theo](../live/harness.md). Đếm số lần gọi thêm ở R01, R03, R05 và chỉ ra lúc nào không thể tìm thêm bằng chứng trong kho.
+
+[Chuyên đề Agent và harness](README.md)
+
+</details>
+
+---
+
+Trong A5, một lượt gọi thừa có thể làm thay đổi số dư thật.
+
+**[Bài tiếp theo · A5 · Phục hồi sau sự cố →](05-durability.md)**
+
+[← A3](03-tools.md) · [Mục lục](../practice/map.md#chang-4) · [Thuật ngữ](../reference/glossary.md) · **24/40**

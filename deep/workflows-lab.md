@@ -1,6 +1,6 @@
-# Thử dừng chương trình tại năm thời điểm trong một lần cấp chỗ
+# W2 · Thử dừng chương trình tại năm thời điểm trong một lần cấp chỗ
 
-[Chuyên đề](README.md) · [Bài trước · Outbox và inbox](workflows.md) · [A8 · Kiểm chứng kết quả](../agents/08-evals.md)
+**36/40** · [← W1](workflows.md) · [Mục lục](../practice/map.md#chang-6) · [I1 →](serving.md) · [Tự kiểm tra](#tu-kiem-tra)
 
 **Thời lượng gợi ý 90–120 phút.** Hai đoạn Python chạy độc lập bằng thư viện chuẩn từ phiên bản 3.9. Không cần broker, tài khoản cloud hoặc mô hình AI. Bạn sẽ đo số chỗ ở nguồn, số bản sao trên kênh sự kiện và số chỗ trong báo cáo. Hãy dùng số liệu để xác định lỗi ở bên gửi hay bên nhận.
 
@@ -309,8 +309,47 @@ Giữ dấu thu hồi kèm phiên bản theo từng tổ chức và mã tài li�
 
 **Hoàn thành khi** bạn có thể đưa ra hai ca cùng sai một con số nhưng do hai nguyên nhân khác nhau, một ca phiên bản đúng mà dữ liệu sai và một test làm lộ lỗi hồi sinh tài liệu đã thu hồi. Ghi lại bằng [mẫu báo cáo thí nghiệm](../projects/experiment.md).
 
+<a id="tu-kiem-tra"></a>
+
+## Trước khi sang bài tiếp theo
+
+Bên nhận đã cộng 3 chỗ vào 10 chỗ ban đầu rồi dừng trước khi xác nhận. Sự kiện được gửi lại. Hệ thống đúng cần giữ bao nhiêu chỗ?
+
+<details>
+<summary>Xem đáp án và cách giải thích</summary>
+
+**13 chỗ.** Đối chiếu ID sự kiện đã lưu cùng tác động trong một giao dịch. Lần nhận sau không được cộng thêm 3.
+
+</details>
+
+**Bài tự làm** · Gây lỗi giữa lúc bên nhận lưu kết quả và lúc xác nhận đã nhận.
+
+[Đối chiếu bài W2 và xem các ca kiểm tra](../practice/solutions/advanced.md#bai-w2)
+
+<details>
+<summary>Ôn tập và lưu tiến độ trên máy (tùy chọn)</summary>
+
+Chạy từ thư mục gốc [ai-engineering](../practice/map.md#tien-do).
+
+- Ôn nhanh với `python3 practice/study.py --topic W2 --quiz`.
+- Chạy lời giải mẫu với `python3 practice/solutions/run.py --topic W2`.
+- Khi tự làm xong, dùng `python3 practice/learn.py --done W2`. [Cách học tiếp lần sau](../practice/map.md#tien-do).
+
+</details>
+
+<details>
+<summary>Đọc sâu và thực hành thêm (tùy chọn)</summary>
+
+**Liên quan** · [A8 · Kiểm chứng kết quả](../agents/08-evals.md)
+
+[Sáu cặp bài chuyên sâu](README.md)
+
+</details>
+
 ---
 
-**Tự ôn W2** · Gây lỗi giữa lúc bên nhận lưu kết quả và lúc xác nhận đã nhận. Chạy `python3 practice/study.py --topic W2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+I1 chuyển từ độ tin cậy sang tài nguyên phục vụ. Khi nhiều phiên cùng chạy, cần bao nhiêu bộ nhớ cho từng phiên?
 
-Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-w2) hoặc chạy `python3 practice/solutions/run.py --topic W2` từ thư mục gốc.
+**[Bài tiếp theo · I1 · KV cache và PagedAttention →](serving.md)**
+
+[← W1](workflows.md) · [Mục lục](../practice/map.md#chang-6) · [Thuật ngữ](../reference/glossary.md) · **36/40**

@@ -34,6 +34,8 @@ Có thể thử riêng [bài tích hợp tùy chọn](sdk_trial.py). Đã chạy
 
 </details>
 
+[← Quay lại bài 11](../../lessons/11-protocols.md#tu-kiem-tra) · [Bài tiếp theo · 12 · Dịch vụ và khả năng chịu lỗi →](../../lessons/12-services.md)
+
 <a id="bai-12"></a>
 
 ## 12 · Một lỗi timeout, hai trạng thái sổ
@@ -53,6 +55,8 @@ Cả hai lượt đầu đều gửi yêu cầu của Sen với khóa K và 80.0
 Ba tầng đều thử tối đa ba lần có thể tạo 27 lượt gọi cuối. Nếu stream đứt giữa câu, đánh dấu đoạn đã phát là bản chưa hoàn tất. Chỉ hiển thị xác nhận giao dịch sau khi nhận được biên nhận hoặc tra được trạng thái đã ghi. Với 15 lượt/giây, mỗi lượt mất trung bình 2 giây, dự kiến khoảng 30 lượt đồng thời. Giới hạn này độc lập với hạn mức số lượt và số token mỗi phút.
 
 </details>
+
+[← Quay lại bài 12](../../lessons/12-services.md#tu-kiem-tra) · [Bài tiếp theo · 13 · Quản lý phiên bản và phát hành →](../../lessons/13-mlops.md)
 
 <a id="bai-13"></a>
 
@@ -74,6 +78,8 @@ Chặn bản mới ngay cả khi X đứng sau tài liệu đúng. Đổi riêng
 
 </details>
 
+[← Quay lại bài 13](../../lessons/13-mlops.md#tu-kiem-tra) · [Bài tiếp theo · 14 · Quan sát dịch vụ →](../../lessons/14-observability.md)
+
 <a id="bai-14"></a>
 
 ## 14 · Thêm một yêu cầu thất bại vào báo cáo
@@ -94,6 +100,8 @@ Trong trace, đường găng dài `20 + max(90, 300) + 30 + 700 + 50 = 1.100 ms`
 
 </details>
 
+[← Quay lại bài 14](../../lessons/14-observability.md#tu-kiem-tra) · [Bài tiếp theo · 15 · An toàn hệ thống AI →](../../lessons/15-safety.md)
+
 <a id="bai-15"></a>
 
 ## 15 · Cache còn dữ liệu sau khi thu hồi quyền
@@ -110,6 +118,8 @@ Cùng người u được đọc tài liệu D của cả hai tổ chức. Cache
 Khi ba tài liệu truy xuất đúng mà liên kết ra ngoài phạm vi, đối chiếu lần lượt cache, ngữ cảnh đưa vào model, ánh xạ ID sang nguồn, quyền tại thời điểm trả lời và quyền lúc mở liên kết. Ẩn liên kết vẫn có thể làm lộ nội dung trong câu trả lời. Mã thử chỉ dùng một nguồn. Với nhiều nguồn, xác minh từng nguồn còn hiệu lực, được cấp quyền và nằm trong tập bằng chứng của yêu cầu đó.
 
 </details>
+
+[← Quay lại bài 15](../../lessons/15-safety.md#tu-kiem-tra) · [Bài tiếp theo · 16 · Fine-tuning và LoRA →](../../lessons/16-finetuning.md)
 
 <a id="bai-16"></a>
 
@@ -133,6 +143,8 @@ Số tham số LoRA là `8 × (4.096 + 4.096) × 2 × 32 = 4.194.304`. Recall gi
 
 </details>
 
+[← Quay lại bài 16](../../lessons/16-finetuning.md#tu-kiem-tra) · [Bài tiếp theo · 17 · Inference và bộ nhớ GPU →](../../lessons/17-inference.md)
+
 <a id="bai-17"></a>
 
 ## 17 · Dự trù bộ nhớ cho phần chưa sinh
@@ -150,6 +162,8 @@ Trọng số BF16 chiếm 16 tỷ byte, khoảng 14,90 GiB. Sau khi dành thêm 
 Tám phiên vừa chỗ lúc nhận prompt nhưng thiếu khoảng 0,90 GiB nếu đều sinh đủ. Trần dự toán là sáu. Đây là phép tính cho full attention và cache không chia sẻ. Khi đo thật, giữ cùng bộ prompt, tách lượt khởi động lạnh, tăng từ 1 lên 4 rồi 6 phiên. Với từng mức, ghi đỉnh VRAM, p95 đến token đầu và đến kết quả cuối, token/giây, lỗi và chất lượng. Chưa có số đo GPU.
 
 </details>
+
+[← Quay lại bài 17](../../lessons/17-inference.md#tu-kiem-tra) · [Bài tiếp theo · 18 · Thiết kế hệ thống →](../../lessons/18-system-design.md)
 
 <a id="bai-18"></a>
 
@@ -181,6 +195,8 @@ Nếu dừng sau commit, outbox vẫn còn việc. Nếu dừng sau khi phát m�
 
 </details>
 
+[← Quay lại bài 18](../../lessons/18-system-design.md#tu-kiem-tra) · [Bài tiếp theo · 19 · Ảnh và giọng nói →](../../lessons/19-multimodal.md)
+
 <a id="bai-19"></a>
 
 ## 19 · Dấu tiếng Việt và mã đơn sai dù hai nguồn trùng nhau
@@ -209,6 +225,8 @@ Trên tám bản thử, chuỗi đọc từ biên nhận đúng 2/8. Quy tắc k
 
 </details>
 
+[← Quay lại bài 19](../../lessons/19-multimodal.md#tu-kiem-tra) · [Bài tiếp theo · 20 · Alignment và thí nghiệm →](../../lessons/20-research.md)
+
 <a id="bai-20"></a>
 
 ## 20 · Thử giả thuyết về từ chối quá mức
@@ -230,3 +248,5 @@ Trong SFT, mô hình học từ câu mẫu. RLHF kiểu InstructGPT huấn luy�
 Giữ bản cũ nếu tỷ lệ ưa thích tăng mà bản mới từ chối hầu hết câu đủ nguồn. Để kiểm tra nguyên nhân, làm một thí nghiệm riêng chỉ đổi tỷ lệ cặp khuyến khích từ chối, giữ nguyên số cặp, số bước học và cách chấm. Chưa huấn luyện DPO hoặc đo chất lượng trên mô hình thật.
 
 </details>
+
+[← Quay lại bài 20](../../lessons/20-research.md#tu-kiem-tra) · [Bài tiếp theo · A1 · Chọn mức tự chủ →](../../agents/01-scope.md)
