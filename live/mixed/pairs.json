@@ -1,0 +1,58 @@
+[
+  {
+    "id": "M01",
+    "source": "B2",
+    "inside": "Bên em cần phòng thu bài giảng chứ không phải lớp học thường. Muốn giữ chỗ sớm nhất thì được đặt trước bao nhiêu ngày?",
+    "outside": "Bên em cần phòng thu bài giảng chứ không phải lớp học thường. Nếu hủy thì phải báo trước bao nhiêu ngày?",
+    "why": "Giới hạn đặt phòng thu là 7 ngày. Không có quy định về thời hạn báo hủy."
+  },
+  {
+    "id": "M02",
+    "source": "P4",
+    "inside": "Shop ơi, tớ tách 5 món thành 2 đơn, cả hai giao nội thành. Cộng lại mất bao nhiêu tiền ship?",
+    "outside": "Shop ơi, tớ tách 5 món thành 2 đơn, một giao nội thành, một giao ngoại thành. Cộng lại mất bao nhiêu tiền ship?",
+    "why": "Hai đơn nội thành có phí 2 × 28.000 = 56.000 đồng. Chưa có giá giao ngoại thành để tính tổng thứ hai."
+  },
+  {
+    "id": "M03",
+    "source": "P3",
+    "inside": "Kế toán cần bản PDF của hóa đơn điện tử. Nhờ hướng dẫn từ mục đầu tiên đến nút tải xuống.",
+    "outside": "Kế toán cần bản PDF của hóa đơn điện tử. Nhờ hướng dẫn cách đặt mật khẩu cho tệp ngay trên hệ thống trước khi tải xuống.",
+    "why": "Có đường dẫn qua Thanh toán, Hóa đơn và Tải PDF. Không có hướng dẫn bảo vệ tệp bằng mật khẩu."
+  },
+  {
+    "id": "M04",
+    "source": "B3",
+    "inside": "Em là trợ giảng phụ trách lớp này. Hôm nay học lý thuyết bình thường, em có quyền điểm danh không ạ?",
+    "outside": "Em là trợ giảng phụ trách lớp này. Hôm nay học lý thuyết bình thường, em có quyền sửa điểm danh của tuần trước không ạ?",
+    "why": "Trợ giảng được điểm danh trong buổi học thường của lớp phụ trách. Quyền sửa dữ liệu cũ chưa được quy định."
+  },
+  {
+    "id": "M05",
+    "source": "B8",
+    "inside": "Import thời khóa biểu báo L208. Cần bổ sung thông tin gì trong file rồi làm gì tiếp?",
+    "outside": "Import thời khóa biểu báo L280. Cần bổ sung thông tin gì trong file rồi làm gì tiếp?",
+    "why": "L208 yêu cầu điền mã phòng bị thiếu rồi nhập lại. Không có mô tả lỗi L280."
+  },
+  {
+    "id": "M06",
+    "source": "P1",
+    "inside": "Bàn phím tiêu chuẩn mình đặt từ tháng trước nhưng mới nhận được 6 ngày. Vẫn còn trong hạn đổi trả chứ?",
+    "outside": "Bàn phím tiêu chuẩn mình đặt từ tháng trước nhưng mới nhận được 6 ngày. Mình làm mất hộp thì bên bạn có nhận đổi không?",
+    "why": "Sáu ngày tính từ khi nhận vẫn trong hạn 14 ngày. Chưa có điều kiện đổi hàng khi mất hộp."
+  },
+  {
+    "id": "M07",
+    "source": "B7",
+    "inside": "Nhờ xác nhận Sen giữ video lớp online trong bao lâu và lấy mốc nào để bắt đầu tính.",
+    "outside": "Nhờ xác nhận Sen giữ tin nhắn trong khung chat lớp online trong bao lâu và lấy mốc nào để bắt đầu tính.",
+    "why": "Video được lưu 30 ngày từ khi buổi học kết thúc. Chính sách lưu tin nhắn chưa được nêu."
+  },
+  {
+    "id": "M08",
+    "source": "P6",
+    "inside": "Kho không đồng bộ được, hiện E317. Chỉ mình cần chọn lại gì và thử lại mấy lần với.",
+    "outside": "Kho không đồng bộ được, hiện E317. Mình đã chọn lại chi nhánh và thử lại một lần mà vẫn lỗi, giờ phải làm bước nào tiếp?",
+    "why": "E317 yêu cầu chọn lại chi nhánh và thử lại một lần. Chưa có bước xử lý khi đã làm đủ mà vẫn lỗi."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "Y01",
+    "source": "P1",
+    "inside": "Mình đặt bàn phím tiêu chuẩn hôm thứ Hai nhưng thứ Sáu mới nhận. Hạn đổi trả bắt đầu từ hôm nào và kéo dài bao lâu?",
+    "outside": "Mình muốn trả bàn phím tiêu chuẩn ngay hôm nhận hàng. Phí gửi ngược về cửa hàng do bên nào chịu?",
+    "why": "P1 tính 14 ngày từ ngày nhận hàng. Không có quy định bên chịu phí gửi trả."
+  },
+  {
+    "id": "Y02",
+    "source": "P2",
+    "inside": "Bàn phím bên bạn đã khắc đúng tên mình, giờ mình đổi ý muốn trả lại thì có được không?",
+    "outside": "Mình vừa đặt bàn phím khắc tên, còn chưa làm. Có thể sửa tên đã nhập trên đơn ở đâu?",
+    "why": "P2 loại trừ đổi trả bàn phím khắc tên. Việc chỉnh nội dung khắc trước khi sản xuất chưa được mô tả."
+  },
+  {
+    "id": "Y03",
+    "source": "P3",
+    "inside": "Kế toán cần bản PDF hóa đơn điện tử. Mình bấm lần lượt những mục nào để lưu về máy?",
+    "outside": "Kế toán muốn tự động nhận hóa đơn điện tử dạng PDF qua email mỗi tháng. Bật ở mục nào vậy?",
+    "why": "P3 hướng dẫn vào Thanh toán, chọn Hóa đơn rồi Tải PDF. Không có hướng dẫn thiết lập gửi định kỳ."
+  },
+  {
+    "id": "Y04",
+    "source": "P4",
+    "inside": "Mua chung ba món trong một đơn giao nội thành thì tổng tiền ship là bao nhiêu?",
+    "outside": "Nhà mình ở ngoại thành. Nếu gộp ba món vào cùng một đơn thì bên bạn tính bao nhiêu phí giao hàng?",
+    "why": "P4 áp dụng 28.000 đồng cho một đơn nội thành bất kể số món. Không có biểu phí ngoại thành."
+  },
+  {
+    "id": "Y05",
+    "source": "P5",
+    "inside": "Bên bạn vừa duyệt hoàn tiền về thẻ cho mình. Từ giờ phải chờ mấy ngày làm việc nữa?",
+    "outside": "Mình vừa gửi yêu cầu hoàn tiền về thẻ. Thường mất mấy ngày làm việc để bên bạn duyệt xong?",
+    "why": "P5 nêu 5 ngày làm việc sau khi duyệt. Thời gian xét duyệt chưa được nêu."
+  },
+  {
+    "id": "Y06",
+    "source": "P6",
+    "inside": "Vừa bấm đồng bộ kho lần đầu thì hiện E317. Giờ mình cần thao tác thế nào?",
+    "outside": "Đồng bộ kho báo E317, mình đã chọn lại chi nhánh và thử thêm một lần mà vẫn vậy. Sau bước đó phải làm gì tiếp?",
+    "why": "P6 yêu cầu chọn lại chi nhánh rồi thử lại một lần. Không có chỉ dẫn tiếp theo nếu lỗi còn sau lần thử này."
+  },
+  {
+    "id": "Y07",
+    "source": "P7",
+    "inside": "Đơn chưa giao, mình muốn chuyển địa điểm nhận hàng từ nhà sang văn phòng. Vào đâu để sửa địa chỉ?",
+    "outside": "Đơn chưa giao, mình giữ nguyên địa chỉ nhưng muốn đổi số điện thoại người nhận. Vào đâu để sửa số?",
+    "why": "P7 chỉ dẫn mở Đơn của tôi và chọn Sửa địa chỉ trước khi giao. Không có thao tác sửa số điện thoại."
+  },
+  {
+    "id": "Y08",
+    "source": "P8",
+    "inside": "Thứ Tư bên mình cần gửi yêu cầu kỹ thuật. Gói hỗ trợ cơ bản nhận yêu cầu từ mấy giờ đến mấy giờ?",
+    "outside": "Bên mình dùng gói hỗ trợ cơ bản, gửi yêu cầu kỹ thuật lúc 9 giờ sáng thứ Tư thì chậm nhất bao lâu sẽ được phản hồi lần đầu?",
+    "why": "P8 quy định khung giờ tiếp nhận từ 8 giờ đến 17 giờ. Không có cam kết về thời gian phản hồi đầu tiên."
+  }
+]

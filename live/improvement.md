@@ -202,3 +202,5 @@ Trong sản phẩm có dữ liệu đơn hàng, hãy lấy phương thức thanh
 - [Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) và [Chat API](https://docs.ollama.com/api/chat) là cơ sở cho schema và cách đọc số token, thời gian. Chương trình vẫn kiểm tra lại kiểu, khóa trùng và trạng thái kết thúc.
 
 [Tiếp tục tự chạy, so số liệu và viết báo cáo →](workshop.md)
+
+**Sau bảy lỗi này, nên sửa tiếp thế nào?** [So cách kiểm tra bằng chứng trên mô hình lớn hơn và nghiệp vụ mới](generalization.md). Bài sau giữ bản E để đo cả số lỗi sửa được lẫn lỗi phát sinh.

@@ -175,3 +175,7 @@ Một đoạn đã được chọn lúc 10 giờ. Lúc 10 giờ 01, phiên bản
 ## 5. Khi top 1 đúng nhưng câu ngoài phạm vi vẫn lọt
 
 Trong [thí nghiệm về mức đủ của nguồn](improvement.md), nhánh F chỉ thấy đoạn đầu, còn A có thể chọn một trong ba đoạn. Tìm một trường hợp F chọn nhầm dù đoạn đầu đúng chủ đề. Nếu tăng k, sẽ có thêm nguồn trả lời đúng hay chỉ có thêm đoạn dễ nhầm? Kiểm tra [từng danh sách ứng viên](measurements/README.md) trước khi trả lời.
+
+## 6. Đổi kho tài liệu
+
+Đọc [Z01+ trên E](studies/zd-e-qwen3-5-4b.txt), đối chiếu `proof.raw` với `pred` rồi [tự gọi hàm kiểm tra](study_lab.md). Hãy giải thích vì sao truy xuất đúng B6 ở hạng đầu mà không có câu trả lời. Sau đó phân biệt lỗi xảy ra trước và sau khi mô hình chọn nguồn.

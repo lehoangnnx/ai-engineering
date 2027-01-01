@@ -43,7 +43,7 @@ def read(name):
 def classify(text, guided):
     request = make_request(CHAT, text)
     request["options"].update(seed=17, num_ctx=2048, num_predict=80)
-    if CHAT.startswith("qwen3:"):
+    if CHAT.startswith(("qwen3:", "qwen3.5:")) and not CHAT.endswith("-instruct"):
         request["think"] = False
     if guided:
         request["messages"][0]["content"] = ROUTE

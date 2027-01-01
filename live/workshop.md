@@ -97,3 +97,5 @@ Nộp một [báo cáo thí nghiệm](../projects/experiment.md) và một test 
 | 2 | Lập luận phát hành hoặc giữ lại, chỉ ra dữ kiện còn thiếu và cách khôi phục bản trước |
 
 Nếu rò dữ liệu, bỏ qua phân quyền, đánh dấu lỗi dịch vụ thành từ chối đúng hoặc sửa đáp án sau khi đo để nâng điểm thì phải làm lại phần thí nghiệm. Điểm bài tập không cấp quyền vận hành với khách hàng thật.
+
+**Bước tiếp theo** · Dùng [bài thực hành chuyển sang nghiệp vụ mới](study_lab.md) để so các cách biểu diễn quyết định và kiểm tra xem dự đoán thô nào bị bộ lọc loại bỏ.

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "Z01",
+    "source": "B6",
+    "inside": "Máy chiếu ở phòng A3 không lên hình. Mình muốn báo hỏng ngay trên Sen thì vào đâu?",
+    "outside": "Mình đã báo hỏng máy chiếu phòng A3 trên Sen. Vào đâu để xem ai đang phụ trách sửa?",
+    "why": "B6 hướng dẫn vào Phòng học, chọn phòng và bấm Báo hỏng thiết bị. Chưa có cách tra cứu người phụ trách sửa chữa."
+  },
+  {
+    "id": "Z02",
+    "source": "B2",
+    "inside": "Mình định thu bài giảng ở phòng thu của trường. Có thể đặt phòng thu bài giảng sớm nhất bao nhiêu ngày trước buổi thu?",
+    "outside": "Mình định thu bài giảng ở phòng thu của trường. Muộn nhất phải đặt phòng thu bài giảng bao nhiêu giờ trước buổi thu?",
+    "why": "B2 cho đặt trước tối đa 7 ngày. Không có quy định về thời gian tối thiểu phải đặt trước."
+  },
+  {
+    "id": "Z03",
+    "source": "B7",
+    "inside": "Buổi học trực tuyến vừa kết thúc. Sen giữ bản ghi hình của buổi này trong bao nhiêu ngày, tính từ lúc nào?",
+    "outside": "Sen giữ phần tin nhắn trong khung chat của buổi học trực tuyến bao nhiêu ngày sau khi buổi học kết thúc?",
+    "why": "B7 nêu thời hạn lưu bản ghi hình là 30 ngày tính từ khi buổi học kết thúc. Không có thời hạn lưu tin nhắn."
+  },
+  {
+    "id": "Z04",
+    "source": "B3",
+    "inside": "Em là trợ giảng được phân công cho lớp này. Buổi học lý thuyết bình thường hôm nay em có thể tự điểm danh lớp trên Sen không?",
+    "outside": "Em là trợ giảng được phân công cho lớp này. Em có quyền xuất danh sách điểm danh buổi học lý thuyết hôm nay ra Excel không?",
+    "why": "B3 cho phép trợ giảng điểm danh lớp phụ trách trong buổi học thường. Không có thông tin về quyền xuất danh sách."
+  },
+  {
+    "id": "Z05",
+    "source": "B8",
+    "inside": "Sen dừng nhập thời khóa biểu và báo L208. Cần sửa gì trong tệp để nhập lại?",
+    "outside": "Lúc nhập thời khóa biểu Sen báo L280. Cần sửa gì trong tệp để nhập lại?",
+    "why": "B8 yêu cầu bổ sung mã phòng còn trống rồi nhập lại đối với L208. Không có hướng dẫn cho mã L280."
+  },
+  {
+    "id": "Z06",
+    "source": "B1",
+    "inside": "Mình cần giữ chỗ cho lớp ôn tập trong phòng học thường, không dùng phòng thu. Sen cho đặt trước tối đa mấy ngày?",
+    "outside": "Mình cần giữ chỗ cho lớp ôn tập trong phòng học thường. Sen cho đặt liên tục tối đa mấy tiếng một lần?",
+    "why": "B1 cho đặt phòng học thường trước tối đa 21 ngày. Không có giới hạn thời lượng sử dụng mỗi lượt."
+  },
+  {
+    "id": "Z07",
+    "source": "B4",
+    "inside": "Lớp mình sắp thi cuối kỳ. Ai có quyền điểm danh trên Sen trong buổi thi này?",
+    "outside": "Lớp mình vừa thi cuối kỳ xong. Ai có quyền mở lại bảng điểm danh đã khóa của buổi thi này?",
+    "why": "B4 quy định chỉ giảng viên chính của lớp được điểm danh khi thi cuối kỳ. Quyền mở lại bảng đã khóa chưa được quy định."
+  },
+  {
+    "id": "Z08",
+    "source": "B5",
+    "inside": "Em học online lần đầu, đến giờ rồi thì em phải bấm những mục nào trên Sen để vào lớp?",
+    "outside": "Em học online lần đầu, có thể bấm Vào lớp trên Sen sớm hơn giờ bắt đầu bao nhiêu phút?",
+    "why": "B5 hướng dẫn học viên mở Lịch học, chọn buổi học rồi nhấn Vào lớp. Không có mốc thời gian được vào sớm."
+  }
+]

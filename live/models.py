@@ -4,10 +4,10 @@ import json
 import os
 import math
 
-from roster import CHAT_MODELS, EMBED
+from roster import CHAT_MODELS, EMBED, STUDY_MODELS
 
 CHAT = os.environ.get("COURSE_CHAT_MODEL", CHAT_MODELS[0])
-if CHAT not in CHAT_MODELS:
+if CHAT not in CHAT_MODELS + STUDY_MODELS:
     raise ValueError("Model không có trong danh sách của lab.")
 MAX_BYTES = 2 * 1024 * 1024
 
@@ -47,7 +47,7 @@ def complete(instruction, payload, schema):
             "options": {"temperature": 0, "seed": 17, "num_ctx": 2048, "num_predict": 80},
             "messages": [{"role": "system", "content": instruction},
                          {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
-    if not CHAT.startswith("qwen3:"):
+    if not CHAT.startswith(("qwen3:", "qwen3.5:")) or CHAT.endswith("-instruct"):
         body.pop("think")
     result = api("chat", body)
     if (result.get("done") is not True or result.get("model") != CHAT

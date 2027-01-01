@@ -11,7 +11,7 @@ import tempfile
 import time
 import venv
 
-from roster import CHAT_MODELS, EMBED
+from roster import CHAT_MODELS, EMBED, STUDY_MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "live"
@@ -73,6 +73,19 @@ def pull_reason(message):
     return "unclassified"
 
 
+def pull_chat(cid, model):
+    print("Pull", model, flush=True)
+    for attempt in range(3):
+        try:
+            command("docker", "exec", cid, "ollama", "pull", model, quiet=True)
+            break
+        except subprocess.CalledProcessError as failure:
+            print("PULL_FAILED", model, attempt+1, pull_reason(failure.stderr), flush=True)
+            if attempt == 2:
+                raise RuntimeError(f"Không tải được {model}") from None
+            time.sleep(4 * (attempt+1))
+
+
 def check_r2(pg_cid):
     """Chạy đúng bài SQL sáu dòng trong DB tạm, sau khi đã cài vector."""
     fixture = (LIVE / "r2.sql").read_text(encoding="utf-8")
@@ -101,7 +114,20 @@ def main():
     cohort.add_argument("--semantic", action="store_true", help="Thử một nguồn và phân loại lý do")
     cohort.add_argument("--regression", action="store_true", help="Chỉ bốn cặp C và bốn ticket L")
     cohort.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
+    parser.add_argument("--study", choices=STUDY_MODELS, help="Thử khả năng áp dụng cho câu mới")
+    parser.add_argument("--batch", choices=("xk", "yn", "cl", "zd", "mt"))
+    parser.add_argument("--policy", choices=("G", "E", "H", "I"))
+    parser.add_argument("--specialists", action="store_true", help="P dùng 4B cho ticket và 9B cho RAG")
     args = parser.parse_args()
+    if args.specialists:
+        if args.study or args.policy:
+            parser.error("--specialists tự chọn hai model và phương pháp.")
+        args.study, args.policy = "qwen3.5:9b", "P"
+    if args.study:
+        if args.compare or args.smoke or args.repeat != 1 or not args.batch or not args.policy:
+            parser.error("--study cần --batch và --policy, chạy độc lập.")
+    elif args.batch or args.policy:
+        parser.error("--batch và --policy cần --study.")
     if (args.extension or args.regression or args.semantic or args.exam) and not args.compare:
         parser.error("Chọn --compare trước khi chọn bộ câu hỏi.")
     if args.compare and (args.smoke or args.repeat != 1):
@@ -126,22 +152,22 @@ def main():
         config = {"POSTGRES_DB": "course_lab", "POSTGRES_PASSWORD": password}
         settings = {"OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
                     "OLLAMA_MAX_LOADED_MODELS": "2"}
-        runtime = GEMMA_RUNTIME if args.compare == "gemma3:1b" else OLLAMA
+        runtime = GEMMA_RUNTIME if args.study or args.compare == "gemma3:1b" else OLLAMA
+        # Chỉ giữ một kho model tạm mỗi lúc. Tiến trình phân loại không có DSN.
+        if args.specialists:
+            with container(runtime, 11434, settings, ["ollama", "list"]) as (cid, port):
+                pull_chat(cid, "qwen3.5:4b")
+                limited = {k: v for k, v in os.environ.items() if k in
+                           {"PATH", "HOME", "LANG", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR"}}
+                limited.update(COURSE_CHAT_MODEL="qwen3.5:4b", COURSE_OLLAMA_PORT=str(port), PYTHONUTF8="1")
+                command(py, "-B", "-u", "live/ticket_worker.py", args.batch,
+                        str(Path(tmp) / "decisions.json"), env=limited, timeout=1200)
         with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
                                         "-d", "course_lab"]) as (pg_cid, port), \
                 container(runtime, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
-            chat = args.compare or CHAT_MODELS[0]
+            chat = args.study or args.compare or CHAT_MODELS[0]
             for model in (chat, EMBED):
-                print("Pull", model, flush=True)
-                for attempt in range(3):
-                    try:
-                        command("docker", "exec", cid, "ollama", "pull", model, quiet=True)
-                        break
-                    except subprocess.CalledProcessError as failure:
-                        print("PULL_FAILED", model, attempt+1, pull_reason(failure.stderr), flush=True)
-                        if attempt == 2:
-                            raise RuntimeError(f"Không tải được {model}") from None
-                        time.sleep(4 * (attempt+1))
+                pull_chat(cid, model)
             common = {k: v for k, v in os.environ.items() if k in
                       {"PATH", "HOME", "LANG", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR"}}
             db = f"@127.0.0.1:{port}/course_lab?sslmode=disable"
@@ -149,11 +175,16 @@ def main():
                           COURSE_READER_DSN=f"postgresql://course_sen:{reader}{db}",
                           PYTHONUTF8="1")
             seed = dict(common, COURSE_ADMIN_DSN=f"postgresql://postgres:{password}{db}")
-            command(py, "-B", "-u", "live/seed.py", env=seed)
+            extra = ["--rooms"] if args.batch in ("zd", "mt") else []
+            command(py, "-B", "-u", "live/seed.py", *extra, env=seed)
             check_r2(pg_cid)
             if args.smoke:
                 return
-            if args.compare:
+            if args.study:
+                handoff = [str(Path(tmp) / "decisions.json")] if args.specialists else []
+                command(py, "-B", "-u", "live/transfer_study.py", args.batch, args.policy, *handoff,
+                        env=common, timeout=2700)
+            elif args.compare:
                 phase = "extension" if args.extension else "validation"
                 if args.exam:
                     phase = "exam"

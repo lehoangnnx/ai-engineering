@@ -1,0 +1,58 @@
+[
+  {
+    "id": "B1",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Trên Sen, phòng học thường được đặt trước tối đa 21 ngày. Phòng thu bài giảng áp dụng hạn đặt riêng."
+  },
+  {
+    "id": "B2",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Riêng phòng thu bài giảng, Sen chỉ cho phép đặt trước tối đa 7 ngày."
+  },
+  {
+    "id": "B3",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Trợ giảng có thể điểm danh cho lớp mình phụ trách trong các buổi học, trừ buổi thi cuối kỳ."
+  },
+  {
+    "id": "B4",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Trong buổi thi cuối kỳ, chỉ giảng viên chính của lớp được điểm danh trên Sen."
+  },
+  {
+    "id": "B5",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Để vào lớp trực tuyến trên Sen, học viên mở Lịch học, chọn buổi học rồi nhấn Vào lớp."
+  },
+  {
+    "id": "B6",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Khi thiết bị trong phòng hỏng, mở mục Phòng học, chọn phòng tương ứng rồi bấm Báo hỏng thiết bị."
+  },
+  {
+    "id": "B7",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Sen lưu bản ghi hình của buổi học trực tuyến trong 30 ngày kể từ lúc buổi học kết thúc."
+  },
+  {
+    "id": "B8",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Khi nhập thời khóa biểu gặp mã L208, hãy điền mã phòng còn trống trong tệp rồi nhập lại."
+  }
+]

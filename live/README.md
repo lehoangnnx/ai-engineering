@@ -6,6 +6,10 @@
 
 Trong buổi này, bạn theo một câu hỏi qua PostgreSQL, máy chủ MCP, mô hình ngôn ngữ và bước kiểm tra cuối. Mỗi bước để lại bằng chứng riêng. Dữ liệu là tình huống bán hàng giả lập bằng tiếng Việt. Mô hình và cơ sở dữ liệu chạy thật trên máy thực hiện lệnh.
 
+## Từ bảy lỗi đến câu hỏi về khả năng tổng quát hóa
+
+Làm thế nào nhận ra một bộ lọc đã chặn cả nguồn đúng khi cửa hàng mở thêm dịch vụ? [Đọc tình huống](generalization.md) rồi [xem từng quyết định trong log](studies/README.md). Nếu mới bắt đầu, hãy chạy `python3 -B live/study_report.py`. [Hướng dẫn thực hành](study_lab.md) có thêm lựa chọn dùng mô hình 4B, 9B và quy trình tách mô hình theo tác vụ.
+
 ## Từ lỗi đầu tiên đến một lần kiểm tra trên câu mới
 
 Mở [bài cải tiến RAG và phân loại ticket](improvement.md) nếu bạn đã thấy kết quả 0/4, 1/4. Bài có [bảng so sánh và log](measurements/README.md) cùng [hướng dẫn chạy từng mô hình](workshop.md). Luồng mặc định bên dưới giữ mốc cũ để đối chiếu. Dùng `--compare` để chạy cả mốc cũ lẫn bản sửa. Không có thay đổi nào tự gửi trả lời hoặc phân công ticket cho người thật.
