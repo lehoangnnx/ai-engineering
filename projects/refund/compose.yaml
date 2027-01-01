@@ -1,0 +1,94 @@
+x-app: &app
+  image: ${COMPOSE_PROJECT_NAME}-refund:lab
+  build: .
+  init: true
+  networks: [front]
+  read_only: true
+  tmpfs: [/tmp]
+services:
+  preload:
+    image: ollama/ollama:0.13.5
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        ollama serve >/tmp/server.log 2>&1 &
+        for i in 1 2 3 4 5 6 7 8 9 10; do ollama list >/dev/null 2>&1 && break; sleep 1; done
+        for m in qwen3:1.7b qwen3:0.6b; do
+          echo "download $$m"
+          ollama pull "$$m" >/tmp/pull.log 2>&1 || ollama pull "$$m" >/tmp/pull.log 2>&1
+        done
+        ollama list
+    volumes: [models:/root/.ollama]
+  primary: &model
+    image: ollama/ollama:0.13.5
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: "10m"
+    volumes: [models:/root/.ollama]
+    networks: [inference]
+  spare:
+    <<: *model
+  ledger:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${LAB_DB:?use run.sh}
+    networks: [storage]
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 35
+  gateway:
+    <<: *app
+    command: ["uvicorn", "gateway:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    environment:
+      STAFF: ${STAFF}
+      PUBLIC: ${PUBLIC}
+      LIMITED: ${LIMITED}
+    networks: [front, inference]
+  provider:
+    <<: *app
+    read_only: false
+    command: ["uvicorn", "provider:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    environment:
+      PAY: ${PAY}
+    networks: [settlement]
+    volumes: [receipts:/data]
+  workflow:
+    <<: *app
+    command: ["uvicorn", "flow:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    environment:
+      LAB_DB: ${LAB_DB}
+      PAY: ${PAY}
+      SUBMIT: ${SUBMIT}
+      STOP_AFTER_RECEIPT: "1"
+      MANAGER: ${MANAGER}
+    networks: [front, storage, settlement]
+    depends_on:
+      ledger:
+        condition: service_healthy
+  agent:
+    <<: *app
+    command: ["sleep", "infinity"]
+    environment:
+      STAFF: ${STAFF}
+      LIMITED: ${LIMITED}
+      SUBMIT: ${SUBMIT}
+  public-probe:
+    <<: *app
+    environment:
+      PUBLIC: ${PUBLIC}
+  reviewer:
+    <<: *app
+    environment:
+      MANAGER: ${MANAGER}
+networks:
+  front: {internal: true}
+  storage: {internal: true}
+  inference: {internal: true}
+  settlement: {internal: true}
+volumes:
+  postgres:
+  receipts:
+  models:

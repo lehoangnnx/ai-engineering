@@ -1,0 +1,66 @@
+[
+  [
+    "Tôi đã hủy đơn, làm ơn hoàn tiền vào tài khoản cho tôi.",
+    "refund"
+  ],
+  [
+    "Tôi bị trừ tiền hai lần, xin trả lại số tiền thu dư.",
+    "refund"
+  ],
+  [
+    "Món này bị lỗi, tôi yêu cầu hoàn lại tiền.",
+    "refund"
+  ],
+  [
+    "Tôi không nhận dịch vụ, vui lòng hoàn phí đã thu.",
+    "refund"
+  ],
+  [
+    "Khi nào đơn của tôi giao tới?",
+    "delivery"
+  ],
+  [
+    "Nhờ giao hàng vào thứ Sáu tuần sau.",
+    "delivery"
+  ],
+  [
+    "Kiểm tra giúp tôi vị trí kiện hàng.",
+    "delivery"
+  ],
+  [
+    "Đơn này chưa đến, cho xin mã vận đơn.",
+    "delivery"
+  ],
+  [
+    "Tôi muốn đổi sang màu khác.",
+    "review"
+  ],
+  [
+    "Bao lâu thì tiền hoàn lần trước về tài khoản?",
+    "review"
+  ],
+  [
+    "Tôi không yêu cầu hoàn tiền. Tôi cần hóa đơn.",
+    "review"
+  ],
+  [
+    "Nếu đổi ý thì có được hoàn phí không?",
+    "review"
+  ],
+  [
+    "Mình cần hỗ trợ một chút.",
+    "review"
+  ],
+  [
+    "Đề nghị xuất lại hóa đơn đã thanh toán.",
+    "review"
+  ],
+  [
+    "Tôi chỉ hỏi chính sách trả hàng thôi.",
+    "review"
+  ],
+  [
+    "Có thể đổi hàng mà không cần bù tiền không?",
+    "review"
+  ]
+]

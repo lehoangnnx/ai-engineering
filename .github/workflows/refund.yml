@@ -1,0 +1,37 @@
+name: Refund live evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &sources
+      - 'projects/refund/*.py'
+      - 'projects/refund/cases.json'
+      - 'projects/refund/compose.yaml'
+      - 'projects/refund/requirements.txt'
+      - 'projects/refund/Dockerfile'
+      - 'projects/refund/.dockerignore'
+      - 'projects/refund/run.sh'
+      - 'projects/architecture/refund.json'
+      - 'projects/architecture/workshop.py'
+      - '.github/workflows/refund.yml'
+  pull_request:
+    paths: *sources
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exercise the full refund lifecycle
+        run: bash projects/refund/run.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: refund-evidence
+          path: projects/refund/out/
+          if-no-files-found: warn
+          retention-days: 14
