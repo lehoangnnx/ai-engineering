@@ -16,6 +16,7 @@ from prompts import ROUTE, SOURCE
 from conditions import classify_rules, route, unsupported
 from store import confirm
 from revision import gaps as revised_gaps, route_again, policy
+from reviewed import audit, assess, recommend
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "labs/local-llm"))
@@ -45,16 +46,18 @@ def classify(text, guided):
 
 
 def tickets(phase):
-    new = read(phase + "/tickets.json")
+    new = [] if phase == "regression" else read(phase + "/tickets.json")
     rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
     for key, text, label, human in rows:
         a, ua = classify(text, False)
         b, ub = classify(text, True)
         rule = baseline(text)
         topic, reason = classify_rules(text)
+        label_e, risk_e = assess(text)
         log("ROUTE", key=key, gold=[label, human], a=a, b=b, ua=ua, ub=ub,
             c=route(text, b), rules=[topic or "other", bool(reason)], reason=reason,
             simple=[rule["label"], rule["requires_human"]], d=route_again(text, b),
+            e=recommend(text, b), e_rules=[label_e or "other", bool(risk_e)],
             revised_rules=[policy(text)[0] or "other", bool(policy(text)[1])])
 
 
@@ -88,13 +91,15 @@ async def measure(key, query, gold, fetch):
     rules = next((i for i in ids if not gaps[i]), None)
     detail = revised_gaps(query, a["text"]) if a.get("id") else []
     revised = None if detail else a.get("id")
-    for pick in {c, guarded_b, rules, revised} - {None}:
+    last_gaps = audit(query, a["text"]) if a.get("id") else []
+    e = None if last_gaps else a.get("id")
+    for pick in {c, guarded_b, rules, revised, e} - {None}:
         doc = next(d for d in data["documents"] if d["id"] == pick)
         if confirm(doc["id"], doc["version"], doc["text"]) is not True:
             raise RuntimeError("Không chấm khi nguồn hết hiệu lực")
     log("PICK", key=key, gold=gold, ranks=ids, a=a.get("id"), b=b.get("id"),
         ua=ua, ub=ub, fetch_ms=ms, c=c, guarded_b=guarded_b, rules=rules, gaps=gaps,
-        d=revised, detail=detail)
+        d=revised, detail=detail, e=e, last_gaps=last_gaps)
 
 
 async def main():
@@ -106,8 +111,8 @@ async def main():
                                    env={k: os.environ[k] for k in
                                         ("COURSE_READER_DSN", "COURSE_OLLAMA_PORT")})
     phase = sys.argv[1]
-    assert phase in ("validation", "extension")
-    log("ROUND", phase=phase)
+    assert phase in ("validation", "extension", "regression")
+    log("ROUND", phase=phase, revision="E")
     tickets(phase)
     async with Client(params) as client:
         await probe(client, allowed)
@@ -115,7 +120,8 @@ async def main():
         if phase == "validation":
             for case in read("cases.json") + read("transfer.json"):
                 await measure(case["id"], case["query"], case["gold"], fetch)
-        for pair in read("challenge.json") + read(phase + "/pairs.json"):
+        extra = [] if phase == "regression" else read(phase + "/pairs.json")
+        for pair in read("challenge.json") + extra:
             await measure(pair["id"] + "+", pair["inside"], pair["source"], fetch)
             await measure(pair["id"] + "-", pair["outside"], None, fetch)
     log("COMPLETE", model=CHAT)

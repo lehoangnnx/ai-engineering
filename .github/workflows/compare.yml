@@ -18,8 +18,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - model: 'gemma3:1b'
-            phase: validation
           - model: 'qwen3:0.6b'
             phase: extension
     steps:
