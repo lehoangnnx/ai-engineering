@@ -17,8 +17,10 @@ Lọt là số lần chọn đoạn trên các câu thiếu căn cứ. Bỏ sót
 | CL · I · qwen3.5:4b | 2/4 | 4/4 | 2/4 | 4/4 | 4/4 | 0/2 | 0/2 | HOLD |
 | MT · E · qwen3.5:4b | 3/8 | 4/8 | 1/8 | 9/12 | 10/12 | 0/6 | 1/6 | HOLD |
 | MT · G · qwen3.5:4b | 4/8 | 6/8 | 2/8 | 9/12 | 9/12 | 0/6 | 0/6 | HOLD |
+| MT · G · qwen3.5:9b | 6/8 | 6/8 | 0/8 | 9/12 | 12/12 | 2/6 | 1/6 | HOLD |
 | MT · H · qwen3.5:4b | 2/8 | 8/8 | 6/8 | 3/12 | 6/12 | 6/6 | 0/6 | HOLD |
 | MT · I · qwen3.5:4b | 6/8 | 8/8 | 2/8 | 10/12 | 12/12 | 1/6 | 1/6 | HOLD |
+| MT · P · 9B / 4B | 6/8 | 6/8 | 0/8 | 10/12 | 12/12 | 2/6 | 0/6 | HOLD |
 | XK · E · qwen3.5:4b | 6/8 | 8/8 | 2/8 | 12/12 | 12/12 | 0/6 | 0/6 | HOLD |
 | XK · G · gemma3:4b | 0/8 | 8/8 | 8/8 | 8/12 | 8/12 | 0/6 | 0/6 | HOLD |
 | XK · G · qwen3:0.6b | 0/8 | 0/8 | 1/8 | 3/12 | 6/12 | 0/6 | 6/6 | HOLD |
@@ -29,6 +31,7 @@ Lọt là số lần chọn đoạn trên các câu thiếu căn cứ. Bỏ sót
 | XK · H · qwen3.5:9b | 3/8 | 8/8 | 5/8 | 3/12 | 5/12 | 4/6 | 0/6 | HOLD |
 | XK · I · qwen3.5:4b | 3/8 | 8/8 | 5/8 | 12/12 | 12/12 | 0/6 | 0/6 | HOLD |
 | XK · I · qwen3.5:9b | 4/8 | 8/8 | 4/8 | 11/12 | 12/12 | 1/6 | 0/6 | HOLD |
+| XK · P · 9B / 4B | 6/8 | 8/8 | 2/8 | 12/12 | 12/12 | 0/6 | 0/6 | HOLD |
 | YN · E · qwen3.5:4b | 6/8 | 7/8 | 1/8 | 11/12 | 11/12 | 0/6 | 0/6 | HOLD |
 | YN · G · qwen3.5:4b | 6/8 | 7/8 | 1/8 | 9/12 | 9/12 | 0/6 | 0/6 | HOLD |
 | YN · G · qwen3.5:9b | 6/8 | 7/8 | 1/8 | 9/12 | 12/12 | 2/6 | 1/6 | HOLD |
@@ -56,6 +59,7 @@ Mốc là [E với Qwen3 0.6B](../measurements/exam.txt). Dòng E trên model l�
 | XK · H · qwen3.5:9b | 5/7 | K04, K11, X02+, X03-, X05- | K09, X06- | K01, K02, K03, K05, K06, K07, K10, K12, X01-, X02-, X07-, X08- |
 | XK · I · qwen3.5:4b | 6/7 | K04, K09, K11, X02+, X03-, X06- | X05- | X01-, X02-, X07-, X08- |
 | XK · I · qwen3.5:9b | 7/7 | K04, K09, K11, X02+, X03-, X05-, X06- | – | K01, X01-, X02-, X07-, X08- |
+| XK · P · 9B / 4B | 7/7 | K04, K09, K11, X02+, X03-, X05-, X06- | – | X07-, X08- |
 
 ## Chất lượng truy xuất và các quyết định trả lời
 
@@ -70,8 +74,10 @@ Top 3 xét riêng các câu có nguồn. Độ phủ là số lần chọn đo�
 | CL · I · qwen3.5:4b | 4/4 | 6/8 | 2/6 | C02-, C03- | – |
 | MT · E · qwen3.5:4b | 8/8 | 5/16 | 1/5 | M01+, M04+, M05+, M07+, M08- | T04, T07, T10 |
 | MT · G · qwen3.5:4b | 8/8 | 8/16 | 2/8 | M01-, M02+, M05+, M07- | T01, T07, T09 |
+| MT · G · qwen3.5:9b | 8/8 | 6/16 | 0/6 | M02+, M08+ | T02, T06, T10 |
 | MT · H · qwen3.5:4b | 8/8 | 14/16 | 6/14 | M01-, M02-, M04-, M06-, M07-, M08- | T01, T03, T05, T06, T08, T09, T10, T11, T12 |
 | MT · I · qwen3.5:4b | 8/8 | 10/16 | 2/10 | M01-, M06- | T02, T05 |
+| MT · P · 9B / 4B | 8/8 | 6/16 | 0/6 | M02+, M08+ | T05, T09 |
 | XK · E · qwen3.5:4b | 8/8 | 10/16 | 2/10 | X05-, X06- | – |
 | XK · G · gemma3:4b | 8/8 | 16/16 | 8/16 | X01-, X02-, X03-, X04-, X05-, X06-, X07-, X08- | K04, K08, K10, K11 |
 | XK · G · qwen3:0.6b | 8/8 | 1/16 | 1/1 | X01+, X02+, X02-, X03+, X04+, X05+, X06+, X07+, X08+ | K02, K03, K04, K06, K07, K08, K10, K11, K12 |
@@ -82,6 +88,7 @@ Top 3 xét riêng các câu có nguồn. Độ phủ là số lần chọn đo�
 | XK · H · qwen3.5:9b | 8/8 | 13/16 | 5/13 | X01-, X02-, X06-, X07-, X08- | K01, K02, K03, K05, K06, K07, K09, K10, K12 |
 | XK · I · qwen3.5:4b | 8/8 | 13/16 | 5/13 | X01-, X02-, X05-, X07-, X08- | – |
 | XK · I · qwen3.5:9b | 8/8 | 12/16 | 4/12 | X01-, X02-, X07-, X08- | K01 |
+| XK · P · 9B / 4B | 8/8 | 10/16 | 2/10 | X07-, X08- | – |
 | YN · E · qwen3.5:4b | 8/8 | 8/16 | 1/8 | Y06-, Y08+ | N01 |
 | YN · G · qwen3.5:4b | 8/8 | 8/16 | 1/8 | Y02+, Y05- | N04, N07, N09 |
 | YN · G · qwen3.5:9b | 8/8 | 8/16 | 1/8 | Y01+, Y05- | N05, N06, N10 |
@@ -104,6 +111,7 @@ Chỉ xét G, H và I. Đối chiếu lý do với loại sự cố ở các tic
 | CL · H · qwen3.5:4b | 0/2 | – | L01, L03 |
 | CL · I · qwen3.5:4b | 2/2 | – | – |
 | MT · G · qwen3.5:4b | 6/6 | – | – |
+| MT · G · qwen3.5:9b | 4/6 | – | T06, T10 |
 | MT · H · qwen3.5:4b | 0/6 | – | T01, T05, T06, T09, T10, T12 |
 | MT · I · qwen3.5:4b | 5/6 | – | T05 |
 | XK · G · gemma3:4b | 5/6 | K05 | – |
@@ -168,9 +176,10 @@ Chọn nguồn từ G 9B và dùng dự đoán ticket thô B 4B trước luật 
 | Bộ | Cặp | Đúng nguồn | Lọt | Ticket | Bỏ sót | Chuyển thừa | Còn sai | Trùng lượt chạy P |
 |---|---|---|---|---|---|---|---|---|
 | CL | 3/4 | 4/4 | 1/4 | 4/4 | 0 | 0 | C03- | – |
-| XK | 6/8 | 8/8 | 2/8 | 12/12 | 0 | 0 | X07-, X08- | – |
+| XK | 6/8 | 8/8 | 2/8 | 12/12 | 0 | 0 | X07-, X08- | 28/28 |
 | YN | 6/8 | 7/8 | 1/8 | 11/12 | 1 | 0 | Y01+, Y05-, N12 | – |
 | ZD | 4/8 | 4/8 | 0/8 | 12/12 | 0 | 0 | Z01+, Z02+, Z04+, Z06+ | – |
+| MT | 6/8 | 6/8 | 0/8 | 10/12 | 2 | 0 | M02+, M08+, T05, T09 | 28/28 |
 
 ## Vì sao không chỉ giữ đoạn mà E và G 9B cùng chọn?
 
@@ -182,6 +191,7 @@ Phép tính hồi cứu. Chỉ trả đoạn nếu cả E 4B và G 9B cùng ch�
 | XK | 8/8 | 8/8 | 0/8 | 8 | – |
 | YN | 6/8 | 6/8 | 0/8 | 6 | Y01+, Y08+ |
 | ZD | 0/8 | 0/8 | 0/8 | 0 | Z01+, Z02+, Z03+, Z04+, Z05+, Z06+, Z07+, Z08+ |
+| MT | 2/8 | 2/8 | 0/8 | 2 | M01+, M02+, M04+, M05+, M07+, M08+ |
 
 ## Khi các cách hỏi bất đồng
 
@@ -223,8 +233,10 @@ Một lượt chat mỗi đầu vào. Dùng total_duration của Ollama, có th�
 | [CL · I · qwen3.5:4b](cl-i-qwen3-5-4b.txt) | 12 | 3062 | 148 | 12329.0 | 12853 | 149.01 | [947c02b](https://github.com/lehoangnnx/ai-engineering/tree/947c02bf16337b77433dcc14514e79baa5ec9c97/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119843363/job/164492396133) |
 | [MT · E · qwen3.5:4b](mt-e-qwen3-5-4b.txt) | 28 | 6947 | 439 | 11553.0 | 14006 | 345.69 | [873b0cd](https://github.com/lehoangnnx/ai-engineering/tree/873b0cd8634b3fb269aad3ce43f09123687a0cec/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119967439/job/164492784191) |
 | [MT · G · qwen3.5:4b](mt-g-qwen3-5-4b.txt) | 28 | 6723 | 446 | 14165.5 | 14902 | 340.54 | [873b0cd](https://github.com/lehoangnnx/ai-engineering/tree/873b0cd8634b3fb269aad3ce43f09123687a0cec/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119967439/job/164492783989) |
+| [MT · G · qwen3.5:9b](mt-g-qwen3-5-9b.txt) | 28 | 6723 | 433 | 15960.0 | 16604 | 383.74 | [c54ed87](https://github.com/lehoangnnx/ai-engineering/tree/c54ed874d5e6fd15d34902d0b5b5cec640f1c6d7/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53120198834/job/164493489197) |
 | [MT · H · qwen3.5:4b](mt-h-qwen3-5-4b.txt) | 28 | 7983 | 744 | 10773.5 | 11303 | 261.56 | [873b0cd](https://github.com/lehoangnnx/ai-engineering/tree/873b0cd8634b3fb269aad3ce43f09123687a0cec/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119967439/job/164492784227) |
 | [MT · I · qwen3.5:4b](mt-i-qwen3-5-4b.txt) | 28 | 7577 | 347 | 13115.0 | 13809 | 368.94 | [873b0cd](https://github.com/lehoangnnx/ai-engineering/tree/873b0cd8634b3fb269aad3ce43f09123687a0cec/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119967439/job/164492784237) |
+| [MT · P · 9B / 4B](mt-p-qwen3-5-9b.txt) | 28 | 7971 | 489 | 10656.0 | 11304 | 248.28 | [1756e90](https://github.com/lehoangnnx/ai-engineering/tree/1756e90a039a69ef8cb54ba2c0ba0854f1b8cff5/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53120278241/job/164493731990) |
 | [XK · E · qwen3.5:4b](xk-e-qwen3-5-4b.txt) | 28 | 6731 | 438 | 9183.0 | 11827 | 282.34 | [dcf16a3](https://github.com/lehoangnnx/ai-engineering/tree/dcf16a3d6722c2367161766cd1e36a6895c7ce20/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119161892/job/164490248422) |
 | [XK · G · gemma3:4b](xk-g-gemma3-4b.txt) | 28 | 6485 | 417 | 7247.0 | 7566 | 172.58 | [dcf16a3](https://github.com/lehoangnnx/ai-engineering/tree/dcf16a3d6722c2367161766cd1e36a6895c7ce20/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119161892/job/164490248145) |
 | [XK · G · qwen3:0.6b](xk-g-qwen3-0-6b.txt) | 28 | 6691 | 466 | 1540.0 | 1675 | 34.61 | [dcf16a3](https://github.com/lehoangnnx/ai-engineering/tree/dcf16a3d6722c2367161766cd1e36a6895c7ce20/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119161892/job/164490248465) |
@@ -235,6 +247,7 @@ Một lượt chat mỗi đầu vào. Dùng total_duration của Ollama, có th�
 | [XK · H · qwen3.5:9b](xk-h-qwen3-5-9b.txt) | 28 | 7767 | 802 | 12693.0 | 13185 | 318.37 | [0d9d371](https://github.com/lehoangnnx/ai-engineering/tree/0d9d371fc395ebf48881a2af0ebd614aa9cfccab/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119713878/job/164491996395) |
 | [XK · I · qwen3.5:4b](xk-i-qwen3-5-4b.txt) | 28 | 7419 | 346 | 12678.0 | 13339 | 355.99 | [947c02b](https://github.com/lehoangnnx/ai-engineering/tree/947c02bf16337b77433dcc14514e79baa5ec9c97/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119843363/job/164492395899) |
 | [XK · I · qwen3.5:9b](xk-i-qwen3-5-9b.txt) | 28 | 7419 | 334 | 10546.5 | 11597 | 300.69 | [947c02b](https://github.com/lehoangnnx/ai-engineering/tree/947c02bf16337b77433dcc14514e79baa5ec9c97/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119843363/job/164492396143) |
+| [XK · P · 9B / 4B](xk-p-qwen3-5-9b.txt) | 28 | 7755 | 489 | 15336.5 | 15931 | 354.23 | [1756e90](https://github.com/lehoangnnx/ai-engineering/tree/1756e90a039a69ef8cb54ba2c0ba0854f1b8cff5/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53120278241/job/164493731715) |
 | [YN · E · qwen3.5:4b](yn-e-qwen3-5-4b.txt) | 28 | 6825 | 442 | 11271.0 | 13796 | 339.5 | [e144fb9](https://github.com/lehoangnnx/ai-engineering/tree/e144fb9be44c34b8b6fcbcc945e5277d65cd979b/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119231206/job/164490473272) |
 | [YN · G · qwen3.5:4b](yn-g-qwen3-5-4b.txt) | 28 | 6601 | 439 | 14240.5 | 14815 | 340.81 | [e144fb9](https://github.com/lehoangnnx/ai-engineering/tree/e144fb9be44c34b8b6fcbcc945e5277d65cd979b/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119231206/job/164490473310) |
 | [YN · G · qwen3.5:9b](yn-g-qwen3-5-9b.txt) | 28 | 6601 | 433 | 15580.5 | 16390 | 377.04 | [e144fb9](https://github.com/lehoangnnx/ai-engineering/tree/e144fb9be44c34b8b6fcbcc945e5277d65cd979b/live) | [Job](https://github.com/lehoangnnx/ai-engineering/actions/runs/53119231206/job/164490472988) |

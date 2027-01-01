@@ -13,6 +13,8 @@ P2 nói rõ bàn phím khắc tên không được đổi trả. Vậy có đủ
 
 **Mục tiêu sau hai buổi.** Bạn sẽ tách được lỗi truy xuất, lỗi hiểu điều kiện và lỗi định tuyến. Bạn cũng sẽ biết tính số lỗi đã sửa cùng số lỗi mới, kiểm tra ảnh hưởng của việc đổi kho dữ liệu và giải thích khi nào phải giữ lại để người có thẩm quyền xử lý.
 
+**Nếu bạn muốn kiểm chứng trước khi học.** [Bảng tổng hợp](studies/README.md) có 32 lượt thực nghiệm, 816 lệnh chat được chấm trên 124 đầu vào khác nhau. Các lần đổi mô hình và đổi phương pháp có dùng lại cùng đầu vào. Chạy `python3 -B live/study_report.py` từ gốc repo để dựng lại các bảng, không cần mạng. Kết luận vận hành hiện tại là **HOLD**.
+
 ## Buổi 1 · Giữ nguyên phép đo khi thay mô hình
 
 ### 1. Đọc dấu vết trước khi sửa
@@ -140,6 +142,18 @@ Với [I trên 9B](studies/xk-i-qwen3-5-9b.txt), cả bảy lỗi cũ đều bi�
 
 Khi ghép lại trên X/K, P xử lý đúng cả bảy ca đã biết. Hai câu mới sai là X07− và X08−. P7 hướng dẫn sửa địa chỉ nhận hàng nhưng khách muốn đổi địa chỉ xuất hóa đơn. P8 ghi giờ tiếp nhận chung, chưa có lịch trực điện thoại. Việc nhìn thấy từ “địa chỉ” hoặc đúng giờ làm việc khiến đoạn có liên quan, chưa đủ để khẳng định câu trả lời.
 
+**Kiểm tra lại trên hạ tầng thật.** [Lần chạy P trên X/K](studies/xk-p-qwen3-5-9b.txt) trùng 28/28 quyết định ghép lại. [Lần chạy P trên M/T](studies/mt-p-qwen3-5-9b.txt) cũng trùng 28/28. Cả hai lượt đều kiểm tra thay đổi nội dung, phát lại lựa chọn cũ và thu hồi tài liệu P4. Mốc so sánh X/K được trình bày dưới đây.
+
+| Cấu hình trên X/K | Sửa trong 7 lỗi | Phát sinh | Đúng cặp | Đúng ticket |
+|---|---:|---:|---:|---:|
+| E · Qwen3 0.6B ban đầu | – | – | 4/8 | 9/12 |
+| E · Qwen3.5 4B | 5/7 | 0 | 6/8 | 12/12 |
+| G · Qwen3.5 9B | 6/7 | 3 | 6/8 | 10/12 |
+| I · Qwen3.5 9B | 7/7 | 5 | 4/8 | 11/12 |
+| P · Qwen3.5 9B và 4B | 7/7 | 2 | 6/8 | 12/12 |
+
+E 4B và P cùng đạt 6/8 và 12/12 nhưng không sai cùng câu. Trên C/L, E 4B vẫn đạt trọn 4/4 cặp và 4/4 ticket. Đối chiếu ngoại tuyến cho P trên C/L chỉ được 3/4 cặp vì C03− hỏi gói doanh nghiệp mà nguồn áp dụng cho gói cơ bản. Giữ lại kiểm thử cũ khi mở rộng hệ thống.
+
 **Phản ví dụ cho một cách sửa hấp dẫn.** Chỉ giữ nguồn khi E 4B và G 9B cùng chọn, còn bất đồng thì từ chối. [Tính trên log cũ](study_report.py) sẽ cho 8/8 cặp X và 4/4 cặp C. Cũng cách đó đạt 0/8 cặp Z vì E đã từ chối mọi câu đặt phòng. Nếu dùng các trường hợp bất đồng để chuyển người, phải đo thêm hàng chờ. Không tính các ca chờ duyệt là những lần từ chối đúng.
 
 ### 8. Phép thử cuối cùng và quyết định vận hành
@@ -161,6 +175,15 @@ I cải thiện số cặp đúng và số ticket đúng, nhưng lại trả l�
 Hai câu hỏi sai của I là M01− và M06−. Hạn đặt trước không xác định hạn báo hủy. Việc còn trong hạn đổi hàng cũng không xác định chính sách với sản phẩm mất hộp. Những điểm này chưa thể được khắc phục bằng cách đổi tên mã hành động. Cần biết chính sách nào thực sự áp dụng và khi nào nên hỏi lại.
 
 Ở lượt kiểm tra đầu trước khi đọc đề Y/N, mục tiêu đã chốt là đối chiếu G với E. Cùng 4B, cả hai đều đạt 6/8 cặp nhưng E đúng 11/12 ticket còn G đúng 9/12. Khi chuyển sang Z/D, E đúng 0/8 cặp và 8/12 ticket, G đạt 4/8 và 9/12, còn I đạt 6/8 và 12/12. [Xem từng mã thay đổi](studies/README.md). Kết quả tốt hơn ở một nhóm chưa đủ để chọn một phương án mặc định cho mọi nghiệp vụ.
+
+**Khi hai phương pháp cùng đạt 6/8 cặp và 10/12 ticket.** So [P chạy thực tế](studies/mt-p-qwen3-5-9b.txt) với I. P dừng đúng cả tám câu thiếu căn cứ nhưng từ chối nhầm M02+ và M08+. Ở cả hai, nguồn đúng đã đứng đầu, mô hình cũng chọn đúng mã trung gian rồi đánh giá sai mức đủ. Với ticket, P gán đúng 12/12 nhãn nhưng bỏ sót T05 và T09. T09 cho biết người dùng không thực hiện việc đăng nhập và tắt xác thực hai bước. Trong sản phẩm thật, đây là dấu hiệu cần chuyển cho người có thẩm quyền kiểm tra theo chính sách của bài.
+
+| Trên M/T | Lọt câu thiếu căn cứ | Bỏ câu có đáp án | Bỏ sót chuyển người | Chuyển thừa |
+|---|---:|---:|---:|---:|
+| I · 4B | 2 | 0 | 1 | 1 |
+| P · 9B và 4B | 0 | 2 | 2 | 0 |
+
+Nếu quy ước một lần trả khi thiếu nguồn tốn 5 điểm, bỏ câu đúng tốn 1, bỏ sót chuyển người tốn 10 và chuyển thừa tốn 1, I mất 21 điểm còn P mất 22. Khi tăng chi phí trả thiếu căn cứ lên 10, I mất 31 và P vẫn mất 22. Đây là giá trị giả định để tự thử. Cả hai vẫn phải dừng theo tiêu chí an toàn của bài.
 
 Câu M05 kiểm tra hai mã gần nhau như Z05. M07 gần với Z03, M08− gần với Y06−. Nhiều câu không trùng nguyên văn nhưng diễn đạt lại cùng một tình huống. Do đó kết quả M/T phản ánh khả năng xử lý cách hỏi khác trong hai nghiệp vụ đã biết. Muốn kiểm tra khả năng chuyển miền mạnh hơn, hãy giữ kín toàn bộ một nhóm tài liệu và quy trình mới cho đến khi khóa mã.
 

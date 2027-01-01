@@ -119,3 +119,5 @@ Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../pract
 **Thực hành mở rộng** · [Thử Qwen3 với bốn ticket](../live/results.md). Với L01, kiểm tra riêng dự đoán nhãn và cờ chuyển người trước khi đổi prompt.
 
 **Tự kiểm tra** · [Một ticket đúng nhãn vẫn có thể bị chuyển nhầm](../live/improvement.md). Chấm lại riêng L01 và L03 rồi đếm số ca cần nhân viên mà mô hình bỏ sót.
+
+**Thử thay schema.** Đối chiếu [ticket K04 ở G](../live/studies/xk-g-qwen3-5-4b.txt) với [cùng ticket ở I](../live/studies/xk-i-qwen3-5-4b.txt). Cả hai đầu ra đều hợp lệ theo kiểu dữ liệu. Đọc [danh mục hành động](../live/joint.py) và chỉ ra cặp giá trị mâu thuẫn mà danh mục loại bỏ. Sau đó xét tình huống một ticket có nhiều sự cố cùng lúc.
