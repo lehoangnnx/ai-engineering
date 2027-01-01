@@ -1,5 +1,7 @@
 """Một model, một tập, một phương pháp. Không ghi câu hỏi hoặc toàn văn nguồn."""
 import asyncio
+import json
+from pathlib import Path
 import os
 import sys
 from time import perf_counter
@@ -14,7 +16,7 @@ import joint
 from harness import answer
 from models import CHAT, select
 from reviewed import audit, recommend
-from score import rag, routing, decision
+from score import rag, routing, decision, unique
 from store import confirm
 from study_spec import items
 
@@ -54,14 +56,22 @@ def route(text, arm):
     return dict(pred=out, proof={"event": event}, usage=[usage[k] for k in ("in", "out", "ms")])
 
 
-async def main(batch, arm):
-    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G", "H", "I"):
+async def main(batch, arm, handoff=None):
+    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G", "H", "I", "P"):
         raise RuntimeError("Kiểm tra chế độ và quyền đọc")
     docs, questions, tickets = items(batch)
-    log("STUDY", model=CHAT, batch=batch, arm=arm)
+    meta = {}
+    if arm == "P":
+        assert CHAT == "qwen3.5:9b" and handoff
+        packet = json.loads(Path(handoff).read_text(encoding="utf-8"), object_pairs_hook=unique)
+        assert packet["batch"] == batch and packet["model"] == "qwen3.5:4b"
+        assert list(packet["rows"]) == list(tickets)
+        meta = dict(ticket_model=packet["model"], ticket_digest=packet["digest"])
+    log("STUDY", model=CHAT, batch=batch, arm=arm, **meta)
     tq, tt = [], []
     for key, (text, gold) in tickets.items():
-        record = dict(key=key, gold=gold, **route(text, arm))
+        output = packet["rows"][key] if arm == "P" else route(text, arm)
+        record = dict(key=key, gold=gold, **output)
         log("CLASS", **record)
         tt.append(record)
     params = StdioServerParameters(command=sys.executable, args=["-B", str(HERE / "mcp_server.py")],
@@ -73,7 +83,7 @@ async def main(batch, arm):
             start = perf_counter()
             payload = await retrieve(client, docs, query)
             ms = round((perf_counter() - start)*1000)
-            result = await pick(query, payload, arm)
+            result = await pick(query, payload, "G" if arm == "P" else arm)
             record = dict(key=key, gold=gold, ranks=[d["id"] for d in payload["documents"]],
                           fetch_ms=ms, **result)
             log("QA", **record)

@@ -13,9 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {model: 'qwen3.5:4b', arm: E, batch: cl}
-          - {model: 'qwen3.5:9b', arm: G, batch: cl}
-          - {model: 'qwen3.5:9b', arm: G, batch: mt}
+          - {model: 'qwen3.5:9b', arm: P, batch: xk}
+          - {model: 'qwen3.5:9b', arm: P, batch: mt}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,4 +27,4 @@ jobs:
           MODEL: ${{ matrix.model }}
           ARM: ${{ matrix.arm }}
           BATCH: ${{ matrix.batch }}
-        run: python -B live/run.py --live --study "$MODEL" --batch "$BATCH" --policy "$ARM"
+        run: python -B live/run.py --live --specialists --batch "$BATCH"
