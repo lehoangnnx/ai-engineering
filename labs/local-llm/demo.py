@@ -49,6 +49,8 @@ def run(model, transport):
             status = f"chuyển người ({exc})"
         elapsed_ms = (perf_counter() - start) * 1000
         rows.append(dict(id=qid, baseline=baseline(text) == gold, correct=result == gold,
+                         label_ok=result is not None and result["label"] == label,
+                         human_ok=result is not None and result["requires_human"] == human,
                          invalid=result is None, status=status, elapsed_ms=elapsed_ms))
     return rows
 

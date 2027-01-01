@@ -10,6 +10,7 @@ from time import perf_counter
 from mcp import Client, StdioServerParameters
 
 from guard import gate, score
+from contrast import challenge, dataset
 from scoped import regression
 from harness import answer, Budget
 from models import api, CHAT, embed, select, complete
@@ -40,6 +41,9 @@ def tickets():
         return json.dumps(result)
 
     rows = run(CHAT, transport)
+    for row in rows:
+        log("TICKET", case=row["id"], label_ok=row["label_ok"], human_ok=row["human_ok"],
+            valid=not row["invalid"])
     log("TICKETS", n=len(rows), correct=sum(r["correct"] for r in rows),
         failed=[r["id"] for r in rows if not r["correct"]],
         invalid=sum(r["invalid"] for r in rows))
@@ -186,6 +190,7 @@ async def evaluate(client, cases, allowed, repeat):
         n=len(summary), decision="HOLD" if n_ok != len(summary) else "REVIEW")
     assert len(summary) == len(cases) * repeat and any(r["correct"] and r["picked"] for r in summary)
     await regression(cases, fetch, select, confirm, log)
+    await challenge(dataset(allowed), fetch, select, confirm, log)
     for c in cases:
         if c["id"] in ("R01", "R03", "R05"):
             await asyncio.wait_for(adaptive(c, fetch), timeout=240)

@@ -94,3 +94,19 @@ Trong lab, `answer` trả ứng viên có nguyên văn để chấm. `guard.gate
 - [Cách đánh giá agent](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) gợi ý đối chiếu trạng thái bên ngoài với lời báo trong hội thoại. Dùng `REVOKE` để giải thích vì sao cùng ID có thể cho hai kết luận khác nhau.
 
 **Qua bài khi** bạn có thể chỉ ra một lần tìm thêm vô ích, một lần có ích và một lần đưa đến kết luận sai. Nộp kèm test phát hiện một lỗi trước khi gọi LLM và một lỗi sau khi LLM đã chọn xong.
+
+## 6. Ràng buộc câu trả lời với đơn hàng đang xem
+
+Hãy đọc câu “Cho tôi biết hạn đổi trả tai nghe”. Hệ thống trả chính sách bàn phím. Về mặt quyền đọc, mọi bước đều hợp lệ. Về mặt nghiệp vụ, chính sách đã bị áp dụng sai sản phẩm. Tăng số lần tìm kiếm sẽ giúp gì nếu kho không có điều khoản cho tai nghe?
+
+Trong [bài tập về phạm vi](scoped.py), giả sử khách đã chọn một đơn, một sản phẩm và thao tác trên giao diện. Backend lấy tổ chức, loại sản phẩm và nghiệp vụ từ dữ liệu đã kiểm chứng. Bài tập dùng `Context` tạo sẵn để **mô phỏng** việc đó. Danh mục `CATALOG` gắn điều kiện áp dụng vào từng cặp mã và phiên bản. Đây là giả định bổ sung so với khung chat chỉ có văn bản.
+
+1. Khác tổ chức hoặc thiếu ngữ cảnh tin cậy thì dừng. Nếu sản phẩm chưa có quy tắc tương ứng, yêu cầu làm rõ hoặc chuyển người. Hai trường hợp này đều không gọi công cụ hay LLM.
+2. Với đơn hợp lệ, tìm qua MCP bằng vai trò chỉ đọc. Kiểm tra cấu trúc kết quả rồi loại tài liệu sai phạm vi **trước** bước chọn bằng LLM. Nếu nguồn đúng nằm ngoài top 3, hệ thống sẽ từ chối. Đây là một chi phí của lọc muộn. Thử chuyển điều kiện sản phẩm xuống trước `LIMIT` trong SQL và đo lại.
+3. Khi LLM chọn xong, đối chiếu lại cả phạm vi và bản ghi hiện hành. Phiên bản mới chưa khai báo trong danh mục phải được xem xét lại. Mã cũ không tự cấp hiệu lực cho phiên bản mới.
+
+[Trong lần chạy này](https://github.com/lehoangnnx/ai-engineering/actions/runs/53113549113/job/164472588766), tra các dòng `SCOPE`. T11 yêu cầu làm rõ, T12 và S01 bị chặn, cả ba có `steps=[]`. Ba đơn hợp lệ đi qua `retrieve`, `select`, `confirm` và nhận P2, P1, P4 tương ứng với R02, T08, R01. Có thể chạy lại [bốn ca kiểm soát](test_scope.py) bằng `python3 -B live/test_scope.py -v`.
+
+**Giới hạn cần tự tìm.** Giữ ngữ cảnh đang chọn là bàn phím thường nhưng viết câu hỏi về tai nghe. Danh mục vẫn cho phép đoạn bàn phím đi vào bước chọn. Không có cơ chế nào ở đây chứng minh câu tự do khớp lựa chọn trên giao diện. Đừng đưa `tenant` do mô hình suy ra thẳng vào `Context`. Với tình huống mâu thuẫn, hãy yêu cầu xác nhận lại đơn và thao tác. Trong hệ thống thật, backend còn phải kiểm tra phiên, quyền trên đơn và thay đổi trong lúc xử lý.
+
+**Bài nộp.** Thêm một sản phẩm khác và một phiên bản mới vừa có hiệu lực. Viết test cho đơn đúng, đơn sai tổ chức, phiên bản chưa được duyệt và trường hợp không khớp giữa giao diện với câu hỏi. Nêu rõ trường nào phải do máy chủ xác nhận, điều kiện nào có thể được kiểm tra bằng code và điều kiện nào cần hỏi lại người dùng.
