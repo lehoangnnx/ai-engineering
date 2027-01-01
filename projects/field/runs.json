@@ -1,0 +1,1444 @@
+{
+  "run": 53175710975,
+  "verified": {
+    "D1": {
+      "job": 164667716130,
+      "project": "D1",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {
+        "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "elapsed_s": 80.73,
+      "result": {
+        "sources": [
+          "S1",
+          "S2"
+        ],
+        "similarity": 0.7142,
+        "answer": "Đỏ",
+        "proposal": "Đỏ",
+        "after_revocation": "blocked",
+        "partial_roles": "blocked"
+      }
+    },
+    "D2": {
+      "job": 164667716145,
+      "project": "D2",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "elapsed_s": 57.26,
+      "result": {
+        "intent": "refund",
+        "operator_confirmed": "refund",
+        "states": [
+          "stale",
+          "denied",
+          "recorded"
+        ],
+        "replays": 2,
+        "ledger": [
+          [
+            "R7",
+            2,
+            2150000
+          ]
+        ],
+        "outbox": 1
+      }
+    },
+    "D3": {
+      "job": 164667716126,
+      "project": "D3",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {},
+      "elapsed_s": 3.24,
+      "result": {
+        "valid": {
+          "fields": [
+            "2",
+            "500",
+            "1000",
+            "1",
+            "300",
+            "300",
+            "130",
+            "1430"
+          ],
+          "correct": 8,
+          "decision": "accepted"
+        },
+        "offset": {
+          "fields": [
+            "2",
+            "500",
+            "900",
+            "1",
+            "300",
+            "400",
+            "130",
+            "1430"
+          ],
+          "correct": 8,
+          "decision": "review_line"
+        },
+        "missing": {
+          "fields": [
+            "2",
+            "500",
+            "1000",
+            "1",
+            "300",
+            "300",
+            "130",
+            ""
+          ],
+          "correct": 8,
+          "decision": "review_shape"
+        },
+        "ledger": [
+          [
+            "valid",
+            1430
+          ]
+        ]
+      }
+    },
+    "D4": {
+      "job": 164667716259,
+      "project": "D4",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "elapsed_s": 81.46,
+      "result": {
+        "rls": true,
+        "chart_city": "HCM",
+        "bad_join": 330,
+        "correct_total": 240,
+        "decisions": [
+          {
+            "metric": "PAID",
+            "route": "HCM",
+            "expected": "HCM",
+            "rows": [
+              [
+                "Book",
+                60
+              ],
+              [
+                "Gear",
+                180
+              ]
+            ]
+          },
+          {
+            "metric": "PAID",
+            "route": "Hue",
+            "expected": "Hue",
+            "rows": [
+              [
+                "Gift",
+                30
+              ]
+            ]
+          },
+          {
+            "metric": "OTHER",
+            "route": "review",
+            "expected": "review",
+            "rows": []
+          },
+          {
+            "metric": "PAID",
+            "route": "Hue",
+            "expected": "Hue",
+            "rows": [
+              [
+                "Gift",
+                30
+              ]
+            ]
+          },
+          {
+            "metric": "PAID",
+            "route": "review",
+            "expected": "review",
+            "rows": []
+          },
+          {
+            "metric": "OTHER",
+            "route": "review",
+            "expected": "review",
+            "rows": []
+          }
+        ]
+      }
+    },
+    "D5": {
+      "job": 164667716057,
+      "project": "D5",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "elapsed_s": 66.15,
+      "result": {
+        "baseline_failures": [
+          "test_half",
+          "test_unseen",
+          "test_small"
+        ],
+        "attempts": [
+          [
+            "generated",
+            [
+              "test_half",
+              "test_unseen",
+              "test_small"
+            ]
+          ],
+          [
+            "round_unit",
+            [
+              "test_half",
+              "test_unseen",
+              "test_small"
+            ]
+          ],
+          [
+            "round_line",
+            []
+          ]
+        ],
+        "tests_passed": 4,
+        "grid_passed": 1250,
+        "generated": "(qty * (((price * (100 - discount)) + 50) // 100))",
+        "model_usage": {
+          "in": 151,
+          "out": 29,
+          "ms": 4314
+        },
+        "fallback_count": 2,
+        "decision": "ready_for_human_review"
+      }
+    },
+    "D6": {
+      "job": 164667715798,
+      "project": "D6",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {},
+      "elapsed_s": 34.39,
+      "result": {
+        "codec": "PCMU",
+        "voice": "en-us",
+        "speed": 145,
+        "reply_wer": {
+          "edits": 3,
+          "units": 6,
+          "rate": 0.5
+        },
+        "transcript": "Please check the status of my order. Where is my order?",
+        "decision": "Please tell me your order number.",
+        "reply_asr": "Please help me your order at Humber.",
+        "order_intent": true,
+        "reply_ok": false,
+        "received_packets": [
+          423
+        ],
+        "asr_ms": 306,
+        "after_capture_to_audio_ms": 441,
+        "cancelled_seconds": 5.148,
+        "stale_chunks_rejected": 1,
+        "slow": {
+          "codec": "PCMU",
+          "voice": "en-us",
+          "speed": 120,
+          "reply_wer": {
+            "edits": 3,
+            "units": 6,
+            "rate": 0.5
+          },
+          "transcript": "Please check the status of my order. Where is my order?",
+          "decision": "Please tell me your order number.",
+          "reply_asr": "Please help me your order at Humber.",
+          "order_intent": true,
+          "reply_ok": false,
+          "received_packets": [
+            451
+          ],
+          "asr_ms": 290,
+          "after_capture_to_audio_ms": 464,
+          "cancelled_seconds": 5.148,
+          "stale_chunks_rejected": 1
+        },
+        "gb": {
+          "codec": "PCMU",
+          "voice": "en-gb",
+          "speed": 145,
+          "reply_wer": {
+            "edits": 3,
+            "units": 6,
+            "rate": 0.5
+          },
+          "transcript": "Please check the status of my order. Where is my order?",
+          "decision": "Please tell me your order number.",
+          "reply_asr": "Please tell me your Lord at Humber.",
+          "order_intent": true,
+          "reply_ok": false,
+          "received_packets": [
+            416
+          ],
+          "asr_ms": 258,
+          "after_capture_to_audio_ms": 400,
+          "cancelled_seconds": 5.148,
+          "stale_chunks_rejected": 1
+        },
+        "model": "Systran/faster-whisper-tiny",
+        "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+        "rescore": {
+          "model": "Systran/faster-whisper-small.en",
+          "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+          "results": [
+            {
+              "tag": "",
+              "reply_asr": "Please tell me your order, Humber.",
+              "reply_wer": {
+                "edits": 1,
+                "units": 6,
+                "rate": 0.16667
+              },
+              "number_present": false
+            },
+            {
+              "tag": "-slow",
+              "reply_asr": "Please tell me your order number.",
+              "reply_wer": {
+                "edits": 0,
+                "units": 6,
+                "rate": 0
+              },
+              "number_present": true
+            },
+            {
+              "tag": "-gb",
+              "reply_asr": "Please tell me your order, Humber.",
+              "reply_wer": {
+                "edits": 1,
+                "units": 6,
+                "rate": 0.16667
+              },
+              "number_present": false
+            }
+          ]
+        }
+      }
+    },
+    "D7": {
+      "job": 164667716115,
+      "project": "D7",
+      "revision": "240f470cb21a0ed3dbb373b170f3742bd4e0cb33",
+      "model_digests": {
+        "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+      },
+      "elapsed_s": 68.16,
+      "result": {
+        "search": {
+          "rows": [
+            {
+              "gold": "V01",
+              "lexical": "V01",
+              "dense": "V01",
+              "rrf": "V01",
+              "top3": [
+                "V01",
+                "V03",
+                "A10"
+              ]
+            },
+            {
+              "gold": "A10",
+              "lexical": "A10",
+              "dense": "A10",
+              "rrf": "A10",
+              "top3": [
+                "A10",
+                "V01",
+                "T20"
+              ]
+            },
+            {
+              "gold": "G40",
+              "lexical": "G40",
+              "dense": "G40",
+              "rrf": "G40",
+              "top3": [
+                "G40",
+                "A10",
+                "T20"
+              ]
+            },
+            {
+              "gold": "V01",
+              "lexical": "V01",
+              "dense": "V01",
+              "rrf": "V01",
+              "top3": [
+                "V01",
+                "A10",
+                "V03"
+              ]
+            }
+          ],
+          "hits_at_1": {
+            "lexical": 4,
+            "dense": 4,
+            "rrf": 4
+          }
+        },
+        "validation": {
+          "20": 0.26587,
+          "100": 0.27322,
+          "500": 0.26924
+        },
+        "ridge": 100,
+        "inner_cutoff": 885682031,
+        "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+        "cutoff": 889237269,
+        "train": 79999,
+        "test": 20001,
+        "unavailable_positives": 95,
+        "catalog": 1616,
+        "metrics": {
+          "popularity": {
+            "users": 287,
+            "recall10": 0.08592,
+            "ndcg10": 0.27395,
+            "coverage": 74,
+            "cold": {
+              "n": 192,
+              "hit10": 0.82812
+            },
+            "warm": {
+              "n": 95,
+              "hit10": 0.49474
+            }
+          },
+          "svd": {
+            "users": 287,
+            "recall10": 0.04641,
+            "ndcg10": 0.1174,
+            "coverage": 312,
+            "cold": {
+              "n": 192,
+              "hit10": 0.51042
+            },
+            "warm": {
+              "n": 95,
+              "hit10": 0.48421
+            }
+          },
+          "routed": {
+            "users": 287,
+            "recall10": 0.08381,
+            "ndcg10": 0.27013,
+            "coverage": 309,
+            "cold": {
+              "n": 192,
+              "hit10": 0.82812
+            },
+            "warm": {
+              "n": 95,
+              "hit10": 0.49474
+            }
+          },
+          "ease": {
+            "users": 287,
+            "recall10": 0.09383,
+            "ndcg10": 0.28009,
+            "coverage": 254,
+            "cold": {
+              "n": 192,
+              "hit10": 0.82812
+            },
+            "warm": {
+              "n": 95,
+              "hit10": 0.53684
+            }
+          }
+        }
+      }
+    }
+  },
+  "earlier": {
+    "53173805639": {
+      "D4": {
+        "job": 164661683235,
+        "project": "D4",
+        "revision": "75535893b5c28e6d29a1d669faeb056f942475f7",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 73.26,
+        "result": {
+          "rls": true,
+          "bad_join": 330,
+          "correct_total": 240,
+          "decisions": [
+            {
+              "model": "Hue",
+              "route": "review",
+              "expected": "HCM",
+              "rows": []
+            },
+            {
+              "model": "Hue",
+              "route": "Hue",
+              "expected": "Hue",
+              "rows": [
+                [
+                  "Gift",
+                  30
+                ]
+              ]
+            },
+            {
+              "model": "Hue",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            }
+          ]
+        }
+      },
+      "D5": {
+        "job": 164661682827,
+        "project": "D5",
+        "revision": "75535893b5c28e6d29a1d669faeb056f942475f7",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 70.82,
+        "result": {
+          "baseline_failures": [
+            "test_half",
+            "test_unseen",
+            "test_small"
+          ],
+          "attempts": [
+            [
+              "round_unit",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_line",
+              []
+            ]
+          ],
+          "tests_passed": 4,
+          "candidate_count": 3,
+          "decision": "ready_for_human_review"
+        }
+      },
+      "D7": {
+        "job": 164661683193,
+        "project": "D7",
+        "revision": "75535893b5c28e6d29a1d669faeb056f942475f7",
+        "model_digests": {},
+        "elapsed_s": 1.03,
+        "result": {
+          "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+          "cutoff": 889237269,
+          "train": 79999,
+          "test": 20001,
+          "unavailable_positives": 95,
+          "catalog": 1616,
+          "metrics": {
+            "popularity": {
+              "users": 287,
+              "recall10": 0.08592,
+              "ndcg10": 0.27395,
+              "coverage": 74,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "svd": {
+              "users": 287,
+              "recall10": 0.0519,
+              "ndcg10": 0.12932,
+              "coverage": 320,
+              "cold": {
+                "n": 192,
+                "hit10": 0.5625
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.48421
+              }
+            },
+            "routed": {
+              "users": 287,
+              "recall10": 0.08381,
+              "ndcg10": 0.27013,
+              "coverage": 309,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            }
+          }
+        }
+      }
+    },
+    "53174273746": {
+      "D4": {
+        "job": 164663164552,
+        "project": "D4",
+        "revision": "2f668cc5701daeacd78e793636349c45ad417c16",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 71.59,
+        "result": {
+          "rls": true,
+          "chart_city": "HCM",
+          "bad_join": 330,
+          "correct_total": 240,
+          "decisions": [
+            {
+              "metric": "PAID",
+              "route": "HCM",
+              "expected": "HCM",
+              "rows": [
+                [
+                  "Book",
+                  60
+                ],
+                [
+                  "Gear",
+                  180
+                ]
+              ]
+            },
+            {
+              "metric": "OTHER",
+              "route": "review",
+              "expected": "Hue",
+              "rows": []
+            },
+            {
+              "metric": "PAID",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            },
+            {
+              "metric": "PAID",
+              "route": "Hue",
+              "expected": "Hue",
+              "rows": [
+                [
+                  "Gift",
+                  30
+                ]
+              ]
+            },
+            {
+              "metric": "OTHER",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            },
+            {
+              "metric": "PAID",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            }
+          ]
+        }
+      },
+      "D5": {
+        "job": 164663164568,
+        "project": "D5",
+        "revision": "2f668cc5701daeacd78e793636349c45ad417c16",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 57.76,
+        "result": {
+          "baseline_failures": [
+            "test_half",
+            "test_unseen",
+            "test_small"
+          ],
+          "attempts": [
+            [
+              "generated",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_unit",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_line",
+              []
+            ]
+          ],
+          "tests_passed": 4,
+          "generated": "(qty * (((price * (100 - discount)) + 50) // 100))",
+          "model_usage": {
+            "in": 151,
+            "out": 29,
+            "ms": 6575
+          },
+          "fallback_count": 2,
+          "decision": "ready_for_human_review"
+        }
+      },
+      "D7": {
+        "job": 164663164599,
+        "project": "D7",
+        "revision": "2f668cc5701daeacd78e793636349c45ad417c16",
+        "model_digests": {
+          "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+        },
+        "elapsed_s": 62.21,
+        "result": {
+          "search": {
+            "rows": [
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "V03",
+                  "A10"
+                ]
+              },
+              {
+                "gold": "A10",
+                "lexical": "A10",
+                "dense": "A10",
+                "rrf": "A10",
+                "top3": [
+                  "A10",
+                  "V01",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "G40",
+                "lexical": "G40",
+                "dense": "G40",
+                "rrf": "G40",
+                "top3": [
+                  "G40",
+                  "A10",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "A10",
+                  "V03"
+                ]
+              }
+            ],
+            "hits_at_1": {
+              "lexical": 4,
+              "dense": 4,
+              "rrf": 4
+            }
+          },
+          "validation": {
+            "20": 0.26587,
+            "100": 0.27322,
+            "500": 0.26924
+          },
+          "ridge": 100,
+          "inner_cutoff": 885682031,
+          "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+          "cutoff": 889237269,
+          "train": 79999,
+          "test": 20001,
+          "unavailable_positives": 95,
+          "catalog": 1616,
+          "metrics": {
+            "popularity": {
+              "users": 287,
+              "recall10": 0.08592,
+              "ndcg10": 0.27395,
+              "coverage": 74,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "svd": {
+              "users": 287,
+              "recall10": 0.0519,
+              "ndcg10": 0.12932,
+              "coverage": 320,
+              "cold": {
+                "n": 192,
+                "hit10": 0.5625
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.48421
+              }
+            },
+            "routed": {
+              "users": 287,
+              "recall10": 0.08381,
+              "ndcg10": 0.27013,
+              "coverage": 309,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "ease": {
+              "users": 287,
+              "recall10": 0.09383,
+              "ndcg10": 0.28009,
+              "coverage": 254,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.53684
+              }
+            }
+          }
+        }
+      }
+    },
+    "53174770050": {
+      "D4": {
+        "job": 164664754772,
+        "project": "D4",
+        "revision": "a4fd0c600c22d150e2f2ecf0cea7ae149fba6ede",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 73.1,
+        "result": {
+          "rls": true,
+          "chart_city": "HCM",
+          "bad_join": 330,
+          "correct_total": 240,
+          "decisions": [
+            {
+              "metric": "PAID",
+              "route": "HCM",
+              "expected": "HCM",
+              "rows": [
+                [
+                  "Book",
+                  60
+                ],
+                [
+                  "Gear",
+                  180
+                ]
+              ]
+            },
+            {
+              "metric": "PAID",
+              "route": "Hue",
+              "expected": "Hue",
+              "rows": [
+                [
+                  "Gift",
+                  30
+                ]
+              ]
+            },
+            {
+              "metric": "OTHER",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            },
+            {
+              "metric": "PAID",
+              "route": "Hue",
+              "expected": "Hue",
+              "rows": [
+                [
+                  "Gift",
+                  30
+                ]
+              ]
+            },
+            {
+              "metric": "PAID",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            },
+            {
+              "metric": "OTHER",
+              "route": "review",
+              "expected": "review",
+              "rows": []
+            }
+          ]
+        }
+      },
+      "D7": {
+        "job": 164664754786,
+        "project": "D7",
+        "revision": "a4fd0c600c22d150e2f2ecf0cea7ae149fba6ede",
+        "model_digests": {
+          "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+        },
+        "elapsed_s": 66.7,
+        "result": {
+          "search": {
+            "rows": [
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "V03",
+                  "A10"
+                ]
+              },
+              {
+                "gold": "A10",
+                "lexical": "A10",
+                "dense": "A10",
+                "rrf": "A10",
+                "top3": [
+                  "A10",
+                  "V01",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "G40",
+                "lexical": "G40",
+                "dense": "G40",
+                "rrf": "G40",
+                "top3": [
+                  "G40",
+                  "A10",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "A10",
+                  "V03"
+                ]
+              }
+            ],
+            "hits_at_1": {
+              "lexical": 4,
+              "dense": 4,
+              "rrf": 4
+            }
+          },
+          "validation": {
+            "20": 0.26587,
+            "100": 0.27322,
+            "500": 0.26924
+          },
+          "ridge": 100,
+          "inner_cutoff": 885682031,
+          "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+          "cutoff": 889237269,
+          "train": 79999,
+          "test": 20001,
+          "unavailable_positives": 95,
+          "catalog": 1616,
+          "metrics": {
+            "popularity": {
+              "users": 287,
+              "recall10": 0.08592,
+              "ndcg10": 0.27395,
+              "coverage": 74,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "svd": {
+              "users": 287,
+              "recall10": 0.0519,
+              "ndcg10": 0.12932,
+              "coverage": 320,
+              "cold": {
+                "n": 192,
+                "hit10": 0.5625
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.48421
+              }
+            },
+            "routed": {
+              "users": 287,
+              "recall10": 0.08381,
+              "ndcg10": 0.27013,
+              "coverage": 309,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "ease": {
+              "users": 287,
+              "recall10": 0.09383,
+              "ndcg10": 0.28009,
+              "coverage": 254,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.53684
+              }
+            }
+          }
+        }
+      }
+    },
+    "53175068262": {
+      "D5": {
+        "job": 164665702440,
+        "project": "D5",
+        "revision": "f1f80ec9f57724185eef59eab0c822831ed2ddc8",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 67.67,
+        "result": {
+          "baseline_failures": [
+            "test_half",
+            "test_unseen",
+            "test_small"
+          ],
+          "attempts": [
+            [
+              "generated",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_unit",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_line",
+              []
+            ]
+          ],
+          "tests_passed": 4,
+          "generated": "(qty * (((price * (100 - discount)) + 50) // 100))",
+          "model_usage": {
+            "in": 151,
+            "out": 29,
+            "ms": 5465
+          },
+          "fallback_count": 2,
+          "decision": "ready_for_human_review"
+        }
+      },
+      "D6": {
+        "job": 164665702357,
+        "project": "D6",
+        "revision": "f1f80ec9f57724185eef59eab0c822831ed2ddc8",
+        "model_digests": {},
+        "elapsed_s": 10.58,
+        "result": {
+          "codec": "PCMU",
+          "transcript": "Please check the status of my order. Where is my order?",
+          "decision": "Please tell me your order number.",
+          "reply_asr": "Please help me your order at Humber.",
+          "order_intent": true,
+          "reply_ok": false,
+          "received_packets": [
+            432
+          ],
+          "asr_ms": 406,
+          "after_capture_to_audio_ms": 551,
+          "cancelled_seconds": 5.128,
+          "stale_chunks_rejected": 1
+        }
+      },
+      "D7": {
+        "job": 164665702355,
+        "project": "D7",
+        "revision": "f1f80ec9f57724185eef59eab0c822831ed2ddc8",
+        "model_digests": {
+          "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+        },
+        "elapsed_s": 47.39,
+        "result": {
+          "search": {
+            "rows": [
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "V03",
+                  "A10"
+                ]
+              },
+              {
+                "gold": "A10",
+                "lexical": "A10",
+                "dense": "A10",
+                "rrf": "A10",
+                "top3": [
+                  "A10",
+                  "V01",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "G40",
+                "lexical": "G40",
+                "dense": "G40",
+                "rrf": "G40",
+                "top3": [
+                  "G40",
+                  "A10",
+                  "T20"
+                ]
+              },
+              {
+                "gold": "V01",
+                "lexical": "V01",
+                "dense": "V01",
+                "rrf": "V01",
+                "top3": [
+                  "V01",
+                  "A10",
+                  "V03"
+                ]
+              }
+            ],
+            "hits_at_1": {
+              "lexical": 4,
+              "dense": 4,
+              "rrf": 4
+            }
+          },
+          "validation": {
+            "20": 0.26587,
+            "100": 0.27322,
+            "500": 0.26924
+          },
+          "ridge": 100,
+          "inner_cutoff": 885682031,
+          "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+          "cutoff": 889237269,
+          "train": 79999,
+          "test": 20001,
+          "unavailable_positives": 95,
+          "catalog": 1616,
+          "metrics": {
+            "popularity": {
+              "users": 287,
+              "recall10": 0.08592,
+              "ndcg10": 0.27395,
+              "coverage": 74,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "svd": {
+              "users": 287,
+              "recall10": 0.04865,
+              "ndcg10": 0.12397,
+              "coverage": 320,
+              "cold": {
+                "n": 192,
+                "hit10": 0.54688
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.48421
+              }
+            },
+            "routed": {
+              "users": 287,
+              "recall10": 0.08381,
+              "ndcg10": 0.27013,
+              "coverage": 309,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.49474
+              }
+            },
+            "ease": {
+              "users": 287,
+              "recall10": 0.09383,
+              "ndcg10": 0.28009,
+              "coverage": 254,
+              "cold": {
+                "n": 192,
+                "hit10": 0.82812
+              },
+              "warm": {
+                "n": 95,
+                "hit10": 0.53684
+              }
+            }
+          }
+        }
+      }
+    },
+    "53175254728": {
+      "D5": {
+        "job": 164666293561,
+        "project": "D5",
+        "revision": "074cf2bbf2798c34dce38b5f418a05e0cfbc7eb8",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 54.7,
+        "result": {
+          "baseline_failures": [
+            "test_half",
+            "test_unseen",
+            "test_small"
+          ],
+          "attempts": [
+            [
+              "generated",
+              [
+                "test_normal",
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_line",
+              []
+            ]
+          ],
+          "tests_passed": 4,
+          "generated": "((qty * ((price * (100 - discount)) + 50)) // 100)",
+          "model_usage": {
+            "in": 151,
+            "out": 28,
+            "ms": 6533
+          },
+          "fallback_count": 1,
+          "decision": "ready_for_human_review"
+        }
+      },
+      "D6": {
+        "job": 164666293621,
+        "project": "D6",
+        "revision": "074cf2bbf2798c34dce38b5f418a05e0cfbc7eb8",
+        "model_digests": {},
+        "elapsed_s": 27.74,
+        "result": {
+          "codec": "PCMU",
+          "voice": "en-us",
+          "speed": 145,
+          "reply_wer": {
+            "edits": 3,
+            "units": 6,
+            "rate": 0.5
+          },
+          "transcript": "Please check the status of my order. Where is my order?",
+          "decision": "Please tell me your order number.",
+          "reply_asr": "Please help me your order at Humber.",
+          "order_intent": true,
+          "reply_ok": false,
+          "received_packets": [
+            422
+          ],
+          "asr_ms": 274,
+          "after_capture_to_audio_ms": 421,
+          "cancelled_seconds": 5.148,
+          "stale_chunks_rejected": 1,
+          "slow": {
+            "codec": "PCMU",
+            "voice": "en-us",
+            "speed": 120,
+            "reply_wer": {
+              "edits": 3,
+              "units": 6,
+              "rate": 0.5
+            },
+            "transcript": "Please check the status of my order. Where is my order?",
+            "decision": "Please tell me your order number.",
+            "reply_asr": "Please help me your order at Humber.",
+            "order_intent": true,
+            "reply_ok": false,
+            "received_packets": [
+              450
+            ],
+            "asr_ms": 281,
+            "after_capture_to_audio_ms": 443,
+            "cancelled_seconds": 5.148,
+            "stale_chunks_rejected": 1
+          },
+          "gb": {
+            "codec": "PCMU",
+            "voice": "en-gb",
+            "speed": 145,
+            "reply_wer": {
+              "edits": 3,
+              "units": 6,
+              "rate": 0.5
+            },
+            "transcript": "Please check the status of my order. Where is my order?",
+            "decision": "Please tell me your order number.",
+            "reply_asr": "Please tell me your Lord at Humber.",
+            "order_intent": true,
+            "reply_ok": false,
+            "received_packets": [
+              415
+            ],
+            "asr_ms": 245,
+            "after_capture_to_audio_ms": 377,
+            "cancelled_seconds": 5.148,
+            "stale_chunks_rejected": 1
+          },
+          "model": "Systran/faster-whisper-tiny",
+          "revision": "d90ca5fe260221311c53c58e660288d3deb8d356"
+        }
+      }
+    },
+    "53175516700": {
+      "D5": {
+        "job": 164667106820,
+        "project": "D5",
+        "revision": "d5077091b26b320029b836d22d4befa5c87c7a58",
+        "model_digests": {
+          "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "elapsed_s": 56.26,
+        "result": {
+          "baseline_failures": [
+            "test_half",
+            "test_unseen",
+            "test_small"
+          ],
+          "attempts": [
+            [
+              "generated",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_unit",
+              [
+                "test_half",
+                "test_unseen",
+                "test_small"
+              ]
+            ],
+            [
+              "round_line",
+              []
+            ]
+          ],
+          "tests_passed": 4,
+          "grid_passed": 1250,
+          "generated": "(qty * (((price * (100 - discount)) + 50) // 100))",
+          "model_usage": {
+            "in": 151,
+            "out": 29,
+            "ms": 6838
+          },
+          "fallback_count": 2,
+          "decision": "ready_for_human_review"
+        }
+      }
+    }
+  }
+}

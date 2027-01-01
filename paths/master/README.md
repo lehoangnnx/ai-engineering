@@ -2,6 +2,8 @@
 
 [40 bài nền tảng và ứng dụng](../../practice/map.md) · [Xem đề lập trình](../../projects/systems/README.md) · [Đối chiếu JD](../../research/industry.md)
 
+**[Dự án chạy thật từ đầu đến cuối](../../projects/field/README.md)** · [Đọc kết quả và giới hạn](../../projects/field/results.md). Mỗi bài D có liên kết đến xưởng tích hợp ngay dưới tiêu đề.
+
 **Đã làm backend?** Mở [D1](D1.md) ngay. Một linh kiện xuất hiện trong hai tài liệu. Bạn đọc được tài liệu đầu, đồng nghiệp đọc được cả hai. Trợ lý có được tiết lộ tên dây chuyền sản xuất cho bạn không? Ghi dự đoán, chạy kiểm tra, rồi học phần truy xuất ở [H3](H3.md) để giải thích kết quả.
 
 **Mới học lập trình?** Bắt đầu ở [01](../../lessons/01-python.md). Học 01–06 trước H1, 07–12 trước D1 và D2. Khi đọc đến thuật ngữ chưa rõ, quay về bài ở cột giữa. H1–H6 nối kiến thức giữa các bài cũ, D1–D7 yêu cầu viết mã và đưa ra quyết định có thể kiểm tra.

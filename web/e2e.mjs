@@ -117,6 +117,19 @@ async function exercise(context, mobile) {
   await page.locator('input[type=search]:visible').first().fill('HyDE');
   await follow(page,page.locator('a[data-result="H3"]'));
   console.log('Master map, D1 to D2, HyDE search OK');
+  await page.goto(home.href);
+  await follow(page,page.locator('[data-field]'));
+  const overview=page.url();
+  for (let n=1;n<=7;n++){
+    if(n>1) await page.goto(overview);
+    const fieldLinks=page.locator('article table a[href$="#chay-that"]');
+    assert.equal(await fieldLinks.count(),7);
+    await follow(page,fieldLinks.nth(n-1),new URL('bai-d'+n+'.html',home).href);
+    await page.locator('article #chay-that').waitFor({state:'attached'});
+    await follow(page,page.locator('article a[href="doc-projects-field-results.html#d'+n+'"]'));
+    await page.locator('article #d'+n).waitFor({state:'attached'});
+  }
+  console.log('Seven applied projects and all report links OK');
   assert.deepEqual(errors, []);
   console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
 }

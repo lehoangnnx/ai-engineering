@@ -29,7 +29,7 @@ export function views({chapters, lessons}, repo) {
           <p>Từ Python đến hệ thống AI trong doanh nghiệp. Thử sức với RAG, agent, hóa đơn, SQL, trợ lý lập trình, hội thoại và gợi ý sản phẩm.</p>
           ${primary(lessons[0].url, 'Bắt đầu học', 'play', 'data-start')}
           <span class="last" data-last></span>
-          <div class="project-links"><a href="doc-paths-master-readme.html" data-master>Bản đồ kiến thức →</a><a href="bai-d1.html">7 hệ thống thực hành</a><a href="doc-projects-quotes-readme.html" data-project>Dự án báo giá</a></div>
+          <div class="project-links"><a href="doc-paths-master-readme.html" data-master>Bản đồ kiến thức →</a><a href="doc-projects-field-readme.html" data-field>7 dự án chạy thật</a><a href="doc-projects-quotes-readme.html" data-project>Dự án báo giá</a></div>
         </div>
         <img src="cover.svg" alt="Gà con màu tím đeo tai nghe, gõ máy tính trên chồng sách." width="520" height="330" fetchpriority="high">
       </section>

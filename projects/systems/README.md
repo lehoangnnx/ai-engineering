@@ -2,6 +2,8 @@
 
 [Bản đồ kiến thức](../../paths/master/README.md) · [Tệp cần sửa](starter.py) · [Bộ chấm](grade.py) · [Lời giải tham khảo](reference.py)
 
+**Muốn dùng công nghệ thật?** [Chạy dự án D1–D7](../field/README.md) · [Xem log đã đo](../field/results.md). Bộ bài ở đây dành cho bước luyện logic trước khi tích hợp.
+
 ## Chạy lần đầu
 
 Dùng Python 3.9 trở lên, không cần thư viện ngoài, GPU hoặc khóa API. Nếu chưa có repo, chạy hai lệnh đầu. Nếu đã có bản mới nhất, mở terminal ở gốc repo và bắt đầu với lệnh thứ ba.

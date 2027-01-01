@@ -10,6 +10,10 @@ Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học
 
 Nếu đã quen Python và SQL, thử ngay [D1 · Nối hai nguồn thông tin khác quyền](paths/master/D1.md). Mỗi bài D có dữ liệu giả, một hàm cần viết và bộ kiểm tra chạy tại máy.
 
+**[Chạy 7 dự án với công nghệ thật](projects/field/README.md)** · [Kết quả và lỗi đã gặp](projects/field/results.md) · [Chọn dự án trên GitHub Actions](https://github.com/lehoangnnx/ai-engineering/actions/workflows/field.yml)
+
+Bạn có thể bắt đầu với PDF và OCR ở D3, hoặc thử D1 với Neo4j, embedding và LLM. Mỗi dự án có một lệnh chạy độc lập. Các bài tập logic ban đầu vẫn dùng được khi không có mạng.
+
 **Bạn đã biết lập trình?** [Bắt đầu dự án trợ lý báo giá B2B](projects/quotes/README.md). Tái hiện một báo giá hụt 300.000 đồng, sửa ba hàm, chạy thử khi mất kết nối và quyết định có nên triển khai. [40 tình huống theo bài](projects/quotes/cases.md) · [Từ JD và hệ thống doanh nghiệp đến bài tập](research/industry.md)
 
 Một khách viết “hoàn tiền” hai lần trong cùng một tin. Nên đếm là một hay hai? Bạn sẽ viết chương trình đếm tin nhắn, kiểm tra bằng dữ liệu mẫu rồi dùng SQL để xử lý trường hợp một khách gửi nhiều tin.
