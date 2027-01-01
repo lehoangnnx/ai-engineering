@@ -1,0 +1,56 @@
+name: Seven applied AI projects
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        type: choice
+        options: [all, D1, D2, D3, D4, D5, D6, D7]
+        default: all
+  push:
+    branches: [main]
+    paths:
+      - 'projects/field/*.py'
+      - 'projects/field/*.txt'
+      - 'projects/field/*.sh'
+      - '.github/workflows/field.yml'
+      - 'live/models.py'
+      - 'live/media.py'
+      - 'live/run.py'
+permissions:
+  contents: read
+jobs:
+  field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        project: ${{ fromJSON(inputs.project == 'D1' && '["D1"]' || inputs.project == 'D2' && '["D2"]' || inputs.project == 'D3' && '["D3"]' || inputs.project == 'D4' && '["D4"]' || inputs.project == 'D5' && '["D5"]' || inputs.project == 'D6' && '["D6"]' || inputs.project == 'D7' && '["D7"]' || '["D1","D2","D3","D4","D5","D6","D7"]') }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install system dependencies
+        if: matrix.project == 'D3' || matrix.project == 'D6'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr fonts-dejavu-core espeak-ng poppler-utils
+      - name: Run isolated project
+        run: bash projects/field/run.sh "${{ matrix.project }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: report-${{ matrix.project }}
+          path: |
+            projects/field/out/*.json
+            projects/field/out/*.svg
+            projects/field/out/*.diff
+            projects/field/out/*.wav
+            projects/field/out/*.pdf
+            projects/field/out/*.txt
+          if-no-files-found: warn
+          retention-days: 14

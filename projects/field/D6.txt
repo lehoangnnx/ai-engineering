@@ -1,0 +1,8 @@
+aiortc==1.14.0
+faster-whisper==1.2.1
+huggingface-hub==0.36.2
+av==16.1.0
+ctranslate2==4.6.3
+tokenizers==0.22.2
+setuptools==80.9.0
+numpy==2.2.6
