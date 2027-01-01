@@ -2,6 +2,8 @@
 
 **09/40** · [← 08](08-retrieval.md) · [Mục lục](../practice/map.md#chang-2) · [10 →](10-agents.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Có cho bật tính năng sau 11 lần đúng?](#bao-gia)
+
 Nên học sau phân loại và retrieval.
 
 **Mục tiêu.** Từ một lỗi của người dùng, tạo một ca kiểm tra có thể chạy lại. Đọc bảng kết quả mà không bị đánh lừa bởi một chỉ số tổng.
@@ -88,6 +90,23 @@ Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. P
 - [OpenAI · Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 - [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 - [Sentence Transformers · Information retrieval evaluation](https://www.sbert.net/docs/package_reference/sentence_transformer/evaluation.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Có cho bật tính năng sau 11 lần đúng?
+
+Đọc `projects/quotes/shadow.csv`. A có tám đơn, B và C mỗi bên hai đơn. Bản thử sai một đơn ở C. Nhóm đề nghị phát hành vì đã vượt 90% trên tổng số yêu cầu.
+
+**Bạn sẽ xử lý thế nào?** Tính tỷ lệ theo yêu cầu, trung bình đều theo tài khoản và số phút tiết kiệm từng nhóm. Viết một câu quyết định có tên người chịu trách nhiệm xử lý lỗi.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Trên yêu cầu là 11/12 ≈ 91,7%. Trung bình ba tài khoản là (1 + 1 + 0,5)/3 ≈ 83,3%. A tiết kiệm 44 phút, B tiết kiệm 6, C mất thêm 5. Giữ luồng thủ công. Người phụ trách chất lượng cùng vận hành phải xem bản ghi 11, tái hiện lỗi và chấm lại các ca tương tự chưa dùng để sửa. File chỉ đánh dấu lỗi nặng, chưa đủ để kết luận nguyên nhân.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 10 →](10-agents.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

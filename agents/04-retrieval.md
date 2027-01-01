@@ -2,6 +2,8 @@
 
 **24/40** · [← A3](03-tools.md) · [Mục lục](../practice/map.md#chang-4) · [A5 →](05-durability.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Thêm một lượt tìm có đáng tiền?](#bao-gia)
+
 **Cần biết** · [Retrieval và reranking](../lessons/08-retrieval.md), [đánh giá](../lessons/09-evaluation.md).  
 **Đầu ra** · So sánh năm chiến lược trên cùng câu hỏi, tách lợi ích của dừng sớm khỏi lợi ích chọn truy vấn, xử lý được nguồn thiếu và nguồn xung đột.
 
@@ -73,6 +75,23 @@ Cách tìm một lượt chỉ trả lời 4 câu, cả 4 đều dẫn nguồn �
 **Qua bài khi** giải thích được R03 và R11 bằng trace, nêu ít nhất một điều kiện đổi thứ hạng chiến lược và đề xuất đối chứng không dùng model.
 
 **Thử chuyển từ tìm tài liệu sang tìm tool** · [Đủ một kết quả hay đủ cả bộ?](../practice/frontier.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Thêm một lượt tìm có đáng tiền?
+
+Trong 100 câu, lượt đầu đúng 80. Tìm lại toàn bộ cứu được 9 ca sai nhưng làm hỏng 5 ca vốn đúng. Mỗi lượt thêm tốn 2 đơn vị chi phí. Giả sử mọi câu đúng có giá trị ngang nhau.
+
+**Bạn sẽ xử lý thế nào?** Tính chi phí cho mỗi câu đúng tăng thêm. Đề xuất tín hiệu có sẵn lúc chạy để chỉ tìm lại một phần, rồi mô tả cách chấm công bằng.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Sau tìm lại có 84 câu đúng. Chi phí tăng 200 cho 4 câu ròng, tức 50 mỗi câu tăng thêm. Có thể thử lại khi chưa có đoạn nào chứa đơn vị hoặc thiếu căn cứ cho điều kiện cụ thể. Không dùng nhãn đúng/sai của tập kiểm tra để chọn câu. Chạy cả hai trên cùng snapshot và báo riêng số cứu, số phá, tỷ lệ từ chối sai và độ trễ đuôi.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A5 →](05-durability.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

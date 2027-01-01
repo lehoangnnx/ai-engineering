@@ -2,6 +2,8 @@
 
 [Trang chủ](../README.md) · [Bắt đầu từ bài 01](../lessons/01-python.md) · [Cách lưu tiến độ](#tien-do)
 
+**Học qua dự án** · [Báo giá B2B](../projects/quotes/README.md) · [Tra 40 tình huống theo công việc](../projects/quotes/cases.md)
+
 **Tìm lại bài đang học** bằng mã bài hoặc tên chủ đề. Các hàng được xếp theo thứ tự học. Bấm vào cột đầu để mở bài. Cột giữa dùng khi bạn muốn ôn lại. Cột cuối là việc cần tự làm trước khi đi tiếp.
 
 [01–06 · Nền tảng](#chang-1) · [07–12 · Ứng dụng](#chang-2) · [13–20 · Vận hành](#chang-3) · [21–28 · Agent](#chang-4) · [29–34 · Bộ nhớ, MCP, RAG](#chang-5) · [35–40 · Hệ thống và đánh giá](#chang-6)

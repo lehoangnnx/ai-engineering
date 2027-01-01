@@ -53,6 +53,7 @@ button.search kbd{font:500 11px Be,Arial,sans-serif;background:var(--paper);bord
 .cover h1{font-size:clamp(38px,4vw,54px);line-height:1.2;letter-spacing:-.06em;margin:14px 0 10px;font-weight:800}
 .cover p{color:var(--body);font-size:16px;max-width:505px;line-height:1.75;text-wrap:pretty;margin-bottom:25px}
 .cta,.finish button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:11px;padding:13px 22px;font-size:15px;font-weight:600;line-height:1.45;background:var(--fill);color:white}
+.project-links{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:14px;color:var(--accent);margin-top:16px}.project-links a{padding:5px 0;text-decoration:underline;text-underline-offset:4px}
 .cover .cta{box-shadow:0 4px 9px #5a37c72b}
 .cta:hover,.finish button:hover{background:#5033c8;color:#fff}
 .cta .play{width:17px;height:17px}

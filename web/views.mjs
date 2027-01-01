@@ -26,9 +26,10 @@ export function views({chapters, lessons}, repo) {
         <div>
           <div class="meta">${i('layers')} ${chapters.length} chặng<span></span>${i('book')} ${lessons.length} bài học</div>
           <h1>AI Engineering</h1>
-          <p>Học cách xây dựng ứng dụng AI từ những dòng Python đầu tiên đến RAG, AI Agent và Harness Engineering.</p>
+          <p>Từ Python đến RAG và AI agent. Thử xây trợ lý báo giá, tìm nguyên nhân báo sai 300.000 đồng và quyết định khi nào có thể dùng thử.</p>
           ${primary(lessons[0].url, 'Bắt đầu học', 'play', 'data-start')}
           <span class="last" data-last></span>
+          <div class="project-links"><a href="doc-projects-quotes-readme.html" data-project>Thực hành báo giá B2B →</a><a href="doc-research-industry.html">Từ JD đến bài học</a></div>
         </div>
         <img src="cover.svg" alt="Gà con màu tím đeo tai nghe, gõ máy tính trên chồng sách." width="520" height="330" fetchpriority="high">
       </section>

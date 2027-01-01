@@ -96,6 +96,15 @@ async function exercise(context, mobile) {
     });
     await checkWidth(page);
   }
+  await page.goto(home.href);
+  await follow(page,page.locator('[data-project]'));
+  await page.waitForSelector('article .diagram svg');
+  await follow(page,page.locator('article a[href="doc-projects-quotes-cases.html"]').first());
+  const cases=page.locator('article a[href$="#bao-gia"]');
+  assert.equal(await cases.count(),count);
+  await follow(page,cases.first(),links[0]);
+  await page.locator('article #bao-gia').waitFor({state:'attached'});
+  console.log('Quote project and',count,'cases OK');
   assert.deepEqual(errors, []);
   console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
 }

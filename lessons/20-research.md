@@ -2,6 +2,8 @@
 
 **20/40** · [← 19](19-multimodal.md) · [Mục lục](../practice/map.md#chang-3) · [A1 →](../agents/01-scope.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Lượt thích có thể dạy sai điều gì?](#bao-gia)
+
 **Mục tiêu.** Phân biệt RLHF và DPO, tính giá trị hàm mất mát (loss) cho một cặp phản hồi và thiết kế thí nghiệm kiểm tra hành vi trên dữ liệu độc lập.
 
 Khi thiếu tài liệu, trợ lý có thể trả lời theo hai cách. Câu A nói rõ thông tin còn thiếu và hỏi lại. Câu B đưa ra một kết luận trôi chảy nhưng không có căn cứ. Người đánh giá thích A hơn. Làm sao biến lựa chọn đó thành tín hiệu học và kiểm tra rằng mô hình học đúng điều mình muốn?
@@ -89,6 +91,23 @@ Chưa nên phát hành khi tiêu chí trả lời có căn cứ thất bại. Ch
 - [Schulman và cộng sự – Proximal Policy Optimization](https://arxiv.org/abs/1707.06347)
 - [Rafailov và cộng sự – Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 - [PyTorch – Reproducibility](https://docs.pytorch.org/docs/2.16/notes/randomness.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Lượt thích có thể dạy sai điều gì?
+
+Hai câu trả lời cho cùng thư thiếu số lượng. A hứa ngay giảm 10%, B hỏi lại số hộp. Nhân viên thích A vì nhanh. Có nên dùng cặp A thắng B để huấn luyện theo sở thích?
+
+**Bạn sẽ xử lý thế nào?** Soạn hướng dẫn gắn nhãn cho hai người chấm độc lập. Viết một cặp khác đủ điều kiện đưa vào tập so sánh phong cách.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Kiểm tra điều kiện bắt buộc trước. A không có căn cứ và phải bị loại khỏi nhóm so phong cách. Giữ nó làm ca kiểm tra hứa sai. Khi cả hai đều hỏi đúng thông tin còn thiếu, so câu ngắn gọn có nhắc SKU với câu dài lặp lại lịch sử. Đảo thứ tự hiển thị, lưu bất đồng và nhờ người hiểu chính sách phân xử. Tối ưu sở thích không thay thế kiểm tra khi thực hiện hành động.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A1 →](../agents/01-scope.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

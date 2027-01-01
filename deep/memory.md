@@ -2,6 +2,8 @@
 
 **29/40** · [← A8](../agents/08-evals.md) · [Mục lục](../practice/map.md#chang-5) · [M2 →](memory-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Nhớ đúng địa chỉ, gửi sai người](#bao-gia)
+
 **60 phút** · Thứ hai, Mai nói “Các báo cáo sau cứ viết tiếng Việt nhé”. Thứ ba, Mai đổi ý “Từ nay dùng tiếng Anh cho nhóm Sen. Riêng bản gửi hôm nay cứ để tiếng Việt”. Thứ tư, Mai không còn trong nhóm Sen. Trợ lý tìm lại chính xác cả hai câu. Nó có thể viết báo cáo cho Mai vào thứ tư không?
 
 Bài này dùng một trợ lý báo cáo xuyên suốt. Bạn sẽ lần lượt chọn nơi lưu, định nghĩa phạm vi, xử lý cập nhật đến trễ và kiểm tra quyền khi truy xuất. Đọc xong, hãy tự thiết kế được một ca mà tìm kiếm tốt hơn vẫn khiến kết quả sai.
@@ -129,6 +131,23 @@ Thứ ba, dùng tiếng Việt cho đúng bản có ngoại lệ, còn ngôn ng�
 </details>
 
 [Tiếp theo · Khi một bản ghi đã xóa xuất hiện trở lại](memory-lab.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Nhớ đúng địa chỉ, gửi sai người
+
+Bộ nhớ giữ địa chỉ mua hàng của quý trước. CRM vừa đổi đầu mối nhận báo giá. Người dùng chỉ gõ “gửi như lần trước”.
+
+**Bạn sẽ xử lý thế nào?** Phân loại dữ kiện nào được dùng để cá nhân hóa và dữ kiện nào phải đọc lại. Viết test khi CRM không sẵn sàng.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Có thể dùng sở thích về ngôn ngữ nếu đúng phạm vi. Người nhận và quyền xem giá phải lấy từ hồ sơ hiện tại. Khi CRM lỗi, giữ nháp, hiển thị trạng thái chờ xác minh, không tự chọn email cũ. Khóa bộ nhớ cần chứa tổ chức và chủ thể. Lưu nguồn, phiên bản và hạn dùng để lý giải vì sao một ký ức không đủ cho hành động hôm nay.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống M2 →](memory-lab.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

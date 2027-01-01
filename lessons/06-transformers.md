@@ -2,6 +2,8 @@
 
 **06/40** · [← 05](05-deep-learning.md) · [Mục lục](../practice/map.md#chang-1) · [07 →](07-llm-apis.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Phần nào của chuỗi email bị cắt?](#bao-gia)
+
 “Hóa đơn chưa gửi” và “chưa gửi hóa đơn” có thể diễn đạt cùng một ý. Nhưng trong hai câu “khách gọi nhân viên” và “nhân viên gọi khách”, chỉ cần đổi vị trí các từ là người gọi và người nhận cuộc gọi đã đổi vai. Làm thế nào để mô hình nhận biết cả nội dung, vị trí và quan hệ giữa các phần của câu?
 
 ## Mục tiêu
@@ -135,6 +137,23 @@ Bạn có thể mô tả đường đi từ chuỗi đến logits, tính một h
 - [Vaswani và cộng sự · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [Hugging Face · Generation strategies](https://huggingface.co/docs/transformers/generation_strategies)
 - [Ouyang và cộng sự · Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Phần nào của chuỗi email bị cắt?
+
+Cửa sổ 8.192 token phải dành 1.024 token để sinh câu trả lời. Chỉ dẫn và schema chiếm 1.500, lịch sử thư 5.200, ba đoạn tài liệu 1.800. Dòng “đổi thành 120 hộp” nằm cuối thư mới nhất, ngay trên phần trích dẫn cũ.
+
+**Bạn sẽ xử lý thế nào?** Tính phần vượt ngân sách. Thiết kế hai ca để phát hiện bộ cắt làm mất thông tin, kể cả khi tổng số token đã vừa.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đầu vào được dùng 7.168 nhưng cần 8.500, vượt 1.332 token. Tách chuỗi trích dẫn và thư hiện tại theo cấu trúc. Giữ nguyên nội dung sửa và đoạn chứng cứ cần dùng, đếm lại bằng tokenizer của model. Đưa cùng câu sửa lần lượt ra đầu và cuối thư, đổi thứ tự phần trích dẫn rồi kiểm tra cả số lượng và câu nguồn. Nếu không còn đủ bằng chứng, yêu cầu xác nhận.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 07 →](07-llm-apis.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

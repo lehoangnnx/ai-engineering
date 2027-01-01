@@ -2,6 +2,8 @@
 
 **10/40** · [← 09](09-evaluation.md) · [Mục lục](../practice/map.md#chang-2) · [11 →](11-protocols.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Khi nào một workflow đã đủ?](#bao-gia)
+
 Thực hành cùng [lab phê duyệt](../labs/approval-agent/README.md).
 
 **Mục tiêu.** Chọn mức tự chủ phù hợp cho từng bước, xác định dữ liệu cần lưu để tiếp tục sau sự cố và kiểm tra riêng lỗi của mô hình với lỗi của dịch vụ.
@@ -131,6 +133,23 @@ Số tiền có thể là đề xuất cho bản nháp. Câu khẳng định đ�
 - [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [OpenAI · Function calling](https://developers.openai.com/api/docs/guides/function-calling)
 - [LangGraph · Interrupts và resume](https://docs.langchain.com/oss/python/langgraph/interrupts)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Khi nào một workflow đã đủ?
+
+Nhóm kinh doanh muốn agent tự đọc email, hỏi kho, chọn mức giảm rồi phát hành. Với một SKU đã xác nhận, mọi bước sau đọc thư đều có hợp đồng dữ liệu rõ. Chỉ một số ít thư hỏi linh kiện thay thế mà không nêu mã.
+
+**Bạn sẽ xử lý thế nào?** Viết hai đường xử lý. Với từng đường, chỉ ra điểm dừng, quyền tối đa và tiêu chí cho phép thêm một lần gọi model.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đường chuẩn dùng bộ trích xuất, xác nhận, tra giá và duyệt theo thứ tự cố định. Đường thiếu mã cho phép tra danh mục chỉ đọc, hỏi khách chọn sản phẩm rồi nhập lại đường chuẩn. Giới hạn lượt tìm và dừng khi ứng viên không đổi. Chỉ giữ lượt bổ sung nếu trên cùng tập thư mơ hồ nó tăng số mã được xác nhận đúng trong giới hạn chi phí và thời gian. Tuyệt đối không suy quyền giảm giá từ lời nhắn.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 11 →](11-protocols.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

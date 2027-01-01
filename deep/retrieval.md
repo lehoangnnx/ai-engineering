@@ -2,6 +2,8 @@
 
 **33/40** · [← P2](mcp/README.md) · [Mục lục](../practice/map.md#chang-5) · [R2 →](retrieval-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Khi hợp nhất hai bảng xếp hạng](#bao-gia)
+
 **Dành 75–90 phút.** Bạn sẽ lần theo một câu hỏi từ lúc chia tài liệu thành đoạn đến lúc chọn bằng chứng cho câu trả lời. Sau bài này, bạn cần xác định được bước làm mất điều khoản quan trọng và viết một phép thử để kiểm chứng cách sửa.
 
 ## 1. Trước khi tìm kiếm, xác định điều phải chứng minh
@@ -203,6 +205,23 @@ Phép nối giữ các mã xuất hiện ở một hoặc cả hai phía. Đóng
 **Bài nộp.** Viết lại bốn phép đo cho một câu có hai đoạn cùng cần thiết. Tạo thêm một câu có mã sản phẩm và một câu hoàn toàn thiếu nguồn. Với mỗi câu, ghi mã tài liệu theo từng tầng, vị trí đầu tiên làm mất bằng chứng và một thay đổi có thể bác bỏ giả thuyết của bạn. Đừng tự cho câu thiếu nguồn điểm Recall bằng 1. Chấm khả năng từ chối riêng.
 
 **Sang bài tiếp theo** · Nếu cơ sở dữ liệu chỉ trả về một trong hai đoạn cần thiết dù vector đúng, hãy kiểm tra [chỉ mục gần đúng và bộ lọc](retrieval-lab.md).
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Khi hợp nhất hai bảng xếp hạng
+
+Chỉ xét các tài liệu được phép xem. S3 đứng thứ 2 ở cả tìm theo từ và vector. S2 đứng thứ 1 ở tìm theo từ và thứ 8 ở vector. Dùng reciprocal rank fusion với hằng số 60.
+
+**Bạn sẽ xử lý thế nào?** Tính điểm từng nguồn. Giả sử khách chỉ mua 99 hộp, có nên dùng tài liệu thắng để giải thích ưu đãi không?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+S3 đạt 2/62 ≈ 0,03226. S2 đạt 1/61 + 1/68 ≈ 0,03110. S3 thắng nhưng ngưỡng của nó là 100 hộp. Với 99 hộp phải dùng S2. Áp điều kiện hiệu lực khi sinh tập ứng viên, rồi mới hợp nhất các danh sách cùng miền. Khi đã có khóa phiên bản chính xác, ưu tiên truy xuất theo khóa và kiểm tra nội dung.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống R2 →](retrieval-lab.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -2,6 +2,8 @@
 
 **40/40** · [← E1](evidence.md) · [Mục lục](../practice/map.md#chang-6) · [Bài thực hành cuối khóa →](../practice/release/README.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Bộ chấm bỏ qua mọi lỗi tiền](#bao-gia)
+
 **45–60 phút** · Bạn có 100 lượt xử lý báo cáo, 95 lượt bình thường và 5 lượt có lỗi cần chặn. Một bộ chấm luôn cho qua đạt 95% nếu chỉ tính tỷ lệ đồng ý với nhãn chuẩn. Trước khi đổi mô hình chấm, hãy xác định chính xác bằng chứng cần đo.
 
 ## 1. Viết tiêu chí có thể phản bác
@@ -97,6 +99,23 @@ Nếu chỉ dựa vào lời báo giống nhau, không đủ căn cứ phân bi�
 </details>
 
 **Qua bài khi** bạn đưa ra một bộ chấm có tỷ lệ đúng rất cao nhưng vô dụng, tìm ngưỡng đổi quyết định giữa B và C, và thiết kế được thử nghiệm tách thiên lệch vị trí khỏi dao động ngẫu nhiên.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Bộ chấm bỏ qua mọi lỗi tiền
+
+Trong 100 câu, chuyên gia đánh dấu 5 câu tính sai tiền. Model chấm tất cả là đạt. Báo cáo cho biết mức đồng thuận là 95%.
+
+**Bạn sẽ xử lý thế nào?** Lập ma trận nhầm lẫn với “có lỗi” là lớp dương. Đề xuất bộ chấm nhiều lớp và viết ca cuối cùng đủ điều kiện đưa vào portfolio.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Có 0 dương thật, 5 âm giả, 95 âm thật và 0 dương giả. Recall lỗi bằng 0, precision cho dự đoán lỗi không xác định. Dùng phép tính độc lập cho tiền, đọc ledger cho hiệu ứng, đối chiếu trích dẫn với nguồn. Chỉ giao phần diễn đạt cho người hoặc judge đã hiệu chuẩn. Nộp một cặp câu đều trôi chảy nhưng một câu sai bậc giá, kết quả từng bộ chấm và quyết định có cho phát hành.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Nộp dự án →](../projects/quotes/release.md)
 
 <a id="tu-kiem-tra"></a>
 

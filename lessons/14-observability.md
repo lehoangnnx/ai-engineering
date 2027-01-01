@@ -2,6 +2,8 @@
 
 **14/40** · [← 13](13-mlops.md) · [Mục lục](../practice/map.md#chang-3) · [15 →](15-safety.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Chín giây nằm ở đâu?](#bao-gia)
+
 **Mục tiêu.** Đọc được trace, đặt mục tiêu dịch vụ và biết tính chi phí trên mỗi tác vụ có kết quả đúng.
 
 Người dùng báo trợ lý trả lời chậm. Độ trễ trung bình của API mô hình vẫn là 700 ms. Có thể lỗi xảy ra trước khi gọi mô hình, giữa hai lần thử hoặc sau khi sinh xong. **Bắt đầu từ một yêu cầu của người dùng**, rồi tìm các thao tác góp phần vào thời gian chờ.
@@ -128,6 +130,23 @@ Hai tốc độ là 16 và 0,4. Luật này không gọi người trực. Điề
 - [Prometheus – Đặt tên metric và chọn nhãn](https://prometheus.io/docs/practices/naming/)
 - [Google SRE – Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
 - [Google SRE – Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Chín giây nằm ở đâu?
+
+Log cho thấy chờ hàng đợi 3 giây, đọc thư 2 giây, tra kho và tra giá đồng thời lần lượt 1 và 3 giây, dựng bản nháp 1 giây. Không có bước nào khác. Dashboard lại cộng thành 10 giây.
+
+**Bạn sẽ xử lý thế nào?** Vẽ một trace theo trục thời gian. Chọn một cải tiến giúp giảm ít nhất 2 giây trong tình huống này và một cải tiến tưởng hữu ích nhưng không giảm thời gian chờ.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đường găng dài 3 + 2 + max(1, 3) + 1 = 9 giây. Giảm chờ hàng đợi từ 3 xuống 1 giây đạt mục tiêu nếu các bước khác giữ nguyên. Tra kho tức thì vẫn phải đợi giá. Gắn một trace ID với từng lần thử, phân biệt thời gian chờ và thực thi. Để tìm p95, lấy phân vị của thời gian toàn yêu cầu, tránh cộng p95 từng bước.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 15 →](15-safety.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -2,6 +2,8 @@
 
 **30/40** · [← M1](memory.md) · [Mục lục](../practice/map.md#chang-5) · [P1 →](protocols.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Dữ liệu đã xóa lại xuất hiện](#bao-gia)
+
 **75 phút** · Bạn sẽ tái hiện một lỗi, sửa nó và tìm một giới hạn của chính bản sửa. Mỗi đoạn Python chạy độc lập. Lưu đoạn muốn thử vào tệp riêng rồi chạy với Python 3.9 trở lên. Không cần mô hình, dịch vụ đám mây hoặc cơ sở dữ liệu ngoài.
 
 ## 1. Một lần xóa không thành công như mong đợi
@@ -151,6 +153,23 @@ Bài đối chiếu mở hai kết nối và ấn định thứ tự ghi để t
 Tạo bộ dữ liệu giả gồm cập nhật đến trễ, trùng lặp, đổi tổ chức, đổi ý trong cùng lượt, xóa và rút quyền. Giữ riêng các câu có cách diễn đạt mới. So ba cách lưu trên cùng dữ liệu, gồm ghi đè theo thứ tự đến, giữ phiên bản nhưng bỏ dấu xóa, và giữ phiên bản cùng dấu xóa. Đếm số lần dùng dữ liệu đã xóa, số lần hỏi lại không cần thiết và số lần trả kết quả đúng. Với lỗi vượt quyền, giữ nguyên ca lỗi và dừng thử nghiệm có tác động thật.
 
 **Bài nộp** · Một bảng có đầu vào, dữ liệu được phép đọc, kết quả mong đợi, kết quả thực tế và test tái hiện. Ghi rõ phần nào đã kiểm tra bằng chương trình, phần nào còn là giả định về dịch vụ. Sáu hoán vị kiểm tra thứ tự nhận của ba sự kiện tuần tự trong một tiến trình. Chúng chưa kiểm tra tính nguyên tử khi ghi đồng thời hoặc việc xóa ở các bản sao khác.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Dữ liệu đã xóa lại xuất hiện
+
+Hệ thống nhận lần lượt bản cập nhật 8, sự kiện xóa 10 rồi bản cập nhật 9 đến muộn. Sau lần đồng bộ kế tiếp, agent tìm thấy ghi chú khách đã yêu cầu xóa.
+
+**Bạn sẽ xử lý thế nào?** Viết test đổi thứ tự ba sự kiện. Thiết kế cách ngăn dữ liệu xuất hiện lại trong chỉ mục tìm kiếm sau khi xóa bản chính.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Giữ dấu xóa tối thiểu ở phiên bản 10 theo khóa đối tượng, từ chối sự kiện cũ hơn hoặc trùng. Bản 9 không được tái tạo vector. Chặn đọc ngay tại lớp phục vụ và theo dõi xác nhận xóa từ các bản sao, cache, index. Chỉ dọn dấu xóa khi có cơ sở rằng luồng cũ không thể phát lại. Nếu nguồn không có số thứ tự đáng tin, phải đối soát lại với nguồn gốc.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống P1 →](protocols.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

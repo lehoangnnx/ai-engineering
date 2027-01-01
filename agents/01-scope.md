@@ -2,6 +2,8 @@
 
 **21/40** · [← 20](../lessons/20-research.md) · [Mục lục](../practice/map.md#chang-4) · [A2 →](02-context.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Có đáng xây trợ lý báo giá?](#bao-gia)
+
 **Đầu vào** · Biết viết hàm và kiểm thử kết quả. Nếu chưa quen phân loại văn bản, xem [bài 04](../lessons/04-ml.md).  
 **Đầu ra** · Viết một trang mô tả công việc, cách đơn giản nhất để làm mốc so sánh và điều kiện dừng. Giải thích bước nào có thể giao cho mô hình lựa chọn và bước nào phải do chương trình quyết định.
 
@@ -76,6 +78,23 @@ Với mỗi tình huống, ghi bốn cột gồm đầu vào, kết quả mong �
 </details>
 
 **Qua bài khi** một người khác có thể lấy cùng đầu vào, chấm được kết quả và biết khi nào bạn sẽ bỏ phương án dùng agent.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Có đáng xây trợ lý báo giá?
+
+Một đội nhận 600 thư/tháng, 60% theo mẫu cố định. Mỗi thư theo mẫu tiết kiệm được 4 phút với parser thường. Với 240 thư còn lại, model dự kiến tiết kiệm 3 phút mỗi thư sau kiểm duyệt. Giờ công quy đổi là 100.000 đồng. Phần AI tốn thêm 1,5 triệu đồng/tháng.
+
+**Bạn sẽ xử lý thế nào?** Viết đề xuất một đoạn cho trưởng nhóm. Chỉ ra đối chứng phù hợp và giả định nào cần đo đầu tiên.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Parser tạo ra 24 giờ có thể tái sử dụng. Model chỉ tăng thêm 12 giờ, tương đương 1,2 triệu đồng. Phần tăng thêm đang âm 300.000 đồng trước chi phí sự cố. Thử trên thư khó đã ẩn danh và đo thời gian sửa thực tế. Hòa vốn ở 3,75 phút tiết kiệm mỗi thư khó. Phải kiểm tra số giờ giải phóng có thực sự chuyển thành năng suất hay không.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A2 →](02-context.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

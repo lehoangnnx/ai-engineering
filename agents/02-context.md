@@ -2,6 +2,8 @@
 
 **22/40** · [← A1](01-scope.md) · [Mục lục](../practice/map.md#chang-4) · [A3 →](03-tools.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Bản tóm tắt giữ nhầm số lượng cũ](#bao-gia)
+
 **Cần biết** · JSON, [LLM API](../lessons/07-llm-apis.md). **Mục tiêu** · Chọn thông tin cần thiết cho một quyết định, xác định nguồn nào có thể thay đổi và viết kiểm thử để phát hiện việc dùng dữ liệu cũ hoặc hiểu sai quyền.
 
 ## 1. Bắt đầu bằng một prompt đo được
@@ -79,6 +81,23 @@ Khi khách nói “Thêm 3 chỗ… khoan, chỉ xem giá”, hệ thống chỉ
 </details>
 
 **Qua bài khi** bạn chỉ ra nguồn và hạn dùng của từng trường quan trọng, xử lý được hai bản ghi mâu thuẫn và chứng minh tóm tắt không tạo ra phê duyệt mới.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Bản tóm tắt giữ nhầm số lượng cũ
+
+Sau khi rút gọn lịch sử, agent nhớ “12 hộp, đã duyệt”. Bản ghi sự kiện mới nhất cho thấy khách sửa lên 120 và phê duyệt cũ đã hết hiệu lực. Nạp toàn bộ hội thoại sẽ vượt ngân sách.
+
+**Bạn sẽ xử lý thế nào?** Thiết kế phần trạng thái tối thiểu để phiên sau tiếp tục. Viết một test mà tóm tắt sai vẫn không thể tạo báo giá.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Ghi ID yêu cầu, phiên bản sửa đổi, tham chiếu đến dòng nguồn, trường đã xác nhận, việc đang chờ và ID phê duyệt. Khi mở lại, tải bản ghi mới nhất theo quyền hiện tại. Nếu phiên bản không khớp, bỏ quyết định đã suy ra. Ép tóm tắt quay về 12 trong khi ledger là 120 chưa duyệt. Kết quả đúng là chưa có dòng ghi mới. Phần tóm tắt chỉ giúp định hướng.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A3 →](03-tools.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

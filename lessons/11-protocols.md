@@ -2,6 +2,8 @@
 
 **11/40** · [← 10](10-agents.md) · [Mục lục](../practice/map.md#chang-2) · [12 →](12-services.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Tool báo lỗi hay hệ thống không trả lời?](#bao-gia)
+
 Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
 
 **Mục tiêu.** Đọc được một cặp yêu cầu và phản hồi, biết khi nào nên dùng MCP hoặc A2A và tự kiểm tra hợp đồng của công cụ mà chưa cần gọi mô hình.
@@ -121,6 +123,23 @@ Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gử
 - [MCP · Build a server](https://modelcontextprotocol.io/docs/develop/build-server)
 - [MCP · Python SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [A2A · Core concepts](https://a2a-protocol.org/latest/topics/key-concepts/)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Tool báo lỗi hay hệ thống không trả lời?
+
+Dịch vụ tra sản phẩm qua MCP trả kết quả nghiệp vụ “không tìm thấy mã”. Một lần khác kết nối ngắt khi chờ phản hồi. Cả hai đều bị ứng dụng chuyển thành “mã hàng không tồn tại”.
+
+**Bạn sẽ xử lý thế nào?** Viết bảng ánh xạ lỗi cho ba trường hợp gồm đối số sai, mã chưa có trong danh mục và mất kết nối. Thử đổi ID lời gọi khi gửi lại.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đối số sai cần được sửa theo schema. Với truy vấn hợp lệ không có kết quả, trả danh sách rỗng kèm trạng thái miền để hỏi lại SKU. Mất kết nối nghĩa là chưa biết kết quả, có thể thử lại thao tác đọc trong hạn. ID JSON-RPC nối phản hồi với một lời gọi. Nếu sau này có thao tác ghi, cần khóa nghiệp vụ riêng xuyên suốt các lần gọi. Đừng dùng thông báo lỗi tự do để chọn hành động.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 12 →](12-services.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -2,6 +2,8 @@
 
 **19/40** · [← 18](18-system-design.md) · [Mục lục](../practice/map.md#chang-3) · [20 →](20-research.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Ảnh ghi 12 × 10, vậy bán bao nhiêu?](#bao-gia)
+
 **Mục tiêu.** Tách lỗi nhận dạng khỏi lỗi trích xuất, tự tính tỷ lệ lỗi theo từ (WER) và theo ký tự (CER), rồi thiết kế bước xác nhận khi ảnh và lời nói không khớp.
 
 Một nhân viên hỗ trợ nhận ảnh biên nhận và tin nhắn thoại. Hệ thống cần tìm mã đơn, tóm tắt yêu cầu và chỉ rõ bằng chứng. Khi mã đơn bị sai một ký tự, nhân viên phải thấy vùng ảnh gốc để kiểm tra. Khi âm thanh khó nghe, hệ thống phải cho biết đoạn nào cần nghe lại.
@@ -96,6 +98,23 @@ WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả
 - [Hugging Face – Automatic speech recognition](https://huggingface.co/docs/transformers/en/tasks/asr)
 - [TorchMetrics – Word Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate)
 - [TorchMetrics – Char Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/char_error_rate)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Ảnh ghi 12 × 10, vậy bán bao nhiêu?
+
+Phiếu chụp ghi “12 thùng × 10 hộp M8”. OCR giữ được hai số nhưng mất tiêu đề cột. Có nơi 10 là số hộp mỗi thùng, nơi khác đó là trọng lượng tính theo kg. Bảng giá tính theo hộp.
+
+**Bạn sẽ xử lý thế nào?** Thiết kế bản xem lại để người duyệt phát hiện nhầm đơn vị. Tạo một cặp ảnh thử chỉ đổi tiêu đề cột và ghi kết quả mong đợi.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Hiện ảnh cắt có cả tiêu đề, vị trí ô, chuỗi gốc, đơn vị và thông tin quy cách trong danh mục. Chỉ đề nghị 120 hộp khi cột thực sự ghi hộp/thùng và quy cách khớp. Với cột kg và thiếu quy đổi, hỏi lại. Chấm số lượng đi kèm đơn vị và tỷ lệ chuyển duyệt đúng. Đo độ chính xác ký tự riêng sẽ bỏ qua lỗi suy diễn.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 20 →](20-research.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

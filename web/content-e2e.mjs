@@ -45,7 +45,15 @@ try {
     diagrams+=data.diagrams;
     formulas+=data.formulas;
   }
-  console.log('Mobile reading audit',urls.length,'lessons',diagrams,'diagrams',formulas,'formulas',images,'pages with zoomable images');
+  for (const doc of ['projects-quotes-readme','projects-quotes-cases','projects-quotes-workshop','projects-quotes-retrieval','projects-quotes-harness','projects-quotes-release','research-industry']) {
+    const res=await page.goto(new URL('doc-'+doc+'.html',base).href);
+    assert.equal(res.status(),200,doc);
+    await page.waitForFunction(()=>[...document.querySelectorAll('.diagram')].every(el=>el.querySelector('svg')||el.classList.contains('fallback')));
+    assert.equal(await page.locator('.fallback').count(),0,doc);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),doc);
+  }
+  console.log('Checked seven project and industry pages');
+  console.log('Mobile reading audit' ,urls.length,'lessons',diagrams,'diagrams',formulas,'formulas',images,'pages with zoomable images');
   await page.goto(urls[0]);
   await page.locator('[data-save]').click();
   await page.locator('[data-theme]').click();

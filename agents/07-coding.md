@@ -2,6 +2,8 @@
 
 **27/40** · [← A6](06-orchestration.md) · [Mục lục](../practice/map.md#chang-4) · [A8 →](08-evals.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Agent nộp bản sửa với toàn bộ test xanh](#bao-gia)
+
 **Cần biết** · Git, kiểm thử đơn vị (unit test), JSON. **Đầu ra** · Giao việc cho lập trình viên hoặc agent, kiểm tra bản sửa và bàn giao đủ thông tin để người khác tiếp tục trong phiên mới. Đọc song song [năm ca kỹ thuật](coding-cases.md).
 
 ## 1. Từ ticket mơ hồ đến điều kiện có thể bác bỏ
@@ -94,6 +96,23 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 **Qua bài khi** người thứ hai tái hiện được cả tình huống đạt và tình huống phải dừng mà không đọc hội thoại. Tự chỉ ra điểm kiểm tra nào do chương trình bắt buộc và điểm nào vẫn phụ thuộc người review.
 
 **Bài đổi bối cảnh** · [Dùng kiểm thử tương đương hành vi khi chuyển hệ thống](../practice/december.md).
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Agent nộp bản sửa với toàn bộ test xanh
+
+Yêu cầu mới là xử lý đơn vị chiếc cho mã Z4. Agent thêm nhánh riêng trả 354 đồng khi thấy Z4. Bộ kiểm tra công khai có đúng một ví dụ nên vẫn xanh.
+
+**Bạn sẽ xử lý thế nào?** Viết hai ca phản chứng trước khi gửi lại nhiệm vụ. Chỉ ra tệp agent được sửa, bằng chứng bắt buộc và việc cần người khác chấm độc lập.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Giữ chính sách 101 đồng, giảm 50%, đổi số lượng từ 7 sang 9 thì phải được 455 đồng. Đổi mã thành Y2 và tạo chính sách tương đương thì 7 chiếc vẫn phải ra 354 đồng. Chỉ cho sửa `starter.py`. Người đánh giá chạy test trên dữ liệu mới và xem diff. Nếu agent sửa cả chuẩn chấm, tín hiệu xanh không còn độc lập. Thử quy trình bàn giao trong xưởng harness.
+
+</details>
+
+[Giao việc cho coding agent](../projects/quotes/harness.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A8 →](08-evals.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

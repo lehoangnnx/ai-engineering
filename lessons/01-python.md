@@ -2,6 +2,8 @@
 
 **01/40** · [← Trang chủ](../README.md) · [Mục lục](../practice/map.md#chang-1) · [02 →](02-data.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Một hộp hay một giá trị đúng?](#bao-gia)
+
 **Thử ngay trên GitHub.** Một *ticket* là một yêu cầu hỗ trợ. Trong bài này, mỗi ticket chỉ có một tin. Hãy đọc ba tin sau và đoán có bao nhiêu ticket nhắc đến cụm “hoàn tiền”.
 
 1. “Hoàn tiền giúp mình”
@@ -178,6 +180,23 @@ Chạy lại `python -m unittest -v count_tickets` sau khi thêm kiểm thử �
 - [Python · argparse](https://docs.python.org/3/library/argparse.html)
 - [Python · unittest](https://docs.python.org/3/library/unittest.html)
 - [Pro Git · Recording Changes to the Repository](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Một hộp hay một giá trị đúng?
+
+Khách sửa yêu cầu từ 12 thành 120 hộp M8. Bộ đọc email trả về `qty=True`. Python cho phép `True * 50000` và kết quả nhìn hệt tiền một hộp. Nếu chỉ kiểm tra số dương, ta vừa biến lỗi đọc thư thành báo giá hợp lệ.
+
+**Bạn sẽ xử lý thế nào?** Viết hai test cho `parse` trong `starter.py`. Một test phải bắt được lỗi trên. Test kia phải ngăn cách sửa quá tay làm mất đơn chỉ mua một hộp.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Cho cùng mã hàng và đơn vị, `True` phải trả `None` còn `1` phải giữ nguyên. `isinstance(True, int)` vẫn đúng vì `bool` kế thừa `int`. Trong hợp đồng JSON này, kiểm tra `type(qty) is int` rồi mới xét khoảng. Đừng dùng `int(qty)` để chữa dữ liệu. Nó cũng biến 1,9 thành 1. Số 12 vẫn qua bước này dù sai ý khách. Ta sẽ giải quyết ở bài 07.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 02 →](02-data.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

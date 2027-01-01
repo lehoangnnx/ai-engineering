@@ -2,6 +2,8 @@
 
 **03/40** · [← 02](02-data.md) · [Mục lục](../practice/map.md#chang-1) · [04 →](04-ml.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Vì sao hai mã gần nhau lại không thể thay thế?](#bao-gia)
+
 Giả sử mỗi tin nhắn đã được chuyển thành hai con số. Làm sao kết hợp chúng thành một dự đoán? Làm sao biết dự đoán đáng tin đến đâu? Nếu đoán sai, nên thay đổi các hệ số theo hướng nào? Ba câu hỏi này lần lượt cần đại số tuyến tính, xác suất và đạo hàm.
 
 ## Mục tiêu
@@ -137,6 +139,23 @@ Bốn chương trong giáo trình *Dive into Deep Learning* có cả phần toá
 - [Probability and Statistics](https://d2l.ai/chapter_preliminaries/probability.html)
 - [Calculus](https://d2l.ai/chapter_preliminaries/calculus.html)
 - [Landscapes and Gradient Descent](https://d2l.ai/chapter_optimization/gd.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Vì sao hai mã gần nhau lại không thể thay thế?
+
+Giả sử bộ tìm kiếm biểu diễn câu hỏi bằng (1, 0), tài liệu M8 bằng (2, 1), tài liệu M80 bằng (5, 0). M8 và M80 có cách mô tả gần nhau nhưng là hai linh kiện khác nhau.
+
+**Bạn sẽ xử lý thế nào?** Tính tích vô hướng và cosine rồi viết một test cho câu hỏi “giá M8”. Có nên chuẩn hóa vector rồi bỏ bước tra mã chính xác?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Tích vô hướng lần lượt là 2 và 5. Cosine lần lượt là 2/√5 ≈ 0,894 và 1. Cả hai đều đưa M80 lên đầu. Chuẩn hóa loại ảnh hưởng độ dài, không tạo ra khái niệm tương đương trong danh mục. Khi đã xác nhận mã, giới hạn ứng viên theo khóa danh mục. Nếu người mua chỉ tả công dụng, tìm ứng viên gần nghĩa rồi hỏi xác nhận trước khi tính giá.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 04 →](04-ml.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

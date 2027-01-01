@@ -2,6 +2,8 @@
 
 **25/40** · [← A4](04-retrieval.md) · [Mục lục](../practice/map.md#chang-4) · [A6 →](06-orchestration.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Nhấn duyệt sau hai ngày](#bao-gia)
+
 **Cần biết** · [Dịch vụ và retry](../lessons/12-services.md) cùng [bài an toàn](../lessons/15-safety.md).  
 **Đầu ra** · Tái hiện sự cố mất phản hồi, tiếp tục công việc trong tiến trình mới và dùng biên nhận độc lập để xác định dữ liệu đã thay đổi bao nhiêu lần.
 
@@ -75,6 +77,23 @@ Không thể chỉ dựa vào đồng hồ để trả lời. Nếu người dù
 **Qua bài khi** bạn giải thích được vì sao hai kết quả khác nhau có thể để lại cùng một checkpoint và chỉ ra điều cần kiểm chứng thêm nếu nhiều tiến trình cùng xử lý một yêu cầu.
 
 **Tự viết code trước khi đọc lời giải** · [Máy chiếu đã được giữ cho ai?](../practice/workflow/README.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Nhấn duyệt sau hai ngày
+
+Phiếu Q17 của khách C7 được lập theo S3. Trong lúc chờ, tài chính thay bằng S4 cùng tổng tiền nhưng đổi điều kiện thanh toán. Một worker nhận lại sự kiện duyệt S3 sau khi khởi động lại.
+
+**Bạn sẽ xử lý thế nào?** Lập sơ đồ chuyển trạng thái. Viết test thay duy nhất phiên bản chính sách và test thay duy nhất người nhận. Khi nào được tiếp tục một yêu cầu đã hoàn tất?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Cả hai thay đổi đều buộc duyệt lại trước lần ghi đầu tiên. Gắn quyết định với toàn bộ nội dung có hiệu lực, người duyệt, hạn duyệt và phiên bản. Khi phục hồi, đọc trạng thái bền vững rồi kiểm tra quyền hiện tại. Nếu cùng yêu cầu đã ghi thành công, trả kết quả cũ theo quyền đọc và tránh tạo việc gửi mới. Muốn sửa báo giá đã phát hành cần quy trình thay thế riêng.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A6 →](06-orchestration.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

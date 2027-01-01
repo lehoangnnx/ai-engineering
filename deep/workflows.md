@@ -2,6 +2,8 @@
 
 **35/40** · [← R2](retrieval-lab.md) · [Mục lục](../practice/map.md#chang-6) · [W2 →](workflows-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Đã tạo báo giá, tại sao khách chưa nhận?](#bao-gia)
+
 **Thời lượng gợi ý 60 phút.** Bạn cần biết giao dịch SQL, khóa duy nhất và cách xử lý khi gọi API bị mất phản hồi. Học xong, bạn sẽ chỉ ra được chỗ có thể mất sự kiện, chỗ có thể nhận trùng và bằng chứng cần có trước khi agent báo hoàn tất.
 
 Trong [bài cấp chỗ SaaS](../labs/durable-agent/README.md), một nhóm có 10 chỗ, mua thêm 3 và nhận đúng một biên nhận. Bây giờ ta thêm một dịch vụ lập báo cáo cho bộ phận vận hành. Dịch vụ này cũng bắt đầu ở 10. Mỗi lần mua thành công, nó nhận một sự kiện rồi cộng số chỗ đã mua vào bảng báo cáo.
@@ -156,6 +158,23 @@ WAL còn chứa thay đổi từ giao dịch khác cùng nhiều thông tin ph�
 </details>
 
 **Trước khi sang bài sau**, hãy ghi riêng ba câu trả lời. Ai có thể xác nhận đã cấp chỗ? Ai biết sự kiện còn chờ gửi? Ai biết báo cáo đã cộng chỗ? Trong [bài thực hành SQLite](workflows-lab.md), bạn sẽ lần lượt làm hỏng từng bước để kiểm tra câu trả lời của mình.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Đã tạo báo giá, tại sao khách chưa nhận?
+
+Database đã có Q17, ứng dụng chết trước khi đưa việc gửi vào hàng đợi. Đội hỗ trợ tìm thấy báo giá và đánh dấu “đã gửi”.
+
+**Bạn sẽ xử lý thế nào?** Vẽ lại giao dịch với outbox. Chỉ ra hai thời điểm chương trình có thể chết và trạng thái có thể khẳng định tại mỗi thời điểm.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Ghi báo giá và ý định gửi trong cùng giao dịch. Trước commit, cả hai biến mất nếu rollback. Sau commit, trạng thái `pending` chỉ khẳng định còn việc cần xử lý. Worker chuyển tiếp có thể chết sau khi phía ngoài nhận nhưng trước khi đánh dấu. Phải đối soát bằng khóa ổn định hoặc tra cứu biên nhận. Không dùng số dòng báo giá để báo cáo tỷ lệ khách đã nhận.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống W2 →](workflows-lab.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

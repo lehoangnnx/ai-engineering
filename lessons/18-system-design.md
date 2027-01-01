@@ -2,6 +2,8 @@
 
 **18/40** · [← 17](17-inference.md) · [Mục lục](../practice/map.md#chang-3) · [19 →](19-multimodal.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Một khách tải 10.000 tệp, ai phải đợi?](#bao-gia)
+
 **Mục tiêu.** Thiết kế luồng xử lý có thể phục hồi khi thông điệp lặp, tách dữ liệu giữa các tổ chức và dự toán công suất.
 
 Một nền tảng hỗ trợ khách hàng cần phân loại yêu cầu (ticket), tra cứu chính sách và đề xuất hoàn tiền. Cả ba chức năng dùng chung hệ thống xác thực, dữ liệu và mô hình. Tuy nhiên, thời gian chờ chấp nhận được và hậu quả khi xử lý sai rất khác nhau. Hãy kết hợp ba bài thực hành thành một phương án mà bạn có thể bảo vệ trong buổi phỏng vấn thiết kế hệ thống.
@@ -122,6 +124,23 @@ Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng 
 - [AWS Builders’ Library – Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 - [PostgreSQL – Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 - [Azure Architecture Center – Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Một khách tải 10.000 tệp, ai phải đợi?
+
+Một worker xử lý đều 5 yêu cầu mỗi giây. Ngay sau khi A nhập 10.000 tệp, B gửi một email cần phản hồi trong 30 giây. Hàng đợi FIFO chung xử lý trọn lô A trước.
+
+**Bạn sẽ xử lý thế nào?** Ước lượng thời gian B phải chờ. Thiết kế chính sách chia tải và phép thử chứng minh đơn lẻ vẫn được phục vụ khi có lô lớn.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+B chờ khoảng 2.000 giây. Tách luồng tương tác khỏi nhập lô, dành ít nhất một lượt mỗi giây cho tương tác khi có yêu cầu. Giới hạn số việc đang chạy theo tổ chức và cho luồng lô mượn phần dư. Phát lại tải xen kẽ, đo tuổi việc cũ nhất mỗi luồng cùng p95 theo khách. Nếu một tệp đơn lẻ giữ worker quá lâu, cần giới hạn thời gian hoặc tách worker.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 19 →](19-multimodal.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

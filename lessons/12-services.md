@@ -2,6 +2,8 @@
 
 **12/40** · [← 11](11-protocols.md) · [Mục lục](../practice/map.md#chang-2) · [13 →](13-mlops.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Timeout xảy ra trước hay sau khi lưu?](#bao-gia)
+
 Cần biết hàm Python, kiểu dữ liệu, lỗi tích hợp và tool calling.
 
 **Mục tiêu.** Thiết kế API, phân bổ thời gian cho từng bước và giới hạn số yêu cầu xử lý cùng lúc. Bạn sẽ học cách xác định nơi gây chậm và tránh ghi trùng khi gửi lại yêu cầu.
@@ -102,6 +104,23 @@ Có thể lên tới 3 × 3 × 3 = 27. Chỉ cho phép một tầng thử lại 
 - [FastAPI · Concurrency và async](https://fastapi.tiangolo.com/async/)
 - [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
 - [AWS · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Timeout xảy ra trước hay sau khi lưu?
+
+Chạy `python3 projects/quotes/demo.py`. Phía gọi thấy timeout khi phát hành Q17. Nhân viên nhấn lại. Đồng nghiệp định tạo ID mới mỗi lần để tránh lỗi trùng khóa.
+
+**Bạn sẽ xử lý thế nào?** Vẽ hai thứ tự sự kiện, một lần mất kết nối trước commit và một lần sau commit. Viết kỳ vọng cho từng bảng ngay sau lỗi và sau lần thử lại.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Trước commit, giao dịch rollback và cả hai bảng trống. Gửi lại cùng yêu cầu tạo một bản ghi và một việc chờ gửi. Sau commit đã có cả hai, lần sau trả `replay`. Nếu đổi 120 thành 121 trong cùng khóa và xác nhận mới cũng là 121, trả `conflict`. ID mới chỉ phù hợp với yêu cầu mới đã được duyệt. Kiểm tra số dòng thực tế vì hai HTTP 200 vẫn có thể che hai lần ghi.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 13 →](13-mlops.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

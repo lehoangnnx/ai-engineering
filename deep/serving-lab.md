@@ -2,6 +2,8 @@
 
 **38/40** · [← I1](serving.md) · [Mục lục](../practice/map.md#chang-6) · [E1 →](evidence.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Nhiều token hơn, ít người được phục vụ hơn](#bao-gia)
+
 Tám người ở hai tổ chức cùng gửi yêu cầu. Mỗi đầu vào dài 4.096 token, trong đó 3.072 token đầu có thể dùng chung trong từng tổ chức. Ở phần 1, bạn đã dành chỗ cho tối đa 2.048 token đầu ra mỗi phiên. Trong đợt thử này **mỗi câu trả lời thực tế dài đúng 64 token**.
 
 Bạn được thay đổi số token mà máy chủ có thể xử lý trong mỗi lượt. Hãy chọn một cấu hình cho trợ lý đang trả lời trực tiếp và một cấu hình cho tác vụ chạy nền. Trong 90 phút, bạn sẽ đo nhịp phản hồi, tìm một cấu hình trông có vẻ nhanh nhưng làm người dùng phải chờ, rồi thử lại khi cache trống.
@@ -225,6 +227,23 @@ Kết quả còn cho thấy một điểm dễ bỏ qua. Ở mức 1.024, khoả
 </details>
 
 **Bài nộp** · Một bảng gồm số phiên cũ và mới đạt, lần ngắt dài nhất, thông lượng và lý do chọn hoặc loại từng cấu hình. Đính kèm mã chạy lại, nêu một giả định cần kiểm chứng trên máy thật và giải thích dữ liệu nào có thể khiến bạn đổi quyết định. [Mẫu báo cáo thí nghiệm](../projects/experiment.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Nhiều token hơn, ít người được phục vụ hơn
+
+Trong cùng một phút với 100 yêu cầu, cấu hình A sinh 12.000 token và trả 90 bản nháp hợp lệ trong hạn. B sinh 18.000 token và trả 75 bản hợp lệ trong hạn. B gom lô lớn hơn.
+
+**Bạn sẽ xử lý thế nào?** Tính throughput và goodput. Lập thử nghiệm để biết thư ngắn bị kẹt ở hàng đợi hay ở bước xử lý prompt dài.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+A đạt 200 token/giây và 1,5 bản đạt yêu cầu/giây. B đạt 300 và 1,25. Chọn A nếu mục tiêu là bản hợp lệ đúng hạn. Phát lại cùng thời điểm đến và phân bố chiều dài. Tách thời gian chờ, thời gian đến token đầu và thời gian hoàn tất theo nhóm thư. Thử giới hạn token mỗi lô, xem cả thư dài có bị bỏ đói không.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống E1 →](evidence.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

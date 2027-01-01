@@ -2,6 +2,8 @@
 
 **37/40** · [← W2](workflows-lab.md) · [Mục lục](../practice/map.md#chang-6) · [I2 →](serving-lab.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Một thư dài chiếm bao nhiêu KV cache?](#bao-gia)
+
 Tám nhân viên mở trợ lý cùng lúc. Mỗi người gửi 4.096 token, trong đó 3.072 token đầu mô tả công cụ và quy định của tổ chức. Phần còn lại là nội dung riêng của từng yêu cầu. Mỗi câu trả lời được phép dài đến 2.048 token. Máy có một GPU 24 GiB.
 
 Ở [bài 17](../lessons/17-inference.md), nếu dành trước đủ bộ nhớ cho cả tám phiên, bạn sẽ thiếu khoảng 0,9 GiB. Một kỹ sư đề xuất dùng chung phần đầu của mỗi yêu cầu. **Điều gì phải đúng để cách này có hiệu quả? Nếu cả tám yêu cầu đến khi bộ nhớ đệm còn trống thì sao?**
@@ -198,6 +200,23 @@ Không chèn thêm văn bản vô ích để đạt con số này. Phép tính g
 </details>
 
 **Qua bài khi** bạn phân biệt được số token theo từng phiên với số khối thực sự chiếm bộ nhớ, nêu được điều kiện dùng chung và có phương án xử lý khi dự đoán sai. Sang [phần 2](serving-lab.md) để kiểm tra liệu đủ bộ nhớ có đồng nghĩa với trả lời đúng hạn hay không.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Một thư dài chiếm bao nhiêu KV cache?
+
+Mô hình giả định có 32 lớp, 8 KV head mỗi lớp, chiều mỗi head là 128 và mỗi phần tử 2 byte. Một phiên giữ 8.192 token. Nhóm định mở 16 phiên trên GPU 24 GiB với trọng số đã chiếm 12 GiB.
+
+**Bạn sẽ xử lý thế nào?** Tính bộ nhớ cho riêng cache K và V. Đề xuất một giới hạn nhận tải có thể thử trước khi mua thêm máy.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Mỗi token cần 2 × 32 × 8 × 128 × 2 = 131.072 byte. Một phiên đủ dài dùng 1 GiB, 16 phiên cần 16 GiB. Tổng 28 GiB đã vượt dung lượng trước khi tính vùng tạm. Giới hạn tổng token đang hoạt động và dành chỗ cho phần sinh tiếp. Thử 8 phiên dài rồi đo đỉnh bộ nhớ, phân mảnh và độ trễ thay vì coi 12 phiên là mức an toàn.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống I2 →](serving-lab.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -2,6 +2,8 @@
 
 **34/40** · [← R1](retrieval.md) · [Mục lục](../practice/map.md#chang-5) · [W1 →](workflows.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Có đủ tài liệu mà chỉ trả về hai đoạn](#bao-gia)
+
 **Thời lượng** · 90 phút với Python 3.9 trở lên. Phần PostgreSQL là bài mở rộng nếu đã có môi trường thử riêng. Hai chương trình Python dưới đây độc lập, chỉ dùng thư viện chuẩn. Lưu mỗi chương trình vào một tệp và chạy bằng `python3 ten_tep.py`.
 
 Một khách của Sen muốn trả chiếc bàn phím có khắc tên. Trong [bài trước](retrieval.md), bộ tìm kiếm cần thu thập đoạn A về thời hạn và đoạn B về ngoại lệ để giải thích đầy đủ. Khi kho chỉ có bốn đoạn, tìm theo vector cho A, C, B trong ba vị trí đầu. Thêm dữ liệu của một cửa hàng khác, Sen bỗng chỉ còn thấy A. Có phải mô hình embedding đã kém đi?
@@ -240,6 +242,23 @@ ROLLBACK;
 Toán tử `<=>` trả khoảng cách cosine nên sắp tăng dần. [Lần chạy trên PostgreSQL](https://github.com/lehoangnnx/ai-engineering/actions/runs/53114198813/job/164474635917) trả A, C, B ở cả hai lượt. Với sáu hàng, truy vấn đầu cũng có thể quét tuần tự. Nếu cả hai đều tính chính xác, A, C, B là thứ tự mong đợi. Hãy báo “chưa so được HNSW” trong trường hợp đó. [Hướng dẫn đo recall của pgvector](https://github.com/pgvector/pgvector#monitoring) giải thích cách tạm tắt quét chỉ mục cho mốc chính xác. Luôn xác nhận bằng kế hoạch thực thi.
 
 Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp bộ lọc. Đo cả truy vấn hiếm gặp và truy vấn phổ biến, lượt đầu và sau khi làm nóng, p50/p95, RAM, tốc độ cập nhật và chất lượng trên từng nhóm. Dùng các câu hỏi khác tập chỉnh tham số để chốt lựa chọn. Hai mô phỏng Python ở trên chưa đo hiệu năng của PostgreSQL, Elasticsearch hay Qdrant.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Có đủ tài liệu mà chỉ trả về hai đoạn
+
+Trong kho thử có 100.000 đoạn, 1% thuộc Sen. Truy vấn gần đúng lấy 200 ứng viên rồi lọc. Màn hình yêu cầu 5 đoạn, thường chỉ nhận được 2.
+
+**Bạn sẽ xử lý thế nào?** Ước lượng số đoạn còn lại nếu tổ chức độc lập với thứ hạng. Đề xuất cách đo để phân biệt mất kết quả do ANN với thiếu dữ liệu thật.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Kỳ vọng là 200 × 1% = 2, không bảo đảm từng truy vấn đều có hai. Chạy exact search trên cùng snapshot đã lọc và cùng vector truy vấn. Nếu exact có đủ 5, so Recall@5 và p95 khi tăng phạm vi duyệt hoặc bật iterative scan nếu phiên bản hỗ trợ. Nếu exact chỉ có 2, xem lại dữ liệu đầu vào. Không nới quyền để lấp đầy kết quả.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống W1 →](workflows.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

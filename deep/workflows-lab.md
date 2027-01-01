@@ -2,6 +2,8 @@
 
 **36/40** · [← W1](workflows.md) · [Mục lục](../practice/map.md#chang-6) · [I1 →](serving.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Cùng một sự kiện được giao hai lần](#bao-gia)
+
 **Thời lượng gợi ý 90–120 phút.** Hai đoạn Python chạy độc lập bằng thư viện chuẩn từ phiên bản 3.9. Không cần broker, tài khoản cloud hoặc mô hình AI. Bạn sẽ đo số chỗ ở nguồn, số bản sao trên kênh sự kiện và số chỗ trong báo cáo. Hãy dùng số liệu để xác định lỗi ở bên gửi hay bên nhận.
 
 ## 1. Vẽ ranh giới giao dịch trước khi sửa code
@@ -308,6 +310,23 @@ Giữ dấu thu hồi kèm phiên bản theo từng tổ chức và mã tài li�
 </details>
 
 **Hoàn thành khi** bạn có thể đưa ra hai ca cùng sai một con số nhưng do hai nguyên nhân khác nhau, một ca phiên bản đúng mà dữ liệu sai và một test làm lộ lỗi hồi sinh tài liệu đã thu hồi. Ghi lại bằng [mẫu báo cáo thí nghiệm](../projects/experiment.md).
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Cùng một sự kiện được giao hai lần
+
+Một consumer nhận sự kiện E17. Sau khi cập nhật bảng báo cáo, nó chết trước khi báo đã nhận cho broker. Lần sau E17 quay lại và tổng doanh số dự kiến tăng gấp đôi.
+
+**Bạn sẽ xử lý thế nào?** Thiết kế bảng inbox và một thử nghiệm dừng chương trình. Điều gì thay đổi nếu hiệu ứng là gửi email qua dịch vụ ngoài?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Trong một giao dịch, ghi khóa duy nhất theo consumer và ID sự kiện rồi chỉ cập nhật báo cáo nếu vừa chèn thành công. Commit trước khi xác nhận với broker. Dừng giữa hai bước và phát lại phải cho cùng số liệu. Gửi email nằm ngoài giao dịch này. Cần khóa chống trùng ở nhà cung cấp hoặc quy trình đối soát khi kết quả chưa biết. Đừng đánh dấu đã gửi chỉ vì đã ghi inbox.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống I1 →](serving.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

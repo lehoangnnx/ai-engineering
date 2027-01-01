@@ -2,6 +2,8 @@
 
 **32/40** · [← P1](../protocols.md) · [Mục lục](../../practice/map.md#chang-5) · [R1 →](../retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Vì sao chạy tay được nhưng MCP client lại treo?](#bao-gia)
+
 **Trong 40 phút**, bạn sẽ đọc dữ liệu thực sự đi qua stdin và stdout, phân biệt lỗi giao thức với lỗi công cụ và kiểm tra một đề nghị truy cập sai tổ chức. Chạy tại thư mục gốc với Python 3.9 trở lên. Không cần cài SDK, tải mô hình hoặc mở cổng mạng.
 
 ## 1. Dự đoán trước khi chạy
@@ -85,6 +87,23 @@ Xem [lỗi thực tế với kiểu trả về dict](../../live/harness.md) và 
 Bài tập chỉ cài đặt một phần của MCP. Không có xác thực thật, bộ xác thực JSON Schema tổng quát, phân trang, luồng đăng ký, hỏi bổ sung, quản lý phiên bản cũ hay kiểm thử tương thích với mọi SDK. Phần nhận thông điệp giả định đầu vào cục bộ, nhỏ và tin cậy. Không dùng máy chủ này cho dữ liệu khách hàng.
 
 Nếu chuyển sang dự án thật, dùng [SDK chính thức](https://github.com/modelcontextprotocol/python-sdk), ghi phiên bản SDK cùng đặc tả hỗ trợ và thử lại danh sách ca bằng một client độc lập phù hợp phiên bản. So cách triển khai với [bài thiết kế công cụ của Anthropic](https://www.anthropic.com/research/writing-tools-for-agents). Điểm đánh giá cuối vẫn là người dùng nhận thông tin đúng, trong phạm vi được phép và với chi phí hợp lý.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Vì sao chạy tay được nhưng MCP client lại treo?
+
+Tool tra hàng chạy đúng trong terminal. Khi nối qua stdio, server in dòng “Loading catalog” trước phản hồi JSON-RPC. Sau đó client báo lỗi giải mã, còn nhóm nghi model gọi sai.
+
+**Bạn sẽ xử lý thế nào?** Trong bản sao lab, chuyển một dòng chẩn đoán từ stderr sang stdout, quan sát lỗi rồi hoàn tác. Viết một kiểm thử không cần gọi model.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đọc từng dòng stdout như một thông điệp giao thức hợp lệ. Chỉ gửi log qua stderr và bảo đảm tiến trình cha có đọc kênh này khi dùng pipe. Hoàn tất khởi tạo, liệt kê tool, gọi một SKU đã biết rồi đóng trong thời hạn. Ghi mã thoát nếu server dừng. Phân biệt lỗi vận chuyển với một kết quả nghiệp vụ rỗng để tránh gọi model lặp lại.
+
+</details>
+
+[Thực hành xử lý đơn](../../projects/quotes/workshop.md) · [Dự án báo giá](../../projects/quotes/README.md) · [Tình huống R1 →](../retrieval.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

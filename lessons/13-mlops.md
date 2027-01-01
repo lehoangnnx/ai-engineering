@@ -2,6 +2,8 @@
 
 **13/40** · [← 12](12-services.md) · [Mục lục](../practice/map.md#chang-3) · [14 →](14-observability.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Đổi lại model nhưng lỗi vẫn còn](#bao-gia)
+
 **Mục tiêu.** Lập bản kê khai phiên bản cho một hệ thống RAG, chặn hồi quy và hoàn tác cả phần mềm lẫn chỉ mục khi cần.
 
 Một nhóm vừa đổi cách cắt tài liệu và mô hình embedding cho trợ lý hỏi đáp. Dịch vụ vẫn trả HTTP 200, nhưng trợ lý vẫn trả lời theo chính sách cũ. Nhóm đưa container về phiên bản hôm qua. Lỗi vẫn còn. **Thứ gì đã thay đổi ngoài mã nguồn?**
@@ -103,6 +105,23 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 - [MLflow – Model Registry và lineage](https://mlflow.org/docs/latest/ml/model-registry/)
 - [Kubernetes – Deployments và rollback](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Google Cloud – Model Monitoring và drift](https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Đổi lại model nhưng lỗi vẫn còn
+
+Bản hôm qua dùng embedding E1 và chỉ mục V1. Hôm nay E2 được triển khai cùng V2. Khi tỷ lệ tìm đúng giảm, trực ca chuyển dịch vụ truy vấn về E1, giữ V2 vì hai model đều trả vector 768 chiều.
+
+**Bạn sẽ xử lý thế nào?** Viết một bản kê phát hành và kịch bản quay lui. Đặt một phép kiểm tra có thể phát hiện lỗi dù kích thước vector khớp.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Hai không gian cùng chiều có thể dùng hệ tọa độ khác nhau. Gắn phiên bản encoder, chuẩn hóa, bộ cắt, snapshot nguồn, index và bộ lọc quyền vào một cấu hình có thể chuyển nguyên bộ. Dùng câu truy vấn cố định với tài liệu đúng đã biết để kiểm tra trước khi nhận tải. Khi quay lui E1/V1, vẫn áp dụng quyền và danh sách thu hồi hiện hành. Tài liệu đã bị xóa không được sống lại.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 14 →](14-observability.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

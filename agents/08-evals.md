@@ -2,6 +2,8 @@
 
 **28/40** · [← A7](07-coding.md) · [Mục lục](../practice/map.md#chang-4) · [M1 →](../deep/memory.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Được phép chạy thử đến đâu?](#bao-gia)
+
 **Cần biết** · [Đánh giá](../lessons/09-evaluation.md), [quan sát dịch vụ](../lessons/14-observability.md).  
 **Đầu ra** · Một báo cáo có thể tái lập, nêu mẫu số, ca hồi quy, rủi ro, chi phí và quyết định phát hành.
 
@@ -78,6 +80,23 @@ Không. Một timeout ở bản cũ đã biến thành ghi thiếu phê duyệt 
 **Qua bài khi** chỉ ra bằng chứng từ môi trường, tính lại được mẫu số và viết quyết định giữ hay hoãn bằng ngôn ngữ mà người vận hành hiểu. Dùng [mẫu báo cáo](../projects/experiment.md).
 
 **Bảy ngày sau** · Đóng lời giải cũ, làm [bài kiểm tra phát hành agent xuất báo cáo](../practice/release/README.md). Lưu điểm đầu và một ví dụ bạn đã bỏ sót.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Được phép chạy thử đến đâu?
+
+Một bản mới đúng 98/100 thay vì 94/100, nhưng có một lần hiển thị giá của tổ chức khác. Nhóm sản phẩm muốn thử 5% để xem có lặp lại không.
+
+**Bạn sẽ xử lý thế nào?** Viết quyết định cho ba chế độ gồm phát lại ngoại tuyến, chạy song song trên dữ liệu thật và cho khách sử dụng. Định nghĩa bằng chứng cần có để đổi quyết định.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Dừng mọi đường có thể làm lộ dữ liệu, kể cả log và màn hình nội bộ không đúng quyền. Chỉ phát lại với dữ liệu tổng hợp hoặc đã xử lý đúng thẩm quyền. Khoanh phạm vi, báo người phụ trách an toàn, sửa bộ lọc và kiểm tra cô lập ở tìm kiếm, cache, trace và xuất kết quả. Sau khi người phụ trách xác nhận, mới đánh giá lại từng chế độ. Một điểm trung bình cao không bù lỗi phân quyền.
+
+</details>
+
+[Giao việc cho coding agent](../projects/quotes/harness.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống M1 →](../deep/memory.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

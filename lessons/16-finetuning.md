@@ -2,6 +2,8 @@
 
 **16/40** · [← 15](15-safety.md) · [Mục lục](../practice/map.md#chang-3) · [17 →](17-inference.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Dạy model đọc đơn hay học thuộc bảng giá?](#bao-gia)
+
 **Mục tiêu.** Xác định khi nào nên tinh chỉnh mô hình, tạo mẫu hội thoại để huấn luyện có giám sát (SFT) và tính số tham số cần học thêm khi dùng LoRA.
 
 Trợ lý chuyển nhầm ticket sang nhóm kỹ thuật mỗi khi người dùng nhắc tới “ứng dụng”. Tăng kích thước mô hình, thêm ví dụ hay huấn luyện lại? Hãy phân loại lỗi trước khi dùng GPU. Mỗi cách sửa tác động đến một phần khác nhau của hệ thống.
@@ -111,6 +113,23 @@ Recall giảm từ 98% xuống 92%, không đủ điều kiện. Xem các trư�
 - [Hugging Face TRL – SFT Trainer](https://huggingface.co/docs/trl/en/sft_trainer)
 - [Hugging Face PEFT – LoRA](https://huggingface.co/docs/peft/en/developer_guides/lora)
 - [scikit-learn – Chia dữ liệu theo nhóm](https://scikit-learn.org/stable/modules/cross_validation.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Dạy model đọc đơn hay học thuộc bảng giá?
+
+Có 2.000 thư đã sửa tay. Phần lớn lỗi xuất hiện khi người mua đổi số lượng ở câu cuối. Bảng giá thay đổi mỗi tuần. Một đề xuất là đưa cả giá vào nhãn để model tạo luôn báo giá.
+
+**Bạn sẽ xử lý thế nào?** Thiết kế một cặp ví dụ SFT chỉ khác câu chốt, một tập kiểm tra tách biệt và điều kiện dừng đầu tư.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Giữ lịch sử “12 hộp M8”, đổi câu cuối giữa “chốt 120 hộp” và “giữ nguyên”. Nhãn lần lượt là 120 và 12, kèm đơn vị và mã. Dùng thư đã được phép xử lý và ẩn thông tin cá nhân. Tách theo luồng thư, khách và thời gian để tránh bản sao. So với prompt có ví dụ cùng schema. Nếu số lần phải sửa không giảm đủ bù chi phí, dừng. Giá lấy từ bảng hiệu lực.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 17 →](17-inference.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

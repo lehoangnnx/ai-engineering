@@ -156,6 +156,10 @@ def check_solutions(cards):
     assert solved == [card["id"] for card in cards], solved
     assert "Đã chạy 40 bài đối chiếu" in result
     assert "18/18" in result and "23/23" in result
+    assert "failed 0 of 128" in run(["projects/quotes/counterexamples.py", "--reference", "--seed", "73"], ROOT)
+    assert "'exact': 4, 'abstain': 2" in run(["projects/quotes/mailbench.py"], ROOT)
+    assert "31/31" in run(["projects/quotes/grade.py", "--reference", "--strict"], ROOT)
+    run(["-m", "unittest", "discover", "-s", "projects/quotes"], ROOT)
     assert "7/7" in run(["practice/detect/grade.py", "--reference", "--strict"], ROOT).splitlines()[0]
     print("Verified 40 worked examples in order and all 7 injected cache faults")
 

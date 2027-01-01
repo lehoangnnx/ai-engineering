@@ -2,6 +2,8 @@
 
 **05/40** · [← 04](04-ml.md) · [Mục lục](../practice/map.md#chang-1) · [06 →](06-transformers.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Mô hình học quy luật hay học tên khách?](#bao-gia)
+
 Giả sử hai công cụ kiểm tra độc lập cho kết quả 0 hoặc 1. Ta muốn chuyển yêu cầu cho người kiểm tra khi hai công cụ bất đồng. Một mô hình tuyến tính xử lý tốt nhiều bài toán nhưng gặp khó ở quy tắc đơn giản này. Thử xây một mạng có tầng ẩn để hiểu vì sao.
 
 ## Mục tiêu
@@ -140,6 +142,23 @@ Bạn có thể tự lập bảng kích thước, tính gradient qua hai tầng 
 - [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
 - [PyTorch · Embedding](https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html)
 - [PyTorch · Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Mô hình học quy luật hay học tên khách?
+
+Bộ phân loại nhận ba đặc trưng gồm độ dài thư, số lần sửa và mã khách đã mã hóa. Độ chính xác khi chia ngẫu nhiên là 98%, khi giữ riêng khách mới chỉ còn 74%. Một đồng nghiệp muốn thêm tầng ẩn.
+
+**Bạn sẽ xử lý thế nào?** Thiết kế phép thử tách lỗi học thuộc khỏi lỗi tối ưu. Với một logit đầu ra, nhãn 1 và xác suất 0,2, gradient của binary cross-entropy theo logit là bao nhiêu?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Gradient là p − y = −0,8. Một bước nhỏ đi ngược gradient làm tăng logit nếu trực tiếp tối ưu logit ấy. Điều này chưa nói gì về khách mới. Thử cùng cách chia theo khách, cùng seed, bỏ mã khách và nhóm thư trùng mẫu. So sánh trên cả khách cũ lẫn mới với logistic regression. Nếu chênh lệch thu hẹp, điều tra đặc trưng trước khi tăng số tham số.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 06 →](06-transformers.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

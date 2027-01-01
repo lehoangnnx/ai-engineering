@@ -2,6 +2,8 @@
 
 **31/40** · [← M2](memory-lab.md) · [Mục lục](../practice/map.md#chang-5) · [P2 →](mcp/README.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Hai mã ID cho một lần phát hành](#bao-gia)
+
 **Tình huống** · Khách muốn tra hai đơn hàng. Đơn thứ hai trả kết quả trước. Ứng dụng báo sai trạng thái dù cả hai lệnh đều trả dữ liệu hợp lệ. Một đồng nghiệp đề nghị lưu kết nối lâu hơn. Người khác muốn đổi SDK. Bạn cần xem bằng chứng gì để biết nên sửa ở đâu?
 
 Dành 45–60 phút. Cần đọc được JSON, biết gọi hàm Python và phân biệt xác thực danh tính với kiểm tra quyền. Đích đến là lần theo một yêu cầu từ mô hình đến dữ liệu nghiệp vụ rồi quay về đúng người dùng.
@@ -114,6 +116,23 @@ Dù chọn đường nào, lưu khóa ý định trước khi tạo việc, ánh
 </details>
 
 **Qua bài khi** bạn chỉ đúng lớp phát sinh lỗi từ một cặp thông điệp, biết trường nào bắt buộc và chứng minh được hai phản hồi đảo thứ tự vẫn tới đúng người gọi. [Mở bài thực hành →](mcp/README.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Hai mã ID cho một lần phát hành
+
+Lời gọi JSON-RPC số 41 bị ngắt, client mở phiên mới và gửi lời gọi số 7. Nghiệp vụ vẫn là Q17 của Sen. Cùng lúc Mai cũng có yêu cầu Q17.
+
+**Bạn sẽ xử lý thế nào?** Vẽ ba dòng log và đánh dấu khóa được phép trùng. Thiết kế phản hồi nếu lần hai đổi số lượng đã xác nhận.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+ID 41 và 7 dùng ghép phản hồi trong phiên. Khóa chống ghi trùng của lab là cặp tổ chức và yêu cầu. Sen/Q17 lặp nguyên dữ liệu trả `replay` sau kiểm tra quyền. Cùng khóa nhưng thay nội dung trả `conflict` khi cả lần đầu đã ghi và lần sau có xác nhận tương ứng. Mai/Q17 phải qua quy trình riêng. Trong hệ thống nhiều loại hành động, thêm phạm vi thao tác vào khóa.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống P2 →](mcp/README.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -2,6 +2,8 @@
 
 **07/40** · [← 06](06-transformers.md) · [Mục lục](../practice/map.md#chang-2) · [08 →](08-retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · JSON đúng, đơn hàng vẫn sai](#bao-gia)
+
 Cần biết JSON, hàm Python và token. Dành 2 buổi, mỗi buổi 60–90 phút.
 
 **Mục tiêu.** Xác định bước nào cần đến mô hình ngôn ngữ lớn (LLM), viết bộ kiểm tra đầu ra và giải thích vì sao một phản hồi đúng cú pháp vẫn có thể dẫn đến quyết định sai.
@@ -107,6 +109,23 @@ Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu 
 - [OpenAI · Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OpenAI · Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Python · JSON decoder và tên trường lặp](https://docs.python.org/3/library/json.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · JSON đúng, đơn hàng vẫn sai
+
+Thư ghi “Bỏ 12 hộp lần trước nhé. Chốt 120 hộp M8.” Model trả `{"sku":"M8","qty":12,"unit":"box"}`. Tất cả kiểu dữ liệu đều hợp lệ. Người mua chưa cho phép dùng một đơn vị khác.
+
+**Bạn sẽ xử lý thế nào?** Vẽ ranh giới giữa dữ liệu model được đề nghị và dữ liệu dịch vụ tự lấy. Viết test cho cả số cũ và trường `org` bị chèn thêm.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Bộ phân tích chấp nhận số 12 hợp lệ về cấu trúc. Khi đối chiếu xác nhận 120 của nhân viên, `issue` phải trả `clarify` và cả hai bảng ghi đều rỗng. Trường thừa bị loại ngay từ `parse`. Dịch vụ lấy tổ chức và quyền từ phiên đăng nhập, lấy khách và yêu cầu từ hồ sơ. Với thư chưa có xác nhận, giao diện cần hiện đoạn nguồn cho người duyệt. Chép lại kết quả của model làm “xác nhận” sẽ vô hiệu hóa hàng rào này.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 08 →](08-retrieval.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

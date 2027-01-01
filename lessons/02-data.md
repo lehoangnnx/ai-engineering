@@ -2,6 +2,8 @@
 
 **02/40** · [← 01](01-python.md) · [Mục lục](../practice/map.md#chang-1) · [03 →](03-math.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Ngày nào quyết định giá bán?](#bao-gia)
+
 Một yêu cầu hỗ trợ có thể gồm mười tin nhắn. Giả sử ta đưa chín tin đầu vào tập huấn luyện và tin cuối vào tập kiểm tra. Khi gặp tin cuối, mô hình có thể nhận ra cuộc hội thoại đã học. Nếu đạt điểm cao, liệu mô hình cũng xử lý tốt yêu cầu từ một cuộc hội thoại hoàn toàn mới?
 
 ## Mục tiêu
@@ -140,6 +142,23 @@ Bạn đã sẵn sàng học tiếp khi mô tả được mỗi hàng đại di�
 - [SQLite · SELECT](https://www.sqlite.org/lang_select.html)
 - [scikit-learn · Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
 - [scikit-learn · Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Ngày nào quyết định giá bán?
+
+Đơn 120 hộp đến lúc 23:58 ngày 31/12/2026, được duyệt lúc 00:03 ngày 01/01/2027 theo giờ Việt Nam. Điều khoản quy định lấy ngày phát hành tại địa phương. S1 giảm 15% hết hiệu lực đầu năm, S3 giảm 10% bắt đầu cùng lúc. Đơn giá là 50.000 đồng.
+
+**Bạn sẽ xử lý thế nào?** Viết truy vấn chọn phiên bản. Thử cả hai ngày, sau đó đề xuất cách trả lời khi tháng sau kế toán yêu cầu giải trình.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Dùng `start <= day AND day < end` sau khi xác định ngày theo múi giờ hợp đồng. Lọc cả tổ chức, mã, đơn vị và ngưỡng số lượng trước khi xếp bậc. Kết quả lần lượt là 5.100.000 và 5.400.000 đồng. Tránh `BETWEEN` vì lấy cả hai đầu. Lưu mã phiên bản bất biến, dữ liệu đã chốt, ngày tính và tổng tại lúc ghi. Truy vấn bảng giá hiện tại không tái dựng được lịch sử nếu ai đó sửa đè.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 03 →](03-math.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

@@ -195,6 +195,9 @@ def main():
                 command(py, "-B", "-u", "live/compare.py", phase, env=common, timeout=1800)
             else:
                 command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
+                # The mail task only receives a localhost port, not the database DSN.
+                command(py, "-B", "-u", "projects/quotes/mailbench.py", "--model", chat,
+                        env={"COURSE_OLLAMA_PORT": str(llm_port), "PYTHONUTF8": "1"}, timeout=240)
             # Chỉ bộ dựng môi trường có quyền thao tác với container tạm.
             command(py, "-B", "live/revoke.py", "before", env=common)
             changed = command("docker", "exec", pg_cid, "psql", "-U", "postgres",

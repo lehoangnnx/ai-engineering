@@ -2,6 +2,8 @@
 
 **17/40** · [← 16](16-finetuning.md) · [Mục lục](../practice/map.md#chang-3) · [18 →](18-system-design.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · GPU rẻ hơn API ở mức tải nào?](#bao-gia)
+
 **Mục tiêu.** Ước lượng dung lượng bộ nhớ GPU cần có và thiết kế phép đo để cân bằng thời gian chờ, thông lượng và chất lượng đầu ra.
 
 Một GPU có 24 GiB bộ nhớ chứa được mô hình 8 tỷ tham số. Khi tăng lên 12 phiên cùng lúc, dịch vụ hết bộ nhớ. Điều gì đã bị bỏ sót? Chương này xây dựng phép ước lượng trước khi thuê máy và kế hoạch đo để kiểm tra giả thuyết đó.
@@ -94,6 +96,23 @@ Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cầ
 - [Hugging Face – Continuous batching](https://huggingface.co/docs/transformers/en/continuous_batching)
 - [Kwon và cộng sự – PagedAttention](https://arxiv.org/abs/2309.06180)
 - [Hugging Face – Quantization](https://huggingface.co/docs/transformers/en/quantization/overview)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · GPU rẻ hơn API ở mức tải nào?
+
+Một dịch vụ tính 180 đồng mỗi yêu cầu đã tính cả thử lại. Máy tự vận hành tốn 36.000 đồng mỗi giờ chạy và 30 đồng biến phí mỗi yêu cầu. Giả sử hai bên cho cùng chất lượng và mọi yêu cầu đều thành công.
+
+**Bạn sẽ xử lý thế nào?** Tính điểm hòa vốn và chi phí mỗi yêu cầu ở mức 60 và 300 yêu cầu/giờ. Nêu ba phép đo trước khi chọn máy.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Điểm hòa vốn là 36.000 / (180 − 30) = 240 yêu cầu/giờ. Tự chạy ở hai mức lần lượt tốn 630 và 150 đồng mỗi yêu cầu. Đo công suất dưới tải đỉnh, p95 với thư dài và tỷ lệ thành công sau kiểm tra. Nếu máy thứ hai phải chạy dự phòng cả giờ thì chi phí cố định gấp đôi. Đây là giả định của bài, không phải bảng giá nhà cung cấp.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 18 →](18-system-design.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

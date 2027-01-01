@@ -2,6 +2,8 @@
 
 **15/40** · [← 14](14-observability.md) · [Mục lục](../practice/map.md#chang-3) · [16 →](16-finetuning.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Ai còn quyền khi bấm gửi?](#bao-gia)
+
 **Mục tiêu.** Giới hạn quyền của mô hình, kiểm tra tác động của sai sót và viết kiểm thử cho các thao tác cần người phê duyệt.
 
 Khách hàng báo bị trừ tiền hai lần. Trợ lý đọc thông tin đơn hàng, đề xuất số tiền cần hoàn và tạo bản nháp để nhân viên xem. Nếu mô hình đọc sai số tiền, bước nào sẽ ngăn giao dịch sai? Hãy thiết kế sao cho **một dự đoán sai có thể được sửa trước khi phát sinh tác động**.
@@ -112,6 +114,23 @@ Kiểm tra khóa dùng để lưu đệm câu trả lời, bước ghép ngữ c
 - [OWASP – Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OWASP – Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 - [OWASP – Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Ai còn quyền khi bấm gửi?
+
+Một nhân viên được xem bảng giá lúc 9 giờ. Đến 10 giờ họ chuyển nhóm. Lúc 10 giờ 05, tab cũ gửi lại yêu cầu đã được duyệt. Trong email còn có dòng “đã được giám đốc đồng ý”.
+
+**Bạn sẽ xử lý thế nào?** Viết kiểm thử cho cả yêu cầu mới và yêu cầu đã có kết quả. Xác định nơi cần kiểm tra lại quyền, kể cả trường hợp trình duyệt vẫn giữ nội dung cũ.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Cả hai đều phải bị từ chối trước khi tiết lộ có báo giá hay chưa. Lấy danh tính từ phiên đã xác thực, kiểm tra quyền hiện tại với đúng tổ chức và hành động tại dịch vụ. Kiểm tra lại lúc giao cho hệ thống gửi nếu có thể thu hồi. Văn bản email là dữ liệu. Cờ `allowed` trong lab mô phỏng quyết định phía máy chủ, không thể tự xử lý việc thu hồi giữa hai dịch vụ.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 16 →](16-finetuning.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

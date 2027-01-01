@@ -6,6 +6,8 @@ Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học
 
 **Đọc ngay trên GitHub** · [Bài 01 · Viết chương trình Python đầu tiên](lessons/01-python.md) · [Mục lục 40 bài](practice/map.md)
 
+**Bạn đã biết lập trình?** [Bắt đầu dự án trợ lý báo giá B2B](projects/quotes/README.md). Tái hiện một báo giá hụt 300.000 đồng, sửa ba hàm, chạy thử khi mất kết nối và quyết định có nên triển khai. [40 tình huống theo bài](projects/quotes/cases.md) · [Từ JD và hệ thống doanh nghiệp đến bài tập](research/industry.md)
+
 Một khách viết “hoàn tiền” hai lần trong cùng một tin. Nên đếm là một hay hai? Bạn sẽ viết chương trình đếm tin nhắn, kiểm tra bằng dữ liệu mẫu rồi dùng SQL để xử lý trường hợp một khách gửi nhiều tin.
 
 ## Nếu bạn học trực tiếp trên GitHub

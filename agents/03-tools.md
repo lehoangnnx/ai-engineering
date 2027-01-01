@@ -2,6 +2,8 @@
 
 **23/40** · [← A2](02-context.md) · [Mục lục](../practice/map.md#chang-4) · [A4 →](04-retrieval.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Một tool tiện lợi đến mức nguy hiểm](#bao-gia)
+
 **Cần biết** · [Tool calling](../lessons/10-agents.md), [MCP và A2A](../lessons/11-protocols.md).  
 **Đầu ra** · Thiết kế một công cụ chỉ đọc, kiểm thử cả trường hợp phải từ chối và chạy một vòng lặp có phản hồi. Giải thích điều gì xảy ra khi mô hình cứ lặp lại một đề nghị sai.
 
@@ -122,6 +124,23 @@ Mỗi đề nghị đọc hợp lệ đều mất một lượt, kể cả khi c
 </details>
 
 **Qua bài khi** bạn viết được bốn kiểm thử cho đầu vào hợp lệ, sai kiểu, thiếu quyền và trường hợp phải dừng dù mô hình chưa chịu kết thúc. Chương trình điều khiển phải tự kiểm tra quyền và điều kiện hoàn thành.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Một tool tiện lợi đến mức nguy hiểm
+
+Hàm `quote(email, org, discount, send)` cho model tự chọn tổ chức, tỷ lệ giảm và có gửi thư hay không. Khó phân biệt lần gọi thử với lệnh có hiệu lực.
+
+**Bạn sẽ xử lý thế nào?** Tách giao diện thành các thao tác có quyền khác nhau. Định nghĩa kết quả khi thiếu số lượng và điều kiện để vòng lặp ngừng gọi lại.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Cho model đề nghị dòng hàng và tra danh mục chỉ đọc trong phạm vi phiên. Dịch vụ lập nháp trả `needs_quantity` hoặc `draft_id` kèm phiên bản. Khi thiếu số lượng, hỏi người mua rồi tạm dừng. Dịch vụ riêng nhận quyết định duyệt từ người có quyền và kiểm tra lại bản nháp. Giới hạn cả tổng lượt lẫn lần lặp cùng tham số. Ghi tên tool và mã kết quả để chẩn đoán, tránh lưu nguyên thư.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A4 →](04-retrieval.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

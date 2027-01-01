@@ -2,6 +2,8 @@
 
 **26/40** · [← A5](05-durability.md) · [Mục lục](../practice/map.md#chang-4) · [A7 →](07-coding.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Hai nhánh đúng nhưng bản ghép sai](#bao-gia)
+
 **Cần biết** · Công cụ, giới hạn quyền và trạng thái. **Đầu ra** · Vẽ sơ đồ cho thấy bước nào phụ thuộc vào bước nào, xác định cách bàn giao và thiết kế phép so sánh để quyết định có cần thêm agent hay không.
 
 ## 1. Vẽ phụ thuộc trước khi chọn framework
@@ -95,6 +97,23 @@ Nếu người dùng cần so sánh, có thể trả phần đã có, ghi rõ ph
 </details>
 
 **Qua bài khi** chỉ ra ít nhất một nhánh nên là hàm, một nhánh có thể cần agent và cách xử lý kết quả cũ khi quyền hoặc trạng thái đã đổi. [Đọc mã tham khảo](jobs-and-code.md) để so sánh routing và handoff.
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Hai nhánh đúng nhưng bản ghép sai
+
+Tra tồn kho và tính giá cùng chạy. Kết quả kho nói “đủ 12 hộp” theo bản sửa 3. Nhánh giá trả 5.400.000 đồng cho 120 hộp theo bản sửa 4. Cả hai dịch vụ đều trả thành công.
+
+**Bạn sẽ xử lý thế nào?** Đề xuất điều kiện ghép và quyết định nên chạy lại bước nào. Thử đổi thứ tự kết quả và một lần để nhánh kho im lặng.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Mỗi kết quả mang tổ chức, ID, phiên bản yêu cầu, mã, số lượng, đơn vị và thời điểm đọc. Chỉ ghép với bản hiện hành và trong thời hạn sử dụng. Chạy lại kho cho bản 4 nếu giá còn hợp lệ. Quá hạn thì báo chưa xác nhận kho. Nếu muốn hứa chắc ngày giao, cần giữ chỗ có thời hạn. Một lần đọc tồn kho không khóa được hàng.
+
+</details>
+
+[Thực hành xử lý đơn](../projects/quotes/workshop.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống A7 →](07-coding.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

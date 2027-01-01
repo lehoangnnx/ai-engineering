@@ -2,6 +2,8 @@
 
 **39/40** · [← I2](serving-lab.md) · [Mục lục](../practice/map.md#chang-6) · [E2 →](judges.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Một khách tạo ra gần hết mức cải thiện](#bao-gia)
+
 **60–90 phút** · Bạn phụ trách quyết định có nên đưa bản mới vào thử nghiệm giới hạn. Đồng nghiệp đưa ra hai số, 8/15 và 11/15. Hãy viết một câu giải thích bạn biết chắc điều gì và một câu về điều chưa biết. Giữ lại để so sau khi chạy bài.
 
 ## 1. Từ số tổng quay về từng công việc
@@ -108,6 +110,23 @@ Theo lưu lượng, thay đổi bằng 0,8 × 10 − 0,2 × 2 = +7,6 điểm ph�
 </details>
 
 [Kiểm tra xem chính bộ chấm có đáng tin →](judges.md)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Một khách tạo ra gần hết mức cải thiện
+
+Trên cùng tập, A có 100 yêu cầu và bản mới làm đúng thêm 20. B và C mỗi bên 10 yêu cầu và mỗi bên đúng ít đi 2. Bản mới có thực sự cải thiện cho một khách hàng điển hình?
+
+**Bạn sẽ xử lý thế nào?** Tính mức thay đổi theo yêu cầu và theo tài khoản. Chọn đơn vị lấy mẫu lại nếu nhiều thư trong cùng khách dùng chung mẫu.
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Theo yêu cầu, tăng 16/120 ≈ 13,3 điểm phần trăm. Bình quân tài khoản là (+20 − 20 − 20)/3 ≈ −6,7 điểm. Nếu muốn suy rộng sang khách mới, lấy mẫu lại theo khách và giữ cặp kết quả cũ/mới. Ba khách là quá ít để có ước lượng vững. Báo từng nhóm và tìm thêm khách độc lập trước khi mở rộng.
+
+</details>
+
+[Tự quyết định phát hành](../projects/quotes/release.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống E2 →](judges.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 

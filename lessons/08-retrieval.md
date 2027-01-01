@@ -2,6 +2,8 @@
 
 **08/40** · [← 07](07-llm-apis.md) · [Mục lục](../practice/map.md#chang-2) · [09 →](09-evaluation.md) · [Tự kiểm tra](#tu-kiem-tra)
 
+[Áp dụng vào dự án báo giá · Đúng mã trích dẫn đã đủ chưa?](#bao-gia)
+
 Cần hiểu vector, chuỗi văn bản và tập dev/test.
 
 **Mục tiêu.** Thiết kế bộ tìm kiếm có kiểm soát quyền truy cập, tự tính kết quả khi kết hợp nhiều cách tìm kiếm (hybrid search) và phân biệt ba lỗi dễ bị gộp chung thành “AI bịa”.
@@ -101,6 +103,23 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 - [Apache Lucene · BM25Similarity](https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html)
 - [Sentence Transformers · Retrieve & Re-Rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - [Elastic · RRF](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
+
+<a id="bao-gia"></a>
+
+## Báo giá B2B · Đúng mã trích dẫn đã đủ chưa?
+
+Chạy `python3 projects/quotes/evidence.py`. Câu đầu có nhiều từ giống bảng S1 đã hết hạn. Câu hai chỉ hỏi “điều kiện bán buôn”. Cả hai cùng chỉ đến 120 hộp M8 đã xác nhận cho Sen.
+
+**Bạn sẽ xử lý thế nào?** Ghi riêng số câu chọn đúng nguồn và số lần từ chối đúng. Xóa cụm “10%” khỏi nội dung S3, giữ khóa. Chỉ số nào không đổi dù câu trả lời mất căn cứ?
+
+<details>
+<summary>Đối chiếu với phương án tham khảo</summary>
+
+Đếm từ chung đạt 2/6 và 0/2. Lọc hiệu lực và số lượng đạt 4/6 và 2/2. Tra theo bậc giá có thẩm quyền đạt 6/6 và 2/2. Phương án cuối vẫn trả S3 khi thay toàn bộ đoạn văn. Bổ sung kiểm tra mức giảm, đơn vị và ngưỡng có được đoạn trích hỗ trợ. Nếu không, giữ giá nội bộ và dừng phần giải thích gửi khách để đối soát tài liệu.
+
+</details>
+
+[Thử ba cách tìm nguồn](../projects/quotes/retrieval.md) · [Dự án báo giá](../projects/quotes/README.md) · [Tình huống 09 →](09-evaluation.md#bao-gia)
 
 <a id="tu-kiem-tra"></a>
 
