@@ -1,5 +1,6 @@
 """Vietnamese → constrained intent → PostgreSQL with RLS → verified totals and SVG."""
 import secrets
+import re
 from html import escape
 import psycopg
 from decide import choose
@@ -35,7 +36,10 @@ def run(out,db):
         admin.execute("GRANT SELECT ON orders,events TO sen")
     cases = [("Tổng giá trị đơn đã thanh toán theo ngành hàng tại HCM","HCM"),
              ("Tại Hue, giá trị đã thanh toán của từng nhóm hàng?","Hue"),
-             ("Vì sao khách nghỉ mua? Không yêu cầu số tiền.","review")]
+             ("Vì sao khách nghỉ mua? Không yêu cầu số tiền.","review"),
+             ("Tổng tiền đã thanh toán theo ngành hàng ở Huế.","Hue"),
+             ("So sánh số tiền đã thanh toán tại Huế và HCM.","review"),
+             ("Cho biết tồn kho tại HCM.","review")]
     expected = {"HCM":[("Book",60),("Gear",180)],"Hue":[("Gift",30)]}
     decisions = []
     with psycopg.connect(**{**db,"user":"sen","password":secret}) as conn:
@@ -48,25 +52,30 @@ def run(out,db):
                                 WHERE city='HCM' AND status='paid'""").fetchone()[0]
         assert wrong==330
         for text,gold in cases:
-            city = choose("Return HCM or Hue for paid sales by city. If neither city appears, use review.",
-                          text,["HCM","Hue","review"])
-            # No raw SQL from the model. Bind only an explicitly mentioned city.
-            scope = [c for c in expected if c in text.split() or c+',' in text.split()]
-            actual = city if scope==[city] else "review"
-            rows = conn.execute(SQL,(actual,)).fetchall() if actual!="review" else []
-            if actual!="review":
-                assert actual==gold and rows==expected[gold]
-            decisions.append(dict(model=city,route=actual,expected=gold,rows=rows))
-        # Also run a deterministic control independently of the model.
+            # Predict metric; resolve the city from typed catalog entries rather than an LLM guess.
+            metric = choose("PAID means total value of orders already paid (đã thanh toán). "
+                            "For inventory, explanations or anything else return OTHER.",
+                            {"question":text},["PAID","OTHER"])
+            words = set(re.findall(r"\w+", text.casefold()))
+            aliases = {"hcm":"HCM","hue":"Hue","huế":"Hue"}
+            scope = {v for k,v in aliases.items() if k in words}
+            admissible = len(scope)==1 and "đã thanh toán" in text.casefold()
+            proposal = next(iter(scope)) if admissible and metric=="PAID" else "review"
+            rows = conn.execute(SQL,(proposal,)).fetchall() if proposal!="review" else []
+            if proposal!="review":
+                assert proposal==gold and rows==expected[gold]
+            decisions.append(dict(metric=metric,route=proposal,expected=gold,rows=rows))
+        # Human-confirmed parameterized control for checking query semantics, independent of NLU.
         control = conn.execute(SQL,("HCM",)).fetchall()
         assert control==expected["HCM"]
         assert any(d["rows"] for d in decisions),decisions
     bars = []
-    for i,(name,value) in enumerate(control):
+    chart = next(d for d in decisions if d["rows"])
+    for i,(name,value) in enumerate(chart["rows"]):
         y = 40+i*48
         bars.append(f'<text x="10" y="{y}">{escape(name)}</text>'
                     f'<rect x="72" y="{y-18}" width="{value}" height="22" fill="#6241df"/>'
                     f'<text x="{value+80}" y="{y}">{value} VND</text>')
     (out/"D4.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="380" height="120">'
                               '<rect width="100%" height="100%" fill="white"/>'+"".join(bars)+'</svg>')
-    return dict(rls=True,bad_join=wrong,correct_total=sum(row[1] for row in control),decisions=decisions)
+    return dict(rls=True,chart_city=chart["route"],bad_join=wrong,correct_total=sum(row[1] for row in control),decisions=decisions)

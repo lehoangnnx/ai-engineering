@@ -11,7 +11,7 @@ import numpy as np
 URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
 
 
-def evaluate(scores, train, items, genre, eligible):
+def evaluate(scores, train, items, segments, eligible):
     masked = np.where(eligible & (train==0),scores,-np.inf)
     top = np.argsort(-masked,axis=1,kind="stable")[:,:10]
     assert not np.any(np.take_along_axis(train,top,axis=1))
@@ -24,16 +24,49 @@ def evaluate(scores, train, items, genre, eligible):
     result = dict(users=int(valid.sum()),recall10=round(float((hits.sum(axis=1)[valid]/counts[valid]).mean()),5),
                   ndcg10=round(float(((hits@weights)[valid]/ideal).mean()),5),
                   coverage=int(np.unique(top[valid]).size))
-    for name,group in genre.items():
+    for name,group in segments.items():
         batch = group & valid
         if batch.any():
             result[name] = dict(n=int(batch.sum()),hit10=round(float(hits[batch].any(axis=1).mean()),5))
     return result
 
 
-def run(out):
+def ease(likes, ridge):
+    # Item-item regression, zero diagonal. Columns correspond to predicted items.
+    gram = likes.astype("float64").T @ likes
+    precision = np.linalg.inv(gram + ridge*np.eye(gram.shape[0]))
+    weights = -precision/np.diag(precision)[None,:]
+    np.fill_diagonal(weights,0.)
+    raw = likes@weights
+    return np.where((likes.sum(axis=1)>0)[:,None],raw,likes.sum(axis=0))
+
+
+def select_ridge(training):
+    # Inner temporal split: do not access the outer test interactions.
+    dates = np.sort(training[:,3])
+    inner = dates[int(.8*len(dates))]
+    previous = training[training[:,3]<inner]
+    later = training[(training[:,3]>=inner)&(training[:,2]>=4)]
+    known = np.zeros((943,1682),dtype=np.float32)
+    known[previous[:,0]-1,previous[:,1]-1] = previous[:,2]
+    candidates = (known>0).any(axis=0)
+    target = np.zeros_like(known,dtype=bool)
+    target[later[:,0]-1,later[:,1]-1] = True
+    target[:,~candidates] = False
+    val = {}
+    for ridge in (20,100,500):
+        result = ease((known>=4).astype(np.float32),ridge)
+        val[ridge] = evaluate(result,known,target,{},candidates)["ndcg10"]
+    return int(inner),val,max(val,key=val.get)
+
+
+def run(out,db):
+    from search import search
+    catalog_check = search(db)
+    print("HYBRID",catalog_check)
     with urlopen(URL,timeout=60) as response:
         data = response.read(8000000)
+    assert hashlib.sha256(data).hexdigest()=="50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
     with ZipFile(BytesIO(data)) as z:
         with z.open("ml-100k/u.data") as f:
             raw = np.loadtxt(f,dtype=np.int64)
@@ -47,7 +80,7 @@ def run(out):
         target[rows[:,0]-1,rows[:,1]-1] = rows[:,2]
     eligible = (train>0).any(axis=0)
     seen = (train>0).sum(axis=1)
-    relevant = (test & False)
+    relevant = np.zeros_like(test)
     holdout = raw[~before & (raw[:,2]>=4)]
     relevant[holdout[:,0]-1,holdout[:,1]-1] = True
     assert not ((train>0) & test).any()
@@ -60,9 +93,11 @@ def run(out):
     scores = (u[:,:32]*s[:32])@v[:32]
     # No history → popularity, instead of resolving zero-vector ties by item ID.
     routed = np.where((likes.sum(axis=1)>0)[:,None],scores,popular)
+    inner,validation,ridge = select_ridge(raw[before])
+    enhanced = ease(likes,ridge)
     results = {k:evaluate(x,train,relevant,groups,eligible)
-               for k,x in [("popularity",popular),("svd",scores),("routed",routed)]}
+               for k,x in [("popularity",popular),("svd",scores),("routed",routed),("ease",enhanced)]}
     assert np.isfinite(scores).all() and results['routed']['users']>0
-    return dict(sha256=hashlib.sha256(data).hexdigest(),cutoff=cutoff,
+    return dict(search=catalog_check,validation=validation,ridge=ridge,inner_cutoff=inner,sha256=hashlib.sha256(data).hexdigest(),cutoff=cutoff,
                 train=int(before.sum()),test=int((~before).sum()),
                 unavailable_positives=excluded, catalog=int(eligible.sum()),metrics=results)

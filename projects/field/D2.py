@@ -46,6 +46,8 @@ def run(out,db):
     dsn = make_conninfo(**{**db,"user":"order_reader","password":secret})
     intent = choose("Classify the customer request into refund or delivery.",
                     "Tôi muốn hoàn tiền cho đơn bị lỗi. Please refund my order.",["refund","delivery"])
+    if intent != "refund":
+        raise RuntimeError("Escalation required before entering refund workflow")
     # An independent operator confirms the case type. The classifier never authorizes a payment.
     def record(state):
         with psycopg.connect(**db) as conn:

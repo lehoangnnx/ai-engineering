@@ -19,11 +19,11 @@ def main(name):
     out = Path(__file__).resolve().parent / "out"
     out.mkdir(exist_ok=True)
     config = {}
-    if name in {"D1", "D2", "D4", "D5"}:
+    if name in {"D1", "D2", "D4", "D5", "D7"}:
         os.environ["COURSE_CHAT_MODEL"] = "qwen3:1.7b"
     start = time.monotonic()
     with ExitStack() as stack:
-        if name in {"D2", "D4"}:
+        if name in {"D2", "D4", "D7"}:
             password = secrets.token_hex(18)
             _, port = stack.enter_context(container(
                 PG, 5432, {"POSTGRES_PASSWORD":password},
@@ -41,13 +41,14 @@ def main(name):
                 ["bash","-c","echo > /dev/tcp/127.0.0.1/7687"]))
             config["neo"] = (port,password)
         versions = {}
-        if name in {"D1", "D2", "D4", "D5"}:
+        if name in {"D1", "D2", "D4", "D5", "D7"}:
             cid, port = stack.enter_context(container(
                 OLLAMA,11434,{"OLLAMA_NUM_PARALLEL":"1"},["ollama","list"]))
             os.environ["COURSE_OLLAMA_PORT"] = str(port)
             from models import CHAT, EMBED, api
-            pull_chat(cid, CHAT)
-            if name == "D1":
+            if name != "D7":
+                pull_chat(cid, CHAT)
+            if name in {"D1", "D7"}:
                 pull_chat(cid, EMBED)
             versions = {m["name"]:m["digest"] for m in api("tags")["models"]}
             print("MODELS", versions)

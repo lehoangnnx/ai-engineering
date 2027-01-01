@@ -97,7 +97,11 @@ async def session(model,out):
         await agent.setRemoteDescription(caller.localDescription)
         await agent.setLocalDescription(await agent.createAnswer())
         await caller.setRemoteDescription(agent.localDescription)
+        print("RTC negotiated")
         while min(len(incoming),len(outgoing)) < 19200:
+            for task in tasks:
+                if task.done():
+                    task.result()
             await asyncio.sleep(.02)
         # Simulate an interruption during the assistant's opening statement.
         greeting = speak("Welcome to customer support. I will explain our entire return policy now.")
@@ -106,7 +110,8 @@ async def session(model,out):
         query = speak("Please check the status of my order. Where is my order?")
         offset = len(incoming)
         tx.play(0,query)
-        while audioop.rms(bytes(incoming[-N*2:]),2)<300:
+        print("RTC connected, waiting for incoming speech")
+        while audioop.rms(bytes(incoming[offset:]),2)<100:
             await asyncio.sleep(.01)
         removed = rx.interrupt()
         rx.play(0,greeting[:N*2])  # delayed chunk from cancelled generation
@@ -123,7 +128,8 @@ async def session(model,out):
         response = await asyncio.to_thread(speak,answer)
         mark = len(outgoing)
         rx.play(1,response)
-        while audioop.rms(bytes(outgoing[-N*2:]),2)<300:
+        print("ASR",transcript,"RESPONSE",answer)
+        while audioop.rms(bytes(outgoing[mark:]),2)<100:
             await asyncio.sleep(.01)
         latency = round((time.monotonic()-t0)*1000)
         while rx.samples:
@@ -151,5 +157,7 @@ async def session(model,out):
 
 def run(out):
     with tempfile.TemporaryDirectory() as tmp:
+        print("Preparing Whisper")
         model = load_model(tmp)
+        print("Whisper ready")
         return asyncio.run(asyncio.wait_for(session(model,out),90))

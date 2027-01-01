@@ -1,4 +1,4 @@
-"""A bounded patch agent. Model output can only select reviewed edit templates."""
+"""A bounded patch agent. Try a validated expression, then explicit repair alternatives."""
 from pathlib import Path
 import os
 import subprocess
@@ -6,6 +6,9 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 from decide import choose
+from models import complete
+from bounded_edit import expression
+import json
 
 SOURCE = """def total(qty, price, discount):
     return qty * ((price * (100-discount) + 50) // 100)
@@ -60,6 +63,24 @@ def run(out):
         assert code==1 and "test_half" in errors
         baseline = list(errors)
         attempts = []
+        schema = {"type":"object","required":["formula"],"additionalProperties":False,
+                  "properties":{"formula":{"type":"string","maxLength":160}}}
+        raw,usage = complete(
+            "Repair total. Return only the arithmetic expression in JSON formula, without return. "
+            "Allowed names qty, price, discount. Allowed operators + - * // and parentheses. "
+            "Calculate quantity times price times (100 minus discount), add 50 then integer-divide "
+            "the entire sum by 100. Round once, not per unit. /no_think",
+            {"bug":SOURCE,"failures":errors},schema)
+        try:
+            generated = expression(json.loads(raw)["formula"])
+        except (KeyError,ValueError,TypeError):
+            generated = None
+        if generated:
+            src.write_text("def total(qty, price, discount):\n    return "+generated+"\n")
+            code,errors = check()
+            attempts.append(["generated",errors])
+        else:
+            attempts.append(["rejected_expression",errors])
         remaining = dict(OPTIONS)
         while errors and remaining:
             choice = choose("Choose the formula which rounds the entire line once, half up, to VND.",
@@ -73,4 +94,4 @@ def run(out):
         assert diff and git("status","--porcelain","--untracked-files=no").strip()=="M price.py"
         (out/"D5.diff").write_text(diff)
         return dict(baseline_failures=baseline,attempts=attempts,tests_passed=4,
-                    candidate_count=len(OPTIONS),decision="ready_for_human_review")
+                    generated=generated,model_usage=usage,fallback_count=len(OPTIONS)-len(remaining),decision="ready_for_human_review")
