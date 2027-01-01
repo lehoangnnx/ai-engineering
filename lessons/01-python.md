@@ -163,3 +163,5 @@ Bạn có thể tự dựng môi trường, giải thích vì sao một tin ch�
 ---
 
 [← Tự đánh giá](../reference/diagnostic.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 02 →](02-data.md)
+
+**Kiểm tra sau bài** · Thêm test khoảng trắng, chữ hoa và ticket nhắc cùng từ hai lần. [Tự ôn 01](../practice/README.md) với lệnh `python3 practice/study.py --topic 01 --quiz` từ gốc repo.

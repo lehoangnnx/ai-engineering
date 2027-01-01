@@ -144,3 +144,5 @@ Bạn có thể tự lập bảng kích thước, tính gradient qua hai tầng 
 ---
 
 [← Bài 04](04-ml.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 06 →](06-transformers.md)
+
+**Kiểm tra sau bài** · Tự kiểm một phần tử gradient của mạng XOR. [Tự ôn 05](../practice/README.md) với lệnh `python3 practice/study.py --topic 05 --quiz` từ gốc repo.

@@ -86,6 +86,27 @@ Giả sử đơn giá minh họa là 1 USD trên một triệu token vào và 4 
 
 Chạy lại cùng bộ đầu vào khi so sánh hai mô hình. Ghi rõ token cache, retry và cách chấm thành công. Gộp các bucket trước khi tính p95 toàn dịch vụ. Trung bình p95 từng máy không cho p95 của người dùng.
 
+## 6. Tự tính p95 từ mẫu gốc
+
+Với quy ước **nearest rank**, sắp các thời gian tăng dần, lấy giá trị ở vị trí làm tròn lên của 0,95 × số quan sát, đánh số từ 1. Một số công cụ nội suy giữa hai giá trị nên có thể ra số khác. Phải ghi quy ước trước khi so.
+
+```python
+from math import ceil
+
+def p95(samples):
+    if not samples:
+        raise ValueError("no observations")
+    ordered = sorted(samples)
+    return ordered[ceil(95 * len(ordered) / 100) - 1]
+
+a, b = [100] * 19, [2000]
+assert p95(a + b) == 100
+assert (p95(a) + p95(b)) / 2 == 1050
+assert p95([100] * 18 + [2000] * 2) == 2000
+```
+
+Máy A có 19 lượt 100 ms, B có một lượt 2.000 ms. Hạng 19 của mẫu gộp vẫn là 100 ms. Chỉ cần có hai lượt chậm trong tổng 20 lượt thì hạng 19 thành 2.000 ms. Với lượng nhỏ, nên báo cả số lượt chậm thay vì chỉ đưa p95. Nếu chỉ còn histogram, gộp các bucket cùng biên và cùng cửa sổ rồi ước lượng phân vị. Không thể khôi phục mẫu gốc từ hai p95 riêng.
+
 ## Bài tập
 
 Trong một giờ, 400/5.000 yêu cầu xấu. Năm phút gần nhất, 1/500 yêu cầu xấu. Có cần gọi người trực theo luật trên? Nếu đúng lúc đó độ chính xác trích dẫn giảm mạnh, bạn kiểm tra điều gì?
@@ -111,3 +132,5 @@ Hai tốc độ là 16 và 0,4. Luật này không gọi người trực. Điề
 ---
 
 [← Bài 13](13-mlops.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 15 →](15-safety.md)
+
+**Kiểm tra sau bài** · Thêm một lượt thất bại vào báo cáo, tính lại chi phí và p95. [Tự ôn 14](../practice/README.md) với lệnh `python3 practice/study.py --topic 14 --quiz` từ gốc repo.

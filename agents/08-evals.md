@@ -65,3 +65,7 @@ Không. Một timeout ở bản cũ đã biến thành ghi thiếu phê duyệt 
 </details>
 
 **Qua bài khi** chỉ ra bằng chứng từ môi trường, tính lại được mẫu số và viết quyết định giữ hay hoãn bằng ngôn ngữ mà người vận hành hiểu. Dùng [mẫu báo cáo](../projects/experiment.md).
+
+**Bảy ngày sau** · Đóng lời giải cũ, làm [bài kiểm tra phát hành agent xuất báo cáo](../practice/release/README.md). Lưu điểm đầu và một ví dụ bạn đã bỏ sót.
+
+**Kiểm tra sau bài** · Chỉ ra trace đủ chứng minh ghi trùng và phần chưa biết về nguyên nhân. [Tự ôn A8](../practice/README.md) với lệnh `python3 practice/study.py --topic A8 --quiz` từ gốc repo.

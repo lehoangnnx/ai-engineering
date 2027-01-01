@@ -11,6 +11,8 @@
 - Phân biệt huấn luyện trước, điều chỉnh theo chỉ dẫn, học từ phản hồi và giải mã.
 - Chọn cách sinh văn bản phù hợp với tác vụ, nhận ra giới hạn của điểm xác suất.
 
+<a id="tokens"></a>
+
 ## 1. Từ văn bản đến dãy số
 
 Một **tokenizer** chuyển văn bản thành dãy đơn vị mà mô hình có thể xử lý. Tùy bộ tách, một token có thể là một phần từ, một chuỗi có khoảng trắng, một dấu câu hoặc một nhóm byte. Số từ tiếng Việt và số token không có tỷ lệ chuyển đổi cố định.
@@ -66,6 +68,21 @@ Trừ điểm lớn nhất trước khi lấy hàm mũ giúp tránh tràn số m
 
 **Multi-head attention** cho phép nhiều bộ tham số tổng hợp thông tin song song. Kiến trúc thông thường ghép các đầu rồi chiếu về chiều ẩn. Mạng truyền thẳng áp dụng cho từng vị trí tiếp tục biến đổi đặc trưng. Đường nối tắt cộng đầu vào của khối vào đầu ra biến đổi, còn chuẩn hóa giúp ổn định huấn luyện. Các khối lặp nhiều lần trước khi chiếu sang điểm số của toàn bộ từ vựng.
 
+**Nếu các chuỗi trong cùng một lô dài khác nhau thì sao?** Có thể chèn token đệm (PAD) để chúng cùng chiều dài. Với `[A, B, C, PAD]`, chỉ xét ba query thật. Mỗi query chỉ được dùng key thật ở vị trí hiện tại hay trước nó. Hãy vẽ bảng trước khi mở kết quả.
+
+<details>
+<summary>Xem mặt nạ kết hợp</summary>
+
+| Query / Key | A | B | C | PAD |
+|---|---|---|---|---|
+| A | Cho | Chặn | Chặn | Chặn |
+| B | Cho | Cho | Chặn | Chặn |
+| C | Cho | Cho | Cho | Chặn |
+
+Có 1, 2, 3 ô hợp lệ theo từng hàng. Dời PAD lên đầu chuỗi thì chỉ mặt nạ nhân quả sẽ cho A nhìn thấy PAD. Cần chặn key đệm riêng. Khi tính loss cũng loại các nhãn đệm. Tránh tự tính softmax cho hàng chỉ gồm điểm âm vô cùng.
+
+</details>
+
 Transformer gốc có cả encoder và decoder. Encoder có thể nhìn ngữ cảnh hai phía trong tác vụ hiểu văn bản. Phần tính ở trên chỉ minh họa một đầu self-attention có mặt nạ của mô hình sinh.
 
 | Giai đoạn | Tín hiệu học hoặc thao tác | Tham số có thay đổi? |
@@ -120,3 +137,5 @@ Bạn có thể mô tả đường đi từ chuỗi đến logits, tính một h
 ---
 
 [← Bài 05](05-deep-learning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 07 →](07-llm-apis.md)
+
+**Kiểm tra sau bài** · Vẽ mặt nạ cho một chuỗi có padding và chỉ ra ô bị chặn. [Tự ôn 06](../practice/README.md) với lệnh `python3 practice/study.py --topic 06 --quiz` từ gốc repo.

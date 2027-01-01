@@ -33,7 +33,7 @@ def compare():
         with TemporaryDirectory() as folder:
             report = experiment(Path(folder), guarded)
             print("Đối soát" if guarded else "Gửi lại mù", "•", report["phase"],
-                  f"• ý định gửi {report['sends']} • lần tăng {report['effects']}",
+                  f"• lượt chuẩn bị gửi {report['sends']} • lần tăng {report['effects']}",
                   f"• số chỗ 10 → {report['seats']}")
             print("  " + " → ".join(report["trace"]))
 

@@ -81,3 +81,7 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 </details>
 
 **Qua bài khi** người thứ hai tái hiện được cả tình huống đạt và tình huống phải dừng mà không đọc hội thoại. Tự chỉ ra điểm kiểm tra nào do chương trình bắt buộc và điểm nào vẫn phụ thuộc người review.
+
+**Bài đổi bối cảnh** · [Dùng kiểm thử tương đương hành vi khi chuyển hệ thống](../practice/december.md).
+
+**Kiểm tra sau bài** · Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi. [Tự ôn A7](../practice/README.md) với lệnh `python3 practice/study.py --topic A7 --quiz` từ gốc repo.

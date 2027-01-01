@@ -124,3 +124,5 @@ Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng 
 ---
 
 [← Bài 17](17-inference.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 19 →](19-multimodal.md)
+
+**Kiểm tra sau bài** · Vẽ luồng khi hàng đợi đầy và chính sách công bằng giữa các tổ chức. [Tự ôn 18](../practice/README.md) với lệnh `python3 practice/study.py --topic 18 --quiz` từ gốc repo.

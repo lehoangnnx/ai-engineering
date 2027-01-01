@@ -53,10 +53,12 @@ Kết quả từ website, email hay tài liệu có thể chứa mệnh lệnh. 
 ```python
 def handle(proposals, tenant, orders, limit=3):
     seen = set()
-    result = None
-    for step, arg in enumerate(proposals, 1):
-        if step > limit:
-            return "limit"
+    stream = iter(proposals)
+    for _ in range(limit):
+        try:
+            arg = next(stream)
+        except StopIteration:
+            return "clarify"
         if not isinstance(arg, dict) or set(arg) != {"tool", "id"}:
             return "invalid"
         if arg["tool"] != "lookup" or not isinstance(arg["id"], str):
@@ -67,7 +69,7 @@ def handle(proposals, tenant, orders, limit=3):
         result = orders.get((tenant, arg["id"]))
         if result is not None:
             return result
-    return "clarify"
+    return "limit"
 
 orders = {("sen", "A1"): "shipped"}
 query = {"tool": "lookup", "id": "A1"}
@@ -75,7 +77,20 @@ assert handle([query], "sen", orders) == "shipped"
 assert handle([query], "may", orders) == "clarify"
 assert handle([query, query], "may", orders) == "repeat"
 assert handle([dict(query, tenant="sen")], "may", orders) == "invalid"
+
+def propose(calls):
+    for i in range(4):
+        calls.append(i)
+        yield {"tool": "lookup", "id": f"missing-{i}"}
+
+calls = []
+assert handle(propose(calls), "sen", orders, limit=3) == "limit"
+assert calls == [0, 1, 2]
+assert handle(propose(calls), "sen", orders, limit=0) == "limit"
+assert len(calls) == 3
 ```
+
+Với generator, gọi `next()` có thể phát sinh một lần gọi model tốn phí. Vòng lặp phải kiểm tra ngân sách trước khi lấy đề nghị tiếp. Nếu vừa dùng đủ ba lượt mà chưa có đáp án, trả `limit` ngay. Không gọi lượt thứ tư chỉ để xem còn dữ liệu không.
 
 Trong hệ thật, giới hạn bước chưa đủ. Có thể một lần gọi kéo dài hơn deadline, tiêu tốn quá nhiều token hoặc tạo nhiều hành động. Áp dụng ngân sách thời gian, số lượt, tài nguyên và số lần ghi. Lưu lý do dừng và gửi việc cho người nếu cần.
 
@@ -118,3 +133,5 @@ Số tiền có thể là đề xuất cho bản nháp. Câu khẳng định đ�
 ---
 
 [← Bài 09](09-evaluation.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 11 →](11-protocols.md)
+
+**Kiểm tra sau bài** · Thêm test một model lặp truy vấn không tiến triển. [Tự ôn 10](../practice/README.md) với lệnh `python3 practice/study.py --topic 10 --quiz` từ gốc repo.

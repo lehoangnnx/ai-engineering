@@ -107,3 +107,5 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 ---
 
 [← Bài 12](12-services.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 14 →](14-observability.md)
+
+**Kiểm tra sau bài** · Lập manifest phiên bản, thử quay lại một bản đo đã biết. [Tự ôn 13](../practice/README.md) với lệnh `python3 practice/study.py --topic 13 --quiz` từ gốc repo.

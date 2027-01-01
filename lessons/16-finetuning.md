@@ -115,3 +115,5 @@ Recall giảm từ 98% xuống 92%, không đủ điều kiện. Xem các trư�
 ---
 
 [← Bài 15](15-safety.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 17 →](17-inference.md)
+
+**Kiểm tra sau bài** · So retrieval và SFT trên lỗi dữ kiện với lỗi định dạng. [Tự ôn 16](../practice/README.md) với lệnh `python3 practice/study.py --topic 16 --quiz` từ gốc repo.

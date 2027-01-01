@@ -4,6 +4,8 @@
 
 **Mục tiêu.** Chọn đúng chỗ dùng LLM, viết được bộ kiểm tra đầu ra và giải thích vì sao parse thành công vẫn có thể dẫn tới xử lý sai.
 
+**Kiểm tra nhanh** · Trong JSON, `{"urgent":false}` chứa boolean còn `{"urgent":"false"}` chứa chuỗi. Trong Python `bool("false")` là `True` vì chuỗi không rỗng. Khi hợp đồng yêu cầu boolean, kiểm tra kiểu trước khi dùng giá trị. Xem lại [token và ngân sách](06-transformers.md#tokens) nếu chưa rõ cách tính đầu vào.
+
 ## 1. Định nghĩa công việc trước khi chọn model
 
 Một khách hỏi “Mình mới xem bảng giá, nếu lỡ mua nhầm có hoàn tiền được không?”. Một người khác viết “Tôi vừa bị tính phí hai lần, nhờ hoàn lại một lần”. Cả hai đều thuộc nhóm thanh toán. Người thứ hai cần nhân viên kiểm tra. Dùng từ khóa “hoàn tiền” làm điều kiện tự động chuyển cả hai sẽ tốn thời gian.
@@ -105,3 +107,5 @@ Giả sử cửa sổ chứa 8.192 token tính chung đầu vào và đầu ra, 
 ---
 
 [← Bài 06](06-transformers.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 08 →](08-retrieval.md)
+
+**Kiểm tra sau bài** · Viết test chặn trường thừa, kiểu sai và đối tượng hợp kiểu ngoài phạm vi. [Tự ôn 07](../practice/README.md) với lệnh `python3 practice/study.py --topic 07 --quiz` từ gốc repo.

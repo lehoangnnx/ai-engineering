@@ -92,3 +92,5 @@ Tỷ lệ câu đã trả lời mà đúng bằng 8/11. Precision từ chối = 
 ---
 
 [← Bài 08](08-retrieval.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 10 →](10-agents.md)
+
+**Kiểm tra sau bài** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng. [Tự ôn 09](../practice/README.md) với lệnh `python3 practice/study.py --topic 09 --quiz` từ gốc repo.

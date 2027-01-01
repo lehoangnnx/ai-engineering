@@ -72,3 +72,5 @@ Chọn một việc bạn thực sự lặp lại. Quan sát tối thiểu một
 </details>
 
 **Qua bài khi** một người khác có thể lấy cùng đầu vào, chấm được kết quả và biết khi nào bạn sẽ bỏ phương án dùng agent.
+
+**Kiểm tra sau bài** · Đo một việc thật hoặc ghi rõ dữ kiện giả. Đề xuất điều kiện giữ bản thủ công. [Tự ôn A1](../practice/README.md) với lệnh `python3 practice/study.py --topic A1 --quiz` từ gốc repo.

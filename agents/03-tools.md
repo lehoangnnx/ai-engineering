@@ -53,18 +53,29 @@ def get_quote(args, session, prices):
     team, delta = args["team_id"], args["extra_seats"]
     if type(team) is not str or type(delta) is not int or not 1 <= delta <= 5:
         return "invalid"
+    if team not in session["allowed"]:
+        return "unavailable"
     price = prices.get((session["tenant"], team))
-    if team not in session["allowed"] or price is None:
+    if price is None:
         return "unavailable"
     return {"currency": "VND", "subtotal": price * delta}
 
 s = {"tenant": "sen", "allowed": {"T1"}}
-p = {("sen", "T1"): 70000, ("may", "T1"): 80000}
+class ObservedPrices(dict):
+    reads = 0
+
+    def get(self, key):
+        self.reads += 1
+        return super().get(key)
+
+p = ObservedPrices({("sen", "T1"): 70000, ("may", "T1"): 80000})
 req = {"team_id": "T1", "extra_seats": 3}
+assert get_quote(req, dict(s, allowed=set()), p) == "unavailable"
+assert p.reads == 0
 assert get_quote(req, s, p)["subtotal"] == 210000
 assert get_quote(dict(req, extra_seats=True), s, p) == "invalid"
 assert get_quote(dict(req, tenant="may"), s, p) == "invalid"
-assert get_quote(req, dict(s, allowed=set()), p) == "unavailable"
+assert p.reads == 1
 ```
 
 Đây chỉ là phần tính tạm. `True` là một trường hợp cần test riêng trong Python vì `bool` kế thừa `int`. Ví dụ chưa cấp ID báo giá, chưa tính thuế, chưa lưu thời hạn, chưa cho phép ghi.
@@ -92,3 +103,5 @@ Mỗi lần vẫn tiêu một bước. Hết giới hạn, host trả `budget` v
 </details>
 
 **Qua bài khi** thêm được test hợp lệ, test sai kiểu, test sai quyền và test buộc dừng dù model không hợp tác. Quyền và điều kiện hoàn thành phải nằm ở host.
+
+**Kiểm tra sau bài** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp. [Tự ôn A3](../practice/README.md) với lệnh `python3 practice/study.py --topic A3 --quiz` từ gốc repo.

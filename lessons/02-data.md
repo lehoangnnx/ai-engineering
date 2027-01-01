@@ -137,3 +137,5 @@ Bạn có thể viết một câu mô tả đơn vị quan sát, vẽ ranh giớ
 ---
 
 [← Bài 01](01-python.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 03 →](03-math.md)
+
+**Kiểm tra sau bài** · Tạo dữ liệu SQLite có ticket chưa có tin. So ba cách đếm và giải thích. [Tự ôn 02](../practice/README.md) với lệnh `python3 practice/study.py --topic 02 --quiz` từ gốc repo.

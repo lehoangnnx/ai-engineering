@@ -6,6 +6,8 @@
 
 Đây là nhánh chuyên sâu cho người biết lập trình. Chọn một tình huống trong [7 ca sản phẩm](field-cases.md) hoặc [5 ca kỹ thuật phần mềm](coding-cases.md) làm chủ đề xuyên suốt. Mỗi tuần hoàn thành một việc có thể đưa cho người khác kiểm tra.
 
+**Trước khi học** · Từ gốc repo chạy `python3 practice/study.py --track agents --quiz` rồi đối chiếu [bản đồ kiến thức](../practice/map.md). Nếu đã có dự án, làm [bài xếp điểm đầu vào](workbook.md) bằng ví dụ từ dự án đó.
+
 ## Thử trong 15 phút
 
 Từ thư mục gốc của [repo](../README.md), dùng Python 3.9 trở lên. Bốn lệnh mặc định chỉ chạy trên máy, không cần tài khoản dịch vụ AI.
@@ -31,14 +33,21 @@ Dự kiến 6–8 giờ/tuần, thêm 12–18 giờ cho [đồ án](capstone.md)
 |---|---|---|---|
 | 1 · [A1 Phạm vi](01-scope.md) | Bước nào thật sự cần model tự quyết định? | Uber Finch và bài đo năng suất METR | 10 ca, luồng thủ công và tiêu chí bỏ phương án agent |
 | 2 · [A2 Context](02-context.md) | Dữ kiện nào còn hiệu lực và có thẩm quyền? | OpenAI Data Agent, DoorDash, Shopify | So ba cách cấp dữ kiện, thêm ca người dùng đổi ý |
-| 3 · [A3 Tool và vòng lặp](03-tools.md) | Model muốn gọi tool, ai cho phép? | Stripe và Meta Data Access | Hợp đồng tool, kiểm tra quyền và điều kiện dừng |
+| 3 · [A3 Tool và vòng lặp](03-tools.md) · Ôn [11 MCP](../lessons/11-protocols.md) | Model muốn gọi tool, ai cho phép? | Stripe và Meta Data Access | Hợp đồng tool, kiểm tra quyền và điều kiện dừng |
 | 4 · [A4 Agentic RAG](04-retrieval.md) | Thêm lượt tìm có đáng không? | Shopify và Uber | So năm cách, tìm một phản ví dụ làm đảo thứ hạng |
-| 5 · [A5 Phục hồi](05-durability.md) | Đã ghi nhưng chưa có phản hồi thì sao? | AWS về retry, LangGraph về resume | Trace qua nhiều tiến trình và bằng chứng không ghi trùng |
+| 5 · [A5 Phục hồi](05-durability.md) · Ôn [12 Dịch vụ](../lessons/12-services.md) và [15 Quyền](../lessons/15-safety.md) | Đã ghi nhưng chưa có phản hồi thì sao? | AWS về retry, LangGraph về resume | Trace qua nhiều tiến trình và bằng chứng không ghi trùng |
 | 6 · [A6 Điều phối](06-orchestration.md) | Việc nào có thể chia, khi nào nên giữ một agent? | Meta Thin Orchestrator, Anthropic Research, thí nghiệm Google | Đồ thị phụ thuộc, hợp đồng bàn giao và thí nghiệm cùng ngân sách |
 | 7 · [A7 Coding harness](07-coding.md) | CI xanh mà vẫn sai nghiệp vụ thì sửa ở đâu? | OpenAI, Stripe, Spotify, Anthropic | Migration có verifier, phản ví dụ và hồ sơ chuyển phiên |
-| 8 · [A8 Đánh giá](08-evals.md) | Có đủ bằng chứng để phát hành không? | Dropbox Dash, DoorDash, τ-bench | Báo cáo lỗi hồi quy, chi phí, kế hoạch dừng và rollback |
+| 8 · [A8 Đánh giá](08-evals.md) · Ôn [14 Quan sát](../lessons/14-observability.md) | Có đủ bằng chứng để phát hành không? | Dropbox Dash, DoorDash, τ-bench | Báo cáo lỗi hồi quy, chi phí, kế hoạch dừng và rollback |
 
 **Một tuần mẫu** · Dành 1 giờ đọc ca và tự dự đoán, 2 giờ tự cài trước khi xem đáp án, 2 giờ chạy lại và tạo trường hợp hỏng, 1 giờ viết báo cáo, thêm tối đa 2 giờ thử biến thể. Sau 7 ngày, giải lại một ca mới mà không đọc code cũ. Đánh dấu tiến độ trong [phiếu tự học](workbook.md) trên bản fork.
+
+### Bốn lần đổi bài toán để kiểm tra mình đã hiểu tới đâu
+
+- **Sau A4** · [Tìm đủ tool trong ngân sách và nhận biết snapshot cũ](../practice/frontier.md). Chọn một trong hai thí nghiệm nếu chỉ có 90 phút.
+- **Sau A5** · Tự giải [bài đặt máy chiếu](../practice/workflow/README.md). Đánh dấu riêng các lỗi thiếu bằng chứng và ôn lại khi học A8.
+- **Sau A7** · [Chuyển hành vi cũ thành bộ kiểm thử](../practice/december.md). Tìm thay đổi cho kết quả đúng kiểu nhưng sai giá trị. Đối chiếu với cách Shopify và Meta tổ chức phản hồi cho agent.
+- **Bảy ngày sau A8** · [Tự chấm bản phát hành](../practice/release/README.md) trước khi xem lại ví dụ cũ. Sau đó viết quyết định có dẫn chứng trong [phiếu học](workbook.md).
 
 ## Học theo công việc
 

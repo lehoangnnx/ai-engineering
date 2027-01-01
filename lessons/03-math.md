@@ -141,3 +141,5 @@ Bốn chương trong giáo trình *Dive into Deep Learning* có cả phần toá
 ---
 
 [← Bài 02](02-data.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 04 →](04-ml.md)
+
+**Kiểm tra sau bài** · Tính tay một gradient rồi đối chiếu với sai phân ở hai điểm. [Tự ôn 03](../practice/README.md) với lệnh `python3 practice/study.py --topic 03 --quiz` từ gốc repo.

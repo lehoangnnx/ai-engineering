@@ -99,3 +99,5 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 ---
 
 [← Bài 07](07-llm-apis.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 09 →](09-evaluation.md)
+
+**Kiểm tra sau bài** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi. [Tự ôn 08](../practice/README.md) với lệnh `python3 practice/study.py --topic 08 --quiz` từ gốc repo.

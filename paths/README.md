@@ -14,6 +14,8 @@ Hãy chọn **một** đường đi, rồi điều chỉnh sau mỗi lần tự 
 
 **Chọn một trong hai lịch 8 tuần.** Lịch tổng quát phù hợp nếu bạn đang bù ML, API và đo chất lượng. Nếu bạn đã đọc được JSON, viết test và có nền tảng backend, kiểm tra nhanh các bài [07](../lessons/07-llm-apis.md), [08](../lessons/08-retrieval.md), [09](../lessons/09-evaluation.md) và [10](../lessons/10-agents.md) rồi theo [nhánh agent](../agents/README.md). Có thể dùng hai tuần đầu lịch tổng quát để bù phần còn yếu.
 
+[Bản đồ 28 bài](../practice/map.md) ghi nội dung cần biết trước và một bài nộp cho mỗi chủ đề. [Cách tự học](../practice/README.md) có bộ câu hỏi chạy trên máy và hai bài lập trình tự chấm. Lịch chuyên sâu dùng nhịp riêng 6–8 giờ mỗi tuần, ngoài thời gian làm đồ án.
+
 ## Quy trình một tuần
 
 1. **Đọc và dự đoán khoảng 2 giờ.** Trước khi chạy ví dụ, viết ra kết quả kỳ vọng. Với công thức, thay một bộ số nhỏ.
@@ -62,14 +64,14 @@ Mỗi hàng là một sản phẩm cần làm. Nếu chưa qua điều kiện b�
 
 | Tuần | Bài | Bài làm |
 |---|---|---|
-| 1 | 02–04, 09 | Chấm lại 40 ticket, tính chi phí sai và đổi tỷ trọng của hai loại lỗi |
-| 2 | 06–07 | Tạo adapter, giữ lại bộ phản hồi để replay offline, so hai prompt trên dev nếu có model |
-| 3 | 08–09 | Truy xuất đúng tenant và thời điểm. So thay đổi tiêu chí từ chối trên tập mới |
-| 4 | 10 và 15 | Vẽ luồng đề xuất, phê duyệt và kiểm quyền. Viết lại runner từ fixture trước khi đọc lời giải |
-| 5 | 11–12 | Tạo tool đọc, thử timeout, hết hạn duyệt, sai payload và bản ghi lặp |
-| 6 | 13–14 | Tạo manifest đầy đủ, chọn SLO và tập dượt rollback sau một ca hồi quy |
-| 7 | 17–18 | Ước lượng tài nguyên cho hai mức tải, vẽ kiến trúc và dự tính chi phí mỗi tác vụ |
-| 8 | Dự án tích hợp | Đổi đúng một thành phần, bổ sung ca chưa thấy, xuất báo cáo có số đo, demo 90 giây |
+| 1 | [02](../lessons/02-data.md)–[04](../lessons/04-ml.md), [09](../lessons/09-evaluation.md) | [Chấm lại 40 ticket](../labs/ticket-triage-evals/README.md), tính chi phí sai và đổi tỷ trọng của hai loại lỗi |
+| 2 | [06](../lessons/06-transformers.md)–[07](../lessons/07-llm-apis.md) | [Tạo adapter](../labs/local-llm/README.md), giữ lại bộ phản hồi để replay offline, so hai prompt trên dev nếu có model |
+| 3 | [08](../lessons/08-retrieval.md)–[09](../lessons/09-evaluation.md) | [Truy xuất đúng tenant](../labs/policy-rag-vi/README.md) và thời điểm. So thay đổi tiêu chí từ chối trên tập mới |
+| 4 | [10](../lessons/10-agents.md) và [15](../lessons/15-safety.md) | [Đọc A09](../labs/approval-agent/scenarios.json), dự đoán số lần gọi và số lần ghi. Vẽ luồng đề xuất, phê duyệt và kiểm quyền. Viết lại runner từ fixture trước khi đọc lời giải |
+| 5 | [11](../lessons/11-protocols.md)–[12](../lessons/12-services.md) | Tạo tool đọc, [thử timeout](../labs/durable-agent/README.md), hết hạn duyệt, sai payload và bản ghi lặp |
+| 6 | [13](../lessons/13-mlops.md)–[14](../lessons/14-observability.md) | [Tạo manifest đầy đủ](../labs/trace-evals/manifest.json), chọn SLO và tập dượt rollback sau một ca hồi quy |
+| 7 | [17](../lessons/17-inference.md)–[18](../lessons/18-system-design.md) | Ước lượng tài nguyên cho hai mức tải, vẽ kiến trúc và dự tính chi phí mỗi tác vụ |
+| 8 | [Dự án tích hợp](../labs/support-copilot/README.md) | Đổi đúng một thành phần, bổ sung ca chưa thấy, xuất báo cáo có số đo, demo 90 giây |
 
 **Có thể nộp hồ sơ khi đã có bằng chứng.** Với backend AI, gắn API, xử lý trùng và phục hồi với một kinh nghiệm vận hành thật. Với Applied AI, bổ sung một thử nghiệm model thật nếu điều kiện cho phép. Đánh dấu rõ phần mô phỏng. Nếu chưa có kinh nghiệm production, tránh mô tả lab như hệ thống đã phục vụ khách hàng.
 

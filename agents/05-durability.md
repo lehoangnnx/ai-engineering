@@ -61,7 +61,7 @@ sequenceDiagram
 
 ## 4. Bài nộp
 
-Chạy thí nghiệm qua nhiều tiến trình. Lưu trace trước và sau khôi phục. Dùng [kiểm thử](../labs/durable-agent/test_durable.py) để tái hiện cả lỗi trước gọi và sau commit. Thử đổi giá sau lúc duyệt rồi kiểm tra số biên nhận. Lập bảng gồm kết quả người dùng thấy, trạng thái bộ điều phối, số ý định gửi, số lần thực sự gọi dịch vụ ghi và số lần tác động. Trong ca `before_call` có hai ý định, một lần gọi ghi và một lần thay đổi. Trường `sends` đếm ý định, muốn đếm lần gọi trực tiếp hãy thêm bộ đếm ở biên dịch vụ.
+Chạy thí nghiệm qua nhiều tiến trình. Lưu trace trước và sau khôi phục. Dùng [kiểm thử](../labs/durable-agent/test_durable.py) để tái hiện cả lỗi trước gọi và sau commit. Thử đổi giá sau lúc duyệt rồi kiểm tra số biên nhận. Lập bảng gồm kết quả người dùng thấy, trạng thái bộ điều phối, số lượt chuẩn bị gửi, số lần thực sự gọi dịch vụ ghi và số lần tác động. Trong ca `before_call` ở bản có đối soát, chỉ có một ý định mua, một khóa và hai lượt chuẩn bị gửi, nhưng chỉ một lần gọi ghi và một lần thay đổi. Trường `sends` đếm số lượt chuẩn bị gửi, muốn đếm lần gọi trực tiếp hãy thêm bộ đếm ở biên dịch vụ.
 
 <details>
 <summary>Phê duyệt vừa hết hạn nhưng dịch vụ đã ghi từ trước. Có nên báo thất bại?</summary>
@@ -71,3 +71,7 @@ Không thể chỉ dựa vào đồng hồ để trả lời. Nếu người dù
 </details>
 
 **Qua bài khi** mô tả được hai thế giới chung một checkpoint và phân biệt rõ điều lab chứng minh với điều còn thiếu ở môi trường nhiều worker.
+
+**Tự viết code trước khi đọc lời giải** · [Máy chiếu đã được giữ cho ai?](../practice/workflow/README.md)
+
+**Kiểm tra sau bài** · Giải bài máy chiếu, thử biên nhận cũ và quyền bị thu hồi. [Tự ôn A5](../practice/README.md) với lệnh `python3 practice/study.py --topic A5 --quiz` từ gốc repo.

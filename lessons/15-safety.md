@@ -116,3 +116,5 @@ Kiểm tra khóa cache câu trả lời, bước ghép context, nguồn metadata
 ---
 
 [← Bài 14](14-observability.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 16 →](16-finetuning.md)
+
+**Kiểm tra sau bài** · Viết test cache sau khi đổi tổ chức và thu hồi quyền. [Tự ôn 15](../practice/README.md) với lệnh `python3 practice/study.py --topic 15 --quiz` từ gốc repo.

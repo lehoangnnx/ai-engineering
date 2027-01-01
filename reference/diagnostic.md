@@ -4,6 +4,8 @@
 
 Dành khoảng 30–45 phút nếu làm đủ 18 câu. Có thể chỉ làm nhóm liên quan đến công việc muốn thử. Với câu có mã, hãy viết dự đoán và lý do trước khi chạy. Mỗi đoạn Python chạy độc lập bằng thư viện chuẩn.
 
+Nếu chỉ có 5 phút, dùng [bài ôn trên máy](../practice/README.md). Khi đã có kết quả, chọn một dòng trong [bản đồ kiến thức](../practice/map.md) và làm thử bài nộp trước khi bỏ qua chủ đề.
+
 **Tự chấm từng câu** bằng 1 điểm khi đúng cả kết quả lẫn lập luận, 0,5 khi đúng một phần, 0 khi chưa biết hoặc chỉ đoán đúng. Mỗi nhóm có tối đa 3 điểm. Dùng điểm từng nhóm để chọn chỗ học. Một điểm cao về lập trình không bù cho lỗ hổng về quyền truy cập.
 
 | Nhóm | Câu | Nếu đạt 0–1 điểm | Nếu đạt 1,5–2,5 điểm |

@@ -67,3 +67,7 @@ Bản một lượt dẫn nguồn đúng trong 4/4 lần trả lời, nhưng có
 </details>
 
 **Qua bài khi** giải thích được R03 và R11 bằng trace, nêu ít nhất một điều kiện đổi thứ hạng chiến lược và đề xuất đối chứng không dùng model.
+
+**Thử chuyển từ tìm tài liệu sang tìm tool** · [Đủ một kết quả hay đủ cả bộ?](../practice/frontier.md)
+
+**Kiểm tra sau bài** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả. [Tự ôn A4](../practice/README.md) với lệnh `python3 practice/study.py --topic A4 --quiz` từ gốc repo.

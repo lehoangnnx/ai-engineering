@@ -17,7 +17,7 @@ python3 -m unittest discover -s labs/durable-agent -v
 
 [demo.py](demo.py) tạo hai môi trường tạm riêng, mỗi bên có cùng 10 chỗ, cùng báo giá 70.000 đồng/chỗ và cùng lỗi sau khi dịch vụ đã commit. Cả hai dùng cùng cơ chế phê duyệt và cùng loại dịch vụ có hỗ trợ khóa lũy đẳng. Khác biệt nằm ở cách phía gọi khôi phục yêu cầu.
 
-| Cách khôi phục | Ý định gửi đã lưu | Lần dịch vụ tăng số chỗ | Số chỗ cuối | Trạng thái |
+| Cách khôi phục | Lượt chuẩn bị gửi đã lưu | Lần dịch vụ tăng số chỗ | Số chỗ cuối | Trạng thái |
 | --- | ---: | ---: | ---: | --- |
 | Bỏ qua biên nhận cũ, tạo khóa mới rồi gửi lại | 2 | 2 | 16 | `done` |
 | Tra biên nhận bằng khóa đã lưu | 1 | 1 | 13 | `done` |
@@ -59,7 +59,7 @@ Trong [harness.py](harness.py), `replay` nhận bản sao trạng thái quan sá
 }
 ```
 
-Hàm `permitted` đối chiếu tên hành động, tập trường và giá trị với trạng thái do ứng dụng giữ. Danh tính và thời gian đến từ phía ứng dụng. Chỉ người duyệt đúng tổ chức mới được cấp quyền cho đúng báo giá trong 600 giây. Đổi số lượng, giá, phiên bản hoặc thêm trường lạ đều bị chặn. Mỗi yêu cầu có tối đa tám bước xử lý và hai ý định gửi. Bộ đếm được ghi cùng trạng thái để mở lại không làm mới ngân sách.
+Hàm `permitted` đối chiếu tên hành động, tập trường và giá trị với trạng thái do ứng dụng giữ. Danh tính và thời gian đến từ phía ứng dụng. Chỉ người duyệt đúng tổ chức mới được cấp quyền cho đúng báo giá trong 600 giây. Đổi số lượng, giá, phiên bản hoặc thêm trường lạ đều bị chặn. Mỗi yêu cầu có tối đa tám bước xử lý và hai lượt chuẩn bị gửi. Bộ đếm được ghi cùng trạng thái để mở lại không làm mới ngân sách.
 
 ### Hai giao dịch độc lập
 
@@ -81,7 +81,7 @@ Các nhánh trên giả định thao tác tra cứu thành công. Lỗi truy c�
 
 ## 4. Thực hành như một kỹ sư phụ trách tính năng
 
-1. **Đổi vị trí lỗi.** Mở [test_durable.py](test_durable.py) và chạy riêng ca lỗi trước khi gửi bằng `python3 -m unittest discover -s labs/durable-agent -k pre_dispatch`. Giải thích vì sao trường hợp này có hai ý định gửi nhưng chỉ một tác động.
+1. **Đổi vị trí lỗi.** Mở [test_durable.py](test_durable.py) và chạy riêng ca lỗi trước khi gửi bằng `python3 -m unittest discover -s labs/durable-agent -k pre_dispatch`. Giải thích vì sao trường hợp này có hai lượt chuẩn bị gửi nhưng chỉ một tác động.
 2. **Kiểm tra báo giá cũ.** Đọc `test_service_rechecks_price_revision`. Thử một lần thay giá nhưng giữ nguyên phiên bản. Viết test yêu cầu dịch vụ không tăng chỗ và harness trả `stale_quote`.
 3. **Phân biệt mất phản hồi với mất kết nối khi đối soát.** Giả lập lỗi đọc biên nhận. Thêm trạng thái thử lại có giới hạn và chứng minh không phát sinh lệnh ghi mới khi kết quả cũ chưa rõ.
 4. **Thiết kế cho nhiều yêu cầu.** Thay khóa cố định bằng mã yêu cầu bền vững. Viết test cho hai đơn giống hệt nhau nhưng được duyệt riêng, rồi thử hai worker cùng nhận một đơn. Giải thích cơ chế nào ngăn hai worker ghi đè checkpoint.

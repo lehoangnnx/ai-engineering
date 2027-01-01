@@ -106,3 +106,5 @@ Có thể lên tới 3 × 3 × 3 = 27. Chọn một tầng sở hữu retry và 
 ---
 
 [← Bài 11](11-protocols.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 13 →](13-mlops.md)
+
+**Kiểm tra sau bài** · Mô phỏng lỗi trước và sau commit trên cùng một đầu vào. [Tự ôn 12](../practice/README.md) với lệnh `python3 practice/study.py --topic 12 --quiz` từ gốc repo.

@@ -69,3 +69,5 @@ So A chỉ có câu hỏi, B thêm cả lịch sử, C chỉ mang trạng thái 
 </details>
 
 **Qua bài khi** bạn chỉ ra nguồn và hạn dùng của từng trường quan trọng, xử lý được hai bản ghi mâu thuẫn và chứng minh tóm tắt không tạo ra phê duyệt mới.
+
+**Kiểm tra sau bài** · Cho người dùng đổi ý cuối phiên, kiểm tra bản tóm tắt không làm mất phủ định. [Tự ôn A2](../practice/README.md) với lệnh `python3 practice/study.py --topic A2 --quiz` từ gốc repo.

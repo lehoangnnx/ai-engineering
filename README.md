@@ -4,6 +4,14 @@
 
 [Chọn lộ trình](paths/README.md) · [Kiểm tra đầu vào](reference/diagnostic.md) · [Tra thuật ngữ](reference/glossary.md) · [35 JD](research/README.md) · [22 repo tham khảo](research/repositories.md)
 
+## Học từ đâu hôm nay?
+
+**Đã làm phần mềm và muốn xây agent?** Mở [kế hoạch buổi đầu](practice/README.md), thử ba câu bằng `python3 practice/study.py --track agents --quiz` rồi dùng [bản đồ 28 bài](practice/map.md) để bù đúng phần còn thiếu. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md).
+
+- **Tự xây** · [Giữ máy chiếu khi mất phản hồi](practice/workflow/README.md). Viết hàm ra quyết định và kiểm tra bằng 18 tình huống.
+- **Tự đánh giá sau một tuần** · [Chấm bản phát hành agent xuất báo cáo](practice/release/README.md). Xem bạn có nhận ra rủi ro khi đổi bài toán.
+- **Đào sâu** · [Thử tìm tool và nén ngữ cảnh](practice/frontier.md) · [Đọc ca doanh nghiệp cuối 2026 và viết test hành vi](practice/december.md).
+
 ## Chuyên đề · AI Agents & Harness Engineering
 
 **Khách có 10 chỗ, mua thêm 3. Agent báo xong. Tại sao tài khoản lại có 16 chỗ?** Khi tiến trình dừng sau lúc dịch vụ đã ghi, gửi lại yêu cầu như một giao dịch mới sẽ cấp trùng. [Tự tái hiện sự cố](labs/durable-agent/README.md) và [chấm bằng biên nhận](labs/durable-agent/export_trace.py).
@@ -48,7 +56,7 @@ python3 labs/support-copilot/demo.py --show C11
 python3 scripts/check.py
 ```
 
-Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài nền tảng và chuyên đề agent, kiểm tra liên kết nội bộ, bảng khảo sát và chạy các lab. Đọc mã trước khi chạy bản sao từ nguồn khác.
+Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài chính, 8 bài chuyên sâu và phần thực hành, kiểm tra đường dẫn nội bộ, bảng khảo sát, các lab và bộ chấm. CI dùng lời giải tham khảo. Chạy `grade.py --strict` ở từng bài tự làm để chấm code của bạn. Đọc mã trước khi chạy bản sao từ nguồn khác.
 
 **Thử thay đổi đầu tiên.** Chạy lại với `--show C13`. Tại sao hệ thống chuyển cho người dù đã thấy đúng tài liệu? Thử xử lý cặp từ “project” và “dự án”, rồi đo xem việc đó có tạo nháp sai ở tình huống khác không.
 

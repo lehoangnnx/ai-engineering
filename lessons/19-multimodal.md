@@ -100,3 +100,5 @@ WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả
 ---
 
 [← Bài 18](18-system-design.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 20 →](20-research.md)
+
+**Kiểm tra sau bài** · Tạo mẫu tiếng Việt sai dấu và xem CER thay đổi sau chuẩn hóa. [Tự ôn 19](../practice/README.md) với lệnh `python3 practice/study.py --topic 19 --quiz` từ gốc repo.

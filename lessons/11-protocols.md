@@ -73,10 +73,14 @@ def lookup(arguments, tenant, db):
     return {"status": "ok", "state": row["state"]}
 
 db = {("sen", "ORD-7"): {"state": "sent", "internal_note": "demo"}}
+from copy import deepcopy
+snapshot = deepcopy(db)
 query = {"order_id": "ORD-7"}
 assert lookup(query, "sen", db) == {"status": "ok", "state": "sent"}
 assert lookup(query, "may", db) == lookup({"order_id": "ORD-9"}, "sen", db)
 assert lookup(dict(query, tenant="sen"), "may", db)["status"] == "invalid_input"
+assert lookup(query, "may", db) == {"status": "not_found"}
+assert db == snapshot
 ```
 
 Khi đưa vào SDK, thử riêng lỗi request JSON-RPC, lỗi thực thi tool và kết quả nghiệp vụ hợp lệ nhưng không tìm thấy. Đừng để retry trên mọi loại lỗi. Với output có cấu trúc, kiểm tra cả phiên bản schema trả về. Nếu danh sách công cụ thay đổi, làm mới thông tin trước khi cho phép tiếp tục.
@@ -89,8 +93,8 @@ Ví dụ giao công việc tổng hợp 30 đơn bị lỗi. Lưu mã yêu cầu
 
 ## Bài thực hành và tự kiểm
 
-1. Bọc hàm lookup của [lab phê duyệt](../labs/approval-agent/README.md) bằng SDK MCP chính thức trong môi trường thử riêng. Chỉ công bố tool đọc. Ghi phiên bản SDK, transport và giao thức sử dụng. Xem mẫu trong tài liệu chính thức trước khi cài vì giao diện có thể thay đổi.
-2. Viết ba kiểm tra hợp đồng cho danh sách tool, tham số thừa và đối tượng không thuộc tenant.
+1. Bọc hàm `lookup(arguments, tenant, db)` ở mục 3 của bài này bằng SDK MCP chính thức trong môi trường thử riêng. Chỉ công bố tool đọc. Ghi phiên bản SDK, transport và giao thức sử dụng. Xem mẫu trong tài liệu chính thức trước khi cài vì giao diện có thể thay đổi.
+2. Giữ dữ liệu và trạng thái phiên không đổi sau khi tra cứu. Trong [lab phê duyệt](../labs/approval-agent/README.md), hành động cùng tên có thể làm thay đổi bản nháp và trạng thái, nên không dùng nó làm hàm chỉ đọc. Viết ba kiểm tra hợp đồng cho danh sách tool, tham số thừa và đối tượng không thuộc tenant.
 3. Một tác vụ đã chạy ở dịch vụ từ xa, nhưng client đã hủy chờ. Có thể báo tác vụ đã dừng không?
 
 <details><summary>Đáp án</summary>
@@ -113,3 +117,5 @@ Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gử
 ---
 
 [← Bài 10](10-agents.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 12 →](12-services.md)
+
+**Kiểm tra sau bài** · Bọc hàm đọc và chứng minh tenant không do model truyền vào. [Tự ôn 11](../practice/README.md) với lệnh `python3 practice/study.py --topic 11 --quiz` từ gốc repo.

@@ -98,3 +98,5 @@ Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cầ
 ---
 
 [← Bài 16](16-finetuning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 18 →](18-system-design.md)
+
+**Kiểm tra sau bài** · Tính dung lượng ở hai mức đồng thời, tách trọng số khỏi KV. [Tự ôn 17](../practice/README.md) với lệnh `python3 practice/study.py --topic 17 --quiz` từ gốc repo.

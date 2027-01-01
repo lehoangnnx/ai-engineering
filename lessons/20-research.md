@@ -93,3 +93,5 @@ Chưa nên phát hành khi tiêu chí trả lời có căn cứ thất bại. Ch
 ---
 
 [← Bài 19](19-multimodal.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Dự án tích hợp →](../labs/support-copilot/README.md)
+
+**Kiểm tra sau bài** · Đặt giả thuyết có thể bị bác bỏ, định trước nhãn, đối chứng và ngân sách. [Tự ôn 20](../practice/README.md) với lệnh `python3 practice/study.py --topic 20 --quiz` từ gốc repo.

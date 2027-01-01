@@ -91,3 +91,5 @@ Nếu người dùng cần so sánh, có thể trả phần đã có, ghi rõ ph
 </details>
 
 **Qua bài khi** chỉ ra ít nhất một nhánh nên là hàm, một nhánh có thể cần agent và cách xử lý kết quả cũ khi quyền hoặc trạng thái đã đổi. [Đọc mã tham khảo](jobs-and-code.md) để so sánh routing và handoff.
+
+**Kiểm tra sau bài** · Thiết kế cách ghép kết quả có nhánh trả sai phiên bản. [Tự ôn A6](../practice/README.md) với lệnh `python3 practice/study.py --topic A6 --quiz` từ gốc repo.
