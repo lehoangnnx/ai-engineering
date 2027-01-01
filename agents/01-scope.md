@@ -2,16 +2,16 @@
 
 [Chuyên đề](README.md) · [Tiếp theo → Context](02-context.md)
 
-**Đầu vào** · Biết viết một hàm có test. Nếu chưa quen phân loại văn bản, xem [bài 04](../lessons/04-ml.md).  
-**Đầu ra** · Một trang mô tả công việc, đối chứng rẻ nhất và điều kiện dừng. Có thể giải thích vì sao một bước được phép tự chọn hành động trong khi bước khác phải tuân theo code.
+**Đầu vào** · Biết viết hàm và kiểm thử kết quả. Nếu chưa quen phân loại văn bản, xem [bài 04](../lessons/04-ml.md).  
+**Đầu ra** · Viết một trang mô tả công việc, cách đơn giản nhất để làm mốc so sánh và điều kiện dừng. Giải thích bước nào có thể giao cho mô hình lựa chọn và bước nào phải do chương trình quyết định.
 
-## 1. Theo dấu một yêu cầu thật thường gặp
+## 1. Phân tích một yêu cầu thường gặp
 
 “Chị cần thêm ba tài khoản cho đội kho từ tuần sau. Giá vẫn vậy chứ?”
 
-Một cách triển khai tệ là ánh xạ “thêm ba” thành lệnh ghi ngay. Người nói có thể đang hỏi giá trước, chưa chỉ đúng workspace, chưa nêu ngày cụ thể hay chưa có quyền chi tiêu. Tách thành các quyết định có thể kiểm chứng.
+Nếu chỉ nghe thấy “thêm ba” rồi cấp ngay ba tài khoản, hệ thống có thể khiến khách phải trả tiền khi họ mới hỏi giá. Ta còn chưa biết chính xác nhóm nào cần thêm tài khoản, bắt đầu từ ngày nào và ai được phép duyệt chi. Hãy tách yêu cầu thành từng quyết định.
 
-| Câu hỏi | Ai giải? | Bằng chứng cần giữ |
+| Câu hỏi | Ai chịu trách nhiệm? | Bằng chứng cần giữ |
 |---|---|---|
 | Người dùng đang hỏi giá, yêu cầu thực hiện hay cả hai? | Model đề xuất ý định và trường còn thiếu | Đoạn người dùng nêu nhu cầu, phần cần hỏi lại |
 | Đội kho thuộc tổ chức nào? | Dịch vụ danh tính lọc theo phiên đăng nhập, hỏi lại nếu trùng tên | ID nội bộ đã xác thực |
@@ -19,13 +19,13 @@ Một cách triển khai tệ là ánh xạ “thêm ba” thành lệnh ghi nga
 | Có đủ điều kiện tăng số chỗ? | Hệ thống kiểm quyền và người có thẩm quyền xác nhận nội dung cụ thể | Đối tượng, số lượng, thời điểm và giá đã duyệt |
 | Đã tăng chưa? | Đối chiếu biên nhận từ dịch vụ thực thi | Mã thao tác và trạng thái cuối |
 
-Đích đầu tiên chỉ là **trả được báo giá có căn cứ hoặc hỏi đúng dữ kiện còn thiếu**. Chức năng ghi và hẹn ngày là phạm vi khác. Lab cấp chỗ ở tuần 5 xử lý ví dụ đơn giản hơn, tăng ngay với giá đã duyệt.
+Mục tiêu đầu tiên là **đưa ra báo giá có căn cứ hoặc hỏi đúng thông tin còn thiếu**. Việc cấp thêm chỗ và hẹn ngày kích hoạt cần quy tắc riêng. Bài thực hành tuần 5 xét một tình huống đơn giản hơn. Khách muốn tăng số chỗ ngay và đã duyệt giá.
 
 ## 2. Dùng đúng thuật ngữ để thiết kế
 
 **Model** nhận đầu vào rồi tạo đầu ra. **Tool** là giao diện có thể gọi, như đọc báo giá. **Workflow** có trình tự, nhánh và điểm dừng do chương trình định nghĩa. **Agent** trong chuyên đề là hệ thống cho phép model chọn hành động tiếp theo dựa vào quan sát, có thể lặp đến khi đủ bằng chứng. **Agentic** mô tả mức chủ động của từng phần. Một workflow có thể chứa một bước agent tìm hiểu ngoại lệ. Ranh giới này là quy ước dạy học, tên sản phẩm ngoài thị trường có thể rộng hơn.
 
-**Harness** là lớp phần mềm bao quanh model để cung cấp context, chọn công cụ được thấy, thực thi có giới hạn, lưu tiến độ, kiểm tra kết quả và phản hồi. **Runtime** lo vòng đời chạy, lịch, lưu trạng thái và phục hồi. **Eval harness** dựng môi trường kiểm thử, chạy các ca rồi chấm kết quả. Ba khái niệm có thể dùng chung mã nhưng có trách nhiệm khác nhau.
+**Harness** là lớp phần mềm bao quanh mô hình. Nó cung cấp ngữ cảnh, chọn những công cụ mô hình được phép thấy, giới hạn hành động, lưu tiến độ, kiểm tra kết quả và phản hồi cho mô hình. **Runtime** quản lý từng lần chạy, từ khâu lên lịch đến lưu trạng thái và khôi phục khi có lỗi. **Eval harness** dựng môi trường kiểm thử, chạy các ca rồi chấm kết quả. Ba thành phần có thể dùng chung mã nhưng đảm nhiệm những việc khác nhau.
 
 ```mermaid
 flowchart TD
@@ -58,11 +58,11 @@ assert minutes_saved(100, 52, 90) == -2
 print("Phút tiết kiệm:", minutes_saved(100, 20, 90))
 ```
 
-190 phút còn phải bù chi phí API, hạ tầng và sai sót. Với cùng lượng việc, 52 lần làm lại đã khiến lợi ích thời gian âm. Lỗi cấp nhầm tổ chức chặn phát hành dù thời gian tiết kiệm cao.
+Nhóm tiết kiệm được 190 phút mỗi tuần. Để biết có đáng đầu tư, hãy so giá trị thời gian đó với chi phí API, hạ tầng và việc khắc phục sai sót. Nếu phải làm lại 52 lần, nhóm sẽ tốn nhiều hơn cách thủ công 2 phút. Chỉ một lần cấp chỗ nhầm tổ chức cũng đủ để dừng phát hành, dù tiết kiệm được bao nhiêu thời gian.
 
 ## 4. Bài nộp
 
-Chọn một việc bạn thực sự lặp lại. Quan sát tối thiểu một lượt từ đầu tới cuối. Ghi người dùng, tần suất, điểm đau, đầu vào tối thiểu, kết quả kiểm chứng được, điều bị cấm, đường lui và mức đầu tư chấp nhận được. Chạy bản thủ công hoặc rule trên 10 ca được phép sử dụng, gồm ba ca nên dừng. Đừng tự gán thời gian quan sát cho dữ liệu giả.
+Chọn một việc thường làm và quan sát ít nhất một lượt từ đầu tới cuối. Ghi lại ai làm việc này, bao lâu một lần, vướng ở đâu, cần dữ liệu gì và làm sao biết đã xong. Xác định việc bị cấm, cách khôi phục nếu sai và mức đầu tư chấp nhận được. Làm thủ công hoặc dùng quy tắc cố định trên 10 tình huống được phép sử dụng, trong đó có ba tình huống cần dừng. Phân biệt thời gian đo được với ước tính trên dữ liệu giả.
 
 <details>
 <summary>Đề mẫu và cách phản biện</summary>

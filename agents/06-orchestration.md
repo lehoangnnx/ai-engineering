@@ -2,7 +2,7 @@
 
 [← Phục hồi](05-durability.md) · [Chuyên đề](README.md) · [Coding harness →](07-coding.md)
 
-**Cần biết** · Công cụ, giới hạn quyền và trạng thái. **Đầu ra** · Vẽ phụ thuộc công việc, thiết kế bàn giao và chốt phép thử đủ công bằng để quyết định có thêm agent hay không.
+**Cần biết** · Công cụ, giới hạn quyền và trạng thái. **Đầu ra** · Vẽ sơ đồ cho thấy bước nào phụ thuộc vào bước nào, xác định cách bàn giao và thiết kế phép so sánh để quyết định có cần thêm agent hay không.
 
 ## 1. Vẽ phụ thuộc trước khi chọn framework
 
@@ -21,19 +21,19 @@ flowchart TD
     H -->|Không| X["Giữ nháp hoặc hủy"]
 ```
 
-Khi nhánh điều khoản cần tìm qua nhiều tài liệu và diễn giải ngoại lệ, một agent chỉ đọc có thể đáng thử. Nhánh dung lượng vẫn là một truy vấn. Nếu điều khoản có biểu mẫu chuẩn, có thể bỏ cả agent đầu. Chỉ dùng nhiều tác nhân khi cần tách bối cảnh dài, chuyên môn hoặc công việc có thể phân rã và lợi ích vượt chi phí ghép kết quả.
+Nếu phải tra nhiều tài liệu và diễn giải ngoại lệ trong hợp đồng, bạn có thể thử giao phần này cho một agent chỉ được đọc. Việc kiểm tra dung lượng vẫn chỉ cần một truy vấn. Nếu điều khoản đã có cấu trúc rõ ràng, ngay cả bước đọc hợp đồng cũng có thể dùng quy tắc cố định. Khi cân nhắc nhiều agent, hãy tính cả chi phí chia việc, chuyển ngữ cảnh và ghép kết quả.
 
-| Mẫu | Ai giữ lượt điều khiển? | Khi dùng | Lỗi cần thử |
+| Cách tổ chức | Ai điều phối? | Khi dùng | Lỗi cần thử |
 |---|---|---|---|
 | Router theo quy tắc | Host chọn nhánh | Có trường phân loại đáng tin | Thiếu trường, nhãn lạ |
 | Agent như công cụ | Agent chính gọi chuyên gia rồi nhận kết quả | Cần một đầu mối trả lời | Chuyên gia trả thiếu nguồn |
 | Handoff | Chuyển trách nhiệm tác vụ cho tác nhân khác | Hàng đợi hoặc quy trình khác chủ | Chuyển vòng, mất ràng buộc |
 | Fan-out, fan-in | Bộ điều phối tách việc rồi hợp nhất | Nhiều nguồn độc lập | Chậm một nhánh, mâu thuẫn, tính trùng |
-| Người tạo và người đánh giá | Một bên đề xuất, bên kia đối chiếu tiêu chí | Có cách phân biệt chất lượng | Cùng model đồng ý cùng một lỗi |
+| Tạo và đánh giá | Một bên đề xuất, bên kia đối chiếu với tiêu chí | Có tiêu chí đánh giá rõ ràng | Cả hai bên cùng bỏ qua một lỗi vì dùng chung mô hình |
 
 ## 2. Hợp đồng giữa các bước
 
-Giao việc bằng dữ kiện tối thiểu. Bên nhận dùng quyền ngắn hạn do hệ thống cấp riêng. Một trường JSON tự xưng có quyền không tạo quyền thật.
+Khi giao việc, chỉ gửi những dữ kiện cần thiết. Bên nhận dùng quyền có thời hạn do hệ thống cấp riêng. Một trường JSON do agent gửi, chẳng hạn `admin: true`, không thể tự cấp quyền quản trị.
 
 ```json
 {
@@ -69,7 +69,7 @@ assert join([a], required, 42) == "review"
 assert join([a, b], required, 43) == "review"
 ```
 
-Ví dụ chỉ kiểm tra hình dạng và tính đầy đủ. Trong triển khai, host cần đọc được bản tham chiếu, kiểm tra truy cập, phạm vi và tính đúng đắn của kết luận. Nếu hai nguồn không dùng chung phiên bản, dùng mốc chụp nhất quán hoặc quy tắc độ mới riêng thay vì so hai số phiên bản không liên quan.
+Ví dụ chỉ kiểm tra cấu trúc dữ liệu và xem đã nhận đủ kết quả hay chưa. Khi triển khai, chương trình điều phối còn cần kiểm tra quyền đọc, mở đúng tài liệu tham chiếu và xác minh kết luận. Nếu hai nguồn đánh số phiên bản độc lập, đừng so trực tiếp hai con số đó. Hãy dùng cùng mốc chụp dữ liệu hoặc quy định riêng mức độ cập nhật cần thiết cho từng nguồn.
 
 ## 3. Tốc độ, ngân sách và chất lượng
 
@@ -81,7 +81,7 @@ Trong [nghiên cứu của Google về 180 cấu hình](https://research.google/
 
 1. Lập 6 nhiệm vụ cần so ba nguồn độc lập và 6 nhiệm vụ buộc đọc A để biết ID của B. Dành thêm ca chưa xem cho lần chấm cuối.
 2. So một workflow, một agent và bộ điều phối có hai nhánh. Dùng cùng snapshot công cụ, phiên bản model và tổng ngân sách. Nếu 12 lượt đọc, có thể chia 5 + 5 và giữ 2 lượt đối soát. Tính cả chi phí điều phối và lượt hết hạn.
-3. Ghi đúng kết quả, nguồn hợp lệ, số lần gọi trùng, thời gian thực, tổng chi phí, số lỗi ghép và số việc cần người xử lý. Không dùng thời gian giả lập thay cho latency đo được. Phân tích hai nhóm riêng.
+3. Với từng nhóm nhiệm vụ, ghi số kết quả đúng, nguồn hợp lệ, số lần gọi trùng, độ trễ đo được, tổng chi phí, lỗi khi ghép và số việc cần người xử lý. Ghi rõ nếu thời gian chỉ là số liệu mô phỏng.
 
 <details>
 <summary>Một nhánh hết hạn. Có nên dùng kết quả còn lại?</summary>
@@ -91,5 +91,7 @@ Nếu người dùng cần so sánh, có thể trả phần đã có, ghi rõ ph
 </details>
 
 **Qua bài khi** chỉ ra ít nhất một nhánh nên là hàm, một nhánh có thể cần agent và cách xử lý kết quả cũ khi quyền hoặc trạng thái đã đổi. [Đọc mã tham khảo](jobs-and-code.md) để so sánh routing và handoff.
+
+**Đào sâu** · [Đo độ nhạy với cách chọn công việc](../deep/evidence.md)
 
 **Kiểm tra sau bài** · Thiết kế cách ghép kết quả có nhánh trả sai phiên bản. [Tự ôn A6](../practice/README.md) với lệnh `python3 practice/study.py --topic A6 --quiz` từ gốc repo.

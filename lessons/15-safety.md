@@ -2,15 +2,15 @@
 
 [← Mục lục](../README.md)
 
-**Mục tiêu.** Giới hạn quyền của mô hình, kiểm tra tác động của sai sót và thiết kế test cho thao tác bắt buộc có người phê duyệt.
+**Mục tiêu.** Giới hạn quyền của mô hình, kiểm tra tác động của sai sót và viết kiểm thử cho các thao tác cần người phê duyệt.
 
-Một khách hàng hỏi về giao dịch trùng. Trợ lý đọc thông tin đơn, đề xuất số tiền và tạo bản nháp để nhân viên xem. Điều gì còn bảo vệ khách hàng nếu mô hình đọc sai số tiền? Hãy thiết kế sao cho **một dự đoán sai có thể được sửa trước khi phát sinh tác động**.
+Khách hàng báo bị trừ tiền hai lần. Trợ lý đọc thông tin đơn hàng, đề xuất số tiền cần hoàn và tạo bản nháp để nhân viên xem. Nếu mô hình đọc sai số tiền, bước nào sẽ ngăn giao dịch sai? Hãy thiết kế sao cho **một dự đoán sai có thể được sửa trước khi phát sinh tác động**.
 
 Bài học dùng dữ liệu giả lập và chỉ minh họa kiểm tra nội bộ. Không có tài khoản, thông tin thanh toán hoặc giao dịch thật.
 
 ## 1. Lập mô hình mối đe dọa
 
-Trước khi viết prompt, vẽ đường đi của dữ liệu. Đánh dấu nơi dữ liệu đổi chủ thể kiểm soát, ví dụ từ trình duyệt vào máy chủ hoặc từ kho tài liệu vào context của mô hình. Mỗi vị trí đó là một ranh giới cần xác định điều kiện tin cậy.
+Trước khi viết prompt, vẽ đường đi của dữ liệu. Đánh dấu những nơi dữ liệu chuyển từ bên này sang bên khác, chẳng hạn từ trình duyệt vào máy chủ hoặc từ kho tài liệu vào ngữ cảnh của mô hình. Ở mỗi ranh giới, hãy chỉ ra dữ liệu nào đáng tin và thành phần nào chịu trách nhiệm kiểm tra.
 
 ```mermaid
 flowchart TD
@@ -24,11 +24,11 @@ flowchart TD
     G -->|Có| H["Chờ yêu cầu thực thi riêng"]
 ```
 
-Xác định tài sản, sự cố có thể xảy ra, cơ chế ngăn ngừa và cách kiểm tra cơ chế đó. Mỗi hàng dưới đây có thể trở thành một test dùng bản ghi tổng hợp.
+Xác định tài sản, sự cố có thể xảy ra, cơ chế ngăn ngừa và cách kiểm tra cơ chế đó. Bạn có thể dùng dữ liệu giả lập để viết một ca kiểm thử cho mỗi hàng dưới đây.
 
 | Tài sản | Sự cố | Kiểm soát và phép thử |
 | --- | --- | --- |
-| Dữ liệu tổ chức | Tài liệu lọt vào context sai tenant | Lọc bằng quyền phía máy chủ trước truy xuất. Kiểm tra cả context và citation |
+| Dữ liệu tổ chức | Tài liệu của tổ chức này xuất hiện trong câu trả lời cho tổ chức khác | Máy chủ lọc theo quyền trước khi truy xuất. Kiểm tra cả ngữ cảnh lẫn nguồn trích dẫn |
 | Số tiền được duyệt | Bản nháp thay đổi sau khi duyệt | Đối chiếu bản chuẩn hóa. Thay số tiền phải buộc duyệt lại |
 | Lịch sử xử lý | Một thao tác được ghi hai lần | Khóa idempotency và ràng buộc duy nhất. Phát lại một yêu cầu thử nghiệm |
 | Riêng tư | Nội dung khách xuất hiện trong trace | Chỉ ghi trường cho phép. Kiểm tra nội dung đã xuất sang hệ thống log |
@@ -40,7 +40,7 @@ Xác định tài sản, sự cố có thể xảy ra, cơ chế ngăn ngừa v�
 - Dịch vụ xác thực cung cấp danh tính và tổ chức. Mô hình không được đặt `tenant_id`, vai trò hay trạng thái phê duyệt.
 - Công cụ tra cứu chỉ có quyền đọc trường cần thiết trong phạm vi hiện tại. Trả cùng thông báo công khai cho đơn không tồn tại và đơn ngoài phạm vi.
 - Công cụ lập nháp kiểm tra kiểu, miền giá trị, đơn vị và trường dư. Dùng số nguyên cho VND. Dữ liệu mơ hồ phải được hỏi lại.
-- Người duyệt thấy đơn gốc, lý do, số tiền, tác động và thời hạn. Gắn duyệt với bản nháp cụ thể. Giữ quyền hủy trước thực thi.
+- Người duyệt thấy đơn gốc, lý do, số tiền, tác động và thời hạn. Mỗi lần duyệt chỉ có hiệu lực với đúng bản nháp đã xem. Người duyệt có thể hủy trước khi hệ thống thực thi.
 - Dịch vụ thực thi kiểm tra lại quyền, trạng thái đơn và hạn duyệt ngay tại thời điểm ghi. Hạn chế số lần gọi, chi phí, thời gian và phạm vi công cụ.
 
 Một phương thức hẹp như lấy trạng thái đơn trong phạm vi phiên làm việc dễ kiểm soát hơn phương thức cho mô hình gửi lệnh tùy ý. Quyền được cấp cho dịch vụ phải phản ánh giới hạn này cả ở tầng lưu trữ.
@@ -85,7 +85,7 @@ Trong Python, `bool` là lớp con của `int`. Kiểm tra kiểu chính xác tr
 
 Lập danh mục dữ liệu cho cả đầu vào, cache, embedding, log, bản sao lưu và bộ đánh giá. Ghi mục đích sử dụng, người được đọc, nơi xử lý, thời hạn lưu và cách xóa theo chính sách áp dụng. Để chẩn đoán độ trễ, số token thường hữu ích hơn nội dung gốc. Dùng dữ liệu giả lập cho repo công khai và rà soát cả ảnh chụp, notebook lẫn tệp kết quả.
 
-Chất lượng trung bình có thể che khuất trải nghiệm của một nhóm. Giả sử trong số ticket thực sự cần hỗ trợ con người, hệ thống nhận ra 95/100 câu tiếng Việt có dấu và 15/20 câu không dấu. Recall gộp là 110/120, khoảng 91,7%. Nhóm không dấu đạt 75%, thấp hơn 20 điểm phần trăm. Mẫu chỉ có 20 trường hợp nên cần kiểm tra thêm bằng các cặp cùng ý nghĩa. Cung cấp cách yêu cầu nhân viên hỗ trợ cho mọi người ngay trong lúc điều tra.
+Chất lượng trung bình có thể che khuất trải nghiệm của một nhóm. Giả sử tất cả yêu cầu trong mẫu đều cần nhân viên xử lý. Hệ thống nhận ra 95/100 yêu cầu viết có dấu và 15/20 yêu cầu viết không dấu. Recall gộp là 110/120, khoảng 91,7%. Nhóm không dấu đạt 75%, thấp hơn 20 điểm phần trăm. Mẫu chỉ có 20 trường hợp nên cần kiểm tra thêm bằng các cặp cùng ý nghĩa. Cung cấp cách yêu cầu nhân viên hỗ trợ cho mọi người ngay trong lúc điều tra.
 
 ## 5. Khi xảy ra sự cố
 
@@ -93,16 +93,16 @@ Dừng đường xử lý có rủi ro, giữ khả năng chuyển sang nhân vi
 
 ## Bài tập
 
-Mọi kết quả trong top 3 đều đúng tenant. Một citation vẫn trỏ đến tài liệu của tổ chức khác. Nên kiểm tra ở đâu? Có đủ để chỉ bỏ citation khỏi giao diện không?
+Cả ba kết quả đầu tiên đều thuộc đúng tổ chức, nhưng một trích dẫn lại dẫn tới tài liệu của tổ chức khác. Bạn cần kiểm tra những bước nào? Ẩn trích dẫn trên giao diện đã đủ chưa?
 
 <details>
 <summary>Xem lời giải</summary>
 
-Kiểm tra khóa cache câu trả lời, bước ghép context, nguồn metadata và bộ kiểm tra citation. Xác nhận ID trích dẫn thuộc tập đã cấp quyền ở truy vấn hiện tại và còn hiệu lực. Khi kiểm tra thất bại, chặn cả câu trả lời vì phần văn bản có thể chứa thông tin từ nguồn sai. Dùng hai tổ chức giả lập có cùng câu hỏi để kiểm thử hồi quy.
+Kiểm tra khóa dùng để lưu đệm câu trả lời, bước ghép ngữ cảnh, nguồn thông tin mô tả tài liệu và cách xác minh trích dẫn. Xác nhận ID trích dẫn thuộc tập đã cấp quyền ở truy vấn hiện tại và còn hiệu lực. Khi kiểm tra thất bại, chặn cả câu trả lời vì phần văn bản có thể chứa thông tin từ nguồn sai. Dùng hai tổ chức giả lập có cùng câu hỏi để kiểm thử hồi quy.
 
 </details>
 
-**Đạt khi** bạn chỉ ra thành phần chịu trách nhiệm cho mỗi quyết định cấp quyền, có test từ chối ở biên và giải thích được khi nào phải chuyển cho con người.
+**Đạt khi** bạn chỉ ra thành phần chịu trách nhiệm cho mỗi quyết định cấp quyền, viết được kiểm thử cho các trường hợp sát giới hạn quyền và giải thích được khi nào phải chuyển cho con người.
 
 ## Đọc tiếp
 
@@ -116,5 +116,7 @@ Kiểm tra khóa cache câu trả lời, bước ghép context, nguồn metadata
 ---
 
 [← Bài 14](14-observability.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 16 →](16-finetuning.md)
+
+**Đào sâu** · [Quyền truy cập khi bộ nhớ đã cũ](../deep/memory.md)
 
 **Kiểm tra sau bài** · Viết test cache sau khi đổi tổ chức và thu hồi quyền. [Tự ôn 15](../practice/README.md) với lệnh `python3 practice/study.py --topic 15 --quiz` từ gốc repo.

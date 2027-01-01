@@ -3,17 +3,17 @@
 [← Truy xuất](04-retrieval.md) · [Chuyên đề](README.md) · [Điều phối →](06-orchestration.md)
 
 **Cần biết** · [Dịch vụ và retry](../lessons/12-services.md) cùng [bài an toàn](../lessons/15-safety.md).  
-**Đầu ra** · Tái hiện đúng thời điểm mất phản hồi, tiếp tục từ tiến trình mới, chứng minh số lần thay đổi thật qua biên nhận độc lập.
+**Đầu ra** · Tái hiện sự cố mất phản hồi, tiếp tục công việc trong tiến trình mới và dùng biên nhận độc lập để xác định dữ liệu đã thay đổi bao nhiêu lần.
 
 ## 1. Dịch vụ có thể đã hoàn thành trước khi bạn biết
 
-Khách có 10 chỗ, muốn thêm 3. Chương trình đã gửi lệnh rồi dừng đột ngột. Nếu lúc mở lại chỉ thấy “đang xử lý”, có ít nhất hai thế giới phù hợp với cùng bản ghi. Lệnh chưa tới dịch vụ, hoặc dịch vụ đã tăng lên 13 nhưng bên gọi chưa lưu phản hồi. Chat history và việc hỏi lại model không phân biệt được hai trường hợp.
+Khách có 10 chỗ và muốn mua thêm 3. Chương trình gửi lệnh rồi dừng đột ngột. Khi khởi động lại, chương trình chỉ thấy dòng “đang xử lý”. Có hai khả năng. Lệnh chưa tới dịch vụ, hoặc dịch vụ đã tăng số chỗ lên 13 nhưng bên gọi chưa kịp lưu phản hồi. Không thể phân biệt hai tình huống này chỉ bằng cách đọc lịch sử trò chuyện hay hỏi lại mô hình.
 
 ```sh
 python3 labs/durable-agent/demo.py
 ```
 
-Mô phỏng cùng một lỗi sau khi ghi. Gửi lại với mã mới dẫn đến 16 chỗ, hai lần thay đổi. Đối soát được biên nhận giữ 13 chỗ, một lần thay đổi. Cả hai đều có thể in `done`. Xem [từng bước chạy qua nhiều tiến trình](../labs/durable-agent/README.md).
+Trong cả hai lần thử, tiến trình đều dừng sau khi dịch vụ đã ghi. Nếu gửi lại với khóa mới, dịch vụ cấp thêm 3 chỗ lần nữa và số chỗ tăng lên 16. Nếu tra được biên nhận cũ, chương trình giữ nguyên 13 chỗ. Cả hai cách đều có thể in `done`. Xem [từng bước chạy qua nhiều tiến trình](../labs/durable-agent/README.md).
 
 ```mermaid
 sequenceDiagram
@@ -35,13 +35,13 @@ sequenceDiagram
   end
 ```
 
-**Checkpoint** ghi trạng thái để tiếp tục. **Idempotency** cho phép gửi lặp lại cùng một ý định mà vẫn có một tác động nghiệp vụ trong phạm vi hợp đồng. **Reconciliation** là đối soát trạng thái chưa rõ với nơi sở hữu kết quả. Chỉ có checkpoint không làm hai cơ sở dữ liệu tự trở thành một giao dịch.
+**Checkpoint** là bản ghi trạng thái để chương trình biết phải tiếp tục từ đâu. **Idempotency** (tính lũy đẳng) bảo đảm rằng gửi lại cùng một yêu cầu không làm phát sinh thêm tác động trong phạm vi dịch vụ cam kết. **Reconciliation** là đối soát với dịch vụ nắm giữ kết quả khi chưa rõ điều gì đã xảy ra. Lưu checkpoint không thể tự gộp hai lần ghi ở hai cơ sở dữ liệu thành một giao dịch.
 
 ## 2. Điều gì buộc phải đúng?
 
 - Phê duyệt gắn với tổ chức, đối tượng, số lượng, giá, đơn vị, phiên bản và thời hạn. Người duyệt nhìn thấy đúng nội dung sắp gửi. Đổi từ 3 lên 4 phải xin duyệt lại. Khi chạy lại cần kiểm tra cả quyền hiện hành.
-- Phía dịch vụ giữ khóa theo tổ chức và ý định. Cùng khóa nhưng payload khác phải báo xung đột. Cùng payload nhưng hai lần mua độc lập phải có hai khóa. Lab có đúng một yêu cầu trong một thư mục, nên không sao chép khóa hằng sang hệ nhiều người.
-- Trong [mã dịch vụ](../labs/durable-agent/service.py), việc tăng số chỗ và ghi biên nhận là một giao dịch SQLite. Trong [harness](../labs/durable-agent/harness.py), ghi ý định diễn ra trước khi gọi. Cần biết thời gian backend giữ khóa. Quá thời gian đó hoặc không rõ quyền lợi khi retry thì chuyển người.
+- Dịch vụ quản lý khóa theo tổ chức và từng yêu cầu nghiệp vụ. Dùng lại khóa với nội dung khác phải gây lỗi xung đột. Hai lần mua độc lập, dù cùng nội dung, phải có hai khóa khác nhau. Bài thực hành chỉ có một yêu cầu trong mỗi thư mục. Không dùng khóa cố định như vậy cho hệ thống nhiều người.
+- Trong [mã dịch vụ](../labs/durable-agent/service.py), dịch vụ tăng số chỗ và lưu biên nhận trong cùng một giao dịch SQLite. [Harness](../labs/durable-agent/harness.py) ghi lại ý định trước khi gọi dịch vụ. Nếu đã quá thời hạn lưu khóa hoặc chưa rõ dịch vụ có còn bảo đảm chống trùng, hãy chuyển cho người phụ trách đối soát.
 - Tại một số hệ thống đọc sau ghi có độ trễ. Không tìm thấy biên nhận ngay chưa đủ kết luận thao tác thất bại. Không tự tạo khóa mới. Nếu nhà cung cấp thiếu cơ chế chống trùng, dừng ghi và đối soát qua kênh độc lập.
 
 Đọc [AWS về thao tác lũy đẳng](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html). Khi dùng LangGraph, [tài liệu interrupt](https://docs.langchain.com/oss/python/langgraph/interrupts) lưu ý node chứa điểm ngắt bắt đầu lại từ đầu khi resume. Đặt tác động ghi trước điểm ngắt mà thiếu chống trùng sẽ khiến việc tiếp tục rất nguy hiểm.
@@ -51,7 +51,7 @@ sequenceDiagram
 | Điểm gãy | Dấu vết dự kiến | Hành động khi khởi động lại |
 |---|---|---|
 | Chưa có duyệt | `waiting` | Hiển thị đúng báo giá. Không thực thi |
-| Sau lưu ý định, trước gọi | `pending`, dịch vụ chưa có K | Với dịch vụ này, kiểm tra lại quyền, hạn và trần rồi dùng cùng K |
+| Đã lưu ý định, chưa gọi dịch vụ | `pending`, dịch vụ chưa có K | Kiểm tra lại quyền, thời hạn và số lượt còn lại rồi dùng cùng khóa K |
 | Sau commit, trước lưu biên nhận | `pending`, có K | Đọc và xác nhận. Không cần lệnh cấp mới |
 | Hết hạn duyệt khi chưa ghi | Không có biên nhận, duyệt cũ | Chặn lần ghi. Hỏi lại nếu còn nhu cầu |
 | Có biên nhận, giá hiện tại đã đổi | K khớp giao dịch trước | Giữ lịch sử đã hoàn tất. Không định giá lại lần ghi cũ |
@@ -70,8 +70,10 @@ Không thể chỉ dựa vào đồng hồ để trả lời. Nếu người dù
 
 </details>
 
-**Qua bài khi** mô tả được hai thế giới chung một checkpoint và phân biệt rõ điều lab chứng minh với điều còn thiếu ở môi trường nhiều worker.
+**Qua bài khi** bạn giải thích được vì sao hai kết quả khác nhau có thể để lại cùng một checkpoint và chỉ ra điều cần kiểm chứng thêm nếu nhiều tiến trình cùng xử lý một yêu cầu.
 
 **Tự viết code trước khi đọc lời giải** · [Máy chiếu đã được giữ cho ai?](../practice/workflow/README.md)
+
+**Đào sâu** · [Điều gì xảy ra sau giao dịch đầu tiên?](../deep/workflows.md)
 
 **Kiểm tra sau bài** · Giải bài máy chiếu, thử biên nhận cũ và quyền bị thu hồi. [Tự ôn A5](../practice/README.md) với lệnh `python3 practice/study.py --topic A5 --quiz` từ gốc repo.

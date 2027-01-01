@@ -1,10 +1,10 @@
-# Bản đồ đầu vào và bài nộp cho 28 bài
+# Bản đồ đầu vào và bài nộp cho 40 bài
 
 [Phòng thực hành](README.md) · [Các lịch theo tuần](../paths/README.md) · [Nhánh agent](../agents/README.md)
 
-Các mã bên trái là đường dẫn tới bài, cột giữa là kiến thức nên có. Đây là mốc tự kiểm. Nếu đã làm được bài nộp ở một hàng, có thể chuyển sang hàng phụ thuộc mà không cần học lại theo số thứ tự. Người đã đi làm có thể bắt đầu bằng một câu mới hoặc giải thích một lỗi trong dự án của mình.
+Cột đầu dẫn đến bài học, cột giữa liệt kê những bài nên ôn trước. Nếu đã tự làm được bài ở cột cuối, bạn có thể chuyển sang phần dùng kiến thức đó mà không cần đọc lại từ đầu. Người đã đi làm có thể bắt đầu bằng một câu mới hoặc giải thích một lỗi trong dự án của mình.
 
-Để ôn một hàng, chạy `python3 practice/study.py --topic A5 --quiz` từ gốc repo, thay A5 bằng mã tương ứng. Mỗi lần hiện một trong hai câu ngắn. Đúng vào hạn thì lần sau đổi câu, sai thì gặp lại câu đó. `--dry` không lưu tiến độ. Hãy tự giải thích trước khi xem đáp án. Chỉ chuyển mốc thực hành sau khi tự làm, đưa ra được một phản ví dụ và để người khác chạy lại.
+Để ôn một hàng, chạy `python3 practice/study.py --topic A5 --quiz` từ gốc repo, thay A5 bằng mã tương ứng. Mỗi lần hiện một trong hai câu ngắn. Nếu trả lời đúng khi đến hạn ôn, bạn sẽ gặp câu khác ở lần sau. Nếu sai, bạn sẽ gặp lại câu vừa làm. `--dry` không lưu tiến độ. Hãy tự giải thích trước khi xem đáp án. Trước khi chuyển bài, hãy tự làm, tìm một phản ví dụ và viết hướng dẫn để người khác chạy lại.
 
 | Bài | Ôn trước nếu cần | Bài tự làm để kiểm chứng |
 |---|---|---|
@@ -36,6 +36,25 @@ Các mã bên trái là đường dẫn tới bài, cột giữa là kiến th�
 | [A6 · Một agent, nhiều agent hay workflow có nhánh?](../agents/06-orchestration.md) | [A4](../agents/04-retrieval.md), [A5](../agents/05-durability.md) | Thiết kế cách ghép kết quả có nhánh trả sai phiên bản. |
 | [A7 · Thiết kế harness cho coding agent](../agents/07-coding.md) | [01](../lessons/01-python.md), [A3](../agents/03-tools.md) | Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi. |
 | [A8 · Agent tốt hơn trên bảng điểm vẫn có thể chưa đủ điều kiện phát hành](../agents/08-evals.md) | [14](../lessons/14-observability.md), [A5](../agents/05-durability.md), [A7](../agents/07-coding.md) | Chỉ ra trace đủ chứng minh ghi trùng và phần chưa biết về nguyên nhân. |
+
+## 12 bài đào sâu theo vấn đề thực tế
+
+Xem [sáu nhánh chuyên sâu](../deep/README.md) để chọn bài theo dự án. Mỗi nhánh gồm một bài giải thích cơ chế và một bài thực hành. Dùng `python3 practice/study.py --track deep --quiz` để ôn riêng phần này.
+
+| Bài | Ôn trước nếu cần | Bài tự làm để kiểm chứng |
+|---|---|---|
+| [M1 · Ngữ cảnh, bộ nhớ và nguồn có thẩm quyền](../deep/memory.md) | [A2](../agents/02-context.md), [15](../lessons/15-safety.md) | Phân biệt mặc định của nhóm với ngoại lệ trong một yêu cầu. |
+| [M2 · Cập nhật đến trễ và dữ liệu đã xóa](../deep/memory-lab.md) | [M1](../deep/memory.md) | Tái hiện lỗi dữ liệu quay lại sau khi dọn dấu xóa quá sớm. |
+| [P1 · Từ đề nghị gọi công cụ tới JSON-RPC](../deep/protocols.md) | [11](../lessons/11-protocols.md), [A3](../agents/03-tools.md) | Ghép đúng hai phản hồi trả về theo thứ tự đảo ngược. |
+| [P2 · Chạy client và máy chủ MCP qua stdio](../deep/mcp/README.md) | [P1](../deep/protocols.md) | Phân biệt sai giao thức, sai tham số công cụ và không tìm thấy đơn. |
+| [R1 · BM25, vector và hợp nhất thứ hạng](../deep/retrieval.md) | [08](../lessons/08-retrieval.md), [A4](../agents/04-retrieval.md) | Tìm ca hợp nhất thứ hạng làm mất một ngoại lệ quan trọng. |
+| [R2 · Tìm gần đúng trong phạm vi được phép](../deep/retrieval-lab.md) | [R1](../deep/retrieval.md) | So kết quả sau lọc với tìm chính xác trong phạm vi được phép. |
+| [W1 · Giao dịch, outbox và việc gửi lại](../deep/workflows.md) | [12](../lessons/12-services.md), [A5](../agents/05-durability.md) | Vẽ ranh giới giao dịch của bên gửi và bên nhận. |
+| [W2 · Dừng tiến trình và đối soát bằng SQLite](../deep/workflows-lab.md) | [W1](../deep/workflows.md) | Gây lỗi giữa lúc bên nhận lưu kết quả và lúc xác nhận đã nhận. |
+| [I1 · GQA, PagedAttention và bộ nhớ KV](../deep/serving.md) | [06](../lessons/06-transformers.md), [17](../lessons/17-inference.md) | Dự toán bộ nhớ KV và đo phần dư do cấp phát theo khối. |
+| [I2 · Lập lịch và chất lượng phục vụ](../deep/serving-lab.md) | [I1](../deep/serving.md), [14](../lessons/14-observability.md) | Tìm cấu hình tăng thông lượng nhưng giảm số yêu cầu đúng hạn. |
+| [E1 · Độ bất định khi so sánh hai phiên bản](../deep/evidence.md) | [09](../lessons/09-evaluation.md), [A8](../agents/08-evals.md) | Tính lại mức thay đổi khi chuyển từ trọng số theo việc sang theo tổ chức. |
+| [E2 · Kiểm tra độ tin cậy của bộ chấm](../deep/judges.md) | [E1](../deep/evidence.md) | Đảo thứ tự đáp án để đo độ ổn định của giám khảo. |
 
 ## Bốn mốc để thử lại trên tình huống lạ
 

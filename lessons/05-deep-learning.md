@@ -12,7 +12,7 @@ Giả sử hai công cụ kiểm tra độc lập cho kết quả 0 hoặc 1. Ta
 
 ## 1. Vì sao thêm tầng ẩn?
 
-Bảng chân trị của phép XOR, tức là hai giá trị khác nhau, có bốn hàng.
+Phép XOR trả về 1 khi hai đầu vào khác nhau và 0 khi chúng giống nhau. Bảng sau liệt kê cả bốn trường hợp.
 
 | Công cụ A | Công cụ B | Cần xem lại |
 | ---: | ---: | ---: |
@@ -32,28 +32,28 @@ $$
 
 Tổng $h_1+h_2$ bằng 1 khi hai bit khác nhau và bằng 0 khi chúng giống nhau. Ta vừa xây một mạng nhỏ bằng tay. Trong huấn luyện, thuật toán sẽ điều chỉnh các trọng số để tìm cách biểu diễn hữu ích.
 
-Nếu bỏ hàm phi tuyến giữa hai tầng, $(XW_1+b_1)W_2+b_2$ rút gọn thành $X(W_1W_2)+(b_1W_2+b_2)$. Xếp thêm các phép biến đổi dạng này vẫn chỉ cho một phép biến đổi affine.
+Nếu bỏ hàm phi tuyến giữa hai tầng, $(XW_1+b_1)W_2+b_2$ rút gọn thành $X(W_1W_2)+(b_1W_2+b_2)$. Như vậy, dù xếp thêm bao nhiêu tầng, ta vẫn có thể gộp chúng thành một phép nhân ma trận rồi cộng hệ số chặn. Phép biến đổi này gọi là phép biến đổi affine. Ta vẫn chưa giải được bài toán XOR.
 
-## 2. Đọc kích thước như đọc hợp đồng dữ liệu
+## 2. Mỗi trục của tensor biểu diễn điều gì?
 
 Tensor là một mảng có thể có nhiều trục. `[2, 4, 3]` cho biết hai phần tử ở trục đầu, mỗi phần tử có bốn hàng, mỗi hàng có ba số. Điều quan trọng là mỗi trục mang ý nghĩa gì.
 
-Giả sử ta phân loại hai tin nhắn cùng lúc. Mỗi tin đã tách thành bốn token, kể cả phần đệm để có độ dài bằng nhau. Mỗi token có ID nguyên từ 0 đến 999.
+Giả sử ta phân loại hai tin nhắn cùng lúc. Mỗi tin được tách thành các đơn vị văn bản gọi là token. Sau khi chèn thêm token đệm vào tin ngắn hơn, mỗi tin có bốn vị trí. Mỗi token được gán một mã số nguyên (ID) từ 0 đến 999.
 
 | Bước | Kích thước | Diễn giải |
 | --- | --- | --- |
 | ID | `[2, 4]` | Hai tin, bốn vị trí mỗi tin |
 | Bảng embedding | `[1000, 3]` | Mỗi ID tra ra một vector ba chiều |
 | Sau tra cứu | `[2, 4, 3]` | Mỗi vị trí có một vector |
-| Trung bình có mặt nạ | `[2, 3]` | Chỉ cộng và chia theo số token thật |
+| Trung bình có mặt nạ | `[2, 3]` | Cộng các vector ở vị trí có nội dung rồi chia cho số token thực, bỏ qua phần đệm |
 | Tầng ẩn | `[2, 5]` | Nhân trọng số `[3, 5]`, cộng bias `[5]` rồi kích hoạt |
 | Điểm đầu ra | `[2, 1]` | Nhân trọng số `[5, 1]` rồi cộng một bias |
 
-**Embedding** là bảng tham số học được. ID 18 và 19 ở cạnh nhau không có nghĩa hai token gần nghĩa. Trong bước tra cứu thông thường, gradient từ các lần xuất hiện cùng ID cộng dồn vào cùng hàng của bảng. Khi chỉ lấy trung bình, “A gọi B” và “B gọi A” có thể cho cùng vector. Muốn giữ thứ tự, mô hình cần cơ chế xử lý theo vị trí.
+Trong ví dụ này, bảng **embedding** chứa các vector mà mô hình học được, mỗi hàng ứng với một ID. Hai ID 18 và 19 nằm cạnh nhau chưa chắc đại diện cho hai token gần nghĩa. Khi một ID xuất hiện nhiều lần, các phần đóng góp vào gradient của hàng tương ứng được cộng dồn. Nếu chỉ lấy trung bình các vector, “A gọi B” và “B gọi A” có thể cho cùng kết quả. Muốn phân biệt ai là người gọi, mô hình cần biết thứ tự các token.
 
 ## 3. Tính tay một lượt lan truyền ngược
 
-Thu nhỏ mạng về một đầu vào, một nơ-ron ẩn và một đầu ra liên tục. Để tính dễ, dùng mất mát bình phương. Đặt $x=2$, $y=1$, $w_1=0.5$, $w_2=2$ và bỏ bias.
+Để dễ tính bằng tay, ta xét mạng chỉ có một đầu vào, một nơ-ron ẩn và một đầu ra liên tục. Ta dùng hàm mất mát bình phương, đặt $x=2$, $y=1$, $w_1=0.5$, $w_2=2$ và bỏ các hệ số chặn (bias).
 
 $$
 a=w_1x,\quad h=\operatorname{ReLU}(a),\quad
@@ -67,7 +67,7 @@ $$
 \frac{\partial L}{\partial w_1}=(\hat y-y)w_2\operatorname{ReLU}'(a)x=4.
 $$
 
-Tầng gần đầu vào nhận ảnh hưởng đi qua cả trọng số tầng sau và hàm kích hoạt. **Backpropagation** áp dụng quy tắc dây chuyền, dùng lại các giá trị đã tính ở lượt đi xuôi.
+Vì sao đạo hàm theo $w_1$ lại chứa $w_2$? Khi $w_1$ thay đổi, ảnh hưởng của nó phải đi qua hàm kích hoạt rồi qua tầng đầu ra mới làm thay đổi mất mát. **Lan truyền ngược** (backpropagation) áp dụng quy tắc dây chuyền theo chiều ngược lại và dùng lại các giá trị đã tính ở lượt đi xuôi.
 
 ```python
 from math import isclose
@@ -100,18 +100,18 @@ Cả hai gradient phải được tính ở cùng bộ tham số cũ. Nếu đ�
 
 ## 4. Từ ví dụ đơn đến vòng huấn luyện
 
-Một **mini-batch** là nhóm mẫu dùng cho một lần ước lượng gradient. Một **epoch** thường là một lượt qua toàn bộ tập học. Ví dụ 100 mẫu, batch size 32 và giữ batch cuối sẽ có bốn lần cập nhật mỗi epoch.
+Một **lô nhỏ** (mini-batch) là nhóm mẫu dùng để ước lượng gradient. Một **epoch** thường là một lượt qua toàn bộ tập huấn luyện. Với 100 mẫu, mỗi lô tối đa 32 mẫu, ta có ba lô đủ 32 mẫu và một lô cuối chỉ có 4 mẫu. Nếu giữ cả lô cuối và cập nhật sau mỗi lô, ta có bốn lần cập nhật trong mỗi epoch.
 
-1. Khởi tạo trọng số ngẫu nhiên để các nơ-ron không bắt đầu hoàn toàn giống nhau. Lưu seed và cấu hình.
-2. Xóa gradient cũ nếu thư viện cộng dồn mặc định. Chạy forward, tính mất mát trung bình và backpropagation.
-3. Optimizer như SGD dùng gradient để cập nhật tham số. Thử học thuộc một batch rất nhỏ để kiểm tra code trước khi chạy lâu.
-4. Đo trên dev mà không cập nhật trọng số. Với thư viện có dropout, chuyển sang chế độ đánh giá để tắt bỏ ngẫu nhiên nơ-ron. Lưu phiên bản có chỉ số dev tốt theo tiêu chí đã chọn.
+1. Khởi tạo trọng số ngẫu nhiên để các nơ-ron bắt đầu với những giá trị khác nhau. Lưu cấu hình và giá trị khởi tạo bộ sinh số ngẫu nhiên (seed) để có thể chạy lại.
+2. Xóa gradient cũ nếu thư viện mặc định cộng dồn gradient. Tính đầu ra ở lượt đi xuôi, tính mất mát trung bình rồi lan truyền ngược.
+3. Dùng thuật toán tối ưu như SGD để cập nhật tham số dựa trên gradient. Trước khi huấn luyện lâu, hãy thử xem mạng có học thuộc được một lô rất nhỏ hay không. Nếu không, hãy kiểm tra lại cách tính và dữ liệu.
+4. Đánh giá trên tập phát triển, giữ nguyên trọng số. Nếu mô hình dùng dropout, hãy chuyển sang chế độ đánh giá để tắt cơ chế ngẫu nhiên bỏ qua một phần đầu ra của các nơ-ron. Lưu phiên bản tốt nhất theo tiêu chí đã chọn.
 
 ## Lỗi thường gặp
 
 - Trộn `[B, 1]` với `[B]` trong phép trừ có broadcasting có thể tạo ma trận `[B, B]`. Kiểm tra cả kích thước lẫn ý nghĩa từng trục.
 - Chia tổng embedding cho độ dài đã đệm làm vector của câu ngắn bị co lại. Nếu không có token thật, xử lý bằng quy tắc đầu vào rỗng.
-- Loss đứng yên có thể do gradient bằng 0 ở nhiều ReLU. Kiểm tra đầu ra tầng ẩn và độ lớn gradient trước khi tăng số epoch.
+- Nếu mất mát không giảm, có thể nhiều nơ-ron dùng ReLU đang có gradient bằng 0. Hãy kiểm tra đầu ra của tầng ẩn và độ lớn gradient trước khi tăng số vòng huấn luyện.
 
 ## Bài tập
 

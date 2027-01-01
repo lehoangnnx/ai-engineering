@@ -4,24 +4,24 @@
 
 [Trang chủ](../README.md) · Cần biết hàm Python, kiểu dữ liệu, lỗi tích hợp và tool calling.
 
-**Mục tiêu.** Thiết kế API, đặt deadline và giới hạn đồng thời, phân biệt proxy chậm với worker quá tải, bảo vệ thao tác ghi trước retry.
+**Mục tiêu.** Thiết kế API, phân bổ thời gian cho từng bước và giới hạn số yêu cầu xử lý cùng lúc. Bạn sẽ học cách xác định nơi gây chậm và tránh ghi trùng khi gửi lại yêu cầu.
 
 ## 1. Chọn giao diện theo cách người dùng chờ
 
-Một thao tác phân loại ngắn có thể dùng HTTP đồng bộ. Một yêu cầu trích thông tin từ hàng trăm tệp nên có tài nguyên công việc để theo dõi. Trả lời theo dòng giúp người dùng thấy token sớm hơn nhưng thời gian đầu ra đầy đủ vẫn phải đo riêng.
+Một thao tác phân loại ngắn có thể dùng HTTP đồng bộ. Khi cần trích thông tin từ hàng trăm tệp, hãy trả về một mã công việc để người dùng theo dõi tiến độ. Với trợ lý hội thoại, gửi dần từng phần câu trả lời (streaming) giúp người dùng bắt đầu đọc sớm. Vẫn cần đo thời gian đến khi nhận đủ câu trả lời.
 
 | Giao diện minh họa | Ý nghĩa | Lỗi thường bị bỏ quên |
 |---|---|---|
-| `POST /v1/triage` | Nhận văn bản, trả nhãn và trạng thái fallback | Provider trả lời đúng cú pháp nhưng không hợp lệ |
-| `POST /v1/jobs` | Xác nhận tiếp nhận với HTTP 202 và ID sau khi lưu bền vững | Client retry ngay sau khi mất phản hồi |
+| `POST /v1/triage` | Nhận văn bản, trả nhãn và cho biết có dùng phương án dự phòng hay không | Dịch vụ trả đúng cú pháp nhưng sai quy tắc nghiệp vụ |
+| `POST /v1/jobs` | Xác nhận tiếp nhận với HTTP 202 và ID sau khi lưu bền vững | Ứng dụng gửi lại yêu cầu ngay khi mất phản hồi |
 | `GET /v1/jobs/{id}` | Đọc trạng thái và kết quả trong đúng tenant | Người dùng biết ID của nhau |
 | `POST /v1/jobs/{id}/cancel` | Đề nghị hủy, trả trạng thái quan sát được | Worker đã gọi nhà cung cấp trước khi nhận hủy |
 
-Nếu dùng FastAPI, mô hình Pydantic ở biên HTTP giúp xác thực trường và sinh mô tả. Kiểm tra nghiệp vụ và quyền dựa trên dữ liệu tin cậy cần thực hiện riêng. Đơn vị tiền là số nguyên với đơn vị ghi tường minh. Đặt giới hạn request, số phần tử, token đầu vào và tổng dung lượng file.
+Nếu dùng FastAPI, bạn có thể khai báo cấu trúc dữ liệu bằng Pydantic để kiểm tra các trường ngay khi nhận yêu cầu HTTP và tạo tài liệu mô tả API. Kiểm tra nghiệp vụ và quyền dựa trên dữ liệu tin cậy cần thực hiện riêng. Lưu số tiền dưới dạng số nguyên và ghi rõ đơn vị, chẳng hạn 50.000 đồng. Giới hạn kích thước yêu cầu, số phần tử, số token đầu vào và tổng dung lượng tệp.
 
 ## 2. Async không tự làm tăng năng lực hệ thống
 
-`await` nhường quyền cho event loop khi một tác vụ chờ I/O. Gọi hàm chặn hoặc tính toán CPU nặng ngay trong coroutine vẫn có thể giữ event loop. Giới hạn song song theo năng lực downstream. Hàng đợi cũng phải có giới hạn, nếu không request sẽ chết vì chờ trước khi được xử lý.
+Khi một tác vụ phải chờ dữ liệu, `await` cho phép vòng lặp sự kiện (event loop) chạy các tác vụ khác. Một hàm đồng bộ chạy lâu vẫn có thể chặn cả vòng lặp. Hãy giới hạn số lần gọi đồng thời theo sức tải của dịch vụ nhận yêu cầu. Nếu không giới hạn độ dài hàng đợi, yêu cầu có thể hết hạn ngay khi còn đang chờ.
 
 ```python
 import asyncio
@@ -50,16 +50,16 @@ async def run():
 asyncio.run(run())
 ```
 
-Ví dụ chạy bằng Python trong terminal. Với notebook đã có event loop, thay dòng cuối bằng `await run()`. Semaphore này chỉ có hiệu lực trong một process. Với 4 replica, mỗi replica cho 2 lượt, tổng có thể đến 8. Semaphore không phải rate limiter theo phút. Đoạn trên tạo trước mọi coroutine, nên khi đầu vào rất lớn hãy dùng queue hữu hạn với số worker cố định.
+Ví dụ chạy bằng Python trong terminal. Với notebook đã có event loop, thay dòng cuối bằng `await run()`. Ở đây, semaphore giới hạn số tác vụ chạy cùng lúc trong một tiến trình. Nếu có bốn tiến trình, mỗi tiến trình cho phép hai lượt đồng thời, tổng số có thể lên đến tám. Không có giới hạn số lượt mỗi phút. Ví dụ tạo trước mọi coroutine. Với đầu vào lớn, hãy dùng hàng đợi có sức chứa hữu hạn và một số cố định các tác vụ xử lý (worker).
 
 ## 3. Tính nhẩm công suất và thời gian
 
-Trong trạng thái ổn định, số yêu cầu trung bình cùng tồn tại xấp xỉ tốc độ hoàn thành nhân thời gian trung bình trong cùng ranh giới đo. Với 15 request/giây và 2 giây trung bình cho một lần gọi, có khoảng 30 request đang xử lý nếu mỗi request gọi đúng một lần. Đây là giá trị trung bình, chưa có dự phòng cho burst, tail latency, giới hạn token hoặc retry.
+Trong trạng thái ổn định, số yêu cầu trung bình cùng tồn tại xấp xỉ tốc độ hoàn thành nhân thời gian trung bình trong cùng ranh giới đo. Nếu mỗi yêu cầu chỉ gọi mô hình một lần, tốc độ 15 yêu cầu mỗi giây và thời gian gọi trung bình 2 giây tương ứng với khoảng 30 lượt gọi đang diễn ra. Dự toán này chưa tính lúc lưu lượng tăng đột biến, những lượt chậm bất thường, giới hạn token hay việc thử lại.
 
-Giả sử deadline đầu cuối 3.000 ms. Cấp 200 ms cho auth và đọc dữ liệu, 450 ms cho retrieval, 2.000 ms cho model, 150 ms để kiểm output và ghi kết quả, 200 ms dự phòng. Nếu lần đầu đã tiêu 2.700 ms, retry với timeout 2.000 ms sẽ phá deadline. Tính thời gian còn lại bằng đồng hồ đơn điệu và truyền ngân sách xuống từng tầng.
+Giả sử toàn bộ yêu cầu phải hoàn tất trong 3.000 ms. Dành 200 ms để xác thực và đọc dữ liệu, 450 ms để truy xuất tài liệu, 2.000 ms để gọi mô hình, 150 ms để kiểm tra đầu ra và ghi kết quả, 200 ms để dự phòng. Nếu lượt đầu đã mất 2.700 ms, chỉ còn 300 ms. Cho phép lượt thử lại chờ tới 2.000 ms sẽ khiến yêu cầu có nguy cơ quá hạn. Tính thời gian còn lại bằng đồng hồ đơn điệu và truyền ngân sách xuống từng tầng.
 
-- **Timeout** giới hạn thời gian chờ. Client hết thời gian không chứng minh phía nhận đã hủy công việc.
-- **Retry** chỉ áp dụng khi lỗi có thể phục hồi và việc gọi lại an toàn. Tôn trọng hướng dẫn giãn nhịp của provider. Thêm độ lệch ngẫu nhiên để nhiều client không gọi lại cùng lúc.
+- **Timeout** giới hạn thời gian chờ. Bên gửi đã ngừng chờ nhưng bên nhận có thể vẫn đang xử lý.
+- **Retry** chỉ áp dụng khi lỗi có thể phục hồi và việc gọi lại an toàn. Tuân thủ thời gian chờ mà nhà cung cấp đề nghị. Thêm độ trễ ngẫu nhiên để các ứng dụng không đồng loạt thử lại.
 - **Backpressure** giới hạn việc mới khi tài nguyên đầy. Có thể trả trạng thái quá tải rõ ràng hoặc chuyển sang xử lý sau nếu sản phẩm cho phép.
 - **Fallback** cần phân quyền và chính sách dữ liệu tương đương. Không tự chuyển dữ liệu sang nhà cung cấp chưa được phê duyệt.
 
@@ -78,17 +78,17 @@ flowchart TD
   H -->|Không| J["Tra trạng thái hoặc đối soát"]
 ```
 
-Dùng unique constraint theo tenant và khóa để hai request đồng thời không cùng tạo job. Outbox ghi ý định gửi sự kiện trong cùng giao dịch với job. Tiến trình xuất sự kiện có thể gửi lại sau sự cố. Consumer vẫn cần xử lý trùng. Khi một dịch vụ khác sở hữu side effect, một unique constraint tại hệ thống của bạn không đảm bảo dịch vụ đó chỉ thực hiện một lần.
+Đặt ràng buộc duy nhất trên cặp mã tổ chức và khóa nghiệp vụ để hai yêu cầu đồng thời không tạo hai công việc cho cùng một thao tác. Trong cùng giao dịch, lưu cả công việc lẫn sự kiện cần gửi vào bảng outbox. Sau sự cố, tiến trình phát sự kiện có thể gửi lại nên bên nhận cần nhận biết bản trùng. Nếu một dịch vụ khác thực hiện thao tác ghi, ràng buộc tại cơ sở dữ liệu của bạn chưa đủ để ngăn dịch vụ đó ghi hai lần.
 
 ## Bài tập
 
 1. Ba tầng đều cho 3 lần thử **tính cả lần đầu**. Trong tình huống xấu nhất một request tạo bao nhiêu lần gọi cuối?
 2. Một luồng stream hỏng sau khi hiển thị nửa câu. Làm sao để tránh người dùng coi đoạn đó là xác nhận giao dịch?
-3. Chạy ca A09 trong [lab B](../labs/approval-agent/README.md). Chỉ ra đâu là số request và đâu là số hiệu ứng.
+3. Chạy ca A09 trong [lab B](../labs/approval-agent/README.md). Đếm riêng số lần gọi dịch vụ và số lần dữ liệu thực sự thay đổi.
 
 <details><summary>Đáp án</summary>
 
-Có thể lên tới 3 × 3 × 3 = 27. Chọn một tầng sở hữu retry và ràng buộc tổng deadline. Đánh dấu nội dung chưa hoàn tất, hiển thị trạng thái nghiệp vụ từ bản ghi đã xác nhận. A09 có hai lần gọi gateway nhưng một dòng sổ vì gateway mô phỏng hỗ trợ chống lặp.
+Có thể lên tới 3 × 3 × 3 = 27. Chỉ cho phép một tầng thử lại và giới hạn tổng thời gian xử lý. Đánh dấu nội dung chưa hoàn tất, hiển thị trạng thái nghiệp vụ từ bản ghi đã xác nhận. Trong A09, cổng giao dịch giả lập nhận hai lần gọi nhưng chỉ ghi một dòng vào sổ vì nhận ra yêu cầu gửi lại.
 
 </details>
 
@@ -106,5 +106,7 @@ Có thể lên tới 3 × 3 × 3 = 27. Chọn một tầng sở hữu retry và 
 ---
 
 [← Bài 11](11-protocols.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 13 →](13-mlops.md)
+
+**Đào sâu** · [Giữ nhất quán giữa cơ sở dữ liệu và hàng đợi](../deep/workflows.md)
 
 **Kiểm tra sau bài** · Mô phỏng lỗi trước và sau commit trên cùng một đầu vào. [Tự ôn 12](../practice/README.md) với lệnh `python3 practice/study.py --topic 12 --quiz` từ gốc repo.

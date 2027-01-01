@@ -14,7 +14,9 @@ Hãy chọn **một** đường đi, rồi điều chỉnh sau mỗi lần tự 
 
 **Chọn một trong hai lịch 8 tuần.** Lịch tổng quát phù hợp nếu bạn đang bù ML, API và đo chất lượng. Nếu bạn đã đọc được JSON, viết test và có nền tảng backend, kiểm tra nhanh các bài [07](../lessons/07-llm-apis.md), [08](../lessons/08-retrieval.md), [09](../lessons/09-evaluation.md) và [10](../lessons/10-agents.md) rồi theo [nhánh agent](../agents/README.md). Có thể dùng hai tuần đầu lịch tổng quát để bù phần còn yếu.
 
-[Bản đồ 28 bài](../practice/map.md) ghi nội dung cần biết trước và một bài nộp cho mỗi chủ đề. [Cách tự học](../practice/README.md) có bộ câu hỏi chạy trên máy và hai bài lập trình tự chấm. Lịch chuyên sâu dùng nhịp riêng 6–8 giờ mỗi tuần, ngoài thời gian làm đồ án.
+[Bản đồ 40 bài](../practice/map.md) ghi nội dung cần biết trước và một bài nộp cho mỗi chủ đề. [Cách tự học](../practice/README.md) có bộ câu hỏi chạy trên máy và hai bài lập trình tự chấm. Lịch chuyên sâu dùng nhịp riêng 6–8 giờ mỗi tuần, ngoài thời gian làm đồ án.
+
+**Nếu muốn đi sâu vào một công nghệ**, chọn [sáu nhánh có bài thực nghiệm](../deep/README.md). Mỗi nhánh nối một vấn đề đang gặp với kỹ thuật liên quan, điều kiện áp dụng và cách kiểm tra bằng dữ liệu. Chọn theo nhu cầu công việc, không cần học hết sáu nhánh trước khi bắt tay vào dự án.
 
 ## Quy trình một tuần
 

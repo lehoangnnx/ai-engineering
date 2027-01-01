@@ -1,18 +1,18 @@
 # 11 · Tích hợp công cụ bằng MCP và giao việc qua A2A
 
-**Học sâu** · [Viết hợp đồng tool](../agents/03-tools.md)
+**Học sâu** · [Thiết kế công cụ cho agent](../agents/03-tools.md) · [Hai thế hệ MCP](../deep/protocols.md) · [Chạy client và server qua stdio](../deep/mcp/README.md)
 
 [Trang chủ](../README.md) · Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
 
-**Mục tiêu.** Giải thích kiến trúc của từng giao thức, đọc được một trao đổi tool, phát hiện tình huống không nên mở thêm giao thức và viết test hợp đồng không cần model.
+**Mục tiêu.** Đọc được một cặp yêu cầu và phản hồi, biết khi nào nên dùng MCP hoặc A2A và tự kiểm tra hợp đồng của công cụ mà chưa cần gọi mô hình.
 
 ## 1. Chọn ranh giới tích hợp
 
-Bạn có một hàm tìm đơn hàng trong cùng ứng dụng. Gọi hàm trực tiếp đơn giản, dễ debug và dễ bảo đảm giao dịch. Nếu nhiều ứng dụng AI khác nhau cùng muốn khám phá và gọi công cụ đó, Model Context Protocol (MCP) giúp mô tả giao diện chung. Nếu đối tác nhận cả việc đối soát, có tiến trình riêng, có thể hỏi thêm thông tin và trả báo cáo, Agent2Agent (A2A) là một lựa chọn.
+Nếu chức năng tìm đơn hàng nằm ngay trong ứng dụng, gọi hàm trực tiếp thường là cách dễ viết và dễ tìm lỗi nhất. Nếu nhiều ứng dụng AI khác nhau cùng muốn khám phá và gọi công cụ đó, Model Context Protocol (MCP) giúp mô tả giao diện chung. Nếu đối tác nhận cả việc đối soát, có tiến trình riêng, có thể hỏi thêm thông tin và trả báo cáo, Agent2Agent (A2A) là một lựa chọn.
 
 | Tình huống | Điểm bắt đầu | Cần bảo đảm |
 |---|---|---|
-| Chương trình biết cố định hàm tra cứu | Hàm hoặc HTTP API | Kiểu dữ liệu, lỗi, auth |
+| Đã biết trước hàm cần gọi | Hàm hoặc HTTP API | Kiểu dữ liệu, lỗi và xác thực |
 | Nhiều host muốn dùng cùng bộ công cụ | MCP | Khám phá, schema, quyền theo người dùng |
 | Giao một mục tiêu cho hệ thống agent độc lập | A2A | Năng lực, trạng thái, kết quả, hủy và timeout |
 
@@ -27,7 +27,8 @@ sequenceDiagram
   participant H as Host và MCP client
   participant S as MCP server
   participant D as Dịch vụ đơn hàng
-  H->>S: Khám phá năng lực theo phiên bản
+  H->>S: server/discover nếu cần
+  S-->>H: Phiên bản và tính năng
   H->>S: tools/list
   S-->>H: Tên, mô tả và schema
   H->>H: Model đề nghị đọc đơn
@@ -38,7 +39,7 @@ sequenceDiagram
   S-->>H: Kết quả của lượt gọi
 ```
 
-Ví dụ một yêu cầu ở lớp dữ liệu sau khi hai bên đã sẵn sàng. Đây chỉ là một thông điệp, chưa phải triển khai đầy đủ phiên kết nối.
+Ví dụ sau dùng [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic). Mỗi yêu cầu phải mang phiên bản giao thức và các khả năng của client trong `params._meta`. Tên và phiên bản phần mềm client là thông tin nên gửi, do client tự khai. Đặc tả [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) dùng bước khởi tạo phiên riêng. Khi đọc ví dụ trên mạng, hãy kiểm tra phiên bản trước khi ghép mã.
 
 ```json
 {
@@ -46,17 +47,22 @@ Ví dụ một yêu cầu ở lớp dữ liệu sau khi hai bên đã sẵn sàn
   "id": 41,
   "method": "tools/call",
   "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": {"name": "course-reader", "version": "1.0.0"}
+    },
     "name": "lookup_order",
     "arguments": {"order_id": "ORD-7"}
   }
 }
 ```
 
-`id` ghép response với request. Nó không thể thay thế khóa idempotency của thao tác ghi. `order_id` là mã nghiệp vụ. Server suy ra tenant từ danh tính đã xác thực và kiểm tra lại quyền với bản ghi. Bản mô tả tool do server cung cấp không có quyền thay đổi chính sách của host.
+`id` giúp ghép phản hồi với yêu cầu. `order_id` xác định đơn hàng. Nếu thao tác làm thay đổi dữ liệu, cần thêm khóa nghiệp vụ để nhận ra cùng một ý định khi gửi lại. Máy chủ xác định tổ chức từ danh tính đã xác thực rồi kiểm tra quyền trên từng đơn hàng. Mô tả công cụ không có giá trị cấp quyền.
 
 ## 3. Unit test cho ranh giới gọi tool
 
-Ví dụ chỉ làm lớp kiểm tra phía ứng dụng cho một tool. Không tự viết transport, đăng nhập hay SDK. Quy ước nội bộ ở đây chỉ dùng mã dạng ORD-<số>.
+Ví dụ chỉ làm lớp kiểm tra phía ứng dụng cho một tool. Không tự viết transport, đăng nhập hay SDK. Mã đơn trong ví dụ bắt đầu bằng `ORD-`, theo sau là 1–10 chữ số.
 
 ```python
 import re
@@ -83,7 +89,7 @@ assert lookup(query, "may", db) == {"status": "not_found"}
 assert db == snapshot
 ```
 
-Khi đưa vào SDK, thử riêng lỗi request JSON-RPC, lỗi thực thi tool và kết quả nghiệp vụ hợp lệ nhưng không tìm thấy. Đừng để retry trên mọi loại lỗi. Với output có cấu trúc, kiểm tra cả phiên bản schema trả về. Nếu danh sách công cụ thay đổi, làm mới thông tin trước khi cho phép tiếp tục.
+Khi tích hợp SDK, hãy thử riêng lỗi ở tầng JSON-RPC, lỗi lúc chạy công cụ và trường hợp tra cứu hợp lệ nhưng không tìm thấy đơn. Mỗi trường hợp cần cách xử lý riêng. Nếu công cụ đổi định dạng kết quả, hãy kiểm tra lại cấu trúc dữ liệu trước khi sử dụng. [Bài thực hành stdio](../deep/mcp/README.md) cho thấy cả ba trường hợp trên máy của bạn.
 
 ## 4. A2A nhìn từ bên giao việc
 

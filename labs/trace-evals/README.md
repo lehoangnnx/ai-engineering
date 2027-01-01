@@ -61,3 +61,7 @@ Quy tắc minh họa giữ lại bản mới nếu có bất kỳ lỗi nghiêm 
 4. Liên hệ [bài khôi phục sau sự cố](../durable-agent/README.md). Thiết kế cách thu trace từ biên nhận SQLite và thử cùng một lỗi mất phản hồi cho cả hai bản.
 
 Năm tình huống tổng hợp quá ít để suy rộng cho khách hàng thật. Khi làm dự án cá nhân, hãy giữ riêng bộ ca mới, ghép cùng điều kiện ban đầu và cùng loại lỗi cho từng cặp, đồng thời lưu phiên bản chính sách cùng kết quả.
+
+## Mở rộng phép đo
+
+Chạy `python3 labs/trace-evals/paired.py` rồi thêm `--unit tenant` để so cùng dữ liệu theo hai cách tính trọng số. Xem [phép tính từng bước](../../deep/evidence.md) trước khi diễn giải kết quả.

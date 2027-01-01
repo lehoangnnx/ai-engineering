@@ -2,7 +2,7 @@
 
 [← Mục lục](../README.md)
 
-“Hóa đơn chưa gửi” và “chưa gửi hóa đơn” có thể cùng ý. “Khách gọi nhân viên” và “nhân viên gọi khách” lại đảo vai trò dù cùng các từ. Để xử lý ngôn ngữ, mô hình cần biểu diễn cả nội dung, vị trí lẫn quan hệ giữa các phần của câu.
+“Hóa đơn chưa gửi” và “chưa gửi hóa đơn” có thể diễn đạt cùng một ý. Nhưng trong hai câu “khách gọi nhân viên” và “nhân viên gọi khách”, chỉ cần đổi vị trí các từ là người gọi và người nhận cuộc gọi đã đổi vai. Làm thế nào để mô hình nhận biết cả nội dung, vị trí và quan hệ giữa các phần của câu?
 
 ## Mục tiêu
 
@@ -15,9 +15,9 @@
 
 ## 1. Từ văn bản đến dãy số
 
-Một **tokenizer** chuyển văn bản thành dãy đơn vị mà mô hình có thể xử lý. Tùy bộ tách, một token có thể là một phần từ, một chuỗi có khoảng trắng, một dấu câu hoặc một nhóm byte. Số từ tiếng Việt và số token không có tỷ lệ chuyển đổi cố định.
+**Bộ tách token** (tokenizer) chia văn bản thành các đơn vị mà mô hình có thể xử lý. Tùy bộ tách, một token có thể là một phần của từ, một chuỗi chứa cả khoảng trắng, một dấu câu hoặc một nhóm byte. Vì vậy, không có tỷ lệ cố định để đổi số từ tiếng Việt sang số token.
 
-Xét ví dụ nhỏ để hiểu cách học từ vựng **Byte-Pair Encoding** (BPE). Bắt đầu với ba lần xuất hiện của `ma` và hai lần của `mat`. Nếu coi mỗi ký tự là một đơn vị, cặp `m a` xuất hiện năm lần và `a t` xuất hiện hai lần. Ghép cặp phổ biến nhất cho ta token `ma`. Từ `mat` lúc này có thể tách thành `ma` và `t`. Quy trình diễn ra nhiều lần với giới hạn từ vựng. Đây là ví dụ ký tự đơn giản, chưa mô phỏng đầy đủ bước xử lý byte, khoảng trắng hay ký hiệu đặc biệt.
+Hãy xem cách thuật toán **Byte-Pair Encoding** (BPE) xây dựng bộ từ vựng. Giả sử dữ liệu gồm ba lần xuất hiện của `ma` và hai lần của `mat`. Nếu ban đầu mỗi ký tự là một đơn vị, cặp `m a` xuất hiện năm lần và `a t` xuất hiện hai lần. Ta ghép cặp phổ biến nhất thành token `ma`. Khi ấy, `mat` gồm hai token là `ma` và `t`. Thuật toán lặp lại bước đếm và ghép cặp cho đến khi đạt giới hạn đặt ra. Ví dụ này chỉ minh họa cách ghép ký tự, chưa xét cách xử lý byte, khoảng trắng hay ký hiệu đặc biệt.
 
 Mỗi token được ánh xạ sang ID, sau đó tra bảng embedding. Bộ từ vựng và thứ tự ID phải khớp với mô hình. Khi tính ngân sách ngữ cảnh, cần tính cả hướng dẫn, lịch sử, tài liệu, định nghĩa công cụ và phần dự kiến dành cho đầu ra theo quy định của mô hình cụ thể.
 
@@ -25,7 +25,7 @@ Mỗi token được ánh xạ sang ID, sau đó tra bảng embedding. Bộ từ
 
 Xét mô hình sinh văn bản kiểu decoder-only. Gọi $X$ là ma trận biểu diễn $T$ vị trí, mỗi vị trí có $d$ chiều. Thông tin vị trí có thể được cộng vào embedding hoặc đưa vào truy vấn và khóa bằng phép biến đổi phụ thuộc vị trí.
 
-Mỗi đầu attention tạo ba ma trận bằng các phép chiếu học được.
+Trong ví dụ này, mỗi đầu chú ý (attention head) học cách thực hiện ba phép chiếu. Có thể hiểu đơn giản là mỗi vị trí đặt một câu hỏi, cung cấp một khóa để các vị trí khác đối chiếu và mang một phần nội dung để tổng hợp.
 
 | Ma trận | Kích thước | Cách hiểu |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ $QK^\top$ cho ma trận $T\times T$. Hàng $i$ chứa điểm so khớp giữa t
 
 ### Thử tính ở vị trí thứ hai
 
-Giả sử truy vấn một chiều bằng 1, ba khóa là $0,\ln2,10$ và ba giá trị là $2,8,100$. Ở vị trí thứ hai, khóa thứ ba bị che dù có điểm rất lớn. Hai trọng số còn lại tỷ lệ với $e^0$ và $e^{\ln2}$, tức 1 và 2. Đầu ra là $2/3+16/3=6$.
+Giả sử truy vấn một chiều bằng 1, ba khóa là $0,\ln2,10$ và ba giá trị tương ứng là $2,8,100$. Ở vị trí thứ hai, ta không được nhìn trước vị trí thứ ba nên phải che khóa thứ ba dù điểm của nó rất lớn. Hai trọng số còn lại tỷ lệ với $e^0$ và $e^{\ln2}$, tức 1 và 2. Sau khi chuẩn hóa, ta được $1/3$ và $2/3$. Đầu ra là $2/3+16/3=6$.
 
 ```python
 from math import exp, isclose, log, sqrt
@@ -68,7 +68,7 @@ Trừ điểm lớn nhất trước khi lấy hàm mũ giúp tránh tràn số m
 
 **Multi-head attention** cho phép nhiều bộ tham số tổng hợp thông tin song song. Kiến trúc thông thường ghép các đầu rồi chiếu về chiều ẩn. Mạng truyền thẳng áp dụng cho từng vị trí tiếp tục biến đổi đặc trưng. Đường nối tắt cộng đầu vào của khối vào đầu ra biến đổi, còn chuẩn hóa giúp ổn định huấn luyện. Các khối lặp nhiều lần trước khi chiếu sang điểm số của toàn bộ từ vựng.
 
-**Nếu các chuỗi trong cùng một lô dài khác nhau thì sao?** Có thể chèn token đệm (PAD) để chúng cùng chiều dài. Với `[A, B, C, PAD]`, chỉ xét ba query thật. Mỗi query chỉ được dùng key thật ở vị trí hiện tại hay trước nó. Hãy vẽ bảng trước khi mở kết quả.
+**Nếu các chuỗi trong cùng một lô có độ dài khác nhau thì sao?** Ta có thể chèn token đệm (PAD) để các chuỗi dài bằng nhau. Với `[A, B, C, PAD]`, hãy xét ba truy vấn ứng với A, B và C. Mỗi truy vấn chỉ được dùng khóa của token có nội dung ở vị trí hiện tại hoặc trước đó. Thử vẽ bảng các vị trí được phép trước khi xem đáp án.
 
 <details>
 <summary>Xem mặt nạ kết hợp</summary>
@@ -79,7 +79,7 @@ Trừ điểm lớn nhất trước khi lấy hàm mũ giúp tránh tràn số m
 | B | Cho | Cho | Chặn | Chặn |
 | C | Cho | Cho | Cho | Chặn |
 
-Có 1, 2, 3 ô hợp lệ theo từng hàng. Dời PAD lên đầu chuỗi thì chỉ mặt nạ nhân quả sẽ cho A nhìn thấy PAD. Cần chặn key đệm riêng. Khi tính loss cũng loại các nhãn đệm. Tránh tự tính softmax cho hàng chỉ gồm điểm âm vô cùng.
+Ba hàng lần lượt có 1, 2 và 3 ô hợp lệ. Nếu chuyển PAD lên đầu chuỗi, mặt nạ nhân quả vẫn cho A nhìn thấy PAD vì PAD đứng trước A. Do đó, ta cần chặn riêng các khóa ứng với phần đệm và bỏ qua nhãn đệm khi tính mất mát. Nếu cả hàng đều bị che, không thể áp dụng trực tiếp công thức softmax cho hàng đó.
 
 </details>
 
@@ -92,9 +92,11 @@ Transformer gốc có cả encoder và decoder. Encoder có thể nhìn ngữ c�
 | Học từ sở thích | Dùng đánh giá so sánh để ưu tiên câu trả lời được chọn | Có |
 | Suy luận | Dùng tham số đã học, prompt và ngữ cảnh hiện tại để sinh | Thông thường không |
 
-Ví dụ huấn luyện với dãy `[BOS, xin, chào, EOS]`, đầu vào là `[BOS, xin, chào]` và mục tiêu dịch sang một vị trí thành `[xin, chào, EOS]`. Mặt nạ cho phép tính các vị trí song song mà không nhìn trước đáp án. Trong một cách triển khai RLHF, người đánh giá xếp hạng nhiều câu trả lời, nhóm phát triển học mô hình phần thưởng rồi tối ưu chính sách bằng học tăng cường. Sở thích của người đánh giá không bảo đảm mọi phát biểu đều đúng.
+Trong dãy `[BOS, xin, chào, EOS]`, BOS đánh dấu đầu dãy và EOS đánh dấu cuối dãy. Khi huấn luyện, ta dùng `[BOS, xin, chào]` làm đầu vào. Ở mỗi vị trí, đích cần dự đoán là token ngay sau nó nên dãy đích là `[xin, chào, EOS]`. Mặt nạ cho phép tính song song ở nhiều vị trí mà vẫn che đáp án của từng vị trí.
 
-## 4. Giải mã quyết định văn bản thực sự xuất hiện
+Ở bước học từ phản hồi của con người (RLHF), một cách làm phổ biến là để người đánh giá xếp hạng nhiều câu trả lời cho cùng một yêu cầu. Nhóm phát triển dùng các thứ hạng đó để huấn luyện một mô hình chấm điểm, thường gọi là mô hình phần thưởng. Sau đó, họ dùng học tăng cường để điều chỉnh cách mô hình ngôn ngữ sinh câu trả lời. Câu trả lời được người đánh giá ưa thích vẫn có thể chứa thông tin sai.
+
+## 4. Mô hình chọn token tiếp theo bằng cách nào?
 
 Tại mỗi bước sinh, mô hình tạo một điểm chưa chuẩn hóa (logit) cho từng token. **Greedy** chọn token điểm cao nhất từng bước. **Sampling** lấy mẫu theo xác suất, có thể điều chỉnh bằng nhiệt độ $\tau>0$ qua $\operatorname{softmax}(z/\tau)$. Với logits $(0,\ln2)$, xác suất token thứ hai là $2/3$ khi $\tau=1$, tăng lên $4/5$ khi $\tau=0.5$.
 
@@ -137,5 +139,7 @@ Bạn có thể mô tả đường đi từ chuỗi đến logits, tính một h
 ---
 
 [← Bài 05](05-deep-learning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 07 →](07-llm-apis.md)
+
+**Đào sâu** · [Từ attention đến dung lượng KV cache](../deep/serving.md)
 
 **Kiểm tra sau bài** · Vẽ mặt nạ cho một chuỗi có padding và chỉ ra ô bị chặn. [Tự ôn 06](../practice/README.md) với lệnh `python3 practice/study.py --topic 06 --quiz` từ gốc repo.

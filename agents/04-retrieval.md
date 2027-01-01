@@ -14,7 +14,7 @@ python3 labs/agentic-rag/demo.py --show R03
 python3 labs/agentic-rag/demo.py --show R11 --budget 3
 ```
 
-R03 ở tenant `sen` trả về đơn `S103` mua ngày 03/07/2026 với mã `KB`. Tra đúng mã cho `KB-1`. Đã qua 14 ngày, nên đủ điều kiện. R11 trả về mã cũ `OLD`. Tìm mã cũ chỉ gặp chỉ dẫn chuyển sang `KB`, cần lượt thứ ba nếu chỉ tra theo mã. Đọc [hồ sơ, câu hỏi và nhãn](../labs/agentic-rag/README.md) trước khi tự đổi thuật toán.
+Ở tình huống R03, hệ thống tra đơn thuộc tổ chức `sen` và nhận được bản ghi `S103`. Khách mua hàng ngày 03/07/2026 theo chính sách `KB`. Tra mã này, ta tìm thấy phiên bản `KB-1`. Tính đến ngày hỏi, khách đã mua đúng 14 ngày nên vẫn còn hạn trả. Ở R11, đơn hàng lại mang mã cũ `OLD`. Lượt tra thứ hai chỉ cho biết mã này đã chuyển sang `KB`. Nếu chỉ tìm theo mã, hệ thống phải đọc lần thứ ba mới biết quy định. Xem [hồ sơ, câu hỏi và nhãn](../labs/agentic-rag/README.md) trước khi đổi thuật toán.
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ Trong RAG đơn giản, hệ thống thu thập trước một tập ngữ cản
 
 ## 2. Đọc kết quả như một thí nghiệm
 
-Bảng đo từ 14 câu giả lập, trần 2 lượt/câu. “Đúng” tính cả quyết định phải từ chối. “Hồ sơ” là lượng hồ sơ truy xuất trong lab, chưa quy đổi ra token hay chi phí tiền.
+Bảng dưới đây tổng hợp kết quả trên 14 câu hỏi giả lập. Mỗi câu được phép đọc tối đa hai lần. Quyết định đúng bao gồm cả trường hợp cần từ chối và hệ thống đã từ chối. Cột “Hồ sơ” đếm tổng số bản ghi thu về qua các lượt đọc. Chưa thể từ con số này suy ra số token hay chi phí dịch vụ.
 
 | Cách | Quyết định đúng | Lượt gọi | Hồ sơ |
 |---|---:|---:|---:|
@@ -49,11 +49,11 @@ Bảng đo từ 14 câu giả lập, trần 2 lượt/câu. “Đúng” tính c
 2. `fixed_stop → by_name` cùng 24 lượt và 33 hồ sơ, thêm hai quyết định đúng. Trên bộ này, dữ kiện lấy từ đơn giúp truy vấn sau hữu ích hơn.
 3. `by_name → adaptive` giảm 11 hồ sơ nhưng mất một ca đúng. R11 là lý do. Đổi tên sản phẩm có thể làm cách tìm theo tên mất ưu thế. Hãy chạy test biến đổi tên trong lab.
 
-Với trần 3, `fixed`, `fixed_stop`, `by_name` và `adaptive` đều đạt 14/14, lần lượt dùng 42, 27, 25, 25 lượt. Đối chiếu hai mốc 42 và 25 mà không thử dừng sớm sẽ gán quá nhiều lợi ích cho chiến lược truy xuất. Truy vấn theo mã còn dùng ít hồ sơ hơn tìm theo tên. Muốn kết luận về latency, cần đo từng dịch vụ, cache và thời gian sinh câu trả lời thực tế.
+Khi cho phép tối đa ba lượt đọc mỗi câu, `fixed`, `fixed_stop`, `by_name` và `adaptive` đều đạt 14/14. Tổng số lượt đọc tương ứng là 42, 27, 25 và 25. Chỉ riêng việc dừng sớm đã tiết kiệm 15 trong số 17 lượt chênh lệch giữa 42 và 25. Hai cách tìm theo tên và theo mã dùng số lượt như nhau, nhưng cách tìm theo mã thu về ít hồ sơ hơn. Để so độ trễ, cần đo cả thời gian chờ dịch vụ, truy cập bộ nhớ đệm và tạo câu trả lời.
 
 ## 3. Khi nào nên giao lựa chọn cho model?
 
-Nếu đã có khóa chính đáng tin cậy, hãy thử truy vấn quan hệ có kiểm tra hiệu lực hoặc giải bí danh tại nguồn. Nếu người dùng không có mã đơn, dữ kiện nằm rải ở nhiều nguồn hoặc thuật ngữ mơ hồ, có thể thử model chọn giữa `ask_user`, `search_by_name`, `lookup_code` và `stop`. Giữ quyền ở server. Bộ kiểm tra quyết định đủ nguồn phải độc lập với model. Tài liệu chuyển hướng phải có giới hạn số bước và kiểm tra vòng lặp.
+Nếu đơn hàng đã cung cấp mã chính sách đáng tin cậy, hãy thử tra trực tiếp trong cơ sở dữ liệu, kiểm tra thời hạn và đối chiếu mã cũ với mã mới tại nguồn. Khi khách không có mã đơn, thông tin nằm rải rác hoặc thuật ngữ có nhiều cách hiểu, có thể cho mô hình chọn giữa `ask_user`, `search_by_name`, `lookup_code` và `stop`. Máy chủ chịu trách nhiệm kiểm tra quyền và xác nhận đã có đủ căn cứ để trả lời. Khi lần theo mã chuyển tiếp, cần giới hạn số bước và phát hiện trường hợp quay lại mã đã gặp.
 
 ### Bài nộp
 
@@ -62,12 +62,14 @@ Giữ nguyên 14 ca làm tập phát triển. Soạn trước 8 ca mới gồm h
 <details>
 <summary>Vì sao “trích dẫn đúng 100%” có thể đi với một trợ lý kém?</summary>
 
-Bản một lượt dẫn nguồn đúng trong 4/4 lần trả lời, nhưng có 8 ca trả lời được. Nó bỏ qua một nửa nhóm đó. Nếu một hệ thống từ chối hết, tỷ lệ nguồn đúng trên nhóm đã trả lời không có mẫu số, không được tính là 100%.
+Cách tìm một lượt chỉ trả lời 4 câu, cả 4 đều dẫn nguồn đúng. Trong khi đó có 8 câu đủ căn cứ để trả lời. Như vậy hệ thống đã bỏ lỡ một nửa số câu có thể giải quyết. Nếu hệ thống từ chối tất cả, số câu đã trả lời bằng 0 và tỷ lệ dẫn nguồn đúng trên nhóm này không xác định.
 
 </details>
 
 **Qua bài khi** giải thích được R03 và R11 bằng trace, nêu ít nhất một điều kiện đổi thứ hạng chiến lược và đề xuất đối chứng không dùng model.
 
 **Thử chuyển từ tìm tài liệu sang tìm tool** · [Đủ một kết quả hay đủ cả bộ?](../practice/frontier.md)
+
+**Đào sâu** · [HNSW và giới hạn khi lọc kết quả](../deep/retrieval-lab.md)
 
 **Kiểm tra sau bài** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả. [Tự ôn A4](../practice/README.md) với lệnh `python3 practice/study.py --topic A4 --quiz` từ gốc repo.

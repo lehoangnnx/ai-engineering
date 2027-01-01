@@ -8,7 +8,7 @@ Người dùng báo trợ lý trả lời chậm. Độ trễ trung bình của 
 
 ## 1. Đọc một trace
 
-Một **trace** mô tả hành trình của một yêu cầu qua các thành phần. Mỗi **span** ghi một thao tác có thời điểm bắt đầu, kết thúc, trạng thái và thuộc tính. Trace ID nối chúng lại. Khi chuyển việc qua hàng đợi, truyền ngữ cảnh truy vết theo thông điệp. Với tác vụ xử lý nhiều thông điệp cùng lúc, có thể dùng liên kết span để giữ quan hệ với từng nguồn.
+Một **trace** ghi lại hành trình của yêu cầu qua các thành phần. Mỗi thao tác trong hành trình này được biểu diễn bằng một **span**, gồm thời điểm bắt đầu, kết thúc, trạng thái và các thuộc tính liên quan. Các span của cùng một yêu cầu có chung mã truy vết (trace ID). Khi chuyển việc qua hàng đợi, truyền ngữ cảnh truy vết theo thông điệp. Với tác vụ xử lý nhiều thông điệp cùng lúc, có thể dùng liên kết span để giữ quan hệ với từng nguồn.
 
 Một lần chạy giả lập có các mốc tính từ lúc nhận yêu cầu.
 
@@ -21,17 +21,17 @@ Một lần chạy giả lập có các mốc tính từ lúc nhận yêu cầu.
 | Sinh câu trả lời | 350 ms | 1.050 ms | 700 ms |
 | Kiểm tra trích dẫn | 1.050 ms | 1.100 ms | 50 ms |
 
-Hai nhánh tìm kiếm chạy song song. Cộng mọi thời lượng ra 1.190 ms sẽ tính trùng 90 ms. Đường găng dài 1.100 ms. Tối ưu tìm từ khóa còn 10 ms không giúp giảm tổng thời gian trong ví dụ này. Giảm tìm vector còn 180 ms giúp tiết kiệm 120 ms, nếu các bước khác giữ nguyên.
+Hai nhánh tìm kiếm chạy song song. Cộng mọi thời lượng ra 1.190 ms sẽ tính trùng 90 ms. Đường găng, tức chuỗi công việc quyết định tổng thời gian hoàn thành, dài 1.100 ms. Tối ưu tìm từ khóa còn 10 ms không giúp giảm tổng thời gian trong ví dụ này. Giảm tìm vector còn 180 ms giúp tiết kiệm 120 ms, nếu các bước khác giữ nguyên.
 
 Đối với streaming, ghi riêng thời gian đến token đầu tiên (TTFT) và đến khi hoàn thành. Người dùng có thể thấy chữ đầu tiên rất nhanh nhưng vẫn chờ lâu mới có câu trả lời dùng được.
 
 ## 2. Chọn dữ liệu cần thu
 
-- **Metrics** là số liệu tổng hợp để phát hiện xu hướng. Đếm yêu cầu theo kết quả cuối, số lần gọi model theo trạng thái, số token và chiều dài hàng đợi. Dùng histogram cho độ trễ và đặt biên bucket ngay tại ngưỡng cần theo dõi.
+- **Metrics** là số liệu tổng hợp để phát hiện xu hướng. Đếm yêu cầu theo kết quả cuối, số lần gọi model theo trạng thái, số token và chiều dài hàng đợi. Dùng biểu đồ phân bố (histogram) cho độ trễ. Chọn ranh giới giữa các khoảng đo (bucket) trùng với ngưỡng cần theo dõi.
 - **Trace** dùng để điều tra vì sao một lần chạy đặc biệt chậm hoặc tốn kém. Ghi phiên bản dịch vụ, phiên bản prompt, số tài liệu được truy xuất và nguyên nhân dùng phương án dự phòng.
 - **Log** ghi sự kiện rời rạc, ví dụ `citation_rejected` kèm mã nguyên nhân và trace ID. Tránh ghi nguyên câu hỏi, tài liệu nội bộ hoặc thông tin xác thực.
 
-Một chuỗi số liệu mới có thể xuất hiện cho mỗi tổ hợp nhãn. Bốn route × ba trạng thái × hai nhóm model tạo tối đa 24 tổ hợp cho một bộ đếm. Thêm 10.000 user ID có thể nâng trần lên 240.000. Dùng nhãn có tập giá trị hữu hạn, giữ định danh điều tra ở nơi có quyền truy cập và thời gian lưu phù hợp.
+Mỗi tổ hợp nhãn có thể tạo một chuỗi số liệu riêng. Với bốn đường dẫn API, ba trạng thái và hai nhóm mô hình, một bộ đếm có thể tạo ra 4 × 3 × 2 = 24 chuỗi. Thêm 10.000 user ID có thể nâng trần lên 240.000. Dùng nhãn có tập giá trị hữu hạn, giữ định danh điều tra ở nơi có quyền truy cập và thời gian lưu phù hợp.
 
 ## 3. Đặt mục tiêu dịch vụ
 
@@ -74,7 +74,7 @@ assert should_page((800, 10000), (0, 0)) is None
 print(float(burn_rate(800, 10000)))
 ```
 
-Không có dữ liệu là trạng thái riêng. Kiểm tra tín hiệu giám sát và lưu lượng bằng phép thử chủ động. Với lưu lượng thấp, một lỗi đơn lẻ dễ làm tỷ lệ nhảy vọt. Xem cả số sự kiện, tác động và đường phục hồi trước khi gọi người trực.
+Khi thiếu dữ liệu, chưa thể kết luận dịch vụ đang hoạt động tốt hay gặp lỗi. Kiểm tra tín hiệu giám sát và lưu lượng bằng phép thử chủ động. Với lưu lượng thấp, một lỗi đơn lẻ dễ làm tỷ lệ nhảy vọt. Xem cả số sự kiện, tác động và đường phục hồi trước khi gọi người trực.
 
 ## 5. Tính chi phí cho một tác vụ thành công
 
@@ -105,7 +105,7 @@ assert (p95(a) + p95(b)) / 2 == 1050
 assert p95([100] * 18 + [2000] * 2) == 2000
 ```
 
-Máy A có 19 lượt 100 ms, B có một lượt 2.000 ms. Hạng 19 của mẫu gộp vẫn là 100 ms. Chỉ cần có hai lượt chậm trong tổng 20 lượt thì hạng 19 thành 2.000 ms. Với lượng nhỏ, nên báo cả số lượt chậm thay vì chỉ đưa p95. Nếu chỉ còn histogram, gộp các bucket cùng biên và cùng cửa sổ rồi ước lượng phân vị. Không thể khôi phục mẫu gốc từ hai p95 riêng.
+Máy A có 19 lượt 100 ms, B có một lượt 2.000 ms. Hạng 19 của mẫu gộp vẫn là 100 ms. Chỉ cần có hai lượt chậm trong tổng 20 lượt thì hạng 19 thành 2.000 ms. Khi có ít mẫu, hãy báo cả số lượt chậm để người đọc hiểu giá trị p95 trong bối cảnh đo. Nếu chỉ còn histogram, gộp các bucket cùng biên và cùng cửa sổ rồi ước lượng phân vị. Không thể khôi phục mẫu gốc từ hai p95 riêng.
 
 ## Bài tập
 
@@ -132,5 +132,7 @@ Hai tốc độ là 16 và 0,4. Luật này không gọi người trực. Điề
 ---
 
 [← Bài 13](13-mlops.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 15 →](15-safety.md)
+
+**Đào sâu** · [Vì sao thông lượng tăng nhưng nhiều yêu cầu bị trễ?](../deep/serving-lab.md)
 
 **Kiểm tra sau bài** · Thêm một lượt thất bại vào báo cáo, tính lại chi phí và p95. [Tự ôn 14](../practice/README.md) với lệnh `python3 practice/study.py --topic 14 --quiz` từ gốc repo.

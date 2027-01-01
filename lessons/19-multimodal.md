@@ -2,15 +2,15 @@
 
 [← Mục lục](../README.md)
 
-**Mục tiêu.** Tách lỗi nhận dạng khỏi lỗi trích xuất, tự tính WER và CER rồi thiết kế luồng xác nhận khi ảnh và lời nói không khớp.
+**Mục tiêu.** Tách lỗi nhận dạng khỏi lỗi trích xuất, tự tính tỷ lệ lỗi theo từ (WER) và theo ký tự (CER), rồi thiết kế bước xác nhận khi ảnh và lời nói không khớp.
 
 Một nhân viên hỗ trợ nhận ảnh biên nhận và tin nhắn thoại. Hệ thống cần tìm mã đơn, tóm tắt yêu cầu và chỉ rõ bằng chứng. Khi mã đơn bị sai một ký tự, nhân viên phải thấy vùng ảnh gốc để kiểm tra. Khi âm thanh khó nghe, hệ thống phải cho biết đoạn nào cần nghe lại.
 
-**Điều kiện bắt đầu.** Biết phân chia dữ liệu, chấm kết quả có nhãn và xử lý output theo schema. Bài thực hành gồm ba buổi, ưu tiên xác định nguồn lỗi. Ví dụ Python chỉ chấm chuỗi đã có, không chạy model.
+**Điều kiện bắt đầu.** Biết phân chia dữ liệu, chấm kết quả có nhãn và kiểm tra cấu trúc đầu ra. Bài thực hành gồm ba buổi, ưu tiên xác định nguồn lỗi. Đoạn Python tính điểm từ các chuỗi có sẵn, không cần chạy mô hình.
 
 ## Buổi 1 · Trích xuất từ ảnh tài liệu
 
-Phân loại ảnh trả lời câu hỏi “đây có phải biên nhận không?”. Phát hiện đối tượng cung cấp vị trí vùng cần đọc. OCR chuyển hình ảnh của chữ thành văn bản. Với tài liệu nhiều cột, nội dung đúng nhưng ghép nhầm dòng vẫn dẫn đến sai trường.
+Bước phân loại ảnh xác định ảnh có phải là biên nhận hay không. Bước phát hiện đối tượng khoanh vùng cần đọc. Công nghệ nhận dạng ký tự quang học (OCR) chuyển hình ảnh của chữ thành văn bản. Với tài liệu nhiều cột, nội dung đúng nhưng ghép nhầm dòng vẫn dẫn đến sai trường.
 
 Tạo 12 biên nhận giả lập từ ba bố cục. Giữ một bố cục làm tập đánh giá độc lập. Lưu mã đơn chuẩn, vùng chứa mã và trạng thái đủ rõ để đọc. Tạo thêm bản xoay nhẹ hoặc thiếu một góc. Đặt các biến thể của cùng ảnh vào cùng tập.
 
@@ -23,9 +23,9 @@ Nếu mã đúng là `D018` nhưng OCR đọc `DO18`, có một ký tự sai tr�
 
 ## Buổi 2 · Chuyển giọng nói thành văn bản
 
-ASR nhận tín hiệu âm thanh và trả bản chép lời. Dùng câu tự thu có quyền sử dụng, không đưa thông tin thật vào nội dung. Ghi tần số lấy mẫu, số kênh, độ dài và điều kiện thu. Đổi tần số theo yêu cầu của mô hình. Với âm thanh dài, lưu thời gian bắt đầu và kết thúc từng đoạn, kiểm tra chỗ nối có bỏ sót hoặc lặp từ hay không.
+Hệ thống nhận dạng tiếng nói tự động (ASR) chuyển tín hiệu âm thanh thành bản chép lời. Tự thu một câu với thông tin giả lập để làm mẫu. Ghi tần số lấy mẫu, số kênh, độ dài và điều kiện thu. Đổi tần số theo yêu cầu của mô hình. Với âm thanh dài, lưu thời gian bắt đầu và kết thúc từng đoạn, kiểm tra chỗ nối có bỏ sót hoặc lặp từ hay không.
 
-Chốt quy tắc chấm trước khi thử. Ví dụ này chuẩn hóa Unicode NFC, chuyển chữ thường, gộp khoảng trắng và giữ dấu tiếng Việt. WER dùng đơn vị tách bằng khoảng trắng, có thể tương ứng âm tiết trong tiếng Việt. CER tính theo Unicode code point sau chuẩn hóa, kể cả khoảng trắng.
+Chốt quy tắc chấm trước khi thử. Ví dụ này chuẩn hóa Unicode NFC, chuyển chữ thường, gộp khoảng trắng và giữ dấu tiếng Việt. Khi tính WER, ví dụ tách văn bản theo khoảng trắng. Trong tiếng Việt, hai tiếng của một từ ghép có thể được tính thành hai đơn vị. Khi tính CER, mỗi điểm mã Unicode sau chuẩn hóa được tính là một đơn vị, kể cả khoảng trắng.
 
 Cả hai dùng số phép sửa tối thiểu chia cho độ dài tham chiếu, với chi phí 1 cho mỗi lần thay, xóa hoặc chèn. Một bản chép có nhiều từ thừa có thể có WER lớn hơn 100%.
 
@@ -69,11 +69,11 @@ assert rate([("", "à")], True) is None
 print(rate(speech, True), rate(speech, False))
 ```
 
-Hàng thứ `i` của bảng quy hoạch động biểu diễn chi phí khớp `i` đơn vị đầu tiên của tham chiếu với từng tiền tố dự đoán. Mỗi ô chọn cách rẻ nhất giữa xóa, chèn và khớp hoặc thay. Chỉ cần giữ hai hàng. Ví dụ giọng nói có WER 25% và CER khoảng 6,67%. Để chấm cả tập, cộng số lỗi rồi chia tổng độ dài tham chiếu. Với tập chỉ có im lặng, báo riêng số lần sinh lời ngoài ý muốn.
+Hàng thứ `i` của bảng quy hoạch động biểu diễn chi phí khớp `i` đơn vị đầu tiên của tham chiếu với từng tiền tố dự đoán. Mỗi ô lưu chi phí nhỏ nhất trong ba phương án gồm xóa, chèn hoặc đối chiếu hai ký tự hay hai từ. Nếu hai đơn vị khớp nhau, bước đối chiếu không tốn thêm chi phí. Nếu khác, tính một lần thay thế. Chỉ cần giữ hai hàng. Ví dụ giọng nói có WER 25% và CER khoảng 6,67%. Để chấm cả tập, cộng số lỗi rồi chia tổng độ dài tham chiếu. Với tập chỉ có im lặng, báo riêng số lần sinh lời ngoài ý muốn.
 
 ## Buổi 3 · Ghép bằng chứng
 
-Tạo một bản ghi cho mỗi trường gồm giá trị, loại nguồn, ID tệp giả lập, vùng ảnh hoặc đoạn thời gian và trạng thái cần xác minh. Nếu ảnh và âm thanh bất đồng về mã đơn, giữ cả hai nguồn và yêu cầu xác nhận. Đo tỷ lệ mã chính xác, tỷ lệ tự xử lý và số lần hệ thống tự xử lý sai. Ghi lại ba lỗi tiêu biểu cùng nguyên nhân.
+Tạo một bản ghi cho mỗi trường gồm giá trị, loại nguồn, ID tệp giả lập, vùng ảnh hoặc đoạn thời gian và trạng thái cần xác minh. Nếu mã đơn đọc được từ ảnh khác với mã đơn trong bản chép lời, giữ cả hai nguồn và yêu cầu xác nhận. Đo tỷ lệ mã chính xác, tỷ lệ tự xử lý và số lần hệ thống tự xử lý sai. Ghi lại ba lỗi tiêu biểu cùng nguyên nhân.
 
 ## Bài tập
 

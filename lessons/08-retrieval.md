@@ -4,11 +4,11 @@
 
 [Trang chủ](../README.md) · Cần hiểu vector, chuỗi văn bản và tập dev/test.
 
-**Mục tiêu.** Thiết kế bộ tìm kiếm có kiểm soát quyền truy cập, tự tính một ví dụ hybrid search và phân biệt ba lỗi hay bị gộp thành “AI bịa”.
+**Mục tiêu.** Thiết kế bộ tìm kiếm có kiểm soát quyền truy cập, tự tính kết quả khi kết hợp nhiều cách tìm kiếm (hybrid search) và phân biệt ba lỗi dễ bị gộp chung thành “AI bịa”.
 
-## 1. Hai giai đoạn độc lập
+## 1. Từ lúc nhận tài liệu đến lúc trả lời câu hỏi
 
-Khi người dùng hỏi về chính sách, hệ thống tìm tài liệu ngoài tham số mô hình, sau đó dùng bằng chứng đó để trả lời. Bài báo RAG ban đầu mô tả một kiến trúc huấn luyện cụ thể. Trong ứng dụng, thuật ngữ còn được dùng rộng hơn cho chuỗi retrieval kết hợp generation.
+Khi khách hỏi về chính sách, hệ thống tra cứu tài liệu trong kho rồi cung cấp những đoạn liên quan cho mô hình để soạn câu trả lời. Đó là ý tưởng chính của RAG (retrieval-augmented generation). Bài báo RAG ban đầu mô tả một kiến trúc huấn luyện cụ thể. Trong thực tế, người ta còn dùng tên gọi này cho nhiều cách kết hợp truy xuất tài liệu với sinh câu trả lời.
 
 ```mermaid
 flowchart TD
@@ -25,25 +25,25 @@ flowchart TD
   I -->|Thiếu| K["Hỏi lại hoặc từ chối"]
 ```
 
-**Pha lập chỉ mục.** Gán định danh bền vững cho tài liệu, phiên bản và từng đoạn. Lưu tiêu đề, mục cha, ngày hiệu lực và phạm vi truy cập. Khi văn bản đổi, loại bỏ hoặc đánh dấu hết hạn các đoạn cũ. Khi đổi encoder, theo dõi phiên bản index và lập lại embedding tương ứng. Hai encoder có cùng số chiều vẫn có thể tạo hai không gian không tương thích.
+**Khi lập chỉ mục.** Gán mã ổn định cho tài liệu, phiên bản và từng đoạn. Lưu tiêu đề, mục chứa đoạn văn, ngày hiệu lực và phạm vi truy cập. Khi văn bản đổi, hãy loại bỏ hoặc đánh dấu hết hạn các đoạn cũ. Nếu chuyển sang bộ mã hóa (encoder) khác, cần quản lý phiên bản chỉ mục và tạo lại các vector tương ứng. Dù cùng số chiều, hai bộ mã hóa vẫn có thể tạo ra những không gian vector không tương thích.
 
-**Pha truy vấn.** Xác định tổ chức và thời điểm từ nguồn tin cậy. Giới hạn tài liệu ứng viên trước khi chúng đến model, reranker bên ngoài, log hoặc cache dùng chung. Kiểm tra lại quyền lúc đọc. Một cache chỉ dùng nội dung câu hỏi làm khóa có thể trả nhầm câu của tổ chức khác.
+**Khi nhận câu hỏi.** Xác định tổ chức và thời điểm từ nguồn đáng tin cậy. Chỉ cho phép các tài liệu đúng phạm vi truy cập đi tới mô hình, dịch vụ xếp hạng bên ngoài, nhật ký hoặc bộ nhớ đệm dùng chung. Kiểm tra lại quyền khi đọc. Nếu khóa bộ nhớ đệm chỉ chứa nội dung câu hỏi, hai tổ chức hỏi cùng một câu có thể nhận nhầm kết quả của nhau.
 
 ## 2. Chia đoạn và lập chỉ mục
 
-Nếu quy định “hoàn trong 14 ngày” và “trừ gói tùy chỉnh” bị tách rời, model có thể chỉ thấy nửa đầu. Bắt đầu với đoạn có nghĩa hoàn chỉnh, gắn tiêu đề và điều khoản áp dụng. Chỉ thêm overlap khi đo được lỗi biên. Quá nhiều overlap làm các đoạn gần trùng nhau chiếm hết top-k.
+Nếu quy định “hoàn trong 14 ngày” và ngoại lệ “trừ gói tùy chỉnh” nằm ở hai đoạn khác nhau, mô hình có thể chỉ thấy nửa đầu. Hãy bắt đầu bằng các đoạn trọn nghĩa, kèm tiêu đề và điều kiện áp dụng. Khi phát hiện thông tin thường bị cắt ở ranh giới giữa hai đoạn, thử cho các đoạn liền kề dùng chung một phần nội dung (overlap). Nếu phần trùng quá dài, những đoạn gần như giống nhau có thể chiếm hết các vị trí đầu (top-k).
 
-Thử nghiệm nhỏ nên cố định bộ câu hỏi, đo số đoạn, tỷ lệ tìm đúng và token context ở hai cách chia. Dùng truy vấn tiếng Việt có dấu, không dấu và cách gọi tắt. Chuẩn hóa Unicode NFC. Xóa dấu có thể làm tăng số kết quả khớp nhưng cũng nhập nhằng “ma”, “má” và “mã”.
+Để so sánh hai cách chia đoạn, dùng cùng một bộ câu hỏi và ghi lại số đoạn tạo ra, tỷ lệ tìm đúng và số token đưa vào ngữ cảnh. Thử cả câu tiếng Việt có dấu, không dấu và cách gọi tắt. Chuẩn hóa Unicode về dạng NFC trước khi so sánh. Bỏ dấu có thể giúp tìm được nhiều kết quả hơn nhưng cũng khiến “ma”, “má” và “mã” trở nên khó phân biệt.
 
 ## 3. Ba kiểu tín hiệu
 
 | Cách làm | Cơ chế | Điểm yếu cần thử |
 |---|---|---|
-| BM25 | Cộng đóng góp từ theo độ hiếm, tần suất bão hòa và độ dài tương đối của đoạn | Cách diễn đạt khác hẳn, tách từ tiếng Việt |
-| Dense retrieval | Encoder biến câu hỏi và đoạn thành vector, so theo hàm tương đồng mà model được huấn luyện | Mã sản phẩm, số, phủ định, cặp câu cùng chủ đề nhưng sai ý |
-| Cross-encoder | Đọc cùng lúc câu hỏi và một ứng viên để chấm lại cặp | Tốn thời gian trên tập lớn, không cứu được tài liệu đã rớt khỏi danh sách |
+| BM25 | Từ hiếm thường đóng góp nhiều điểm hơn. Điểm tăng chậm dần khi một từ lặp lại và có điều chỉnh theo độ dài đoạn | Câu dùng từ khác hẳn tài liệu, cách tách từ tiếng Việt |
+| Dense retrieval | Bộ mã hóa biến câu hỏi và đoạn văn thành vector. Hệ thống so sánh chúng bằng thước đo phù hợp với mô hình | Mã sản phẩm, số, phủ định, cặp câu cùng chủ đề nhưng khác ý |
+| Cross-encoder | Mô hình đọc đồng thời câu hỏi và một đoạn ứng viên để chấm lại mức độ phù hợp | Tốn thời gian khi có nhiều ứng viên, không thể chọn tài liệu đã bị loại ở bước trước |
 
-Cosine của hai vector khác 0 là tích vô hướng chia tích độ dài. Với (1, 0) và (3, 4), cosine bằng 0,6. Với (1, 0) và (30, 40) cũng bằng 0,6. Nếu model yêu cầu dot product, chuẩn hóa tùy tiện sẽ thay đổi thứ tự. Trên tập nhỏ hãy tính chính xác trước. Khi cần chỉ mục gần đúng như HNSW, so mức trùng top-k với tìm kiếm chính xác, đo thêm độ trễ, RAM và chi phí cập nhật. Mức trùng với exact search khác với mức đúng theo nhãn người chấm.
+Cosine của hai vector khác 0 bằng tích vô hướng chia cho tích hai độ dài. Với (1, 0) và (3, 4), cosine bằng 0,6. Thay (3, 4) bằng (30, 40) vẫn cho 0,6. Nếu mô hình dùng tích vô hướng (dot product), việc chuẩn hóa vector có thể làm thay đổi thứ tự kết quả. Trên tập nhỏ, hãy tính điểm cho mọi tài liệu trước. Khi thử chỉ mục gần đúng như HNSW, so sánh xem hai cách tìm kiếm có bao nhiêu kết quả chung trong top-k. Đo thêm độ trễ, bộ nhớ và chi phí cập nhật. Hai cách tìm kiếm có thể trả về cùng một danh sách nhưng người đọc vẫn thấy danh sách đó không phù hợp.
 
 ## 4. Gộp theo hạng bằng RRF
 
@@ -65,19 +65,19 @@ assert abs(scores["B"] - (1/12 + 1/11)) < 1e-9
 print(order)
 ```
 
-B đứng thứ hai ở tìm kiếm từ khóa và thứ nhất ở dense. A đứng thứ nhất và thứ ba. B thắng dù chưa biết điểm gốc. RRF cũng có thể đẩy một đoạn sai được cả hai bộ cùng thích lên đầu. Luôn lưu kết quả từng nhánh cho việc phân tích lỗi.
+B đứng thứ hai khi tìm theo từ khóa và thứ nhất khi tìm theo vector. A lần lượt đứng thứ nhất và thứ ba. B có tổng điểm RRF cao hơn dù ta chưa biết điểm gốc. Tuy nhiên, nếu cả hai cách tìm kiếm đều xếp một đoạn không phù hợp ở thứ hạng cao, RRF vẫn có thể đưa đoạn đó lên đầu. Hãy lưu kết quả của từng cách tìm để truy nguyên lỗi.
 
 ## 5. Từ tìm đúng tới trả lời đúng
 
-Một câu có thể sai vì tài liệu chưa được lập chỉ mục, vì xếp hạng bỏ lỡ hoặc vì model suy luận vượt bằng chứng. Thử thay kết quả truy xuất bằng chính đoạn gold. Nếu lỗi biến mất, kiểm tra truy xuất hoặc đóng gói context. Nếu vẫn sai, kiểm tra văn bản, nhãn, prompt và bước sinh. Đừng đánh đồng trích dẫn có thật với trích dẫn đủ sức chứng minh câu trả lời.
+Khi câu trả lời sai, hãy kiểm tra ba khả năng. Tài liệu có thể chưa được lập chỉ mục, đoạn cần thiết có thể bị xếp quá thấp hoặc mô hình có thể suy diễn vượt quá bằng chứng. Thử đưa thẳng đoạn chuẩn do người chấm chọn vào ngữ cảnh. Nếu lỗi biến mất, hãy xem lại cách tìm kiếm và chọn đoạn đưa vào mô hình. Nếu lỗi vẫn còn, kiểm tra tài liệu, nhãn, chỉ dẫn và bước sinh câu trả lời. Một trích dẫn có thật chưa chắc đã chứng minh được điều mô hình khẳng định.
 
 Trong [lab chính sách](../labs/policy-rag-vi/README.md), có hai tài liệu cùng tên về bảng kê, một bên dùng CSV và bên kia dùng XLSX. Kiểm thử với cùng câu hỏi, đổi tổ chức trong danh tính tin cậy. Thử ngày cuối và đầu hai phiên bản chính sách liên tiếp.
 
 ## Tự làm
 
-1. Đưa “có bao nhiêu khóa API trên một tài khoản?” vào kho chỉ ghi số request mỗi phút cho từng khóa. Nên trả lời gì?
-2. Nếu tài liệu đúng ở hạng 12, reranker chỉ nhận top 10, sửa bước nào trước?
-3. Tự viết A/B nhỏ so BM25 và RRF. Giữ nguyên tập tài liệu đủ quyền và bước sinh.
+1. Khách hỏi “Mỗi tài khoản được tạo bao nhiêu khóa API?” Kho tài liệu chỉ nêu số lượt gọi mỗi phút cho từng khóa. Bạn sẽ trả lời thế nào?
+2. Tài liệu đúng đứng ở hạng 12, nhưng bộ xếp hạng lại (reranker) chỉ nhận 10 kết quả đầu tiên. Bạn cần sửa bước nào trước?
+3. So sánh BM25 với RRF trên cùng một bộ câu hỏi. Giữ nguyên tập tài liệu mà người dùng được phép đọc và cách sinh câu trả lời.
 
 <details><summary>Đối chiếu</summary>
 
@@ -99,5 +99,7 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 ---
 
 [← Bài 07](07-llm-apis.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 09 →](09-evaluation.md)
+
+**Đào sâu** · [Từ BM25 đến hợp nhất thứ hạng và xếp hạng lại](../deep/retrieval.md)
 
 **Kiểm tra sau bài** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi. [Tự ôn 08](../practice/README.md) với lệnh `python3 practice/study.py --topic 08 --quiz` từ gốc repo.

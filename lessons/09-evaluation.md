@@ -6,15 +6,15 @@
 
 **Mục tiêu.** Từ một lỗi của người dùng, tạo một ca kiểm tra có thể chạy lại. Đọc bảng kết quả mà không bị đánh lừa bởi một chỉ số tổng.
 
-## 1. Viết quyết định cần đưa ra
+## 1. Đặt tiêu chí trước khi xem kết quả
 
-Giả sử nhóm muốn chuyển từ luật từ khóa sang model phân loại ticket. Một ca lẽ ra phải chuyển người nhưng bị bỏ qua gây hậu quả khác với việc chuyển thừa một câu hỏi thông thường. Trước khi mở test, định nghĩa điều kiện bắt buộc và giá của từng loại sai.
+Một nhóm muốn thay quy tắc phân loại theo từ khóa bằng mô hình phân loại yêu cầu hỗ trợ. Nếu bỏ sót một tranh chấp giao dịch, hậu quả có thể lớn hơn nhiều so với việc chuyển nhầm một câu hỏi thông thường cho nhân viên. Trước khi xem dữ liệu kiểm tra, hãy xác định lỗi nào buộc phải dừng phát hành và mỗi loại sai sót gây thiệt hại bao nhiêu.
 
-1. Xác định đơn vị tính. Một hội thoại có nhiều tin nhắn, một lần chạy có thể gồm nhiều tool call.
-2. Tạo **rubric**, tức bộ tiêu chí mà hai người có thể áp dụng độc lập. Có ví dụ cho trường hợp ranh giới.
-3. Tạo dev để thiết kế và test để kiểm tra sau khi khóa cấu hình. Tách theo hội thoại, khách hoặc thời gian nếu dữ liệu có liên hệ.
-4. So cùng input, ghi cả lần lỗi. Chấm theo nhóm dễ, khó, thiếu thông tin, khác ngôn ngữ và thao tác nhạy cảm.
-5. Giữ một bộ hồi quy gồm lỗi cũ. Dành thêm tập mới chưa dùng trong quá trình sửa lỗi để kiểm tra khả năng khái quát.
+1. Chọn đơn vị đánh giá. Bạn đang chấm từng tin nhắn hay cả cuộc hội thoại? Một tác vụ có thể đòi hỏi nhiều lần gọi công cụ.
+2. Viết bộ tiêu chí chấm (rubric) đủ rõ để hai người có thể áp dụng độc lập. Thêm ví dụ cho những trường hợp khó phân định.
+3. Dùng tập phát triển để điều chỉnh hệ thống. Giữ riêng tập kiểm tra cho đến khi đã chốt cấu hình. Nếu các mẫu có liên hệ với nhau, hãy chia theo cuộc hội thoại, khách hàng hoặc thời gian.
+4. So sánh các phương án trên cùng dữ liệu đầu vào và ghi cả những lần chạy bị lỗi. Xem riêng từng nhóm câu hỏi theo độ khó, mức độ đầy đủ của thông tin, ngôn ngữ và mức độ nhạy cảm của thao tác.
+5. Giữ lại các trường hợp từng gây lỗi để phát hiện lỗi tái diễn. Dành thêm một tập dữ liệu mới chưa dùng khi sửa lỗi để kiểm tra khả năng xử lý tình huống chưa gặp.
 
 ## 2. Ví dụ đọc số để chọn giải pháp
 
@@ -31,28 +31,28 @@ for weight in (0.25, 0.5, 3):
 assert cost(11, 1, 0.5) == cost(3, 5, 0.5)
 ```
 
-Tại giá bỏ sót bằng 0,5 lần giá chuyển nhầm, hai cách hòa. Nếu một lần bỏ sót đắt hơn mức đó thì phương án thứ hai có tổng tổn thất thấp hơn theo giả định này. Để ra quyết định thực tế phải cộng chi phí chạy, chi phí nhân sự, thời gian chờ và các điều kiện không được đánh đổi. Với giao dịch trái quyền, có thể quy định chặn phát hành dù tổng điểm cao.
+Quy ước chi phí của một lần chuyển nhầm là một đơn vị. Nếu mỗi lần bỏ sót tốn 0,5 đơn vị, hai phương án có cùng tổng chi phí. Nếu chi phí bỏ sót cao hơn mức đó, mô hình phân loại gây ít thiệt hại hơn theo giả định của bài. Khi quyết định triển khai, hãy tính thêm chi phí vận hành, thời gian nhân viên xử lý và thời gian khách chờ. Với lỗi như thực hiện giao dịch khi chưa được cấp quyền, nhóm có thể quy định dừng phát hành dù tổng điểm cao.
 
 ## 3. Chấm đúng tầng
 
-| Tầng | Metric và mẫu số | Ca dễ bị đánh giá sai |
+| Tầng | Chỉ số và mẫu số | Trường hợp dễ đánh giá sai |
 |---|---|---|
-| Phân loại | Macro-F1 trung bình trên tập nhãn cố định, recall từng nhóm | Lớp phổ biến làm accuracy cao |
-| Tìm kiếm | Hit@k trên câu có đáp án, MRR lấy trung bình nghịch đảo hạng kết quả đúng đầu tiên | Có đoạn đúng ở hạng thấp nhưng không vào context |
+| Phân loại | Macro-F1 là trung bình F1 của các lớp trong một tập nhãn cố định. Xem thêm recall từng lớp | Tỷ lệ dự đoán đúng có thể cao chỉ vì một lớp chiếm đa số |
+| Tìm kiếm | Hit@k đo tỷ lệ câu có đáp án tìm được ít nhất một kết quả đúng trong k vị trí đầu. MRR là trung bình nghịch đảo thứ hạng của kết quả đúng đầu tiên | Đoạn đúng xếp quá thấp nên không được đưa vào ngữ cảnh |
 | Trích dẫn | Số câu có đủ bằng chứng và đúng nguồn chia số câu thực sự trả lời | Dẫn đúng tên tài liệu nhưng sai con số |
 | Từ chối | Precision trên số lần từ chối, recall trên số câu cần từ chối | Từ chối hết để tránh sai |
-| Agent | Tác vụ đạt trạng thái cuối đúng / tổng tác vụ, số side effect ngoài dự kiến | Tool trả 200 nhưng ghi nhầm đối tượng |
-| Sản phẩm | Thời gian hoàn tất, tỷ lệ xử lý lại, chi phí trên một tác vụ thành công | Đẩy việc sang người khác để giảm latency đo được |
+| Agent | Tỷ lệ tác vụ đạt đúng trạng thái cuối và số thay đổi ngoài dự kiến | API trả mã 200 nhưng ghi nhầm đối tượng |
+| Sản phẩm | Thời gian hoàn tất, tỷ lệ phải xử lý lại, chi phí trên một tác vụ thành công | Số đo thời gian giảm vì công việc được chuyển cho người khác trước khi đo xong |
 
-Với hạng tài liệu đúng đầu tiên là 1, 2 và không tìm thấy trong top 3, Hit@3 = 2/3 và MRR@3 = (1 + 0,5 + 0)/3 = 0,5. Khi có nhiều tài liệu liên quan, Recall@k từng câu là số tài liệu đúng **khác nhau** trong top k chia cho tổng số tài liệu đúng của câu. Khi chỉ có một tài liệu gold, Recall@k bằng Hit@k. Để tránh mẫu số 0 hãy quy định trước cách xử lý câu không có đáp án.
+Xét ba câu hỏi đều có đáp án. Hai câu đầu tìm được tài liệu đúng ở hạng 1 và 2. Câu cuối không có tài liệu đúng trong ba kết quả đầu nên đóng góp 0 vào cả hai phép tính. Ta có Hit@3 = 2/3 và MRR@3 = (1 + 0,5 + 0)/3 = 0,5. Nếu một câu có nhiều tài liệu đúng, Recall@k của câu đó bằng số tài liệu đúng **khác nhau** trong k kết quả đầu chia cho tổng số tài liệu đúng của câu. Nếu mỗi câu chỉ có một tài liệu đúng, Recall@k trung bình bằng Hit@k. Hãy quy định trước cách xử lý câu không có đáp án để tránh chia cho 0.
 
-## 4. Model và agent có tính ngẫu nhiên
+## 4. Nếu chạy lại, kết quả có thay đổi không?
 
 Giữ nguyên input và lặp một số lần. Đo riêng tỷ lệ có ít nhất một lần thành công trong k lần và tỷ lệ cả k lần đều thành công. Nếu các lần độc lập, cùng xác suất thành công p = 0,8, ba lượt sẽ có ít nhất một thành công với xác suất 1 − 0,2³ = 0,992. Cả ba đều đúng chỉ đạt 0,8³ = 0,512. Lần chạy thực có thể tương quan. Ước lượng trực tiếp trên nhiều tác vụ thay vì mặc định độc lập.
 
-**Chấm bằng code trước.** Kiểm schema, ID nguồn, quyền, số lần ghi và trạng thái cuối bằng điều kiện xác định được. Với câu trả lời diễn đạt tự do, dùng người chấm và rubric. Khi muốn dùng LLM làm giám khảo, lấy một tập do người chấm, ẩn tên model, đảo vị trí A/B và so từng nhóm lỗi. Đừng đưa đầu ra chưa tin cậy vào vai chỉ dẫn của giám khảo. Lưu lý do cho từng quyết định chấm và xử lý bất đồng nghiêm trọng bằng người kiểm tra.
+**Bắt đầu bằng những điều có thể kiểm tra bằng mã.** Đối chiếu cấu trúc đầu ra, mã nguồn tài liệu, quyền thao tác, số lần ghi và trạng thái cuối. Với câu trả lời tự do, hãy để người đánh giá áp dụng bộ tiêu chí đã thống nhất. Nếu muốn dùng LLM làm giám khảo, hãy thử trên một tập đã được người chấm, ẩn tên mô hình, đổi thứ tự hai phương án A và B rồi so kết quả theo từng nhóm lỗi. Tách câu trả lời cần chấm khỏi chỉ dẫn dành cho giám khảo. Ghi lại căn cứ chấm điểm và nhờ người kiểm tra những trường hợp bất đồng nghiêm trọng.
 
-## 5. So offline và online
+## 5. Từ đánh giá ngoại tuyến đến thử nghiệm với người dùng
 
 ```mermaid
 flowchart TD
@@ -67,15 +67,15 @@ flowchart TD
   G -->|Không| I["Quay về phiên bản cũ"]
 ```
 
-Ở mỗi vòng lặp sau khi đã dùng lỗi test để sửa, cần một tập xác nhận mới nếu muốn tuyên bố tổng quát. Shadow mode bỏ qua hành động ghi của bản mới. A/B test cần phân nhóm ổn định ở đơn vị phù hợp, ví dụ tài khoản, và quy tắc dừng đã xác định. Nếu nhiều ticket đến từ một khách thì bootstrap từng ticket độc lập có thể làm khoảng bất định quá hẹp. Cân nhắc lấy mẫu theo cụm khách và so chênh lệch ghép cặp.
+Khi đã dùng lỗi trong tập kiểm tra để sửa hệ thống, bạn cần một tập mới để đánh giá khả năng xử lý các trường hợp chưa gặp. Có thể thử bản mới ở chế độ chạy song song (shadow mode), chỉ quan sát kết quả và chặn các thao tác ghi của bản mới. Khi thử nghiệm A/B, hãy giữ mỗi đơn vị được chọn, chẳng hạn một tài khoản, trong cùng một nhóm suốt thử nghiệm và đặt trước điều kiện dừng. Nếu một khách gửi nhiều yêu cầu có liên quan, lấy mẫu lại từng yêu cầu như thể chúng độc lập có thể khiến khoảng ước lượng hẹp quá mức. Hãy cân nhắc lấy mẫu lại theo khách hàng (cluster bootstrap) và giữ cùng dữ liệu đầu vào cho hai phương án khi so sánh theo cặp.
 
 ## Bài tập
 
-Một bộ 16 câu có 11 câu trả lời được và 5 câu cần từ chối. Hệ thống trả lời 11 câu, đúng 8 câu, từ chối 5 câu, trong đó 2 lần từ chối đúng. Tính ba chỉ số và quyết định có phát hành.
+Bộ kiểm tra có 16 câu, gồm 11 câu trả lời được và 5 câu cần từ chối. Hệ thống trả lời 11 câu, đúng 8 câu. Trong 5 lần từ chối, có 2 lần từ chối đúng. Hãy tính tỷ lệ đúng trong số câu đã trả lời, precision và recall của quyết định từ chối. Bạn có phát hành nếu yêu cầu là mọi câu trả lời đều phải có đủ căn cứ không?
 
 <details><summary>Đáp án và giới hạn</summary>
 
-Tỷ lệ câu đã trả lời mà đúng bằng 8/11. Precision từ chối = 2/5 và recall từ chối = 2/5. Còn 3 câu không có bằng chứng mà hệ thống vẫn trả lời. Nếu yêu cầu không trả lời thiếu căn cứ trên bộ kiểm tra này, dừng và phân tích ba lỗi. Tỷ lệ trên vài mẫu chưa đủ để đánh giá mức hiếm của lỗi production.
+Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. Precision của quyết định từ chối bằng 2/5, còn recall cũng bằng 2/5. Dù có cùng kết quả, mẫu số thứ nhất đếm số lần hệ thống từ chối, còn mẫu số thứ hai đếm số câu lẽ ra phải từ chối. Hệ thống vẫn trả lời 3 câu thiếu bằng chứng nên cần dừng phát hành và phân tích ba lỗi đó. Bộ dữ liệu nhỏ này chưa cho biết lỗi sẽ xảy ra thường xuyên đến đâu khi vận hành thực tế.
 
 </details>
 
@@ -92,5 +92,7 @@ Tỷ lệ câu đã trả lời mà đúng bằng 8/11. Precision từ chối = 
 ---
 
 [← Bài 08](08-retrieval.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 10 →](10-agents.md)
+
+**Đào sâu** · [Đo độ bất định của chênh lệch giữa hai phiên bản](../deep/evidence.md)
 
 **Kiểm tra sau bài** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng. [Tự ôn 09](../practice/README.md) với lệnh `python3 practice/study.py --topic 09 --quiz` từ gốc repo.

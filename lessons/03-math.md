@@ -6,9 +6,9 @@ Giả sử mỗi tin nhắn đã được chuyển thành hai con số. Làm sao
 
 ## Mục tiêu
 
-- Tính tích vô hướng, kiểm tra kích thước ma trận và giải thích cosine similarity.
+- Tính tích vô hướng, kiểm tra kích thước ma trận và giải thích độ tương đồng cosine (cosine similarity).
 - Đọc xác suất có điều kiện, kỳ vọng và độ phân tán trên một mẫu nhỏ.
-- Tính một bước gradient descent và dùng sai phân hữu hạn kiểm tra đạo hàm.
+- Thực hiện một bước cập nhật theo hướng giảm của hàm mất mát (gradient descent) và kiểm tra đạo hàm bằng sai phân hữu hạn.
 
 ## 1. Từ đặc trưng đến điểm số
 
@@ -20,7 +20,7 @@ $$
 z=x\cdot w+b=2(0.5)+1(2)-1=2.
 $$
 
-Tích vô hướng nhân các thành phần cùng vị trí rồi cộng lại. Khi đặc trưng thứ hai tăng một đơn vị và các giá trị khác giữ nguyên, điểm tăng 2. Hệ số chặn cho biết điểm khi tất cả đặc trưng bằng 0. Điểm $z$ có thể lớn hơn 1 nên chưa thể diễn giải trực tiếp thành xác suất.
+Để tính tích vô hướng, ta nhân từng cặp thành phần ở cùng vị trí rồi cộng các tích lại. Nếu chỉ tăng đặc trưng thứ hai thêm một đơn vị, điểm sẽ tăng 2. Hệ số chặn là điểm của mô hình khi mọi đặc trưng đều bằng 0. Điểm $z$ có thể lớn hơn 1 nên ta chưa thể xem nó là xác suất.
 
 Xếp ba ví dụ thành ba hàng của ma trận $X$. Mỗi cột là một đặc trưng.
 
@@ -42,11 +42,11 @@ $$
 \operatorname{cos}(x,v)=\frac{x\cdot v}{\lVert x\rVert_2\lVert v\rVert_2}.
 $$
 
-Với $v=(4,2)$, tích vô hướng là 10, tích hai độ dài cũng là 10, nên cosine bằng 1. Vector dài hơn gấp đôi nhưng cùng hướng. Trong tìm kiếm, nếu mô hình embedding được thiết kế để so sánh hướng, chuẩn hóa vector về độ dài 1 giúp dùng tích vô hướng thay cho cosine. Vector toàn số 0 cần xử lý riêng để tránh chia cho 0.
+Với $v=(4,2)$, tích vô hướng và tích hai độ dài đều bằng 10, nên cosine bằng 1. Vector $v$ dài gấp đôi $x$ và cả hai cùng hướng. Trong tìm kiếm, nếu mô hình biểu diễn dữ liệu bằng vector (embedding) được thiết kế để so sánh hướng, ta có thể chuẩn hóa từng vector về độ dài 1 rồi dùng tích vô hướng thay cho cosine. Cần xử lý riêng vector toàn số 0 để tránh chia cho 0.
 
 ## 2. Đọc đúng mẫu số của xác suất
 
-Một hệ thống gắn cờ 20 trong 100 yêu cầu. Nhân viên xác nhận 12 trong 20 cờ đúng. Trong 80 yêu cầu còn lại, có ba trường hợp cũng cần người xử lý. Gọi $H$ là sự kiện cần người và $F$ là sự kiện có cờ.
+Trong 100 yêu cầu, hệ thống đánh dấu 20 yêu cầu để nhân viên xem xét. Sau khi kiểm tra, nhân viên xác nhận 12 trong số 20 yêu cầu này thực sự cần hỗ trợ. Trong 80 yêu cầu còn lại, hệ thống đã bỏ sót ba trường hợp cần hỗ trợ. Gọi $H$ là biến cố “cần nhân viên hỗ trợ” và $F$ là biến cố “được hệ thống gắn cờ”.
 
 | | Cần người | Tự phục vụ | Tổng |
 | --- | ---: | ---: | ---: |
@@ -54,7 +54,7 @@ Một hệ thống gắn cờ 20 trong 100 yêu cầu. Nhân viên xác nhận 1
 | Không cờ | 3 | 77 | 80 |
 | Tổng | 15 | 85 | 100 |
 
-Xác suất có điều kiện $P(A\mid B)$ giới hạn quan sát trong nhóm $B$. Từ dữ liệu trên, ta ước lượng $P(H\mid F)=12/20=60\%$ nhưng $P(F\mid H)=12/15=80\%$. Cùng tử số, hai mẫu số phản ánh hai câu hỏi khác nhau. Có thể đi từ tỷ lệ này đến tỷ lệ kia bằng công thức Bayes.
+Xác suất có điều kiện $P(A\mid B)$ trả lời câu hỏi “Trong những trường hợp đã biết $B$ xảy ra, khả năng $A$ xảy ra là bao nhiêu?” Trong nhóm được gắn cờ, tỷ lệ cần hỗ trợ là $P(H\mid F)=12/20=60\%$. Nếu chỉ xét các yêu cầu thực sự cần hỗ trợ, tỷ lệ hệ thống phát hiện được là $P(F\mid H)=12/15=80\%$. Hai phép tính có cùng tử số nhưng khác mẫu số. Công thức Bayes dưới đây cho thấy mối liên hệ giữa chúng.
 
 $$
 P(H\mid F)=\frac{P(F\mid H)P(H)}{P(F)}
@@ -65,7 +65,7 @@ Nếu tỷ lệ cần người thay đổi giữa các tháng, tỷ lệ cờ đ
 
 ### Trung bình che khuất điều gì?
 
-Giả sử thời gian chờ có ba khả năng đồng xác suất là 1, 1 và 7 phút. Kỳ vọng là trung bình có trọng số theo xác suất, bằng 3 phút. Phương sai của phân phối này là trung bình bình phương khoảng cách đến kỳ vọng, bằng $(4+4+16)/3=8$ phút bình phương. Độ lệch chuẩn bằng $\sqrt{8}\approx2.83$ phút.
+Giả sử có ba tình huống xảy ra với xác suất ngang nhau. Thời gian chờ tương ứng là 1, 1 và 7 phút. Kỳ vọng là trung bình có trọng số theo xác suất, bằng 3 phút. Để tính phương sai, ta lấy độ lệch của từng thời gian chờ so với kỳ vọng, bình phương rồi tính trung bình theo xác suất. Kết quả là $(4+4+16)/3=8$ phút bình phương. Lấy căn bậc hai, ta được độ lệch chuẩn $\sqrt{8}\approx2.83$ phút.
 
 Một dịch vụ luôn chờ đúng 3 phút có cùng kỳ vọng nhưng độ lệch chuẩn bằng 0. Khi chỉ có mẫu quan sát để ước lượng phương sai tổng thể, công thức phương sai mẫu hiệu chỉnh chia cho $n-1$ với $n>1$. Hãy ghi rõ đang mô tả toàn bộ phân phối giả định hay ước lượng từ mẫu.
 
@@ -73,7 +73,7 @@ Một dịch vụ luôn chờ đúng 3 phút có cùng kỳ vọng nhưng độ 
 
 Để tính tay, ta thu nhỏ bài toán về một đại lượng liên tục. Với đầu vào $x=2$, mục tiêu $y=6$, dự đoán $\hat y=wx$ và hàm mất mát $L=\tfrac12(\hat y-y)^2$, ta muốn giảm $L$.
 
-Đạo hàm là độ dốc cục bộ. Theo quy tắc dây chuyền, độ nhạy của mất mát với $w$ bằng độ nhạy với dự đoán nhân độ nhạy của dự đoán với $w$.
+Đạo hàm cho biết độ dốc của hàm tại điểm đang xét. Trong ví dụ này, trọng số $w$ làm thay đổi dự đoán $\hat y$, rồi dự đoán làm thay đổi mất mát $L$. Theo quy tắc dây chuyền, ta nhân hai đạo hàm $\frac{dL}{d\hat y}$ và $\frac{d\hat y}{dw}$ để tìm $\frac{dL}{dw}$.
 
 $$
 \frac{dL}{dw}=(wx-y)x,\qquad
@@ -100,11 +100,11 @@ print(f"{w:.1f} -> {updated:.1f}")                # 1.0 -> 1.8
 print(f"{loss(w):.2f} -> {loss(updated):.2f}")  # 8.00 -> 2.88
 ```
 
-Với nhiều trọng số, gom các đạo hàm riêng thành vector **gradient**. Hướng ngược gradient giúp giảm hàm trơn ở lân cận khi bước đủ nhỏ và gradient khác 0. Tốc độ học quá lớn có thể vượt qua vùng tốt rồi làm mất mát tăng.
+Khi mô hình có nhiều trọng số, các đạo hàm riêng theo từng trọng số tạo thành một vector gọi là **gradient**. Nếu hàm mất mát trơn và gradient khác 0, đi một bước đủ nhỏ theo hướng ngược với gradient sẽ làm giảm mất mát. Nếu bước quá lớn, ta có thể đi qua điểm tốt nhất và làm mất mát tăng trở lại.
 
 ## Lỗi thường gặp
 
-- So hai vector có cùng độ dài nhưng thứ tự đặc trưng khác nhau. Kiểm tra tên cột trước khi nhân.
+- Nhân hai vector có cùng số thành phần nhưng sắp xếp đặc trưng theo thứ tự khác nhau. Hãy đối chiếu tên và thứ tự các cột trước khi tính.
 - Nhầm độ tương đồng cosine với xác suất đúng. Cosine có thể âm và phụ thuộc vào cách học biểu diễn.
 - Chọn `eps` cực nhỏ khi kiểm tra đạo hàm. Phép trừ hai số gần nhau có thể mất độ chính xác do làm tròn.
 
@@ -112,12 +112,12 @@ Với nhiều trọng số, gom các đạo hàm riêng thành vector **gradient
 
 1. Trong bảng trên, lấy ngẫu nhiên một yêu cầu không có cờ. Xác suất thực nghiệm nó vẫn cần nhân viên là bao nhiêu?
 2. Lặp lại bước cập nhật với $\eta=0.5$ và $\eta=0.6$. Vì sao dấu đạo hàm đúng vẫn chưa đủ?
-3. Nếu có 32 ví dụ, mỗi ví dụ 8 đặc trưng và cần 4 điểm mỗi ví dụ, ma trận trọng số có kích thước nào?
+3. Có 32 ví dụ, mỗi ví dụ gồm 8 đặc trưng. Muốn mô hình cho ra 4 điểm số trên mỗi ví dụ, bạn cần ma trận trọng số kích thước bao nhiêu?
 
 <details>
 <summary>Lời giải và cách tự kiểm tra</summary>
 
-1. Chỉ xét 80 yêu cầu không cờ. Có 3 yêu cầu cần người, được $3/80=3.75\%$.
+1. Trong số 80 yêu cầu không được gắn cờ, có 3 yêu cầu cần nhân viên hỗ trợ. Tỷ lệ quan sát được là $3/80=3.75\%$.
 2. Từ $w=1$, hai giá trị mới lần lượt là 5 và 5,8. Mất mát tương ứng là 8 và 15,68. Điểm tối ưu ở $w=3$. Bước đầu nhảy sang phía đối diện ở cùng khoảng cách, bước sau đi xa hơn.
 3. $X$ có kích thước $32\times8$, nên $W$ phải là $8\times4$ để $XW$ có kích thước $32\times4$. Nếu thêm hệ số chặn, cần bốn số dùng chung cho mọi hàng.
 

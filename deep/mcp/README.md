@@ -1,0 +1,65 @@
+# Thực hành MCP qua stdio với hai tiến trình Python
+
+[Chuyên đề](../README.md) · [Bài trước](../protocols.md) · [Bài 11](../../lessons/11-protocols.md)
+
+**Trong 40 phút**, bạn sẽ đọc dữ liệu thực sự đi qua stdin và stdout, phân biệt lỗi giao thức với lỗi công cụ và kiểm tra một đề nghị truy cập sai tổ chức. Chạy tại thư mục gốc với Python 3.9 trở lên. Không cần cài SDK, tải mô hình hoặc mở cổng mạng.
+
+## 1. Dự đoán trước khi chạy
+
+Máy chủ chỉ có quyền trong tổ chức `sen`. Dữ liệu giả có `ORD-7` thuộc `sen` đã gửi và `ORD-8` thuộc `may` đã thanh toán. Trong bài kiểm thử `test_missing_and_foreign_same_body`, một yêu cầu tự nhận tên client là `may`. Nó có được đọc đơn thứ hai không? Bảy yêu cầu trong demo dùng tên `course-reader`. Nếu bỏ trường `clientCapabilities` ở yêu cầu thứ sáu, máy chủ có thể lấy lại giá trị từ năm yêu cầu trước không?
+
+```sh
+python3 deep/mcp/demo.py
+python3 deep/mcp/demo.py --wire
+python3 -m unittest discover -s deep/mcp -v
+```
+
+[Client](demo.py) khởi chạy [máy chủ](server.py) cục bộ, gửi bảy yêu cầu riêng biệt dưới dạng **bảy dòng** rồi ghép phản hồi theo ID. Client đã biết trước phiên bản và tên công cụ. Nó gửi cả bảy dòng để kiểm tra từng trường hợp độc lập. Dòng khám phá đầu tiên chỉ dùng để quan sát, không dùng kết quả của nó để tạo sáu dòng tiếp theo. Cờ `--wire` in lại thông điệp đã giải mã, không giữ nguyên khoảng trắng của chuỗi gốc.
+
+<details>
+<summary>Mở kết quả đối chiếu</summary>
+
+| ID | Yêu cầu | Kết quả cần thấy |
+|---|---|---|
+| 1 | Hỏi máy chủ hỗ trợ gì | `2026-07-28` và khả năng cung cấp công cụ |
+| 2 | Liệt kê công cụ | Chỉ có `lookup_order` |
+| 3 | Đọc ORD-7 | `ok` và `sent` |
+| 4 | Đọc ORD-8 | `not_found` giống đơn không tồn tại trong phạm vi |
+| 5 | Truyền thêm `tenant` | `isError` là true, demo in `tool_error` |
+| 6 | Thiếu `clientCapabilities` | Lỗi JSON-RPC `-32602` |
+| 7 | Đề nghị phiên bản giả định chưa hỗ trợ | `-32022` cùng danh sách phiên bản được hỗ trợ |
+
+Trường `clientInfo` dùng để nhận diện phần mềm. Phạm vi tra cứu giả lập được ấn định ở máy chủ. Mỗi yêu cầu phải tự mang các trường bắt buộc theo [đặc tả 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic).
+
+</details>
+
+## 2. Tạo một lỗi có chủ đích
+
+Trong bản sao riêng, thử từng thay đổi, chạy [bộ kiểm thử](test_mcp.py) rồi hoàn tác thay đổi trước khi thử điều tiếp theo.
+
+1. Đổi `order_id` của yêu cầu 3 thành `7` dạng số. Dự đoán phản hồi nằm trong `error` hay `result`. Chạy `python3 deep/mcp/demo.py --wire` rồi xem hàm `lookup`. Lúc này `test_process` sẽ thất bại vì dữ liệu đã khác dự kiến.
+2. Trong hàm `match`, thử thay kiểm tra kiểu ID bằng phép kiểm tra có trong bảng. Chạy `python3 -m unittest discover -s deep/mcp -k test_routing -v`. Vì sao Python có thể chấp nhận `True` thay cho `1`?
+3. Thêm một dòng ghi chẩn đoán vào stdout của máy chủ ngay trước phản hồi đầu. Quan sát bộ đọc. Chuyển dòng đó sang stderr. Hai kênh có vai trò gì?
+
+<details>
+<summary>Kết quả cần giải thích</summary>
+
+Giá trị 7 không thỏa schema của công cụ nên máy chủ trả `result.isError`. Phần bao JSON-RPC vẫn hợp lệ. Với số 1, biểu thức `True == 1` đúng và hai giá trị có cùng giá trị băm. Kiểm tra kiểu chính xác trước khi tra khóa. Ở bước ba, stdout có thêm một dòng không phải JSON khiến client không giải mã được. [Quy tắc stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio) dành stderr cho thông báo chẩn đoán.
+
+</details>
+
+## 3. Tự mở rộng
+
+Thêm công cụ chỉ đọc `lookup_delivery_window`. Đơn có thể đã gửi nhưng chưa có lịch giao. Trả hai trạng thái riêng cho trường hợp chưa có lịch và không tìm thấy đơn. Trước khi cài đặt, viết bốn test cho đơn hợp lệ có lịch, đơn hợp lệ chưa có lịch, đơn ngoài phạm vi và mã không đúng định dạng. Thêm một ca tên công cụ không xác định để kiểm tra lớp giao thức. Cập nhật test số công cụ tương ứng với hợp đồng mới.
+
+**Tiêu chí qua bài** · Người khác có thể chạy lại từ bản sao sạch và giải thích từng mã. Tên client hay trường do mô hình đề xuất không đổi được phạm vi đọc. Máy chủ không trả ghi chú nội bộ và không tạo tác động ghi.
+
+## 4. Điểm dừng của mô hình thực hành
+
+Bài tập chỉ cài đặt một phần của MCP. Không có xác thực thật, bộ xác thực JSON Schema tổng quát, phân trang, luồng đăng ký, hỏi bổ sung, quản lý phiên bản cũ hay kiểm thử tương thích với mọi SDK. Phần nhận thông điệp giả định đầu vào cục bộ, nhỏ và tin cậy. Không dùng máy chủ này cho dữ liệu khách hàng.
+
+Nếu chuyển sang dự án thật, dùng [SDK chính thức](https://github.com/modelcontextprotocol/python-sdk), ghi phiên bản SDK cùng đặc tả hỗ trợ và thử lại danh sách ca bằng một client độc lập phù hợp phiên bản. So cách triển khai với [bài thiết kế công cụ của Anthropic](https://www.anthropic.com/research/writing-tools-for-agents). Điểm đánh giá cuối vẫn là người dùng nhận thông tin đúng, trong phạm vi được phép và với chi phí hợp lý.
+
+---
+
+**Tự ôn P2** · Phân biệt sai giao thức, sai tham số công cụ và không tìm thấy đơn. Chạy `python3 practice/study.py --topic P2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](../README.md)

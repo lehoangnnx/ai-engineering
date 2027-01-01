@@ -11,11 +11,26 @@ BANK = Path(__file__).with_name("checkpoints.csv")
 LOG = ROOT / "runs" / "study-v1.jsonl"
 CORE = tuple(f"{i:02}" for i in range(1, 21))
 AGENTS = tuple(f"A{i}" for i in range(1, 9))
+DEEP = {
+    "M1": "memory.md",
+    "M2": "memory-lab.md",
+    "P1": "protocols.md",
+    "P2": "mcp/README.md",
+    "R1": "retrieval.md",
+    "R2": "retrieval-lab.md",
+    "W1": "workflows.md",
+    "W2": "workflows-lab.md",
+    "I1": "serving.md",
+    "I2": "serving-lab.md",
+    "E1": "evidence.md",
+    "E2": "judges.md",
+}
 TRACKS = {
     "agents": ("07", "08", "09", "10", "A1", "A2", "11", "A3", "A4",
                "12", "15", "A5", "A6", "A7", "14", "A8"),
     "core": CORE,
-    "all": CORE + AGENTS,
+    "deep": tuple(DEEP),
+    "all": CORE + AGENTS + tuple(DEEP),
 }
 DELAYS = (1, 3, 7, 21)
 
@@ -29,6 +44,8 @@ def load_cards():
 
 
 def lesson(topic):
+    if topic in DEEP:
+        return "deep/" + DEEP[topic]
     folder = "agents" if topic.startswith("A") else "lessons"
     num = int(topic.lstrip("A"))
     path, = (ROOT / folder).glob(f"{num:02}-*.md")

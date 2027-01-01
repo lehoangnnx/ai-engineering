@@ -2,7 +2,7 @@
 
 [← Mục lục](../README.md)
 
-Mỗi yêu cầu hỗ trợ có thể gồm mười tin nhắn. Nếu chín tin đầu vào tập học và tin cuối vào tập kiểm tra, mô hình có cơ hội nhận ra cuộc hội thoại cũ. Điểm số đo được khi ấy trả lời một câu hỏi khác với “mô hình có xử lý được yêu cầu mới không?”.
+Một yêu cầu hỗ trợ có thể gồm mười tin nhắn. Giả sử ta đưa chín tin đầu vào tập huấn luyện và tin cuối vào tập kiểm tra. Khi gặp tin cuối, mô hình có thể nhận ra cuộc hội thoại đã học. Nếu đạt điểm cao, liệu mô hình cũng xử lý tốt yêu cầu từ một cuộc hội thoại hoàn toàn mới?
 
 ## Mục tiêu
 
@@ -12,7 +12,7 @@ Mỗi yêu cầu hỗ trợ có thể gồm mười tin nhắn. Nếu chín tin 
 
 ## 1. Bắt đầu từ thời điểm dự đoán
 
-Giả sử hệ thống quyết định có chuyển yêu cầu cho nhân viên ngay khi nhận tin đầu tiên. Một quan sát là một yêu cầu. Nhãn `requires_human` bằng 1 khi người đánh giá xác định cần nhân viên theo hướng dẫn nghiệp vụ, bằng 0 khi có thể tự phục vụ. Nếu còn tranh cãi, để nhãn trống và đưa vào quy trình rà soát riêng.
+Ngay khi nhận tin đầu tiên, hệ thống phải quyết định có chuyển yêu cầu cho nhân viên hay không. Mỗi yêu cầu tương ứng với một hàng dữ liệu, dù khách có gửi thêm bao nhiêu tin. Theo hướng dẫn nghiệp vụ, người đánh giá gán nhãn `requires_human` bằng 1 khi cần nhân viên hỗ trợ và bằng 0 khi khách có thể tự giải quyết. Nếu chưa thống nhất, hãy để trống nhãn và đưa yêu cầu vào danh sách cần xem lại.
 
 | Trường | Ý nghĩa | Được đưa vào mô hình? |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Giả sử hệ thống quyết định có chuyển yêu cầu cho nhân viên 
 
 ## 2. Một phép nối khiến tỷ lệ thay đổi
 
-Bảng `tickets` có một hàng cho mỗi yêu cầu, bảng `messages` có một hàng cho mỗi tin. Khóa ngoại `messages.ticket_id` nối một tin về yêu cầu của nó. Chạy đoạn mã này trong Python. SQLite lưu toàn bộ ví dụ trong bộ nhớ.
+Bảng `tickets` có một hàng cho mỗi yêu cầu, còn bảng `messages` có một hàng cho mỗi tin nhắn. Khóa ngoại `messages.ticket_id` cho biết tin nhắn thuộc yêu cầu nào. Trước khi chạy đoạn Python sau, thử đếm xem yêu cầu A sẽ xuất hiện mấy lần sau phép nối đầu tiên. Trong ví dụ này, SQLite lưu dữ liệu trong bộ nhớ.
 
 ```python
 import sqlite3
@@ -82,7 +82,7 @@ db.close()
 
 `WHERE` giữ các hàng thỏa điều kiện. Dấu `?` nhận giá trị qua tham số. Dấu phẩy trong `(cutoff,)` tạo tuple một phần tử. Các ngày dùng định dạng cố định `YYYY-MM-DD` nên so sánh chuỗi cho thứ tự ngày đúng trong ví dụ này. Với dữ liệu có giờ, cần thống nhất múi giờ và định dạng trước khi so sánh.
 
-Phép nối đầu tạo ba hàng nhãn 1 từ A và hai hàng nhãn 0 từ B, C. Vì thế 60% là tỷ lệ tính theo **tin nhắn**. Truy vấn sau dùng `GROUP BY` đếm tin của từng yêu cầu trước khi nối. `LEFT JOIN` giữ cả yêu cầu chưa có tin trong bảng phụ, `COALESCE` đổi số tin thiếu thành 0. Tỷ lệ theo **yêu cầu** là 1/3. Tổng số tin dùng để đối soát, không đưa vào dự đoán sớm.
+Yêu cầu A có ba tin nhắn nên nhãn 1 xuất hiện ba lần sau phép nối. B và C mỗi yêu cầu có một tin mang nhãn 0. Do đó, 60% là tỷ lệ **tin nhắn** thuộc các yêu cầu cần nhân viên hỗ trợ. Ở truy vấn sau, `GROUP BY` đếm số tin của từng yêu cầu trước khi nối bảng. `LEFT JOIN` giữ lại cả yêu cầu chưa có tin trong bảng phụ, còn `COALESCE` thay số lượng bị thiếu bằng 0. Tính theo **yêu cầu**, chỉ 1/3 cần nhân viên hỗ trợ. Tổng số tin giúp ta đối chiếu kết quả. Tại thời điểm nhận tin đầu tiên, hệ thống chưa biết khách sẽ gửi bao nhiêu tin nên không thể dùng tổng số tin để dự đoán.
 
 ## 3. Chia tập theo câu hỏi triển khai
 
@@ -91,14 +91,14 @@ Tập huấn luyện (train) dùng để học tham số. Tập phát triển (d
 | Câu hỏi | Cách chia hợp lý | Điều cần xác nhận |
 | --- | --- | --- |
 | Yêu cầu độc lập từ cùng phân phối | Chia ngẫu nhiên, có thể phân tầng theo nhãn | Không có bản ghi lặp ở hai tập |
-| Khách hàng chưa từng thấy | Giữ toàn bộ dữ liệu một khách trong một tập | Giao giữa các tập ID khách bằng rỗng |
+| Khách hàng chưa từng gặp | Đưa toàn bộ dữ liệu của mỗi khách vào cùng một tập | Không có mã khách hàng nào xuất hiện ở nhiều tập |
 | Yêu cầu phát sinh tháng sau | Chia theo thời gian | Nhãn huấn luyện đã có trước ngày chốt |
 
-Nếu cần đánh giá trên khách mới trong tương lai, chốt mốc thời gian rồi giới hạn test ở khách xuất hiện lần đầu sau mốc đó. Ghi số mẫu bị loại. Nếu chỉ chia theo thời gian, một khách cũ có thể xuất hiện ở cả hai phía và điều này hợp lý cho bài toán dự báo lưu lượng thực tế.
+Để đánh giá trên khách hàng mới trong tương lai, hãy chọn một mốc thời gian. Chỉ đưa vào tập kiểm tra những khách xuất hiện lần đầu sau mốc đó và ghi lại số mẫu bị loại. Nếu mục tiêu là dự đoán cho mọi yêu cầu tháng sau, kể cả của khách cũ, bạn có thể chia theo thời gian và để cùng một khách xuất hiện ở cả hai tập.
 
 ## 4. Rò rỉ dữ liệu có thể xảy ra trước khi học
 
-Giả sử độ dài tin trong train là 2 và 4, còn test có một tin dài 60. Trung bình đúng để tâm hóa đầu vào là 3. Nếu dùng tất cả các hàng, trung bình thành 22. Khi đó ngay cả biểu diễn của mẫu train đầu tiên cũng phụ thuộc vào dữ liệu test.
+Giả sử ta đo độ dài tin nhắn bằng số từ. Tập huấn luyện có hai tin dài 2 và 4 từ. Tập kiểm tra có một tin dài 60 từ. Để đưa trung bình của đặc trưng này trên tập huấn luyện về 0, ta trừ đi trung bình của hai tin đầu, tức là 3. Nếu tính trên cả ba tin, trung bình sẽ là 22. Khi ấy, ngay cả giá trị đưa vào mô hình cho tin đầu tiên cũng phụ thuộc vào dữ liệu kiểm tra.
 
 Quy tắc tương tự áp dụng cho từ điển học từ dữ liệu, trọng số IDF, điền giá trị thiếu và chọn đặc trưng. Học phép biến đổi trên train rồi dùng nguyên trạng trên dev và test. Khi đánh giá chéo, thực hiện lại bước học riêng trong mỗi phần huấn luyện.
 
@@ -106,24 +106,24 @@ Quy tắc tương tự áp dụng cho từ điển học từ dữ liệu, trọ
 
 - `COUNT(*)` đếm tất cả hàng, còn `COUNT(requires_human)` bỏ qua nhãn `NULL`. Biến nhãn trống thành 0 tạo thêm ví dụ âm chưa được xác nhận.
 - `AVG(DISTINCT requires_human)` chỉ giữ các **giá trị nhãn** khác nhau. Với cả 0 và 1, kết quả luôn là 0,5 dù tỷ lệ thật ra sao.
-- Xem test sau mỗi lần sửa prompt biến test thành tập phát triển. Khi đã dùng lỗi test để chỉnh hệ thống, cần một tập mới cho lần đánh giá độc lập tiếp theo.
+- Nếu xem lỗi trên tập kiểm tra sau mỗi lần sửa chỉ dẫn cho mô hình rồi tiếp tục chỉnh theo những lỗi đó, bạn đã dùng tập kiểm tra như tập phát triển. Lần đánh giá độc lập tiếp theo cần một tập dữ liệu mới.
 
 ## Bài tập
 
-1. Trong bốn hàng trên, lấy tháng Một làm train và tháng Hai làm test. Có thể kết luận về khả năng xử lý khách mới không?
+1. Trong bốn hàng trên, lấy các yêu cầu tháng Một để huấn luyện và các yêu cầu tháng Hai để kiểm tra. Kết quả có cho biết mô hình xử lý khách hàng mới tốt đến đâu không?
 2. Bỏ bộ lọc ngày và nhãn trong truy vấn thứ hai. Dự đoán kết quả. Số nào dễ bị hiểu sai?
 
 <details>
 <summary>Lời giải và cách tự kiểm tra</summary>
 
-1. Train chứa c1, c2. Test chỉ có c1 nên toàn bộ khách test đã xuất hiện. Nếu lọc theo khách mới, tập test rỗng. Cần thu thập thêm dữ liệu thay vì công bố điểm.
+1. Tập huấn luyện có hai khách hàng c1 và c2. Tập kiểm tra chỉ có c1, một khách đã xuất hiện trong tập huấn luyện. Nếu loại khách cũ, tập kiểm tra sẽ rỗng. Cần thu thập thêm dữ liệu trước khi công bố kết quả về khách mới.
 2. Truy vấn trả về bốn yêu cầu, trung bình 1/3 và tổng năm tin. D không có tin trong bảng phụ nhưng vẫn hiện nhờ `LEFT JOIN`. `AVG` bỏ qua nhãn trống nên mẫu số là ba. Báo riêng độ phủ nhãn 3/4 và tỷ lệ chuyển người trong nhóm đã gán nhãn 1/3.
 
 </details>
 
 ## Khi nào học tiếp?
 
-Bạn có thể viết một câu mô tả đơn vị quan sát, vẽ ranh giới dữ liệu có sẵn khi dự đoán, giải thích mẫu số của từng tỷ lệ và biện minh cho cách chia tập trước khi xem điểm.
+Bạn đã sẵn sàng học tiếp khi mô tả được mỗi hàng đại diện cho điều gì, xác định được dữ liệu nào có sẵn lúc dự đoán và giải thích được mẫu số của từng tỷ lệ. Hãy thử giải thích cả lý do chọn cách chia tập trước khi xem điểm.
 
 ## Đọc thêm
 

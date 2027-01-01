@@ -2,12 +2,12 @@
 
 [← Mục lục](../README.md)
 
-Một nhóm hỗ trợ muốn đếm yêu cầu nhắc đến “hoàn tiền” trong ngày. Tin nhắn có thể viết hoa, thừa khoảng trắng hoặc lặp lại cùng một cụm từ. Trước khi thử mô hình, hãy làm một công cụ đếm đơn giản mà đồng đội có thể chạy lại và kiểm tra.
+Nhóm hỗ trợ muốn biết trong ngày có bao nhiêu yêu cầu nhắc đến “hoàn tiền”. Ở bài đầu tiên, ta giả sử mỗi yêu cầu chỉ có một tin nhắn. Khách có thể viết hoa, gõ thừa khoảng trắng hoặc nhắc lại cùng một cụm từ. Hãy viết một chương trình đơn giản để đồng đội có thể chạy lại và kiểm tra cách đếm.
 
 ## Mục tiêu
 
 - Tạo môi trường Python riêng và kiểm tra trình thông dịch đang dùng.
-- Biến quy tắc đếm thành hàm có kiểu dữ liệu, xử lý lỗi và giao diện dòng lệnh (CLI).
+- Viết hàm đếm có chú thích kiểu dữ liệu, xử lý đầu vào không hợp lệ và cho phép người dùng chạy chương trình từ dòng lệnh (CLI).
 - Viết kiểm thử cho các trường hợp dễ hiểu nhầm và lưu thay đổi bằng Git.
 
 ## 1. Chuẩn bị chỗ thực hành
@@ -24,7 +24,7 @@ python -c "import sys; print(sys.executable)"
 
 Trên Windows PowerShell, dùng `py -m venv .venv` và `.\.venv\Scripts\Activate.ps1`. Nếu không kích hoạt, có thể gọi trực tiếp `.venv/bin/python` trên macOS/Linux hoặc `.\.venv\Scripts\python.exe` trên Windows.
 
-Kiểm tra đường dẫn in ra có chứa `.venv`. Môi trường ảo tách gói phụ thuộc giữa các dự án. Khi cần cài gói, dùng `python -m pip` để gọi đúng trình quản lý gói của Python đang chạy. Ghi phiên bản Python và cách dựng lại môi trường vào README.
+Đường dẫn vừa in ra có chứa `.venv` không? Nếu có, bạn đang dùng Python trong môi trường ảo của dự án. Môi trường này giúp mỗi dự án dùng các gói riêng. Khi cần cài gói, chạy `python -m pip` để dùng đúng trình quản lý gói của phiên bản Python đang chạy. Ghi vào README phiên bản Python và các bước tạo lại môi trường.
 
 ## 2. Xác định đơn vị đếm
 
@@ -40,11 +40,11 @@ for message in messages:
 print(total)  # 2
 ```
 
-`for` lần lượt gán từng chuỗi cho `message`. `casefold()` chuẩn hóa chữ hoa và thường để so sánh. `split()` tách theo khoảng trắng, rồi `join` nối lại bằng một dấu cách. Toán tử `in` trả về giá trị đúng hoặc sai. Dấu thụt dòng cho biết lệnh nào thuộc vòng lặp và điều kiện.
+Ở mỗi lượt lặp, `for` gán một tin nhắn cho biến `message`. Hàm `casefold()` giúp so sánh chuỗi mà không phân biệt chữ hoa và chữ thường. Hàm `split()` tách chuỗi theo khoảng trắng, rồi `join` nối các phần lại bằng một dấu cách. Nếu chuỗi đã chuẩn hóa chứa “hoàn tiền”, phép kiểm tra bằng `in` trả về `True` và chương trình tăng `total` thêm một. Hãy nhìn vào độ thụt đầu dòng để xác định câu lệnh nào nằm trong vòng lặp và câu lệnh nào nằm trong nhánh `if`.
 
-Tin thứ ba đóng góp đúng một đơn vị. Nếu mục tiêu là đếm số lần cụm từ xuất hiện, kết quả phải là ba. Hai cách đếm trả lời hai câu hỏi khác nhau. Ghi rõ lựa chọn trước khi viết test.
+Tin thứ ba nhắc đến “hoàn tiền” hai lần. Vì sao chương trình chỉ cộng một? Điều kiện `if` chỉ kiểm tra xem tin đó có chứa cụm từ hay không. Trong cả danh sách có hai tin khớp, nhưng cụm từ xuất hiện tổng cộng ba lần. Trước khi viết kiểm thử, hãy xác định bạn muốn đếm tin nhắn hay đếm số lần xuất hiện.
 
-## 3. Tách logic khỏi cách nhận dữ liệu
+## 3. Tách phần xử lý khỏi cách nhận dữ liệu
 
 Lưu đoạn mã độc lập dưới đây thành `count_tickets.py` trong thư mục thực hành. Phần xử lý chính trả về số nguyên, còn `main` nhận tham số và in kết quả.
 
@@ -94,7 +94,7 @@ if __name__ == "__main__":
 
 Ký hiệu `-> int` mô tả kiểu trả về dự kiến. Python không tự kiểm tra mọi chú thích kiểu lúc chạy. Ví dụ, nếu nguồn JSON trả về `null` thay cho tin nhắn, hãy kiểm tra dữ liệu ngay khi đọc. Đừng tự động biến giá trị thiếu thành chữ `"None"`.
 
-Hàm `normalize` dùng NFC để hai cách mã hóa dấu tiếng Việt tương đương có cùng biểu diễn. Trong `sum`, biểu thức sinh tạo một số 1 cho mỗi tin khớp. Trường hợp từ khóa rỗng cần xử lý riêng vì chuỗi rỗng nằm trong mọi chuỗi.
+Hàm `normalize` dùng dạng chuẩn Unicode NFC để những chữ tiếng Việt có dấu được mã hóa theo các cách tương đương có cùng biểu diễn. Trong `sum`, biểu thức sinh trả về số 1 cho mỗi tin khớp. Cần kiểm tra từ khóa rỗng trước, vì phép tìm chuỗi rỗng trong bất kỳ chuỗi nào cũng trả về `True`.
 
 Chạy lần lượt các lệnh dưới đây. Hai lệnh đầu cho kết quả 2 và 1. Lệnh cuối phải báo bốn kiểm thử thành công.
 
@@ -104,7 +104,7 @@ python count_tickets.py --keyword "hóa đơn" "Gửi hóa đơn" "Xin chào"
 python -m unittest -v count_tickets
 ```
 
-Khi `unittest` nhập mô-đun, điều kiện `__name__ == "__main__"` sai nên CLI không chạy. Nhờ đó, có thể gọi cùng một hàm từ test, CLI và sau này từ API. Thử `python count_tickets.py --keyword " "` để xem thông báo lỗi và mã thoát khác 0.
+Khi `unittest` nạp mô-đun để chạy kiểm thử, điều kiện `__name__ == "__main__"` không thỏa mãn nên chương trình sẽ bỏ qua phần đọc tham số dòng lệnh. Bạn có thể dùng lại cùng một hàm đếm trong bài kiểm thử, trên dòng lệnh và sau này trong API. Thử chạy `python count_tickets.py --keyword " "` để xem thông báo lỗi. Khi đó chương trình trả về mã thoát khác 0.
 
 ## 4. Lưu một thay đổi có thể xem lại
 
@@ -132,11 +132,11 @@ git commit -m "Count support messages matching a normalized phrase"
 | --- | --- |
 | Máy báo thiếu gói dù đã cài | So đường dẫn `sys.executable` với môi trường dự kiến |
 | CLI nhận ba tin thay vì một | Đặt mỗi tin nhiều từ trong một cặp dấu nháy |
-| Kết quả hợp lệ về cú pháp nhưng sai ý | Kiểm tra những câu phủ định như “tôi không muốn hoàn tiền” |
+| Đếm đúng cụm từ nhưng hiểu sai ý khách | Kiểm tra những câu phủ định như “tôi không muốn hoàn tiền” |
 
 ## Bài tập
 
-1. Viết test cho hai tin giống hệt nhau, mỗi tin lặp cụm “hoàn tiền” hai lần. Kết quả bao nhiêu?
+1. Viết kiểm thử cho hai tin giống hệt nhau, mỗi tin lặp cụm “hoàn tiền” hai lần. Nếu đếm theo tin nhắn, hàm cần trả về bao nhiêu?
 2. Tìm một câu mà công cụ đếm đúng theo quy tắc, nhưng sẽ phân loại sai nếu dùng để phát hiện yêu cầu thực sự.
 
 <details>
@@ -149,7 +149,7 @@ git commit -m "Count support messages matching a normalized phrase"
 
 ## Khi nào học tiếp?
 
-Bạn có thể tự dựng môi trường, giải thích vì sao một tin chỉ được đếm một lần, thêm một test thất bại rồi sửa code để test qua, và đọc được chính xác phần thay đổi trước commit.
+Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ được đếm một lần rồi viết một kiểm thử mà chương trình hiện tại chưa vượt qua. Khi bạn sửa được lỗi và chỉ ra chính xác những gì sắp lưu trong lần commit tiếp theo, bạn đã sẵn sàng học bài 02.
 
 ## Đọc thêm
 

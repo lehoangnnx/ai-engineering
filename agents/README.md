@@ -49,6 +49,14 @@ Dự kiến 6–8 giờ/tuần, thêm 12–18 giờ cho [đồ án](capstone.md)
 - **Sau A7** · [Chuyển hành vi cũ thành bộ kiểm thử](../practice/december.md). Tìm thay đổi cho kết quả đúng kiểu nhưng sai giá trị. Đối chiếu với cách Shopify và Meta tổ chức phản hồi cho agent.
 - **Bảy ngày sau A8** · [Tự chấm bản phát hành](../practice/release/README.md) trước khi xem lại ví dụ cũ. Sau đó viết quyết định có dẫn chứng trong [phiếu học](workbook.md).
 
+## Học sâu khi đã làm xong ví dụ
+
+- Sau A2 và A3, thử [xử lý ký ức đã bị xóa](../deep/memory-lab.md) và [đọc thông điệp MCP thật qua stdio](../deep/mcp/README.md).
+- Sau A4 và A5, thử [truy xuất có bộ lọc](../deep/retrieval-lab.md) và [gây lỗi khi chuyển sự kiện giữa hai kho](../deep/workflows-lab.md).
+- Sau A8, [đo độ bất định](../deep/evidence.md) và [kiểm tra bộ chấm](../deep/judges.md). Nếu tự phục vụ mô hình, thêm [bài tính bộ nhớ và thời gian phản hồi](../deep/serving.md).
+
+Xem [lịch ghép sáu nhánh vào dự án](../deep/README.md). Các buổi đào sâu có thể học riêng sau tám tuần.
+
 ## Học theo công việc
 
 | Bạn muốn làm gì? | Ưu tiên | Bài nộp nên công khai |

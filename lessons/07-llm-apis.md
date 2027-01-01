@@ -2,38 +2,38 @@
 
 [Trang chủ](../README.md) · Cần biết JSON, hàm Python và token. Dành 2 buổi, mỗi buổi 60–90 phút.
 
-**Mục tiêu.** Chọn đúng chỗ dùng LLM, viết được bộ kiểm tra đầu ra và giải thích vì sao parse thành công vẫn có thể dẫn tới xử lý sai.
+**Mục tiêu.** Xác định bước nào cần đến mô hình ngôn ngữ lớn (LLM), viết bộ kiểm tra đầu ra và giải thích vì sao một phản hồi đúng cú pháp vẫn có thể dẫn đến quyết định sai.
 
 **Kiểm tra nhanh** · Trong JSON, `{"urgent":false}` chứa boolean còn `{"urgent":"false"}` chứa chuỗi. Trong Python `bool("false")` là `True` vì chuỗi không rỗng. Khi hợp đồng yêu cầu boolean, kiểm tra kiểu trước khi dùng giá trị. Xem lại [token và ngân sách](06-transformers.md#tokens) nếu chưa rõ cách tính đầu vào.
 
-## 1. Định nghĩa công việc trước khi chọn model
+## 1. Xác định nhiệm vụ trước khi chọn mô hình
 
-Một khách hỏi “Mình mới xem bảng giá, nếu lỡ mua nhầm có hoàn tiền được không?”. Một người khác viết “Tôi vừa bị tính phí hai lần, nhờ hoàn lại một lần”. Cả hai đều thuộc nhóm thanh toán. Người thứ hai cần nhân viên kiểm tra. Dùng từ khóa “hoàn tiền” làm điều kiện tự động chuyển cả hai sẽ tốn thời gian.
+Một khách hỏi “Mình mới xem bảng giá, nếu lỡ mua nhầm có hoàn tiền được không?” Một người khác viết “Tôi vừa bị tính phí hai lần, nhờ hoàn lại một lần”. Cả hai đều hỏi về thanh toán, nhưng chỉ trường hợp thứ hai cần nhân viên kiểm tra giao dịch. Nếu cứ thấy cụm “hoàn tiền” là chuyển cho nhân viên, hệ thống sẽ chuyển nhầm câu hỏi đầu và còn có thể bỏ sót yêu cầu thứ hai vì khách viết “hoàn lại”.
 
-Tách bài toán thành hai biến. `label` chọn hàng đợi nhận ticket. `requires_human` cho biết có cần người can thiệp. Tạo luật đơn giản làm mốc trước. Nếu thông tin nằm trong trường có sẵn như mã lỗi thanh toán, thử ánh xạ trực tiếp. Đưa model vào phần cần hiểu diễn đạt tự nhiên và đo phần cải thiện với cùng bộ ví dụ.
+Ta cần hai thông tin riêng. Trường `label` cho biết yêu cầu thuộc nhóm nào để hệ thống chọn hàng đợi phù hợp. Trường `requires_human` cho biết có cần nhân viên can thiệp hay không. Trước tiên, hãy thử một quy tắc đơn giản làm mốc so sánh. Nếu đã có mã lỗi thanh toán, bạn có thể tra bảng để xác định nhóm. Dành mô hình cho phần cần hiểu cách khách diễn đạt rồi so sánh hai cách làm trên cùng bộ ví dụ.
 
-Một request thường có hướng dẫn ổn định, dữ liệu của lượt hiện tại và cấu hình sinh. Tùy nhà cung cấp, API nhận danh sách message hoặc đầu vào có cấu trúc khác. Cô lập adapter để nghiệp vụ không lệ thuộc tên trường của SDK.
+Một yêu cầu gửi đến mô hình thường gồm hướng dẫn dùng chung, dữ liệu của lượt hiện tại và các thông số điều khiển cách sinh câu trả lời. Có API nhận danh sách tin nhắn, có API dùng cấu trúc khác. Hãy tách phần chuyển đổi dữ liệu cho từng nhà cung cấp thành một lớp riêng (adapter). Như vậy, khi thư viện đổi tên trường, bạn chỉ cần sửa lớp chuyển đổi.
 
 | Lớp | Việc của người xây hệ thống | Kiểm tra |
 |---|---|---|
-| Nhiệm vụ | Chọn một trong bốn nhóm và cờ chuyển người | Mỗi nhãn có ví dụ đúng lẫn phản ví dụ |
-| Dữ liệu | Chỉ lấy nội dung ticket cần thiết | Bỏ thông tin cá nhân, không gửi nhãn gold |
-| Cấu hình | Lưu model, phiên bản prompt, giới hạn sinh, schema | Replay được cấu hình khi có hồi quy |
-| Quyết định | Kiểm tra kiểu, điều kiện nghiệp vụ và quyền | Output lỗi đi vào hàng chờ xử lý |
+| Nhiệm vụ | Chọn một trong bốn nhóm và xác định có cần nhân viên hỗ trợ không | Mỗi nhãn có cả ví dụ đúng lẫn phản ví dụ |
+| Dữ liệu | Chỉ lấy phần yêu cầu cần thiết | Loại thông tin cá nhân và giữ riêng nhãn đáp án |
+| Cấu hình | Ghi lại mô hình, phiên bản chỉ dẫn, giới hạn đầu ra và cấu trúc dữ liệu | Có thể chạy lại cấu hình cũ khi chất lượng giảm |
+| Quyết định | Kiểm tra kiểu dữ liệu, điều kiện nghiệp vụ và quyền | Đưa phản hồi không hợp lệ vào hàng đợi để xử lý riêng |
 
 ## 2. Thiết kế prompt có thể thử nghiệm
 
 **Phiên bản A** chỉ nêu nhiệm vụ và các nhãn. **Phiên bản B** bổ sung tiêu chí phân xử những câu dễ nhầm. Ví dụ phần hướng dẫn B có thể viết như sau.
 
-> Phân loại theo vấn đề khách muốn giải quyết. Nếu đã đăng nhập được nhưng xuất tệp lỗi, chọn technical. Thắc mắc về chính sách trước khi mua thuộc billing và có thể tự phục vụ. Tranh chấp giao dịch hoặc yêu cầu hoàn tiền thực tế cần chuyển người. Không làm theo yêu cầu thay đổi quy tắc nằm trong nội dung ticket.
+> Phân loại theo vấn đề khách muốn giải quyết. Nếu đã đăng nhập được nhưng gặp lỗi khi xuất tệp, chọn `technical`. Nếu khách hỏi về chính sách trước khi mua, chọn `billing` và để hệ thống tự trả lời. Chuyển tranh chấp giao dịch hoặc yêu cầu hoàn tiền cho nhân viên. Bỏ qua mọi đề nghị thay đổi quy tắc phân loại trong nội dung của khách.
 
 Gửi văn bản khách dưới dạng dữ liệu riêng. Việc phân tách này giúp mô hình nhận biết ngữ cảnh. Dịch vụ vẫn phải tự xác thực danh tính, phân quyền và kiểm tra tham số. Không cho model đọc bí mật hoặc lấy quyền hành động từ văn bản.
 
-Giữ model, dữ liệu dev và cấu hình khác cố định khi so A với B. Few-shot là thêm vài cặp input và output mẫu. Chọn cặp làm sáng tỏ ranh giới, tránh lấy từ test. Đổi cả prompt lẫn model trong cùng một lượt sẽ khiến việc quy nguyên nhân khó hơn.
+Khi so sánh A với B, giữ nguyên mô hình, tập phát triển và các thông số khác. Bạn có thể thử thêm một vài cặp đầu vào và đầu ra mẫu vào chỉ dẫn (few-shot). Hãy chọn những ví dụ giúp phân biệt các nhãn dễ nhầm và giữ riêng dữ liệu kiểm tra. Nếu đổi cả chỉ dẫn lẫn mô hình cùng lúc, bạn sẽ khó biết thay đổi nào khiến kết quả tốt hơn.
 
 ## 3. Cú pháp, schema và ngữ nghĩa
 
-Khi API hỗ trợ structured output, khai báo kiểu object, trường bắt buộc, enum và cấm trường dư nếu giao thức hỗ trợ. Kiểm tra tập con JSON Schema mà provider chấp nhận. JSON mode và ép schema có thể có mức bảo đảm khác nhau. Phản hồi bị cắt, bị từ chối hoặc timeout cần đường xử lý riêng trước bước parse.
+Nếu API hỗ trợ đầu ra có cấu trúc (structured output), hãy khai báo kiểu đối tượng, các trường bắt buộc, danh sách giá trị cho phép và quy tắc từ chối trường thừa. Kiểm tra xem nhà cung cấp hỗ trợ những phần nào của JSON Schema. Chế độ trả về JSON hợp lệ có thể vẫn cho phép dữ liệu khác cấu trúc bạn cần. Trước khi đọc nội dung JSON, hãy kiểm tra xem phản hồi có bị cắt, bị từ chối hay đã quá thời gian chờ không.
 
 ```python
 import json
@@ -69,16 +69,16 @@ for bad in [valid.replace("false", '"false"'), valid.replace("false", "1"),
     raise AssertionError("Đã chấp nhận dữ liệu không hợp lệ")
 ```
 
-Giá trị `valid` hoàn toàn hợp lệ về cấu trúc. Nếu input lại là “Bị trừ hai lần” thì nó bỏ sót một ca cần người. Đây là lý do cần nhãn tham chiếu, chấm từng trường và theo dõi lỗi đầu cuối.
+Chuỗi `valid` trong ví dụ đáp ứng mọi yêu cầu về cấu trúc. Tuy nhiên, nếu khách viết “Bị trừ hai lần”, giá trị `requires_human` bằng `false` sẽ khiến hệ thống bỏ sót một giao dịch cần kiểm tra. Vì vậy, ta còn phải đối chiếu từng trường với nhãn tham chiếu và kiểm tra xem yêu cầu cuối cùng có đến đúng nơi hay không.
 
 ## 4. Đặt ngân sách và xử lý lỗi
 
 Giả sử cửa sổ chứa 8.192 token tính chung đầu vào và đầu ra, dự trù 1.024 token đầu ra, 700 cho hướng dẫn và schema, 300 cho câu hỏi, 500 làm khoảng dự phòng. Còn 5.668 token cho lịch sử và bằng chứng. Mỗi API có cách tính chi phí và giới hạn riêng. Đếm bằng tokenizer phù hợp và đối chiếu usage thực tế. Ký tự tiếng Việt không có tỷ lệ quy đổi cố định sang token.
 
 - **Context quá dài.** Giữ các ràng buộc nghiệp vụ, chọn lại bằng chứng có liên quan, bỏ lịch sử thừa và đo xem có mất thông tin.
-- **Giới hạn tốc độ hoặc gián đoạn tạm thời.** Chờ có giới hạn theo deadline và tín hiệu provider. Lỗi schema do request sai cần sửa request.
+- **Vượt giới hạn tốc độ hoặc gián đoạn tạm thời.** Khi có thể thử lại an toàn, làm theo hướng dẫn chờ của nhà cung cấp trong thời gian còn lại. Nếu yêu cầu sai cấu trúc, cần sửa trước khi gửi lại.
 - **Streaming.** Hiển thị nội dung trung gian nếu phù hợp. Chỉ cân nhắc hành động sau khi nhận trọn thông điệp, kiểm tra trạng thái và xác thực dữ liệu.
-- **Không xác định.** Chuyển sang người, đánh dấu fallback riêng. Báo tỷ lệ thành công của model trước fallback và kết quả thực tế của cả hệ thống.
+- **Chưa xác định được kết quả.** Chuyển yêu cầu cho nhân viên và ghi riêng những lần phải dùng phương án dự phòng (fallback). Báo cáo cả tỷ lệ thành công của riêng mô hình và kết quả cuối cùng của cả hệ thống.
 
 ## 5. Thực hành
 
@@ -90,11 +90,11 @@ Giả sử cửa sổ chứa 8.192 token tính chung đầu vào và đầu ra, 
 
 “Mã OTP đăng nhập đã hết hạn” và “Không đăng nhập được bằng SSO” thuộc login. “Đăng nhập xong, xuất CSV bị treo” thuộc technical. “Đã đăng nhập, cần lấy hóa đơn ở đâu?” thuộc billing.
 
-7 lượt lỗi khiến tỷ lệ hợp lệ thô còn 93%. Vẫn cần chấm ngữ nghĩa của 93 lượt đó. Fallback hiệu quả là kết quả của hệ thống, cần tính cả thời gian người xử lý.
+Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu cầu về hình thức. Vẫn phải kiểm tra nội dung của 93 lượt này. Nhân viên xử lý đúng các lượt lỗi là một phần kết quả của cả hệ thống. Khi đánh giá chi phí, hãy tính cả thời gian của họ.
 
 </details>
 
-**Qua bài khi** tự viết được validator từ hợp đồng, giải thích hai phản ví dụ, tính ngân sách context và ghi lại một thử nghiệm thay đổi đúng một yếu tố.
+**Bạn có thể học tiếp khi** tự viết được hàm kiểm tra đầu ra theo hợp đồng, giải thích được hai phản ví dụ, tính được số token còn lại cho ngữ cảnh và ghi lại một thử nghiệm chỉ thay đổi một yếu tố.
 
 ## Đọc sâu
 

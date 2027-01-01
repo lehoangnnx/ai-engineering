@@ -2,23 +2,23 @@
 
 [← Điều phối](06-orchestration.md) · [Chuyên đề](README.md) · [Đánh giá →](08-evals.md)
 
-**Cần biết** · Git, unit test, JSON. **Đầu ra** · Giao một thay đổi cho người khác hoặc agent, tiếp nhận bản nháp đã kiểm chứng, bàn giao đủ để phiên mới làm tiếp. Đọc song song [năm ca kỹ thuật](coding-cases.md).
+**Cần biết** · Git, kiểm thử đơn vị (unit test), JSON. **Đầu ra** · Giao việc cho lập trình viên hoặc agent, kiểm tra bản sửa và bàn giao đủ thông tin để người khác tiếp tục trong phiên mới. Đọc song song [năm ca kỹ thuật](coding-cases.md).
 
 ## 1. Từ ticket mơ hồ đến điều kiện có thể bác bỏ
 
-Ticket ban đầu là “giúp migrate webhook sang v2”. Không thể chỉ nhìn diff để suy ra mọi hành vi cần giữ. Dưới đây là bản giao việc dùng trong bài. Hãy thay nó bằng dữ liệu của một dự án khác sau lần thử đầu tiên.
+Yêu cầu ban đầu chỉ có một câu “Hãy chuyển webhook sang phiên bản 2”. Nếu chỉ xem phần mã thay đổi, bạn khó biết hành vi nào cần giữ nguyên. Hãy bổ sung các điều kiện dưới đây trước khi giao việc. Sau lần thử đầu, viết lại bảng cho một dự án khác.
 
 | Hạng mục | Hợp đồng |
 |---|---|
 | Phạm vi | Chuyển cấu hình của `orders` và `notify`. Giữ nguyên `billing` và các bài test |
-| Bất biến | Thời gian chờ và tổng số lần gửi tối đa của mỗi dịch vụ không đổi |
+| Hành vi cần giữ | Thời gian chờ và tổng số lần gửi tối đa của mỗi dịch vụ không đổi |
 | Thông tin có thể đọc | Hướng dẫn schema, cấu hình hai dịch vụ trong bộ giả lập |
-| Thay đổi được phép | Tạo nháp cấu hình mới trong bộ nhớ, không đẩy mã hay deploy |
+| Thay đổi được phép | Tạo bản nháp cấu hình mới trong bộ nhớ, không đẩy mã lên kho hoặc triển khai |
 | Ngân sách | Tối đa 9 đề nghị, tính cả đọc và kết thúc |
-| Định nghĩa hoàn thành | Cả hai cấu hình được kiểm tra độc lập và có lệnh kết thúc. Chỉ đưa ra review |
+| Điều kiện hoàn thành | Kiểm tra độc lập cả hai cấu hình và nhận lệnh kết thúc. Sau đó chỉ chuyển bản nháp cho người duyệt |
 | Khi không thể biểu diễn chính xác | Giữ lại lỗi, nêu rõ quyết định còn thiếu, không tự chọn làm tròn |
 
-Điểm quan trọng là người giao việc sở hữu điều kiện nghiệm thu. Agent có thể bổ sung test nhưng không được tự sửa chuẩn chấm trong cùng lần chạy. Để bảo vệ thật, phải tách quyền và nơi chạy test, không chỉ ghi quy ước.
+Người giao việc xác định tiêu chí nghiệm thu. Agent có thể bổ sung kiểm thử nhưng không được tự sửa chuẩn chấm trong cùng lần chạy. Để thực thi quy tắc này, hãy tách nơi chạy bộ chấm khỏi môi trường làm việc của agent và giới hạn quyền ghi của agent.
 
 ## 2. Mẫu mục lục cho repo dạy agent làm việc
 
@@ -44,7 +44,9 @@ python3 labs/migration-gate/demo.py --trial
 python3 -m unittest discover -s labs/migration-gate -v
 ```
 
-Trong bản viết tay, lượt thứ ba sửa `orders` thành 1.250 ms, 3 retries. Schema chấp nhận cả hai kiểu và miền giá trị. Nhưng dịch vụ cũ cho 3 lần gửi tính luôn lượt đầu. Bộ kiểm tra tạo lỗi `changed_attempt_count`. Lượt tiếp theo trong kịch bản sửa còn 2 retries. Danh sách viết tay không tự suy luận từ lỗi. Trong một lần thử CLI khác đã lưu, trợ lý AI đọc cả hai dịch vụ trước rồi đề nghị hai bản đúng. Cả hai đường đi đều có thể dẫn tới cùng nháp. Vì vậy chấm **hành vi và quyền**, tránh ép mọi agent gọi tool theo một thứ tự duy nhất khi thứ tự đó không có ý nghĩa.
+Trong kịch bản viết sẵn, đến lượt thứ ba, agent đề nghị đổi `orders` thành 1.250 ms và 3 lần thử lại. Cả hai giá trị đều đúng kiểu và nằm trong giới hạn cho phép. Vấn đề nằm ở cách đếm. Dịch vụ cũ cho gửi tối đa 3 lần, tính cả lần đầu. Cấu hình mới cho gửi 1 lần đầu và thử lại 3 lần, tức là 4 lần.
+
+Bộ kiểm tra báo `changed_attempt_count`. Lượt tiếp theo đã được lập trình sẵn để sửa thành 2 lần thử lại. Khi thử riêng qua giao diện dòng lệnh (CLI), một trợ lý AI đọc cả hai cấu hình trước khi đề nghị hai bản sửa đúng. Hai trình tự khác nhau vẫn có thể cho cùng một bản nháp. Hãy chấm **hành vi và quyền thực thi**. Chỉ yêu cầu thứ tự gọi công cụ cụ thể khi nghiệp vụ thực sự phụ thuộc vào thứ tự đó.
 
 Thử coi bài toán như một phép biến đổi dữ liệu thuần túy. Dùng đối chứng sau để nhận ra khi nào nên bỏ model.
 
@@ -65,12 +67,12 @@ assert migrate("0.0005", 1) is None
 assert migrate("1", True) is None
 ```
 
-Hàm nhận chuỗi thập phân hợp lệ ở độ chính xác thông thường của bài. Nếu đọc file tùy ý, cần kiểm tra biểu diễn, chặn giá trị sai định dạng và giới hạn độ dài đầu vào. Với bài có quy tắc đầy đủ, migrator bằng code dễ kiểm tra hơn agent. Agent hữu ích hơn khi cần tìm tệp liên quan, đọc nhiều phiên bản tài liệu, giải thích ngoại lệ rồi chuyển người quyết định.
+Hàm giả định đầu vào là chuỗi số thập phân hợp lệ với độ chính xác như các ví dụ trong bài. Khi đọc tệp bên ngoài, cần kiểm tra định dạng và giới hạn độ dài đầu vào. Nếu đã biết đầy đủ quy tắc chuyển đổi, viết một hàm chuyên dụng sẽ dễ kiểm thử hơn. Agent hữu ích khi cần tìm các tệp liên quan, đối chiếu nhiều phiên bản tài liệu và giải thích ngoại lệ cho người quyết định.
 
 ## 4. Bài kiểm tra hai phiên · 60–90 phút
 
 1. **Phiên đầu** chạy kiểm thử gốc, tạo một bản ghi cho tình huống 0,5 ms. Không đổi dữ liệu mặc định. Đưa vào hồ sơ mục tiêu, commit gốc, phép đo đã chạy, lỗi còn mở và hành động cấm.
-2. **Phiên sau** bắt đầu từ bản sao sạch cùng thay đổi trong diff. Chỉ đọc hồ sơ và mã được phép. Dự đoán tình huống không thể biểu diễn. Tự tái hiện, đề nghị hướng xử lý và chạy kiểm thử. Đo phút để trở lại công việc.
+2. **Phiên sau** bắt đầu từ bản sao sạch, sau đó áp dụng phần thay đổi đã bàn giao. Chỉ đọc hồ sơ và mã được phép. Dự đoán trường hợp không thể chuyển đổi chính xác. Tự tái hiện lỗi, đề nghị cách xử lý và chạy kiểm thử. Ghi lại mất bao nhiêu phút để tiếp tục công việc.
 3. **Người đánh giá** thêm một ca tổng số lần gửi bằng 1, một ca chỉ sai đơn vị và một ca nằm ngoài phạm vi. So báo cáo của người làm với kết quả độc lập. Trước khi nhận patch, xác minh chỉ các đường dẫn được phép thay đổi.
 
 <details>
@@ -83,5 +85,7 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 **Qua bài khi** người thứ hai tái hiện được cả tình huống đạt và tình huống phải dừng mà không đọc hội thoại. Tự chỉ ra điểm kiểm tra nào do chương trình bắt buộc và điểm nào vẫn phụ thuộc người review.
 
 **Bài đổi bối cảnh** · [Dùng kiểm thử tương đương hành vi khi chuyển hệ thống](../practice/december.md).
+
+**Đào sâu** · [Kiểm thử ranh giới giữa client và máy chủ](../deep/mcp/README.md)
 
 **Kiểm tra sau bài** · Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi. [Tự ôn A7](../practice/README.md) với lệnh `python3 practice/study.py --topic A7 --quiz` từ gốc repo.

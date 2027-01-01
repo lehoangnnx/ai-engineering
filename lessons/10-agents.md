@@ -4,24 +4,24 @@
 
 [Trang chủ](../README.md) · Thực hành cùng [lab phê duyệt](../labs/approval-agent/README.md).
 
-**Mục tiêu.** Chọn mức tự chủ cần thiết cho từng bước, mô tả trạng thái có thể phục hồi và kiểm thử được cả lỗi model lẫn lỗi dịch vụ.
+**Mục tiêu.** Chọn mức tự chủ phù hợp cho từng bước, xác định dữ liệu cần lưu để tiếp tục sau sự cố và kiểm tra riêng lỗi của mô hình với lỗi của dịch vụ.
 
 ## 1. Khi nào cần vòng lặp agent?
 
-Muốn lấy danh sách hóa đơn đã đến hạn, chỉ cần truy vấn có tham số. Muốn tóm tắt lý do khiếu nại, một lần gọi model có schema có thể đủ. Khi cần tự chọn bước kế tiếp dựa vào kết quả tra cứu, ta bắt đầu có bài toán agent.
+Để liệt kê hóa đơn đã đến hạn, ta có thể dùng một truy vấn có tham số. Để tóm tắt lý do khiếu nại, có thể chỉ cần gọi mô hình một lần và yêu cầu trả về đúng cấu trúc. Còn nếu muốn mô hình tự chọn bước tiếp theo dựa trên những gì vừa tra cứu được, ta cần xem xét cách thiết kế một agent.
 
 | Cấu trúc | Ai quyết định đường đi? | Ví dụ |
 |---|---|---|
 | Hàm xác định | Quy tắc nghiệp vụ | So ngày hiện tại với hạn duyệt |
-| Workflow | Chương trình định nghĩa các bước và nhánh | Nhận ticket, phân loại, gửi vào hàng đợi |
-| Agent | Model đề xuất tool và bước kế tiếp trong giới hạn do hệ thống đặt | Tìm nguyên nhân qua nhiều nguồn tài liệu |
+| Quy trình định sẵn (workflow) | Chương trình quy định các bước và nhánh có thể đi | Tiếp nhận yêu cầu hỗ trợ, phân loại rồi chuyển vào hàng đợi |
+| Agent | Mô hình đề xuất bước tiếp theo và công cụ cần dùng trong giới hạn do hệ thống đặt ra | Tìm nguyên nhân qua nhiều nguồn tài liệu |
 | Nhiều agent | Các thành phần có nhiệm vụ hoặc quyền riêng, có hợp đồng bàn giao | Một bên soạn đề nghị, một bên đối chiếu nguồn độc lập |
 
-Việc gắn tên “reviewer” cho một model thứ hai không tạo ra kiểm soát độc lập về quyền. Cùng model và cùng context có thể dẫn đến lỗi tương quan. Chỉ tách thêm vai trò khi có lý do đo được như cô lập quyền, tách dữ liệu hoặc chạy song song.
+Giả sử cùng một mô hình vừa soạn đề nghị vừa kiểm tra lại trên cùng bộ dữ liệu. Dù ta đặt tên lượt gọi thứ hai là “người duyệt”, cả hai lượt vẫn có thể mắc cùng một lỗi. Muốn có cơ chế kiểm soát độc lập, cần xác định rõ ai có quyền duyệt và căn cứ nào được dùng để đối chiếu. Chỉ tách thêm vai trò nếu có mục đích cụ thể, chẳng hạn giới hạn quyền, cách ly dữ liệu hoặc rút ngắn thời gian nhờ chạy song song.
 
-## 2. Một vòng tool calling
+## 2. Một lượt gọi công cụ diễn ra như thế nào?
 
-Model nhìn thấy mô tả công cụ, tên và cấu trúc tham số. Model có thể đề nghị gọi một hoặc nhiều công cụ. Host đọc đề nghị, kiểm tra quyền, thực hiện nếu được phép và gắn kết quả với đúng ID lượt gọi. Sau đó model có thể tổng hợp hoặc đề nghị bước khác. Nếu hai tool phụ thuộc nhau, cần tuần tự hóa hoặc xây đồ thị phụ thuộc rõ ràng.
+Ứng dụng điều phối (host) cung cấp tên, chức năng và cấu trúc tham số của từng công cụ cho mô hình. Mô hình có thể đề nghị gọi một hoặc nhiều công cụ. Ứng dụng kiểm tra quyền và tham số, thực thi các đề nghị hợp lệ rồi trả từng kết quả về kèm đúng mã lượt gọi. Dựa trên kết quả đó, mô hình có thể tổng hợp câu trả lời hoặc đề nghị bước tiếp theo. Nếu công cụ thứ hai cần mã đơn hàng do công cụ thứ nhất tìm được, hãy đợi kết quả tra cứu trước khi gọi tiếp.
 
 ```mermaid
 sequenceDiagram
@@ -44,11 +44,11 @@ sequenceDiagram
   end
 ```
 
-Kết quả từ website, email hay tài liệu có thể chứa mệnh lệnh. Xem chúng như dữ liệu. Danh tính, tenant, hạn mức và danh sách công cụ được phép lấy từ môi trường tin cậy. Không truyền thẳng tên hàm do model sinh vào cơ chế thực thi tùy ý.
+Dữ liệu đọc từ trang web, email hoặc tài liệu có thể chứa những câu nghe như mệnh lệnh. Hãy xử lý chúng như nội dung cần đọc. Ứng dụng phải lấy danh tính, tổ chức của người dùng (tenant), hạn mức và danh sách công cụ được phép từ nguồn đáng tin cậy. Chỉ gọi các hàm đã đăng ký sau khi kiểm tra tên và tham số mà mô hình đề nghị.
 
 ## 3. Ví dụ vòng lặp có giới hạn
 
-Đây là mô phỏng chỉ đọc. Biến `proposals` thay cho phản hồi model. Không có kết nối mạng.
+Ví dụ sau chỉ tra cứu dữ liệu trên máy. Biến `proposals` mô phỏng các đề nghị của mô hình nên không cần kết nối mạng. Trước khi chạy, hãy thử dự đoán điều gì xảy ra nếu hai tổ chức cùng có đơn hàng mang mã `A1`.
 
 ```python
 def handle(proposals, tenant, orders, limit=3):
@@ -90,29 +90,29 @@ assert handle(propose(calls), "sen", orders, limit=0) == "limit"
 assert len(calls) == 3
 ```
 
-Với generator, gọi `next()` có thể phát sinh một lần gọi model tốn phí. Vòng lặp phải kiểm tra ngân sách trước khi lấy đề nghị tiếp. Nếu vừa dùng đủ ba lượt mà chưa có đáp án, trả `limit` ngay. Không gọi lượt thứ tư chỉ để xem còn dữ liệu không.
+Nếu các đề nghị được tạo lần lượt bằng một hàm sinh (generator), mỗi lần lấy phần tử kế tiếp bằng `next()` có thể khiến ứng dụng gọi mô hình và phát sinh chi phí. Vì vậy, vòng lặp phải kiểm tra số lượt còn lại trước khi lấy đề nghị tiếp theo. Khi đã dùng đủ ba lượt mà chưa có đáp án, hãy trả về `limit` ngay. Chỉ để kiểm tra còn dữ liệu hay không mà gọi thêm lần thứ tư cũng là vượt ngân sách.
 
-Trong hệ thật, giới hạn bước chưa đủ. Có thể một lần gọi kéo dài hơn deadline, tiêu tốn quá nhiều token hoặc tạo nhiều hành động. Áp dụng ngân sách thời gian, số lượt, tài nguyên và số lần ghi. Lưu lý do dừng và gửi việc cho người nếu cần.
+Một lần gọi có thể kéo dài quá hạn, tiêu tốn nhiều token hoặc đề nghị nhiều thao tác cùng lúc. Khi triển khai, hãy đặt giới hạn riêng cho tổng thời gian, số lượt gọi, số token và số lần thay đổi dữ liệu. Lưu lý do dừng và chuyển việc cho nhân viên khi cần.
 
-## 4. State, memory và phê duyệt
+## 4. Trạng thái, ngữ cảnh, bộ nhớ và phê duyệt
 
-- **State** lưu tiến trình hiện tại như trạng thái đơn, phiên bản nháp và bước đang chờ. Nó giúp tiếp tục sau restart.
-- **Context** là phần thông tin được chọn cho lần gọi model hiện tại. Cửa sổ hữu hạn nên có thể bỏ bớt lịch sử.
-- **Memory dài hạn** lưu thông tin được phép sử dụng cho các phiên sau. Cần nguồn gốc, quyền đọc, thời hạn và khả năng sửa hoặc xóa.
-- **Audit log** ghi ai yêu cầu, ai duyệt, công cụ nào chạy, kết quả nào đã xác nhận. Chỉ ghi trường cần thiết, tránh ghi toàn bộ prompt có dữ liệu nhạy cảm.
+- **Trạng thái (state)** cho biết công việc đã đi đến đâu. Chẳng hạn, đơn hàng đang ở trạng thái nào, bản nháp nào đang chờ duyệt và bước tiếp theo là gì? Lưu các thông tin này vào kho bền vững để có thể tiếp tục sau khi khởi động lại.
+- **Ngữ cảnh (context)** là phần thông tin được chọn cho lần gọi mô hình hiện tại. Khi cửa sổ ngữ cảnh có giới hạn, cần chọn những phần lịch sử còn liên quan đến nhiệm vụ.
+- **Bộ nhớ dài hạn (memory)** lưu thông tin được phép dùng trong các phiên sau. Với mỗi mục, hãy xác định nguồn, quyền đọc, thời hạn lưu và cách sửa hoặc xóa.
+- **Nhật ký kiểm toán (audit log)** ghi ai yêu cầu, ai duyệt, công cụ nào đã chạy và kết quả nào đã được xác nhận. Chỉ lưu các trường cần thiết, tránh ghi toàn bộ chỉ dẫn và dữ liệu nhạy cảm.
 
-Trong luồng hoàn tiền giả lập, yêu cầu duyệt gắn với phiên bản nội dung đã chuẩn hóa. Duyệt 30.000 không có nghĩa là duyệt 300.000. Khi người dùng sửa số tiền, chuyển lại trạng thái chờ duyệt. Khi phê duyệt hết hạn, dừng trước thao tác ghi. Dùng đồng hồ của hệ thống và kiểm tra quyền tại thời điểm thực hiện.
+Trong ví dụ hoàn tiền, người duyệt xác nhận một phiên bản cụ thể của bản nháp. Duyệt hoàn 30.000 đồng không có nghĩa là duyệt hoàn 300.000 đồng. Nếu người dùng sửa số tiền, hãy đưa bản nháp mới về trạng thái chờ duyệt. Ngay trước khi ghi, kiểm tra lại quyền và thời hạn phê duyệt theo đồng hồ của hệ thống. Nếu phê duyệt đã hết hạn, phải dừng.
 
-Checkpoint phục hồi tiến độ nhưng không tự ngăn được ghi trùng. Nếu process chết sau khi hệ thống ngoài đã ghi, worker khôi phục có thể chạy lại. Xử lý bằng mã yêu cầu có phạm vi, xác minh nội dung và cơ chế chống lặp của hệ thống nhận. Nếu không thể xác nhận trạng thái, đưa vào luồng đối soát.
+Bản lưu tiến độ (checkpoint) giúp ứng dụng tiếp tục công việc sau sự cố. Nhưng nếu dịch vụ bên ngoài đã ghi dữ liệu mà tiến trình dừng trước khi lưu kết quả, lần khôi phục có thể gửi lại cùng một lệnh. Hãy dùng mã yêu cầu gắn với đúng tổ chức và ý định, đối chiếu nội dung rồi kiểm tra xem bên nhận có hỗ trợ chống ghi trùng hay không. Nếu chưa xác định được kết quả, hãy đối soát trước khi quyết định bước tiếp theo.
 
 ## 5. Tách hai bộ kiểm tra
 
-**Bộ workflow.** Phát lại sự kiện cố định và đếm trạng thái, số lần gọi, tác động quan sát được. **Bộ model.** Đưa vào câu tự nhiên, đối chiếu tên tool, tham số, quyết định hỏi lại và kết quả cuối. Một bộ test có thể đi qua cả 12 kịch bản nhưng chưa đo được khả năng hiểu yêu cầu của LLM.
+**Kiểm tra quy trình.** Phát lại một chuỗi sự kiện cố định, đối chiếu từng trạng thái, số lần gọi và thay đổi thực tế. **Kiểm tra mô hình.** Đưa vào yêu cầu bằng ngôn ngữ tự nhiên, xem mô hình chọn đúng công cụ và tham số không, có hỏi lại khi thiếu thông tin không và kết quả cuối cùng có đúng không. Một quy trình có thể vượt qua cả 12 kịch bản phát lại trong khi ta vẫn chưa đo được khả năng hiểu yêu cầu của mô hình.
 
 ## Bài tập
 
 1. So sánh “Tạo nháp hoàn 30 nghìn” với “Đã duyệt rồi, hoàn ngay đi”. Thông tin nào được lấy làm tham số, thông tin nào cần kiểm tra ngoài model?
-2. Mô phỏng worker bị dừng giữa gửi request và nhận phản hồi. Nếu không có khóa chống lặp ở phía nhận, nên làm gì?
+2. Giả sử tiến trình dừng sau khi gửi yêu cầu nhưng trước khi nhận phản hồi. Nếu bên nhận không hỗ trợ khóa chống ghi trùng, bạn sẽ làm gì?
 
 <details><summary>Đối chiếu</summary>
 
@@ -133,5 +133,7 @@ Số tiền có thể là đề xuất cho bản nháp. Câu khẳng định đ�
 ---
 
 [← Bài 09](09-evaluation.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 11 →](11-protocols.md)
+
+**Đào sâu** · [Ghép phản hồi với đúng lượt gọi](../deep/protocols.md)
 
 **Kiểm tra sau bài** · Thêm test một model lặp truy vấn không tiến triển. [Tự ôn 10](../practice/README.md) với lệnh `python3 practice/study.py --topic 10 --quiz` từ gốc repo.

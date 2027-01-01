@@ -1,6 +1,6 @@
 # Tự học AI Engineering qua bài làm
 
-[Trang chủ](../README.md) · [Bản đồ 28 bài](map.md) · [8 tuần Agent & Harness](../agents/README.md) · [24 tuần từ cơ bản](../paths/README.md#full) · [Tra thuật ngữ](../reference/glossary.md)
+[Trang chủ](../README.md) · [Bản đồ 40 bài](map.md) · [8 tuần Agent & Harness](../agents/README.md) · [24 tuần từ cơ bản](../paths/README.md#full) · [Tra thuật ngữ](../reference/glossary.md)
 
 **Mục tiêu của buổi đầu** là tự tái hiện một lần agent báo thành công nhưng ghi sai, giải thích nguyên nhân bằng dữ liệu, rồi viết một test có thể phát hiện lỗi. Nếu bạn đã làm backend, hãy bắt đầu ở đây. Nếu chưa từng viết hàm hay chạy test, mở [bài 01](../lessons/01-python.md) và dùng `--track core` khi ôn.
 
@@ -57,11 +57,16 @@ flowchart TD
 - **Khi học harness** · Làm ngược lại ở vòng sau. Cố định tiêu chí nghiệm thu, cho agent tự sửa trong phạm vi cho phép, giữ bộ chấm độc lập và xem nó bỏ sót gì. [Lab coding agent](../labs/migration-gate/README.md) có cả chế độ tương tác và phát lại.
 - **Khi đã làm đúng** · Thay một giả định về quyền, bằng chứng hoặc thời gian. Nếu test vẫn xanh khi cố tình làm hỏng logic, sửa phép đo trước. Viết kết luận có cả điều bạn chưa kiểm tra.
 
+## Khi muốn học sâu một công nghệ
+
+Đọc [sáu nhánh chuyên sâu](../deep/README.md). Chọn một hàng rồi tự dự đoán kết quả trước khi chạy. Ví dụ, sau bài về bộ nhớ, thử xóa một bản ghi rồi để sự kiện cũ đến trễ. Sau bài về hiệu năng, xem cùng một máy có thể sinh nhiều token mỗi giây hơn mà vẫn khiến nhiều khách phải chờ quá lâu như thế nào.
+
 ## Ôn 5 phút trên máy
 
 ```sh
 python3 practice/study.py
 python3 practice/study.py --track core --quiz --count 4
+python3 practice/study.py --track deep --quiz --count 2
 python3 practice/study.py --track all --quiz --count 5 --dry
 python3 practice/study.py --topic A5 --quiz
 ```
@@ -70,12 +75,13 @@ python3 practice/study.py --topic A5 --quiz
 |---|---|
 | Không có `--quiz` | Xem các bài và việc nên làm tiếp, mặc định 3 chủ đề |
 | `--track agents` | Mặc định. Chọn 16 chủ đề từ 07–10, các bài nền cần đúng lúc và A1–A8 |
-| `--track core` hoặc `--track all` | 20 bài chính hoặc cả 28 bài. Các lộ trình dùng chung tiến độ của từng bài |
-| `--topic A5` | Chỉ định đúng một bài, kể cả khi chưa tới hạn. Dùng `01` đến `20` hoặc `A1` đến `A8` |
+| `--track deep` | Ôn riêng [12 bài đào sâu](../deep/README.md) theo sáu nhánh. Dùng `--topic P2` nếu muốn chỉ ôn bài MCP qua stdio |
+| `--track core` hoặc `--track all` | 20 bài chính hoặc cả 40 bài. Các lộ trình dùng chung tiến độ của từng bài |
+| `--topic A5` | Chỉ định đúng một bài, kể cả khi chưa tới hạn. Dùng `01` đến `20`, `A1` đến `A8` hoặc mã của [bài chuyên sâu](map.md) |
 | `--quiz` | Mỗi chủ đề hiện một câu. Gõ số hoặc mã được hỏi. `?` tính là chưa biết. `q` hoặc Enter trống để dừng |
 | `--dry` | Đọc tiến độ đã có để chọn câu, không ghi thêm. Bạn có thể thử bao nhiêu lần tùy ý |
 
-Mỗi chủ đề có hai câu ngắn, tổng cộng 56 câu. Trả lời sai thì gặp lại câu đó vào ngày hôm sau. Đúng khi tới hạn thì đổi câu cho lần kế, khoảng cách lần lượt là 1, 3, 7 rồi 21 ngày, sau đó giữ 21 ngày. Làm sớm và đúng không đẩy nhanh lịch. Làm sai khi ôn sớm vẫn đặt lại mốc. Hệ thống ưu tiên bài quá hạn rồi tới chủ đề mới. Lịch này chỉ là một lựa chọn dễ dùng. Có thể dừng khi gặp bài chưa học, hoặc dùng `--topic` để học riêng.
+Mỗi chủ đề có hai câu ngắn, tổng cộng 80 câu. Trả lời sai thì gặp lại câu đó vào ngày hôm sau. Đúng khi tới hạn thì đổi câu cho lần kế, khoảng cách lần lượt là 1, 3, 7 rồi 21 ngày, sau đó giữ 21 ngày. Làm sớm và đúng không đẩy nhanh lịch. Làm sai khi ôn sớm vẫn đặt lại mốc. Hệ thống ưu tiên bài quá hạn rồi tới chủ đề mới. Lịch này chỉ là một lựa chọn dễ dùng. Có thể dừng khi gặp bài chưa học, hoặc dùng `--topic` để học riêng.
 
 Khi làm quiz, máy chỉ ghi ngày, mã bài, phiên bản câu và đúng/sai vào `runs/study-v1.jsonl`. Thư mục nằm trong `.gitignore`. Dùng ngày của máy, không đồng bộ hoặc gửi câu trả lời ra ngoài. Để chuyển máy, sao lưu tệp này riêng. Để thử lại từ đầu, đổi tên tệp và giữ bản cũ. Xem [mã nguồn](study.py) nếu muốn thay lịch.
 
@@ -129,4 +135,4 @@ Quá trình rà bài đã phát hiện và sửa ví dụ lấy thêm đề ngh�
 
 Trong hai lượt thử riêng, trợ lý AI nhận đề và code khởi đầu, chạy bộ chấm như công cụ bên ngoài và tự viết lời giải, không đọc lời giải mẫu. Bài máy chiếu đi từ 5/18 ở bản khởi đầu lên 18/18. Bài phát hành đi từ 6/23 lên 23/23. Sau đó đề được chỉnh để làm rõ biên nhận trống và tách lỗi vượt ngân sách khỏi hồi quy sẵn có. Có thể kiểm chứng lời giải mẫu và bộ chấm bằng `python3 scripts/check.py`.
 
-Hai lượt thử giúp phát hiện đề thiếu rõ ràng. **Chưa có khảo sát theo thời gian trên người học thật.** Điểm kiểm thử code và điểm nhớ không đo trực tiếp năng lực đi làm. Muốn cải thiện giáo trình, hãy [góp ý](../CONTRIBUTING.md) với bài đã thử, dự đoán, ví dụ tái hiện được và chỗ bạn phải tìm nguồn khác để hiểu.
+Hai lượt thử giúp phát hiện đề thiếu rõ ràng. **Chưa có khảo sát theo thời gian trên người học thật.** Kết quả kiểm thử chương trình và điểm ôn tập chỉ phản ánh một phần năng lực thực hành. Muốn cải thiện giáo trình, hãy [góp ý](../CONTRIBUTING.md) với bài đã thử, dự đoán, ví dụ tái hiện được và chỗ bạn phải tìm nguồn khác để hiểu.

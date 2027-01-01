@@ -1,16 +1,18 @@
 # AI Engineering · Học bằng tiếng Việt
 
-**Từ dòng Python đầu tiên đến một dịch vụ AI có thể đo chất lượng, kiểm soát quyền và phục hồi khi gặp lỗi.** Mỗi bài đi từ một câu hỏi kỹ thuật đến ví dụ, bài tập có lời giải và tiêu chí tự đánh giá.
+**Từ chương trình Python đầu tiên đến một dịch vụ AI biết dừng khi thiếu bằng chứng và phục hồi sau sự cố.** Bạn sẽ tự xây từng phần, tạo tình huống làm hệ thống thất bại và đo xem bản sửa có hiệu quả hay không.
 
-[Chọn lộ trình](paths/README.md) · [Kiểm tra đầu vào](reference/diagnostic.md) · [Tra thuật ngữ](reference/glossary.md) · [35 JD](research/README.md) · [22 repo tham khảo](research/repositories.md)
+[20 bài nền tảng và ứng dụng](paths/README.md) · [8 bài Agent & Harness](agents/README.md) · [12 bài chuyên sâu](deep/README.md) · [Bản đồ 40 bài](practice/map.md)
+
+[Kiểm tra đầu vào](reference/diagnostic.md) · [Tra thuật ngữ](reference/glossary.md) · [35 JD](research/README.md) · [22 repo tham khảo](research/repositories.md)
 
 ## Học từ đâu hôm nay?
 
-**Đã làm phần mềm và muốn xây agent?** Mở [kế hoạch buổi đầu](practice/README.md), thử ba câu bằng `python3 practice/study.py --track agents --quiz` rồi dùng [bản đồ 28 bài](practice/map.md) để bù đúng phần còn thiếu. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md).
+Nếu đã làm phần mềm và muốn xây agent, hãy dành [90 phút đầu tiên](practice/README.md) để tái hiện một lỗi cấp quyền sử dụng trùng. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md). Đã có sản phẩm chạy thử? Chọn [một trong sáu sự cố](deep/README.md) gần với vấn đề bạn đang gặp.
 
-- **Tự xây** · [Giữ máy chiếu khi mất phản hồi](practice/workflow/README.md). Viết hàm ra quyết định và kiểm tra bằng 18 tình huống.
+- **Tự viết thuật toán** · [Đặt máy chiếu khi mất phản hồi](practice/workflow/README.md). Viết hàm ra quyết định và kiểm tra bằng 18 tình huống.
 - **Tự đánh giá sau một tuần** · [Chấm bản phát hành agent xuất báo cáo](practice/release/README.md). Xem bạn có nhận ra rủi ro khi đổi bài toán.
-- **Đào sâu** · [Thử tìm tool và nén ngữ cảnh](practice/frontier.md) · [Đọc ca doanh nghiệp cuối 2026 và viết test hành vi](practice/december.md).
+- **Đọc và làm theo** · [Tìm công cụ và nén ngữ cảnh](practice/frontier.md) · [Học từ Shopify và Meta qua bài kiểm tra hành vi](practice/december.md).
 
 ## Chuyên đề · AI Agents & Harness Engineering
 
@@ -18,11 +20,11 @@
 
 [**Bắt đầu lộ trình agent 8 tuần →**](agents/README.md) · [7 ca sản phẩm](agents/field-cases.md) · [5 ca coding](agents/coding-cases.md) · [6 JD chuyên sâu và mã tham khảo](agents/jobs-and-code.md) · [Đồ án](agents/capstone.md)
 
-Học cách chọn giữa code, workflow và agent. Xây context, công cụ, truy xuất thích ứng, phê duyệt, khôi phục, điều phối nhiều agent và bộ kiểm tra cho coding agent. Mỗi bài có tình huống, việc cần tự làm và tiêu chí nghiệm thu. [Phiếu tự học](agents/workbook.md) giúp ghi lại cả những lần phương án đơn giản hơn thắng.
+Khi nào một hàm Python đã đủ? Khi nào nên để mô hình chọn bước tiếp theo? Trong tám tuần, bạn sẽ thiết kế công cụ, chọn thông tin cần đưa vào ngữ cảnh, xử lý phê duyệt và phục hồi, rồi thử giao việc cho nhiều agent. Dùng [phiếu tự học](agents/workbook.md) để ghi lại quyết định cùng số liệu, kể cả khi phương án đơn giản hơn cho kết quả tốt hơn.
 
 ## Bắt đầu bằng một câu hỏi
 
-Một khách hàng hỏi **“Mỗi tài khoản tạo được bao nhiêu khóa API?”**. Hệ thống tìm thấy đúng tài liệu về API, trong đó ghi “120 yêu cầu mỗi phút cho mỗi khóa”. Trợ lý có nên trả lời 120?
+Một khách hàng hỏi **“Mỗi tài khoản tạo được bao nhiêu khóa API?”** Hệ thống tìm thấy đúng tài liệu về API, trong đó ghi “120 yêu cầu mỗi phút cho mỗi khóa”. Trợ lý có nên trả lời 120?
 
 <details>
 <summary>Xem cách một AI engineer phân tích tình huống này</summary>
@@ -35,7 +37,7 @@ Tự thử bằng cách viết một câu hỏi mới cùng chủ đề nhưng k
 
 </details>
 
-## Chọn cửa vào
+## Chọn lộ trình phù hợp
 
 | Bạn đang ở đâu? | Bắt đầu | Sản phẩm cuối |
 |---|---|---|
@@ -56,7 +58,7 @@ python3 labs/support-copilot/demo.py --show C11
 python3 scripts/check.py
 ```
 
-Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài chính, 8 bài chuyên sâu và phần thực hành, kiểm tra đường dẫn nội bộ, bảng khảo sát, các lab và bộ chấm. CI dùng lời giải tham khảo. Chạy `grade.py --strict` ở từng bài tự làm để chấm code của bạn. Đọc mã trước khi chạy bản sao từ nguồn khác.
+Trên Windows có thể thay `python3` bằng `py -3`. Lệnh cuối thực thi các ví dụ trong 20 bài chính, 8 bài về agent, 12 bài chuyên sâu và phần thực hành, kiểm tra đường dẫn nội bộ, bảng khảo sát, các lab và bộ chấm. CI dùng lời giải tham khảo. Chạy `grade.py --strict` ở từng bài tự làm để chấm code của bạn. Đọc mã trước khi chạy bản sao từ nguồn khác.
 
 **Thử thay đổi đầu tiên.** Chạy lại với `--show C13`. Tại sao hệ thống chuyển cho người dù đã thấy đúng tài liệu? Thử xử lý cặp từ “project” và “dự án”, rồi đo xem việc đó có tạo nháp sai ở tình huống khác không.
 
@@ -68,12 +70,16 @@ flowchart TD
     B --> C["07–09 · Ứng dụng LLM, tìm kiếm và đánh giá"]
     C --> D["10–12 · Agent, giao thức và dịch vụ"]
     D --> J["A1–A8 · Agent và harness"]
-    J --> I["Dự án tích hợp và portfolio"]
+    J --> K["Bộ nhớ, MCP và xử lý sự cố"]
+    K --> I["Dự án tích hợp và portfolio"]
+    C --> L["Truy xuất nâng cao và đánh giá"]
+    L --> I
     D --> E["13–15 · Phát hành, quan sát và an toàn"]
     E --> F["16–17 · Tinh chỉnh và inference"]
     E --> G["18 · Thiết kế hệ thống"]
     B --> H["19–20 · Đa phương thức và nghiên cứu"]
-    F --> I
+    F --> M["Phục vụ mô hình và lập lịch"]
+    M --> I
     G --> I
     H --> I
 ```
@@ -120,6 +126,19 @@ flowchart TD
 | [A1 · Chọn mức tự chủ](agents/01-scope.md) | [A3 · Tool và vòng lặp](agents/03-tools.md) | [A7 · Coding harness](agents/07-coding.md) |
 | [A2 · Context và bộ nhớ](agents/02-context.md) | [A4 · Agentic RAG](agents/04-retrieval.md) | [A8 · Đánh giá và phát hành](agents/08-evals.md) |
 | [A6 · Điều phối](agents/06-orchestration.md) | [A5 · Phục hồi sau lỗi](agents/05-durability.md) | [Đồ án và thang điểm](agents/capstone.md) |
+
+### V · Từ cơ chế đến thí nghiệm
+
+| Câu hỏi thực tế | Bài giải thích | Tự làm |
+|---|---|---|
+| Vì sao dữ liệu đã xóa lại xuất hiện? | [Bộ nhớ qua nhiều phiên](deep/memory.md) | [Thử 6 thứ tự cập nhật](deep/memory-lab.md) |
+| Hai đơn hàng cùng lúc, phản hồi nào của ai? | [MCP và JSON-RPC](deep/protocols.md) | [Chạy hai tiến trình qua stdio](deep/mcp/README.md) |
+| Tìm đúng sản phẩm nhưng thiếu ngoại lệ? | [BM25, vector và RRF](deep/retrieval.md) | [HNSW và bộ lọc](deep/retrieval-lab.md) |
+| Ghi xong nhưng hệ thống kế tiếp chưa nhận? | [Outbox, inbox và CDC](deep/workflows.md) | [Gây lỗi tại 5 thời điểm](deep/workflows-lab.md) |
+| Tăng tốc sinh token mà khách vẫn chờ lâu? | [KV cache và PagedAttention](deep/serving.md) | [Lập lịch và đo thời gian](deep/serving-lab.md) |
+| Bảng điểm tốt hơn có đủ để phát hành? | [So sánh ghép cặp](deep/evidence.md) | [Phát hiện bộ chấm bỏ lọt lỗi](deep/judges.md) |
+
+[Chọn nhánh và làm bài tích hợp về báo cáo gửi sai sau khi đổi quyền →](deep/README.md)
 
 ## Mười bài thực hành
 

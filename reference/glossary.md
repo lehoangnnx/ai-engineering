@@ -17,8 +17,11 @@ Tìm nhanh bằng `Ctrl+F` hoặc `⌘F` với từ tiếng Anh. Mỗi nhóm x�
 | [Quyền và kiến trúc](#safety-and-system-design) | Approval, outbox, tenant | 15, 18 |
 | [Tinh chỉnh và suy luận](#fine-tuning-and-inference) | KV cache, LoRA, SFT, TTFT | 16–17 |
 | [Đa phương thức và nghiên cứu](#multimodal-and-alignment) | ASR, CER, DPO, OCR, RLHF | 19–20 |
+| [Các nhánh chuyên sâu](#deep) | Bootstrap, CDC, GQA, HNSW, MCP, TPOT | M1–E2 |
 
-## Python and Data
+<a id="python-and-data"></a>
+
+## Python và dữ liệu
 
 [01 · Python](../lessons/01-python.md) · [02 · Dữ liệu](../lessons/02-data.md)
 
@@ -38,7 +41,9 @@ Tìm nhanh bằng `Ctrl+F` hoặc `⌘F` với từ tiếng Anh. Mỗi nhóm x�
 | Unit test | Kiểm thử một đơn vị hành vi. Ví dụ tin lặp từ khóa hai lần vẫn được đếm một lần. |
 | Virtual environment | Môi trường Python với bộ gói riêng cho dự án, thường tạo bằng `venv`. |
 
-## Math and Machine Learning
+<a id="math-and-machine-learning"></a>
+
+## Toán và học máy
 
 [03 · Toán](../lessons/03-math.md) · [04 · Học máy](../lessons/04-ml.md)
 
@@ -66,7 +71,9 @@ Tìm nhanh bằng `Ctrl+F` hoặc `⌘F` với từ tiếng Anh. Mỗi nhóm x�
 
 Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không xác định. Trong truy xuất, recall còn được tính trên tập tài liệu liên quan, xem [Recall@k](#evaluation-and-agents).
 
-## Neural Networks and Transformers
+<a id="neural-networks-and-transformers"></a>
+
+## Mạng nơ-ron và Transformer
 
 [05 · Mạng nơ-ron](../lessons/05-deep-learning.md) · [06 · Transformer](../lessons/06-transformers.md)
 
@@ -89,7 +96,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Token / tokenizer | Đơn vị xử lý và bộ chuyển văn bản thành các đơn vị đó. Một từ tiếng Việt có thể chiếm nhiều token. |
 | Top-p | Khi lấy mẫu, giữ những token có xác suất cao nhất cho đến khi tổng đạt ít nhất p rồi chuẩn hóa lại. |
 
-## LLM Apps and Retrieval
+<a id="llm-apps-and-retrieval"></a>
+
+## Ứng dụng LLM và truy xuất
 
 [07 · API và đầu ra](../lessons/07-llm-apis.md) · [08 · Truy xuất](../lessons/08-retrieval.md)
 
@@ -109,7 +118,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Schema | Mô tả cấu trúc hợp lệ, ví dụ nhãn phải thuộc bốn giá trị và cờ phải là boolean. |
 | Structured output | Đầu ra tuân theo cấu trúc định trước. Đúng kiểu dữ liệu vẫn có thể sai nội dung. |
 
-## Evaluation and Agents
+<a id="evaluation-and-agents"></a>
+
+## Đánh giá và agent
 
 [09 · Đánh giá](../lessons/09-evaluation.md) · [10 · Agent](../lessons/10-agents.md)
 
@@ -128,7 +139,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Tool calling | Mô hình đề nghị tên công cụ và tham số. Ứng dụng kiểm tra, thực thi nếu hợp lệ và trả kết quả. |
 | Workflow | Luồng có bước và nhánh do chương trình xác định. Một bước trong luồng có thể sử dụng mô hình. |
 
-## Protocols and Services
+<a id="protocols-and-services"></a>
+
+## Giao thức và dịch vụ
 
 [11 · MCP và A2A](../lessons/11-protocols.md) · [12 · Dịch vụ AI](../lessons/12-services.md)
 
@@ -146,7 +159,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Streaming | Chuyển dần kết quả khi đang tạo. Một phần phản hồi chưa đủ để duyệt thao tác ghi. |
 | Timeout | Bên gọi ngừng chờ vì hết thời gian. Thao tác phía bên kia vẫn có thể đã hoàn tất. |
 
-## MLOps and Observability
+<a id="mlops-and-observability"></a>
+
+## Vận hành và giám sát
 
 [13 · Phát hành](../lessons/13-mlops.md) · [14 · Quan sát](../lessons/14-observability.md)
 
@@ -165,7 +180,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | SLI / SLO | Service level indicator là số đo mức phục vụ. Service level objective là mục tiêu cho số đo đó trong một khoảng thời gian. |
 | Span / trace | Một span ghi một thao tác có thời lượng. Trace liên kết các thao tác của cùng hành trình, kể cả nhánh chạy song song. |
 
-## Safety and System Design
+<a id="safety-and-system-design"></a>
+
+## An toàn và thiết kế hệ thống
 
 [15 · Giới hạn quyền](../lessons/15-safety.md) · [18 · Thiết kế hệ thống](../lessons/18-system-design.md)
 
@@ -178,7 +195,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Tenant | Tổ chức sử dụng chung nền tảng nhưng có phạm vi dữ liệu và quyền riêng. |
 | Worker | Tiến trình nhận và xử lý tác vụ, chẳng hạn đọc hàng đợi để phân loại yêu cầu đã lưu. |
 
-## Fine-tuning and Inference
+<a id="fine-tuning-and-inference"></a>
+
+## Tinh chỉnh và suy luận
 
 [16 · Fine-tuning](../lessons/16-finetuning.md) · [17 · Phục vụ mô hình](../lessons/17-inference.md)
 
@@ -194,7 +213,9 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Throughput | Lượng công việc hoàn thành mỗi đơn vị thời gian, chẳng hạn tổng token đầu ra mỗi giây của máy chủ. |
 | TTFT · Time to first token | Thời gian từ lúc gửi yêu cầu đến lúc nhận token đầu tiên. |
 
-## Multimodal and Alignment
+<a id="multimodal-and-alignment"></a>
+
+## Đa phương thức và căn chỉnh mô hình
 
 [19 · Đa phương thức](../lessons/19-multimodal.md) · [20 · Nghiên cứu](../lessons/20-research.md)
 
@@ -229,3 +250,30 @@ Khi mẫu số bằng 0, ghi rõ quy ước chấm điểm hoặc báo không x�
 | Replay | Phát lại quan sát hoặc hành động đã ghi để kiểm tra một phần hệ thống, khác với để model chọn lại |
 | Skill | Hướng dẫn công việc và tài nguyên có thể nạp theo nhu cầu. Quyền hành động thuộc về môi trường cấp |
 | Verifier | Thành phần kiểm tra một điều kiện cụ thể, ví dụ tổng số lần gửi được giữ nguyên qua migration |
+
+<a id="deep"></a>
+
+## Các nhánh chuyên sâu
+
+Mở liên kết ở cột cuối để xem ví dụ tính toán hoặc tình huống áp dụng. Những từ có nghĩa khác nhau theo sản phẩm được giải thích theo quy ước của bài tương ứng.
+
+| Thuật ngữ | Nghĩa trong bài | Gặp ở đâu? |
+|---|---|---|
+| ANN · Approximate nearest neighbor | Tìm láng giềng gần đúng. Chấp nhận khả năng bỏ sót để giảm công tìm kiếm so với quét toàn bộ. | [R2](../deep/retrieval-lab.md) |
+| Bootstrap | Lấy mẫu có hoàn lại từ dữ liệu đã quan sát và tính lại đại lượng quan tâm cho mỗi mẫu. | [E1](../deep/evidence.md) |
+| CDC · Change data capture | Ghi nhận các thay đổi của dữ liệu để chuyển chúng tới hệ thống khác, chẳng hạn từ nhật ký giao dịch. | [W1](../deep/workflows.md) |
+| Chunked prefill | Chia phần xử lý đầu vào dài thành nhiều lượt để xen kẽ các yêu cầu đang sinh token. | [I2](../deep/serving-lab.md) |
+| Cross-encoder | Mô hình xử lý cùng lúc truy vấn và một đoạn văn để chấm mức liên quan của cặp đó. Thường dùng sau bước chọn ứng viên. | [R1](../deep/retrieval.md) |
+| Goodput | Số yêu cầu đáp ứng các tiêu chí đã chốt trong một đơn vị thời gian. Phải nêu rõ tiêu chí. | [I2](../deep/serving-lab.md) |
+| GQA · Grouped-query attention | Nhiều đầu truy vấn chia sẻ mỗi đầu khóa và giá trị, nhờ đó giảm dung lượng KV so với cách dùng một cặp đầu KV riêng cho từng đầu truy vấn. | [I1](../deep/serving.md) |
+| HNSW | Cấu trúc đồ thị nhiều tầng dùng để tìm láng giềng gần đúng. Số ứng viên được xét và cách áp dụng bộ lọc có thể ảnh hưởng độ phủ. | [R2](../deep/retrieval-lab.md) |
+| Inbox | Sổ theo dõi sự kiện bên nhận đã xử lý. Khi có thể, lưu mã sự kiện trong cùng giao dịch với tác động của nó. | [W2](../deep/workflows-lab.md) |
+| JSON-RPC | Quy ước trao đổi lời gọi, phản hồi và thông báo bằng JSON. Mã của lời gọi giúp ghép đúng phản hồi. | [P1](../deep/protocols.md) |
+| LLM-as-a-judge | Dùng mô hình ngôn ngữ để chấm đầu ra dựa trên tiêu chí đã định. Cần đo lỗi của giám khảo trên dữ liệu có nhãn đáng tin. | [E2](../deep/judges.md) |
+| Namespace | Phạm vi dùng để tổ chức và tra cứu các bản ghi. Quyền đọc vẫn cần được kiểm tra riêng. | [M1](../deep/memory.md) |
+| PagedAttention | Cách quản lý và đọc KV cache theo khối, cho phép các khối thuộc cùng chuỗi nằm ở những vùng nhớ rời nhau. | [I1](../deep/serving.md) |
+| Paired difference | Chênh lệch của hai kết quả trên cùng đơn vị quan sát. Ví dụ, cùng một công việc được thử với hai phiên bản. | [E1](../deep/evidence.md) |
+| Prefix caching | Dùng lại kết quả tính toán ở phần đầu trùng khớp của các chuỗi khi mô hình, cấu hình và quyền cho phép. | [I1](../deep/serving.md) |
+| Stdio | Trong bài MCP, client giao tiếp với máy chủ qua đầu vào và đầu ra chuẩn của tiến trình con. Log chẩn đoán dùng stderr. | [P2](../deep/mcp/README.md) |
+| Tombstone | Dấu xóa dùng để ngăn bản cập nhật cũ đưa dữ liệu đã xóa trở lại. Cần quy định thời điểm có thể dọn dấu này. | [M2](../deep/memory-lab.md) |
+| TPOT · Time per output token | Trong bài, thời gian từ token đầu đến token cuối chia cho số khoảng giữa các token, với đầu ra dài ít nhất hai token. | [I2](../deep/serving-lab.md) |

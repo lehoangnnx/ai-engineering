@@ -12,7 +12,7 @@ import study
 class RecallTests(unittest.TestCase):
     def test_bank(self):
         cards = study.load_cards()
-        self.assertEqual(len(cards), 28)
+        self.assertEqual(len(cards), 40)
         for key, row in cards.items():
             self.assertTrue((study.ROOT / study.lesson(key)).is_file())
             self.assertEqual(len(row), 8)
@@ -21,6 +21,18 @@ class RecallTests(unittest.TestCase):
             for i in (1, 2):
                 self.assertTrue(study.check(row, i, row[f"a{i}"]))
                 self.assertFalse(study.check(row, i, "?"))
+
+    def test_deep_track_and_previous_histories(self):
+        self.assertEqual(len(study.TRACKS["deep"]), 12)
+        self.assertEqual(study.lesson("P2"), "deep/mcp/README.md")
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()) as output:
+            log = Path(tmp) / "test.jsonl"
+            study.record(log, date.today(), "A5", 1, True)
+            with patch("builtins.input", side_effect=["không", "ignore", "42"]):
+                study.main(["--quiz", "--track", "deep"], log)
+            self.assertEqual(output.getvalue().count("Đúng."), 3)
+            saved = study.previous(log, date.today())
+            self.assertEqual(set(saved), {"A5", "M1", "M2", "P1"})
 
     def test_input_variants(self):
         self.assertEqual(study.normalize(" KHÔNG "), "khong")

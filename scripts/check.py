@@ -151,21 +151,30 @@ def check_practice():
     with (practice / "checkpoints.csv").open(encoding="utf-8", newline="") as f:
         cards = list(csv.DictReader(f))
     syllabus = (practice / "map.md").read_text(encoding="utf-8")
-    linked = {}
+    linked = set()
+    deep = (ROOT / "deep/README.md").read_text(encoding="utf-8")
     for row in cards:
         key = row["id"]
-        folder = "agents" if key.startswith("A") else "lessons"
-        page, = (ROOT / folder).glob(f"{int(key.lstrip('A')):02}-*.md")
-        body = page.read_text(encoding="utf-8")
-        assert f"--topic {key} --quiz" in body and row["task"] in body, page
         line, = [line for line in syllabus.splitlines() if line.startswith(f"| [{key} · ")]
-        assert f"](../{folder}/{page.name})" in line and row["task"] in line, key
-        dependencies = re.findall(r"\]\(\.\./(?:lessons|agents)/([^)]+)\)", line.split("|")[2])
-        assert all(p.split("#")[0] in linked for p in dependencies), (key, dependencies)
-        linked[page.name] = key
-    assert len(linked) == 28
+        target, = LINK.findall(line.split("|")[1])
+        page = (practice / target).resolve()
+        assert ROOT in page.parents and page.is_file()
+        body = page.read_text(encoding="utf-8")
+        assert f"--topic {key} --quiz" in body and row["task"] in body and row["task"] in line, key
+        dependencies = LINK.findall(line.split("|")[2])
+        assert all((practice / p.split("#")[0]).resolve() in linked for p in dependencies), key
+        if ROOT / "deep" in page.parents:
+            assert f"]({page.relative_to(ROOT / 'deep').as_posix()})" in deep, key
+        linked.add(page)
+    assert len(linked) == 40
+    wire = run(["deep/mcp/demo.py", "--wire"], ROOT)
+    assert "JSON-RPC -32602" in wire and "JSON-RPC -32022" in wire and "tool_error" in wire
+    simulation = run(["deep/reports/demo.py"], ROOT)
+    assert "base 1/6 credits 21" in simulation and "pause 6/6 credits 15" in simulation
+    assert "437 / 3125" in run(["labs/trace-evals/paired.py"], ROOT)
+    assert "0 / 4" in run(["labs/trace-evals/paired.py", "--unit", "tenant"], ROOT)
     total = 0
-    for folder in (practice, practice / "workflow", practice / "release"):
+    for folder in (practice, practice / "workflow", practice / "release", ROOT / "deep/mcp", ROOT / "deep/reports"):
         output = run(["-m", "unittest", "discover", "-s", str(folder)], ROOT)
         found = re.search(r"Ran (\d+) test", output)
         assert found and int(found[1]) > 0, output
@@ -173,7 +182,7 @@ def check_practice():
     for folder, count in [("workflow", 18), ("release", 23)]:
         result = run([f"practice/{folder}/grade.py", "--reference", "--strict"], ROOT)
         assert f"{count}/{count}" in result.splitlines()[0], result
-    print(f"28 practice topics, 56 recall prompts, {total} tests passed, "
+    print(f"40 practice topics, 80 recall prompts, {total} tests passed, "
           "reference solutions passed 18/18 and 23/23")
 
 

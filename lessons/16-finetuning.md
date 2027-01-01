@@ -2,21 +2,21 @@
 
 [← Mục lục](../README.md)
 
-**Mục tiêu.** Chọn bài toán đáng huấn luyện, tạo mẫu hội thoại SFT và ước lượng chi phí tham số cho LoRA.
+**Mục tiêu.** Xác định khi nào nên tinh chỉnh mô hình, tạo mẫu hội thoại để huấn luyện có giám sát (SFT) và tính số tham số cần học thêm khi dùng LoRA.
 
 Trợ lý chuyển nhầm ticket sang nhóm kỹ thuật mỗi khi người dùng nhắc tới “ứng dụng”. Tăng kích thước mô hình, thêm ví dụ hay huấn luyện lại? Hãy phân loại lỗi trước khi dùng GPU. Mỗi cách sửa tác động đến một phần khác nhau của hệ thống.
 
-## 1. Chọn đúng can thiệp
+## 1. Chọn cách sửa theo nguyên nhân
 
 | Quan sát trên tập phát triển | Thử trước | Lý do |
 | --- | --- | --- |
 | Sai giá gói sau lần cập nhật | Tra cứu dữ liệu có phiên bản | Giá và ngày hiệu lực thay đổi độc lập với mô hình |
-| Output thiếu trường bắt buộc | Schema, kiểm tra và xử lý lỗi | Có thể xác minh bằng mã |
+| Đầu ra thiếu trường bắt buộc | Quy định cấu trúc đầu ra, kiểm tra và xử lý lỗi | Có thể xác minh bằng mã |
 | Người gán nhãn không thống nhất | Làm rõ quy tắc và gán lại mẫu khó | Nhãn mâu thuẫn tạo tín hiệu học trái chiều |
 | Sai lặp lại ở một hành vi ổn định dù đã có ví dụ | Thử SFT có đối chứng | Có thể dạy ánh xạ đầu vào sang hành vi mong đợi |
-| Phân loại ít nhãn, cần chạy rẻ | Baseline tuyến tính trên đặc trưng từ | Có thể giải quyết mà không cần sinh văn bản |
+| Bài toán ít nhãn, cần tiết kiệm chi phí | Lấy mô hình tuyến tính dùng đặc trưng từ làm mốc so sánh | Có thể giải quyết mà không cần sinh văn bản |
 
-Một thử nghiệm tốt bắt đầu bằng giả thuyết có khả năng bị bác bỏ. Ví dụ “SFT giúp phân biệt yêu cầu đổi giao diện với lỗi hiển thị, đồng thời không giảm recall chuyển cho nhân viên”. Chốt bộ đo và mức cải thiện đáng giá trước khi huấn luyện.
+Một thử nghiệm tốt bắt đầu bằng giả thuyết có khả năng bị bác bỏ. Chẳng hạn, ta muốn SFT giúp phân biệt yêu cầu đổi giao diện với lỗi hiển thị mà vẫn phát hiện được ít nhất cùng tỷ lệ yêu cầu cần chuyển cho nhân viên. Trước khi huấn luyện, hãy chọn chỉ số và xác định mức cải thiện tối thiểu để đáng triển khai.
 
 ## 2. SFT học gì?
 
@@ -26,9 +26,9 @@ $$
 \mathcal{L} = -\frac{1}{T}\sum_{t=1}^{T}\log p_\theta(y_t \mid x, y_{<t}).
 $$
 
-Trong lúc học, mô hình thấy tiền tố đáp án đúng. Khi chạy thật, nó phải tiếp tục từ token chính nó đã sinh. Vì vậy loss thấp chưa cho biết tỷ lệ JSON hợp lệ hay mức độ tuân thủ quy tắc nghiệp vụ. Nếu hai token đúng được gán xác suất 0,8 và 0,5, loss trung bình xấp xỉ 0,458 theo log tự nhiên.
+Khi huấn luyện, mô hình dự đoán từng token dựa trên phần đáp án đúng đứng trước nó. Khi sử dụng, mô hình phải dựa vào chính các token nó vừa sinh. Vì vậy loss thấp chưa cho biết tỷ lệ JSON hợp lệ hay mức độ tuân thủ quy tắc nghiệp vụ. Nếu hai token đúng được gán xác suất 0,8 và 0,5, loss trung bình xấp xỉ 0,458 theo log tự nhiên.
 
-Với dữ liệu hội thoại, dùng chat template tương thích mô hình, xem văn bản sau khi render và kiểm tra token nào bị loại khỏi loss. Nếu mục tiêu chỉ chấm lượt trợ lý, kiểm tra mask thực tế trên vài mẫu sau khi cắt độ dài. Một nhãn bị cắt hết khiến ví dụ không còn tín hiệu cần học.
+Với dữ liệu hội thoại, hãy dùng mẫu định dạng (chat template) tương thích với mô hình. Xem văn bản sau khi áp dụng mẫu và kiểm tra những token nào được tính vào hàm mất mát (loss). Nếu chỉ chấm lượt trả lời của trợ lý, hãy kiểm tra mặt nạ (mask) sau khi giới hạn độ dài. Nếu cắt mất toàn bộ câu trả lời, ví dụ đó không còn tín hiệu để học.
 
 ## 3. Chuẩn bị dữ liệu có đối chứng
 
@@ -69,7 +69,7 @@ assert round(-(log(0.8) + log(0.5)) / 2, 3) == 0.458
 
 Đây là kiểm tra định dạng dữ liệu. Chưa có quá trình tối ưu trọng số và bốn mẫu chưa đủ đại diện. Khi mở rộng tập dữ liệu, thêm nhãn `login`, các trường hợp chuyển người ở từng hàng đợi và ví dụ đa dạng cách gõ. Giữ thông tin nguồn, phiên bản hướng dẫn và nhóm diễn đạt trong metadata riêng. Khi chấm bằng lab, mã ứng dụng gắn `id` gốc vào kết quả sau khi mô hình trả lời.
 
-Tách train, validation và test theo hội thoại hoặc họ ví dụ gốc **trước** khi sinh biến thể. Đặt các bản viết lại của cùng một tình huống vào cùng tập. Đếm tỷ lệ nhãn sau khi chia và rà lại các mẫu gần trùng. Dùng validation để chọn cấu hình, khóa test đến quyết định cuối. Nếu đã dùng test công khai để sửa prompt, cần một tập mới cho kết luận độc lập.
+Chia dữ liệu thành tập huấn luyện (train), tập chọn cấu hình (validation) và tập kiểm tra cuối (test) theo hội thoại hoặc nhóm ví dụ gốc **trước** khi sinh biến thể. Đặt các bản viết lại của cùng một tình huống vào cùng tập. Đếm tỷ lệ nhãn sau khi chia và rà lại các mẫu gần trùng. Chỉ mở tập kiểm tra cuối sau khi đã chốt cấu hình. Nếu đã dùng test công khai để sửa prompt, cần một tập mới cho kết luận độc lập.
 
 ## 4. LoRA thay đổi phần nào?
 
@@ -81,13 +81,13 @@ A \in \mathbb{R}^{r \times d_{in}},\quad
 B \in \mathbb{R}^{d_{out} \times r}.
 $$
 
-Với $d_{in}=d_{out}=4096$, ma trận gốc có 16.777.216 tham số. Chọn hạng $r=8$ cho 65.536 tham số mới, khoảng 0,39% kích thước ma trận gốc. Con số này chỉ áp dụng cho một lớp được chọn. VRAM còn phải chứa trọng số gốc, activation, gradient của adapter và trạng thái optimizer. Không suy ra tỷ lệ tiết kiệm bộ nhớ từ tỷ lệ tham số.
+Với $d_{in}=d_{out}=4096$, ma trận gốc có 16.777.216 tham số. Chọn hạng $r=8$ cho 65.536 tham số mới, khoảng 0,39% kích thước ma trận gốc. Con số này chỉ áp dụng cho một lớp được chọn. Bộ nhớ GPU còn phải chứa trọng số gốc, kết quả tính toán trung gian, gradient của phần điều chỉnh (adapter) và trạng thái của bộ tối ưu. Không suy ra tỷ lệ tiết kiệm bộ nhớ từ tỷ lệ tham số.
 
 ## 5. Thiết kế thí nghiệm và đọc kết quả
 
-1. Cố định model revision, tokenizer, template, tập chia và cách giải mã. So sánh baseline có prompt tốt với cùng mô hình gắn adapter.
+1. Cố định phiên bản mô hình, bộ tách token, mẫu hội thoại, cách chia dữ liệu và cách giải mã. So sánh mô hình ban đầu dùng prompt đã tối ưu với chính mô hình đó sau khi gắn adapter.
 2. Ghi rõ module được gắn LoRA, rank, hệ số alpha, learning rate, batch hiệu dụng, seed và số bước. Thử thay một biến mỗi lượt, chọn checkpoint theo validation.
-3. Đo macro-F1 cho hàng đợi, recall chuyển người, tỷ lệ output hợp lệ, p95 và chi phí mỗi ticket. Đếm cả output hỏng. Xem riêng lỗi mới xuất hiện ở nhãn ít gặp.
+3. Đo macro-F1 cho việc phân loại, recall cho việc phát hiện yêu cầu cần nhân viên, tỷ lệ đầu ra hợp lệ, độ trễ p95 và chi phí trên mỗi yêu cầu. Tính cả những lượt có đầu ra sai định dạng. Xem riêng lỗi mới xuất hiện ở nhãn ít gặp.
 4. Lưu adapter cùng định danh model nền, bộ kiểm tra tương thích và phương án quay lại baseline. Kiểm tra quyền sử dụng dữ liệu và điều kiện phân phối model trước khi chia sẻ.
 
 ## Bài tập

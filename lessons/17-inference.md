@@ -2,15 +2,15 @@
 
 [← Mục lục](../README.md)
 
-**Mục tiêu.** Ước lượng bộ nhớ GPU và thiết kế phép đo cân bằng thời gian chờ, năng suất và chất lượng đầu ra.
+**Mục tiêu.** Ước lượng dung lượng bộ nhớ GPU cần có và thiết kế phép đo để cân bằng thời gian chờ, thông lượng và chất lượng đầu ra.
 
-Một mô hình 8 tỷ tham số nạp vừa GPU 24 GiB. Khi tăng lên 12 phiên cùng lúc, dịch vụ hết bộ nhớ. Điều gì đã bị bỏ sót? Chương này xây dựng phép ước lượng trước khi thuê máy và kế hoạch đo để kiểm tra giả thuyết đó.
+Một GPU có 24 GiB bộ nhớ chứa được mô hình 8 tỷ tham số. Khi tăng lên 12 phiên cùng lúc, dịch vụ hết bộ nhớ. Điều gì đã bị bỏ sót? Chương này xây dựng phép ước lượng trước khi thuê máy và kế hoạch đo để kiểm tra giả thuyết đó.
 
 ## 1. Tách hai giai đoạn suy luận
 
 Với Transformer tự hồi quy dạng decoder, **prefill** xử lý prompt và tạo trạng thái ban đầu cho quá trình sinh. Nhiều vị trí trong prompt có thể được tính song song. **Decode** sinh tiếp từng token, dùng lại trạng thái từ các token đã có. Với cùng một yêu cầu, token sau phụ thuộc token trước.
 
-Máy chủ thường lưu các vector key và value của từng lớp attention trong **KV cache**. Nhờ vậy, ở bước kế tiếp mô hình có thể dùng lại các key và value cũ. Với full attention, lượng trạng thái cần đọc vẫn tăng theo chiều dài ngữ cảnh. Prefill dài có thể chiếm nhiều năng lực tính toán. Decode với batch nhỏ thường chịu ảnh hưởng lớn từ băng thông bộ nhớ. Cần profile trên phần cứng dự định dùng để xác định giới hạn thực tế.
+Máy chủ thường lưu các vector key và value của từng lớp attention trong **KV cache**. Nhờ vậy, ở bước kế tiếp mô hình có thể dùng lại các key và value cũ. Khi mô hình xét toàn bộ ngữ cảnh (full attention), lượng dữ liệu cần đọc vẫn tăng theo chiều dài ngữ cảnh. Đầu vào dài đòi hỏi nhiều phép tính ở giai đoạn prefill. Khi xử lý một lô nhỏ, băng thông bộ nhớ thường giới hạn tốc độ decode. Cần đo trên phần cứng dự định dùng để xác định nút thắt thực tế.
 
 Ba phép đo trả lời ba câu hỏi khác nhau.
 
@@ -20,7 +20,7 @@ Ba phép đo trả lời ba câu hỏi khác nhau.
 | Thời gian giữa các token | Khoảng cách giữa hai token liên tiếp tại điểm đo | Văn bản có bị ngắt quãng? |
 | Throughput | Tổng token đầu ra chia thời gian đo của cả hệ thống | Một máy phục vụ được bao nhiêu tải? |
 
-Nếu client nhận nhiều token trong một chunk, khoảng cách giữa các chunk chỉ đo nhịp giao dữ liệu. Ghi thêm thời điểm sinh tại server để phân tách độ trễ mạng và độ trễ mô hình.
+Nếu ứng dụng nhận nhiều token trong cùng một gói dữ liệu, khoảng cách giữa các gói chỉ cho biết nhịp nhận dữ liệu. Ghi thêm thời điểm sinh token tại máy chủ để phân biệt độ trễ do mô hình với độ trễ do truyền dữ liệu.
 
 ## 2. Ước lượng trọng số và KV cache
 
@@ -61,15 +61,15 @@ Mỗi token tốn 128 KiB. Một phiên 4.096 token cần 0,5 GiB. Mười hai p
 
 ## 3. Ba cách tăng năng lực phục vụ
 
-**Batching.** Một batch tĩnh có thể để các yêu cầu ngắn chờ yêu cầu dài nhất. Continuous batching cho phép thêm phiên mới khi phiên cũ hoàn tất giữa các bước sinh. Nếu nhận quá nhiều prompt dài trong một lượt, các phiên đang decode có thể chờ lâu. Thử giới hạn tổng token mỗi lượt và chia nhỏ prefill nếu runtime hỗ trợ.
+**Batching.** Với một lô cố định, các yêu cầu ngắn có thể phải chờ yêu cầu dài nhất. Khi ghép lô liên tục (continuous batching), máy chủ có thể thay phiên đã hoàn tất bằng một phiên mới giữa hai bước sinh token. Nếu nhận quá nhiều prompt dài trong một lượt, các phiên đang decode có thể chờ lâu. Thử giới hạn tổng token mỗi lượt và chia nhỏ prefill nếu runtime hỗ trợ.
 
 **Cấp phát theo khối.** PagedAttention quản lý KV cache theo block, giúp tránh việc phải tìm một vùng nhớ lớn liên tục cho mỗi phiên. Block cuối có thể còn chỗ trống. Với block 16 token và phiên 33 token cần 3 block, 15 vị trí chưa dùng. Khi dự toán, làm tròn lên từng phiên theo chính sách cấp phát thực tế.
 
-**Quantization.** Lưu trọng số 4 bit cho 8 tỷ tham số cho con số lý tưởng 4 tỷ byte, xấp xỉ 3,73 GiB. Scale, metadata và các lớp giữ độ chính xác cao hơn làm tăng nhu cầu bộ nhớ. Nén trọng số không tự đổi định dạng KV cache. Khả năng tăng tốc còn phụ thuộc kernel và phần cứng. Chấm lại đặc biệt kỹ các trường nhạy với lỗi nhỏ như mã đơn, ngày và số tiền.
+**Quantization.** Lưu trọng số 4 bit cho 8 tỷ tham số cho con số lý tưởng 4 tỷ byte, xấp xỉ 3,73 GiB. Hệ số tỉ lệ, dữ liệu mô tả và các lớp giữ độ chính xác cao hơn đều chiếm thêm bộ nhớ. Nén trọng số không tự đổi định dạng KV cache. Khả năng tăng tốc còn phụ thuộc kernel và phần cứng. Chấm lại đặc biệt kỹ các trường nhạy với lỗi nhỏ như mã đơn, ngày và số tiền.
 
 ## 4. Một benchmark đáng tin
 
-Chạy thử cùng tập prompt ngắn, vừa, dài với các mức đồng thời 1, 4 và 8. Giữ cố định phiên bản runtime, phần cứng, giới hạn token, cách giải mã và phân phối yêu cầu. Ghi tách lúc khởi động lạnh và sau warm-up. Nêu rõ tải được gửi theo lịch cố định hay chỉ gửi tiếp khi nhận được phản hồi.
+Dùng cùng một tập đầu vào có cả câu ngắn, vừa và dài. Chạy thử với 1, 4 rồi 8 yêu cầu đồng thời. Giữ cố định phiên bản runtime, phần cứng, giới hạn token, cách giải mã và phân phối yêu cầu. Ghi tách lúc khởi động lạnh và sau warm-up. Nêu rõ tải được gửi theo lịch cố định hay chỉ gửi tiếp khi nhận được phản hồi.
 
 Báo cáo số yêu cầu hoàn thành, lỗi, p50/p95 TTFT, độ trễ toàn phần, token/giây, đỉnh VRAM và điểm chất lượng. Nếu quá tải, giới hạn chiều dài, xếp hàng có hạn hoặc trả tín hiệu thử lại. Một cấu hình đạt nhiều token/giây hơn có thể khiến ít yêu cầu hoàn tất đúng hẹn hơn.
 
@@ -98,5 +98,7 @@ Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cầ
 ---
 
 [← Bài 16](16-finetuning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 18 →](18-system-design.md)
+
+**Đào sâu** · [Tính bộ nhớ khi nhiều phiên dùng chung tiền tố](../deep/serving.md)
 
 **Kiểm tra sau bài** · Tính dung lượng ở hai mức đồng thời, tách trọng số khỏi KV. [Tự ôn 17](../practice/README.md) với lệnh `python3 practice/study.py --topic 17 --quiz` từ gốc repo.

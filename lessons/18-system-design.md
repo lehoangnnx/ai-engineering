@@ -6,7 +6,7 @@
 
 **Mục tiêu.** Thiết kế luồng xử lý có thể phục hồi khi thông điệp lặp, tách dữ liệu giữa các tổ chức và dự toán công suất.
 
-Một nền tảng hỗ trợ khách hàng cần phân loại ticket, tra cứu chính sách và lập đề xuất hoàn tiền. Ba chức năng dùng chung danh tính, dữ liệu và mô hình nhưng có yêu cầu khác nhau về độ trễ và tác động. Hãy ghép ba lab thành một thiết kế có thể giải thích trong buổi phỏng vấn system design.
+Một nền tảng hỗ trợ khách hàng cần phân loại yêu cầu (ticket), tra cứu chính sách và đề xuất hoàn tiền. Cả ba chức năng dùng chung hệ thống xác thực, dữ liệu và mô hình. Tuy nhiên, thời gian chờ chấp nhận được và hậu quả khi xử lý sai rất khác nhau. Hãy kết hợp ba bài thực hành thành một phương án mà bạn có thể bảo vệ trong buổi phỏng vấn thiết kế hệ thống.
 
 ## 1. Bắt đầu bằng những điều phải luôn đúng
 
@@ -30,11 +30,11 @@ flowchart TD
     I --> J["Cổng giao dịch giả lập"]
 ```
 
-Đây là các trách nhiệm logic. Với một nhóm nhỏ, có thể khởi đầu bằng một ứng dụng chia module, một tiến trình worker và một cơ sở dữ liệu quan hệ. Chỉ tách dịch vụ khi cần mở rộng độc lập, biệt lập quyền hoặc tách miền sự cố.
+Mỗi ô trong sơ đồ mô tả một nhiệm vụ. Một nhóm nhỏ có thể bắt đầu với một ứng dụng chia thành các mô-đun, một tiến trình xử lý nền (worker) và một cơ sở dữ liệu quan hệ. Chỉ tách thành dịch vụ riêng khi cần mở rộng độc lập, phân tách quyền hoặc hạn chế phạm vi ảnh hưởng của sự cố.
 
 ## 2. Lưu ticket và phát sự kiện
 
-Nếu lưu ticket thành công nhưng gửi thông điệp thất bại, ticket sẽ không được phân loại. Nếu gửi trước khi commit, worker có thể nhận một ID chưa tồn tại. **Transactional outbox** xử lý khoảng trống giữa hai lần ghi.
+Nếu lưu ticket thành công nhưng gửi thông điệp thất bại, ticket sẽ không được phân loại. Nếu gửi trước khi cơ sở dữ liệu xác nhận giao dịch (commit), worker có thể nhận mã ticket khi chưa đọc được bản ghi tương ứng. **Transactional outbox** xử lý khoảng trống giữa hai lần ghi.
 
 1. Trong cùng giao dịch cơ sở dữ liệu, ghi ticket và một bản ghi outbox có ID sự kiện duy nhất, loại, phiên bản và tham chiếu đến ticket.
 2. Sau commit, API trả mã ticket. Một tiến trình khác đọc outbox, phát thông điệp và đánh dấu đã gửi sau khi hàng đợi xác nhận.
@@ -44,7 +44,7 @@ Nếu tiến trình dừng sau khi gửi nhưng trước khi đánh dấu, thôn
 
 ## 3. Trường hợp khó hơn khi ghi ra ngoài
 
-Trong [lab phê duyệt](../labs/approval-agent/README.md), tình huống A09 mô phỏng cổng đã ghi sổ nhưng mất phản hồi. Timeout chỉ cho biết bên gọi chưa biết kết quả. Lúc này cần khóa idempotency ổn định gắn với một ý định đã được xác thực.
+Trong [lab phê duyệt](../labs/approval-agent/README.md), tình huống A09 mô phỏng cổng đã ghi sổ nhưng mất phản hồi. Khi hết thời gian chờ, bên gọi vẫn chưa biết thao tác đã thành công hay chưa. Lúc này cần khóa idempotency ổn định gắn với một ý định đã được xác thực.
 
 Ví dụ dưới đây là mô phỏng tuần tự trong bộ nhớ của **phía nhận**. Mọi kiểm tra quyền và chuẩn hóa đã được giả định hoàn thành.
 
@@ -95,9 +95,11 @@ Trong [lab chính sách](../labs/policy-rag-vi/README.md), cần lọc trước 
 
 ## 5. Tính số worker
 
-Giả sử trung bình một job mất 2 giây, mỗi worker xử lý một job tại một thời điểm. Tốc độ đến ổn định là 12 job/giây. Tại mức sử dụng mục tiêu 75%, số worker cần theo ước lượng trung bình là làm tròn lên của 12 × 2 / 0,75 = 32.
+Giả sử mỗi công việc mất trung bình 2 giây. Mỗi worker chỉ xử lý một việc tại một thời điểm. Nếu cứ mỗi giây lại có 12 việc mới, trung bình sẽ có 12 × 2 = 24 worker bận. Để duy trì mức sử dụng 75%, ta cần 24 / 0,75 = 32 worker. Nếu kết quả không nguyên thì làm tròn lên.
 
-Nếu đầu vào tăng lên 25 job/giây trong 60 giây, 32 worker chỉ xử lý khoảng 16 job/giây. Hàng đợi tăng khoảng 540 job. Khi lưu lượng về 12, phải mất khoảng 135 giây để xử lý hết phần tồn. Giả định chưa xét retry hoặc hạn mức nhà cung cấp. Đo cả tuổi job cũ nhất, số job tồn và tỷ lệ lỗi. Giới hạn retry, thêm khoảng trễ ngẫu nhiên và chuyển lỗi kéo dài sang hàng đợi riêng để điều tra.
+Nếu trong 60 giây có 25 việc mới mỗi giây, 32 worker vẫn chỉ xử lý được khoảng 16 việc mỗi giây. Hàng đợi tăng thêm (25 − 16) × 60 = 540 việc. Khi lưu lượng trở về 12 việc mỗi giây, hệ thống xử lý thêm được 4 việc tồn mỗi giây. Cần khoảng 540 / 4 = 135 giây để giải quyết phần tồn.
+
+Ước tính này chưa xét việc thử lại hoặc hạn mức của nhà cung cấp. Hãy đo thời gian chờ của công việc cũ nhất, số việc tồn và tỷ lệ lỗi. Giới hạn số lần thử lại, thêm khoảng trễ ngẫu nhiên và chuyển những việc liên tục gặp lỗi sang hàng đợi riêng để điều tra.
 
 ## Bài tập
 
@@ -124,5 +126,7 @@ Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng 
 ---
 
 [← Bài 17](17-inference.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 19 →](19-multimodal.md)
+
+**Đào sâu** · [Đối soát sau khi nhận sự kiện sai thứ tự](../deep/workflows-lab.md)
 
 **Kiểm tra sau bài** · Vẽ luồng khi hàng đợi đầy và chính sách công bằng giữa các tổ chức. [Tự ôn 18](../practice/README.md) với lệnh `python3 practice/study.py --topic 18 --quiz` từ gốc repo.

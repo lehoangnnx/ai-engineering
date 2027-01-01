@@ -4,9 +4,9 @@
 
 **Mục tiêu.** Lập bản kê khai phiên bản cho một hệ thống RAG, chặn hồi quy và hoàn tác cả phần mềm lẫn chỉ mục khi cần.
 
-Một nhóm vừa đổi cách cắt tài liệu và mô hình embedding cho trợ lý hỏi đáp. Dịch vụ vẫn trả HTTP 200, nhưng nhân viên nhận câu trả lời của chính sách cũ. Nhóm đưa container về phiên bản hôm qua. Lỗi vẫn còn. **Thứ gì đã thay đổi ngoài mã nguồn?**
+Một nhóm vừa đổi cách cắt tài liệu và mô hình embedding cho trợ lý hỏi đáp. Dịch vụ vẫn trả HTTP 200, nhưng trợ lý vẫn trả lời theo chính sách cũ. Nhóm đưa container về phiên bản hôm qua. Lỗi vẫn còn. **Thứ gì đã thay đổi ngoài mã nguồn?**
 
-Bài này dùng hệ thống giả định dựa trên [lab tra cứu chính sách](../labs/policy-rag-vi/README.md). Các con số dưới đây phục vụ việc luyện ra quyết định. Chúng chưa được đo trên lab.
+Bài này dùng hệ thống giả định dựa trên [lab tra cứu chính sách](../labs/policy-rag-vi/README.md). Các số liệu trong bài là giả định để bạn tập ra quyết định.
 
 ## 1. Xác định đơn vị phát hành
 
@@ -18,11 +18,11 @@ Hãy gắn mỗi lần phát hành với một **manifest**, tức bản kê kha
 | --- | --- | --- |
 | Ứng dụng | Git commit, image digest, dependency lock | Đúng mã và thư viện nào đang chạy? |
 | Dữ liệu | Snapshot `docs-19`, phiên bản schema, mã xử lý | Nguồn nào có hiệu lực tại thời điểm hỏi? |
-| Truy xuất | `split-3`, `encoder-7`, `index-44` | Query và tài liệu có cùng không gian vector? |
+| Truy xuất | `split-3`, `encoder-7`, `index-44` | Câu hỏi và tài liệu có được biểu diễn trong cùng không gian vector? |
 | Sinh câu trả lời | Model revision, `prompt-8`, tham số giải mã | Nhà cung cấp cho cố định phiên bản nào? |
 | Đánh giá | `eval-12`, phiên bản bộ chấm, báo cáo | Ai duyệt và dựa trên kết quả gì? |
 
-Registry lưu quan hệ giữa lần chạy, cấu hình và artifact. Một bí danh như `champion` có thể đổi đích. Ghi cả ID cụ thể sau khi phân giải bí danh vào trace. Với dịch vụ không đảm bảo phiên bản bất biến, ghi tên dịch vụ, mốc chạy và thông tin phiên bản nhận được. Giữ bộ câu kiểm tra định kỳ để biết khi hành vi thay đổi. Khả năng truy vết vẫn có ích ngay cả khi không thể lặp lại từng token.
+Kho quản lý phiên bản (registry) lưu mối liên hệ giữa mỗi lần chạy, cấu hình và các tệp được tạo ra. Một bí danh như `champion` có thể trỏ sang phiên bản khác. Vì vậy, trong bản ghi truy vết (trace), hãy lưu cả mã phiên bản thực sự được dùng. Với dịch vụ không đảm bảo phiên bản bất biến, ghi tên dịch vụ, mốc chạy và thông tin phiên bản nhận được. Giữ bộ câu kiểm tra định kỳ để biết khi hành vi thay đổi. Khả năng truy vết vẫn có ích ngay cả khi không thể lặp lại từng token.
 
 ## 2. Từ commit đến người dùng
 
@@ -38,15 +38,15 @@ flowchart TD
     G -->|Không| I["Chuyển lại bộ phiên bản cũ"]
 ```
 
-- **CI** chạy test khi có thay đổi. Kiểm tra trường bắt buộc, ngày hiệu lực, phạm vi truy cập, tính duy nhất của ID và tương thích giữa encoder với index. Tạo fixture cố ý thiếu tenant để chắc chắn pipeline chặn được lỗi.
+- **Tích hợp liên tục (CI)** chạy bộ kiểm thử khi có thay đổi. Kiểm tra các trường bắt buộc, ngày hiệu lực, phạm vi truy cập, tính duy nhất của mã định danh và khả năng tương thích giữa bộ mã hóa với chỉ mục. Cố ý tạo một mẫu thiếu mã tổ chức để kiểm tra xem quy trình có chặn bản lỗi hay không.
 - **Continuous delivery** tạo bản có thể phát hành sau khi qua kiểm tra. Quyết định đưa bản đó đến người dùng có thể cần người duyệt. **Continuous deployment** tự động thực hiện cả bước này khi đủ điều kiện.
-- **Continuous training** thêm khả năng huấn luyện lại khi có dữ liệu hoặc tín hiệu mới. Một hệ thống RAG có thể chỉ cần cập nhật chỉ mục. Không có lý do mặc định để huấn luyện mỗi lần sửa văn bản.
+- **Continuous training** thêm khả năng huấn luyện lại khi có dữ liệu hoặc tín hiệu mới. Một hệ thống RAG có thể chỉ cần cập nhật chỉ mục. Việc sửa một văn bản hiếm khi đòi hỏi huấn luyện lại mô hình.
 
 Một **shadow run** gửi bản sao yêu cầu đã được phép xử lý đến phiên bản mới, chặn mọi tác động bên ngoài và chỉ trả kết quả cũ cho người dùng. Một **canary** cho nhóm nhỏ dùng kết quả mới thật. Gán nhóm ổn định theo phiên hoặc tổ chức. So sánh với nhóm đối chứng cùng thời điểm để giảm nhiễu do thay đổi lưu lượng.
 
 ## 3. Đặt tiêu chí trước khi xem kết quả
 
-Giả sử chỉ được giảm Hit@3 tối đa 2 điểm phần trăm so với bản cũ trên cùng bộ câu hỏi có đáp án. Mọi trường hợp trả tài liệu ngoài phạm vi đều chặn phát hành. Chương trình sau mô phỏng quyết định đó bằng số nguyên để tránh lỗi làm tròn ở biên.
+Hit@3 là tỷ lệ câu hỏi có ít nhất một tài liệu phù hợp trong ba kết quả đầu. Giả sử chỉ số này được phép giảm tối đa 2 điểm phần trăm so với bản cũ trên cùng bộ câu hỏi có đáp án. Mọi trường hợp trả tài liệu ngoài phạm vi đều chặn phát hành. Chương trình sau mô phỏng quyết định đó bằng số nguyên để tránh lỗi làm tròn ở biên.
 
 ```python
 def evaluate_release(previous, candidate, out_of_scope):
@@ -74,13 +74,13 @@ Từ 45/50 xuống 44/50, bản mới đạt đúng ngưỡng. Có hai câu từ
 
 ## 4. Hoàn tác sao cho có hiệu lực
 
-Giữ hai chỉ mục riêng trong cửa sổ rollback. Sau khi kiểm tra tương thích, chuyển một tham chiếu đến **cả bộ** encoder và index. Mỗi yêu cầu lấy một cấu hình cố định từ đầu đến cuối. Cache phải phân biệt bộ phiên bản, tổ chức và quyền hiện tại. Đừng khôi phục quyền đã thu hồi hay dữ liệu bắt buộc phải xóa.
+Trong thời gian còn có thể phải quay lại bản cũ, hãy giữ hai chỉ mục riêng. Sau khi kiểm tra tương thích, chuyển đồng thời **cả bộ mã hóa lẫn chỉ mục** bằng một tham chiếu chung. Mỗi yêu cầu lấy một cấu hình cố định từ đầu đến cuối. Cache phải phân biệt bộ phiên bản, tổ chức và quyền hiện tại. Đừng khôi phục quyền đã thu hồi hay dữ liệu bắt buộc phải xóa.
 
-Khi có sự cố, dừng mở rộng, chuyển lưu lượng về bản đã xác minh, chạy lại truy vấn từng lỗi và so sánh số liệu vận hành. Kubernetes có thể hoàn tác template của Pod. Nó không tự phục hồi chỉ mục hay cơ sở dữ liệu bên ngoài. Nếu dữ liệu cũ không được phép phục hồi, vô hiệu hóa tính năng liên quan và dựng lại chỉ mục từ nguồn hợp lệ.
+Khi có sự cố, dừng mở rộng, chuyển lưu lượng về bản đã xác minh, chạy lại các truy vấn từng gây lỗi và so sánh số liệu vận hành. Kubernetes có thể hoàn tác template của Pod. Nó không tự phục hồi chỉ mục hay cơ sở dữ liệu bên ngoài. Nếu dữ liệu cũ không được phép phục hồi, vô hiệu hóa tính năng liên quan và dựng lại chỉ mục từ nguồn hợp lệ.
 
 ## 5. Phân biệt drift với lỗi phát hành
 
-**Data drift** là thay đổi phân phối đầu vào, chẳng hạn tỷ lệ câu hỏi về hóa đơn tăng từ 10% lên 35%. **Concept drift** xảy ra khi quan hệ giữa đầu vào và nhãn đúng thay đổi. Ví dụ quy định mới yêu cầu mọi yêu cầu hủy gói chuyển cho người thật. Muốn kiểm tra nhận định thứ hai cần nhãn cập nhật hoặc căn cứ nghiệp vụ. Khi chất lượng giảm ngay sau một lần đổi index, hãy so sánh cùng truy vấn trên hai bản trước khi kết luận dữ liệu đã đổi.
+**Data drift** là thay đổi phân phối đầu vào, chẳng hạn tỷ lệ câu hỏi về hóa đơn tăng từ 10% lên 35%. **Concept drift** xảy ra khi quan hệ giữa đầu vào và nhãn đúng thay đổi. Chẳng hạn, theo quy định mới, tất cả đề nghị hủy gói đều phải chuyển cho nhân viên xử lý. Muốn kiểm tra nhận định thứ hai cần nhãn cập nhật hoặc căn cứ nghiệp vụ. Khi chất lượng giảm ngay sau một lần đổi index, hãy so sánh cùng truy vấn trên hai bản trước khi kết luận dữ liệu đã đổi.
 
 ## Bài tập
 
@@ -93,7 +93,7 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 
 </details>
 
-**Đạt khi** bạn có thể đưa ra manifest, giải thích từng điều kiện chặn phát hành và trình diễn rollback bằng một truy vấn từng thất bại.
+**Đạt khi** bạn lập được bản kê phiên bản, giải thích từng điều kiện chặn phát hành và dùng một truy vấn từng thất bại để kiểm tra việc khôi phục bản cũ.
 
 ## Đọc tiếp
 
@@ -107,5 +107,7 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 ---
 
 [← Bài 12](12-services.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 14 →](14-observability.md)
+
+**Đào sâu** · [Kiểm tra sai số của chính bộ chấm](../deep/judges.md)
 
 **Kiểm tra sau bài** · Lập manifest phiên bản, thử quay lại một bản đo đã biết. [Tự ôn 13](../practice/README.md) với lệnh `python3 practice/study.py --topic 13 --quiz` từ gốc repo.

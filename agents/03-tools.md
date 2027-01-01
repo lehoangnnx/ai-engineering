@@ -3,17 +3,17 @@
 [← Context](02-context.md) · [Chuyên đề](README.md) · [Agentic RAG →](04-retrieval.md)
 
 **Cần biết** · [Tool calling](../lessons/10-agents.md), [MCP và A2A](../lessons/11-protocols.md).  
-**Đầu ra** · Thiết kế một công cụ chỉ đọc, viết test từ chối và chạy một vòng lặp có phản hồi. Giải thích điều gì sẽ xảy ra khi model luôn trả một đề nghị sai.
+**Đầu ra** · Thiết kế một công cụ chỉ đọc, kiểm thử cả trường hợp phải từ chối và chạy một vòng lặp có phản hồi. Giải thích điều gì xảy ra khi mô hình cứ lặp lại một đề nghị sai.
 
 ## 1. Thiết kế từ góc nhìn người dùng công cụ
 
-`run_request(url, method, body)` cho phép quá nhiều quyết định mà đầu bài không cần. Một hàm hẹp hơn là `get_quote(team_id, extra_seats)`. Viết mô tả sao cho hai công cụ gần nhau vẫn phân biệt được.
+Với yêu cầu báo giá, một công cụ như `run_request(url, method, body)` cho phép mô hình tự chọn cả địa chỉ lẫn phương thức HTTP. Trong khi đó, `get_quote(team_id, extra_seats)` chỉ yêu cầu mô hình xác định nhóm và số chỗ cần thêm. Hãy mô tả rõ điểm khác nhau giữa công cụ báo giá và công cụ đặt mua.
 
 | Thành phần | Hợp đồng ví dụ |
 |---|---|
 | Khi dùng | Người dùng muốn biết giá cho số chỗ tăng thêm. Không làm thay đổi số ghế |
 | Tham số | `team_id` là ID được phép, `extra_seats` là số nguyên từ 1 đến 5, không phải tổng số ghế |
-| Môi trường cấp | Danh tính, tenant, quyền đọc, đồng hồ, phiên bản bảng giá |
+| Dữ liệu do hệ thống cung cấp | Danh tính, tổ chức, quyền đọc, đồng hồ, phiên bản bảng giá |
 | Kết quả | `quote_id`, `revision`, đơn giá, đơn vị tiền, thời hạn, trạng thái. Không trả toàn bộ hồ sơ |
 | Lỗi | Thiếu trường thì hỏi lại. Không tìm thấy trong phạm vi thì dừng. Hết hạn thì lấy lại báo giá. Timeout thì thử lại có giới hạn nếu còn thời gian |
 | Hành vi bị cấm | Chuyển báo giá thành lệnh mua, tự thêm quyền hoặc nhận tổ chức do model gửi |
@@ -44,7 +44,11 @@ sequenceDiagram
   end
 ```
 
-Có ít nhất ba mã dễ nhầm. ID lượt gọi giúp ghép đúng quan sát với đề nghị của model. ID lần chạy dùng nối trace. Khóa nghiệp vụ dùng nhận ra một thao tác ghi khi có retry, kể cả sau khi đổi phiên. Không dùng ID lượt gọi model thay cho khóa nghiệp vụ nếu mỗi lần thử tạo ID mới.
+Ba loại mã dưới đây giải quyết ba vấn đề khác nhau.
+
+- **Mã lượt gọi** giúp ghép câu trả lời của công cụ với đúng đề nghị của mô hình.
+- **Mã lần chạy** nối các sự kiện của cùng một lần thực thi thành nhật ký có thể truy vết (trace).
+- **Khóa nghiệp vụ** giúp dịch vụ nhận ra cùng một thao tác ghi khi phải gửi lại, kể cả sau khi đổi phiên. Nếu mỗi lần gọi mô hình tạo mã mới, dùng mã đó làm khóa nghiệp vụ có thể khiến cùng một yêu cầu được ghi hai lần.
 
 ```python
 def get_quote(args, session, prices):
@@ -78,11 +82,11 @@ assert get_quote(dict(req, tenant="may"), s, p) == "invalid"
 assert p.reads == 1
 ```
 
-Đây chỉ là phần tính tạm. `True` là một trường hợp cần test riêng trong Python vì `bool` kế thừa `int`. Ví dụ chưa cấp ID báo giá, chưa tính thuế, chưa lưu thời hạn, chưa cho phép ghi.
+Hàm trên mới tính giá tạm thời. Cần kiểm thử riêng `True` vì `bool` kế thừa `int` trong Python. Ví dụ chưa cấp mã báo giá, tính thuế, lưu thời hạn hay cho phép ghi.
 
 ## 3. Chọn ranh giới tích hợp
 
-- Cùng tiến trình và cùng nhóm phát triển, bắt đầu bằng hàm có kiểu rõ. Kiểm thử dễ, lỗi ít tầng.
+- Nếu các thành phần chạy trong cùng tiến trình và do một nhóm phát triển, hãy bắt đầu bằng hàm có kiểu dữ liệu rõ ràng. Khi đó ít lớp trung gian hơn và việc kiểm thử cũng đơn giản hơn.
 - Khi nhiều host cần khám phá và gọi cùng năng lực, cân nhắc [MCP](https://modelcontextprotocol.io/docs/learn/architecture). Server công bố tool, client kết nối trong host. Quyền truy cập phải được kiểm tra khi sử dụng. Danh sách tool mô tả khả năng, không tự thay thế hệ thống phân quyền.
 - Khi giao một nhiệm vụ có vòng đời riêng cho một agent khác, đọc [bài giao thức](../lessons/11-protocols.md). Chốt ai giữ trách nhiệm hoàn thành, kết quả gồm gì và ai hủy được việc. Tránh thêm giao thức chỉ vì muốn có thêm một tên công nghệ trong CV.
 
@@ -98,10 +102,12 @@ Xem [hướng dẫn tương tác](../labs/migration-gate/README.md). Ở chế �
 <details>
 <summary>Điều gì xảy ra nếu model lặp cùng một lệnh đọc?</summary>
 
-Mỗi lần vẫn tiêu một bước. Hết giới hạn, host trả `budget` và không phát hành đề nghị. Để dừng sớm, có thể ghi bộ ba công cụ, tham số chuẩn hóa và phiên bản trạng thái. Chỉ chặn lặp khi không có tiến triển. Kiểm tra trạng thái tác vụ đang chạy có thể cần đọc nhiều lần, phải có khoảng chờ và deadline riêng.
+Mỗi đề nghị sai vẫn bị tính một lượt. Khi hết lượt, chương trình điều khiển trả `budget` và không chuyển bản nháp đi duyệt. Để phát hiện vòng lặp, hãy ghi tên công cụ, tham số đã chuẩn hóa và phiên bản trạng thái. Chỉ dừng nếu việc lặp lại không còn giúp tiến triển. Riêng khi theo dõi tác vụ đang chạy, ta có thể cần đọc nhiều lần, với khoảng chờ và thời hạn riêng.
 
 </details>
 
-**Qua bài khi** thêm được test hợp lệ, test sai kiểu, test sai quyền và test buộc dừng dù model không hợp tác. Quyền và điều kiện hoàn thành phải nằm ở host.
+**Qua bài khi** bạn viết được bốn kiểm thử cho đầu vào hợp lệ, sai kiểu, thiếu quyền và trường hợp phải dừng dù mô hình chưa chịu kết thúc. Chương trình điều khiển phải tự kiểm tra quyền và điều kiện hoàn thành.
+
+**Đào sâu** · [Khi hai yêu cầu trả lời theo thứ tự đảo ngược](../deep/protocols.md)
 
 **Kiểm tra sau bài** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp. [Tự ôn A3](../practice/README.md) với lệnh `python3 practice/study.py --topic A3 --quiz` từ gốc repo.
