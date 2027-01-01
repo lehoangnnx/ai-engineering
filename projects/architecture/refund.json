@@ -1,0 +1,116 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+  "unique-id": "refund-system",
+  "name": "Refund system",
+  "description": "Target architecture for the refund exercise",
+  "nodes": [
+    {
+      "unique-id": "agent",
+      "node-type": "service",
+      "name": "Refund assistant",
+      "description": "Selects evidence and proposes a refund"
+    },
+    {
+      "unique-id": "gateway",
+      "node-type": "service",
+      "name": "AI gateway",
+      "description": "Restricts requests to approved inference services"
+    },
+    {
+      "unique-id": "model",
+      "node-type": "service",
+      "name": "Local model",
+      "description": "Classifies the request inside the permitted boundary"
+    },
+    {
+      "unique-id": "workflow",
+      "node-type": "service",
+      "name": "Refund workflow",
+      "description": "Checks approvals and reconciles receipts"
+    },
+    {
+      "unique-id": "ledger",
+      "node-type": "database",
+      "name": "Refund ledger",
+      "description": "Stores pending and confirmed operations"
+    },
+    {
+      "unique-id": "provider",
+      "node-type": "service",
+      "name": "Payment provider",
+      "description": "Records an effect under an idempotency key"
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "agent-to-gateway",
+      "description": "Submit a scoped classification request",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "agent"
+          },
+          "destination": {
+            "node": "gateway"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "gateway-to-model",
+      "description": "Route approved requests to inference",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gateway"
+          },
+          "destination": {
+            "node": "model"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "agent-to-workflow",
+      "description": "Propose a refund for independent review",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "agent"
+          },
+          "destination": {
+            "node": "workflow"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "workflow-to-ledger",
+      "description": "Persist the intent and receipt",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "workflow"
+          },
+          "destination": {
+            "node": "ledger"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "workflow-to-provider",
+      "description": "Submit or reconcile an authorized operation",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "workflow"
+          },
+          "destination": {
+            "node": "provider"
+          }
+        }
+      }
+    }
+  ]
+}

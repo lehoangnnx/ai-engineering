@@ -23,3 +23,16 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check examples, links, research tables and offline labs
         run: python scripts/check.py
+
+  architecture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Validate the refund architecture with FINOS CALM
+        run: npm exec --yes --ignore-scripts --package=@finos/calm-cli@1.78.0 -- calm validate -a projects/architecture/refund.json
