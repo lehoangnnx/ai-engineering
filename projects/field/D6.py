@@ -188,8 +188,8 @@ def run(out):
         from pathlib import Path
         import os
         repo = "Systran/faster-whisper-small.en"
-        rev = os.getenv("D6_ASR_REVISION","main")
-        for name in ("config.json","tokenizer.json","model.bin"):
+        rev = os.getenv("D6_ASR_REVISION","d1d751a5f8271d482d14ca55d9e2deeebbae577f")
+        for name in ("config.json","tokenizer.json","vocabulary.txt","model.bin"):
             downloaded = Path(hf_hub_download(repo,name,revision=rev,token=False))
             rev = downloaded.parent.name
         judge = WhisperModel(str(downloaded.parent), device="cpu", compute_type="int8",
