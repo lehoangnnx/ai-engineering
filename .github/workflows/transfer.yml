@@ -13,11 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {model: 'qwen3.5:4b', arm: G, batch: xk}
-          - {model: 'qwen3.5:9b', arm: G, batch: xk}
-          - {model: 'gemma3:4b', arm: G, batch: xk}
-          - {model: 'qwen3:0.6b', arm: G, batch: xk}
-          - {model: 'qwen3.5:4b', arm: E, batch: xk}
+          - {model: 'qwen3.5:4b', arm: G, batch: yn}
+          - {model: 'qwen3.5:4b', arm: E, batch: yn}
+          - {model: 'qwen3.5:4b', arm: G, batch: cl}
+          - {model: 'qwen3.5:9b', arm: G, batch: yn}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
