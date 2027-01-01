@@ -39,3 +39,7 @@ Kết quả chạy thật hiển thị thời gian từng yêu cầu, số câu 
 3. Ghi model, phiên bản Ollama, cấu hình máy, kích thước mẫu, số lỗi, chất lượng và thời gian. Tách lần đầu tải mô hình khỏi những lần đã nóng. Chỉ công bố dữ liệu do bạn thực sự đo.
 
 Tham khảo [Ollama Chat API](https://docs.ollama.com/api/chat) và [Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs).
+
+## Lần thử tiếp theo với các mô hình khác nhau
+
+[Phân loại từng trường và kiểm tra lý do chuyển người](../../live/improvement.md). Từ thư mục gốc, chạy `python3 -B live/score.py --log live/measurements/qwen-small.txt --errors`. So ba cột đúng nhãn, bỏ sót, chuyển thừa trong [bảng điểm](../../live/measurements/README.md). Nếu dùng bản chạy có Docker, xem [cách đổi model và bộ câu](../../live/workshop.md).

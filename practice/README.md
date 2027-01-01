@@ -144,3 +144,7 @@ Quá trình rà bài đã phát hiện và sửa ví dụ lấy thêm đề ngh�
 Trong hai lượt thử riêng, trợ lý AI nhận đề và code khởi đầu, chạy bộ chấm như công cụ bên ngoài và tự viết lời giải, không đọc lời giải mẫu. Bài máy chiếu đi từ 5/18 ở bản khởi đầu lên 18/18. Bài phát hành đi từ 6/23 lên 23/23. Sau đó đề được chỉnh để làm rõ biên nhận trống và tách lỗi vượt ngân sách khỏi hồi quy sẵn có. Có thể kiểm chứng lời giải mẫu và bộ chấm bằng `python3 scripts/check.py`.
 
 Hai lượt thử giúp phát hiện đề thiếu rõ ràng. **Chưa có khảo sát theo thời gian trên người học thật.** Kết quả kiểm thử chương trình và điểm ôn tập chỉ phản ánh một phần năng lực thực hành. Muốn cải thiện giáo trình, hãy [góp ý](../CONTRIBUTING.md) với bài đã thử, dự đoán, ví dụ tái hiện được và chỗ bạn phải tìm nguồn khác để hiểu.
+
+## Bài thực hành sau 07, 08, 09 và A8
+
+Làm [thí nghiệm với trợ lý hỗ trợ khách hàng](../live/improvement.md) sau khi tự giải bốn bài trên. Có thể [chấm lại bằng log hoặc chạy model thật](../live/workshop.md). Chọn một lỗi, gửi kèm mã thử, mẫu số và giới hạn nếu dùng cho portfolio.

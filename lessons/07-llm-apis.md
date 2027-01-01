@@ -117,3 +117,5 @@ Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-07) hoặc chạy `python3 practice/solutions/run.py --topic 07` từ thư mục gốc.
 
 **Thực hành mở rộng** · [Thử Qwen3 với bốn ticket](../live/results.md). Với L01, kiểm tra riêng dự đoán nhãn và cờ chuyển người trước khi đổi prompt.
+
+**Tự kiểm tra** · [Một ticket đúng nhãn vẫn có thể bị chuyển nhầm](../live/improvement.md). Chấm lại riêng L01 và L03 rồi đếm số ca cần nhân viên mà mô hình bỏ sót.

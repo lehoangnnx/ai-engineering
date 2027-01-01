@@ -17,7 +17,7 @@ on:
         type: choice
         options: [regression, validation, extension, semantic, exam]
   push:
-    branches: [course/paired-models-20270101]
+    branches: [main]
     paths:
       - 'live/*.py'
       - 'live/*.json'
@@ -43,7 +43,7 @@ jobs:
       - name: Compare and verify every row
         env:
           MODEL: ${{ inputs.model || 'qwen3:0.6b' }}
-          PHASE: ${{ inputs.phase || 'exam' }}
+          PHASE: ${{ inputs.phase || 'regression' }}
         run: |
           set -euo pipefail
           case "$PHASE" in

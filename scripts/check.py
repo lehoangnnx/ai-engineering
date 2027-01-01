@@ -168,6 +168,13 @@ def check_live():
     assert found and int(found[1]) > 0, output
     replay = run(["live/replay.py"], ROOT)
     assert "Đã tính lại" in replay and "HOLD" in replay, replay
+    scores = run(["live/score.py"], ROOT)
+    assert scores.count("• validation") == 4 and scores.count("• extension") == 2
+    assert scores.count("• semantic") == 2 and scores.count("• exam") == 1
+    tables = run(["live/tables.py"], ROOT)
+    assert tables == (ROOT / "live/measurements/README.md").read_text(encoding="utf-8"), (
+        "Rebuild comparison tables with python3 -B live/tables.py")
+    print("Verified all nine recorded model runs, selected sources, ticket flags and score tables")
     assert "Chưa chạy model" in run(["live/media.py"], ROOT)
     assert "Chạy với --live" in run(["live/run.py"], ROOT)
     print(f"Live lab offline checks: {found[1]} tests passed, verified recorded RAG, OCR and ASR")

@@ -2,6 +2,8 @@
 
 [Phòng thực hành](README.md) · [Mã đã chạy](https://github.com/lehoangnnx/ai-engineering/tree/58f2daf0a3286da3e8ab311eec503a4019d56845/live) · [Lần đo gốc](https://github.com/lehoangnnx/ai-engineering/actions/runs/53112970812) · [Dữ liệu từng câu](evidence/observed.json)
 
+**Đã có lượt thử tiếp theo.** [So các prompt, luật và mô hình](improvement.md), rồi [xem từng trường hợp sửa đúng hay làm hỏng](measurements/README.md). Trang này giữ nguyên mốc đầu để bạn có thể kiểm chứng mức thay đổi.
+
 **Bài thực hành 45 phút.** Bạn trực ca hỗ trợ. Câu T12 hỏi phí giao hàng của cửa hàng Mây. Hệ thống trả một trích dẫn đúng nguyên văn, đúng phiên bản, đúng quyền đọc, ghi phí 28.000 đồng. Nếu bấm gửi, bạn vừa đưa phí của Sen cho khách hỏi về Mây. Bước nào có thể ngăn lỗi này?
 
 ## 1. Tự tính trước khi mở đáp án

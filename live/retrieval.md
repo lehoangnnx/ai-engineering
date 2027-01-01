@@ -171,3 +171,7 @@ Một đoạn đã được chọn lúc 10 giờ. Lúc 10 giờ 01, phiên bản
 </details>
 
 **Qua bài khi** chứng minh được số hàng hợp lệ và việc từ chối ghi, tính đúng một ví dụ RRF, giải thích được mẫu số của độ trùng HNSW và chỉ ra bước đầu tiên làm mất nguồn chuẩn trong một ca. Lưu bảng kết quả bằng mã và số đếm. Không lưu DSN, vector, kế hoạch thô hay toàn văn.
+
+## 5. Khi top 1 đúng nhưng câu ngoài phạm vi vẫn lọt
+
+Trong [thí nghiệm về mức đủ của nguồn](improvement.md), nhánh F chỉ thấy đoạn đầu, còn A có thể chọn một trong ba đoạn. Tìm một trường hợp F chọn nhầm dù đoạn đầu đúng chủ đề. Nếu tăng k, sẽ có thêm nguồn trả lời đúng hay chỉ có thêm đoạn dễ nhầm? Kiểm tra [từng danh sách ứng viên](measurements/README.md) trước khi trả lời.

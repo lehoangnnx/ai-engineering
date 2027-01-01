@@ -14,6 +14,8 @@ Một khách muốn trả bàn phím đã khắc tên. Trong một lần thử, 
 
 Có Python 3.9 trở lên, chạy `python3 -B live/replay.py` để tính lại chỉ số từ dữ liệu đã đo. Có Python 3.12, Docker và mạng, dùng `python3.12 live/run.py --live` để tải mô hình và chạy từ đầu. Xem yêu cầu dung lượng trong hướng dẫn trước khi chạy.
 
+**Thử cải tiến một trợ lý gặp lỗi.** Bắt đầu từ 0/4 cặp câu hỏi và 1/4 ticket. [Đọc quá trình sửa](live/improvement.md), [so kết quả giữa các mô hình](live/measurements/README.md) rồi [tự chạy một thí nghiệm](live/workshop.md). Có thể chấm lại ngoại tuyến bằng `python3 -B live/score.py --errors`. Để tải mô hình và chạy bốn cặp cùng bốn ticket, dùng `python3.12 live/run.py --live --compare qwen3:0.6b --regression`.
+
 ## Học từ đâu hôm nay?
 
 Nếu đã làm phần mềm và muốn xây agent, hãy dành [90 phút đầu tiên](practice/README.md) để tái hiện một lỗi cấp quyền sử dụng trùng. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md). Đã có sản phẩm chạy thử? Chọn [một trong sáu sự cố](deep/README.md) gần với vấn đề bạn đang gặp.

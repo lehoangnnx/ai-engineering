@@ -111,3 +111,7 @@ Trong [bài tập về phạm vi](scoped.py), giả sử khách đã chọn mộ
 **Giới hạn cần tự tìm.** Giữ ngữ cảnh đang chọn là bàn phím thường nhưng viết câu hỏi về tai nghe. Danh mục vẫn cho phép đoạn bàn phím đi vào bước chọn. Không có cơ chế nào ở đây chứng minh câu tự do khớp lựa chọn trên giao diện. Đừng đưa `tenant` do mô hình suy ra thẳng vào `Context`. Với tình huống mâu thuẫn, hãy yêu cầu xác nhận lại đơn và thao tác. Trong hệ thống thật, backend còn phải kiểm tra phiên, quyền trên đơn và thay đổi trong lúc xử lý.
 
 **Bài nộp.** Thêm một sản phẩm khác và một phiên bản mới vừa có hiệu lực. Viết test cho đơn đúng, đơn sai tổ chức, phiên bản chưa được duyệt và trường hợp không khớp giữa giao diện với câu hỏi. Nêu rõ trường nào phải do máy chủ xác nhận, điều kiện nào có thể được kiểm tra bằng code và điều kiện nào cần hỏi lại người dùng.
+
+## 7. Đo phần việc của harness
+
+Ở [thí nghiệm so sánh](improvement.md), chỉ dẫn A và B thấy cùng ba đoạn. C lọc kết quả A với RAG nhưng dùng đầu ra B với ticket. Hãy đọc [mã chọn và xác nhận](compare.py), tìm điểm kiểm tra cuối cùng trước khi ghi kết quả và giải thích vì sao không được chuyển một lỗi timeout thành `ABSTAIN`. Sau đó tính số lần gọi chat của [từng chế độ](workshop.md) trước khi xem bảng.

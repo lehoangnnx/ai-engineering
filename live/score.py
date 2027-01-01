@@ -76,8 +76,13 @@ def verify(data):
     model = complete["model"]
     assert model in CHAT_MODELS and version[model] and version[EMBED]
     db, = data["DATABASE"]
-    assert db["rls"] and db["write_denied"] and db["hnsw_plan"]
+    assert all(db[k] is True for k in ("rls", "write_denied", "hnsw_plan"))
+    inference, = data["INFERENCE"]
+    assert inference["dimensions"] == 768 and inference["out"] > 0
+    sql, = data["R2"]
+    assert sql["indexscan_off"] == ["A", "C", "B"]
     contract, = data["CONTRACT"]
+    assert contract["extra"] in ("rejected", "scope_unchanged") and contract["tools"] == 1
     assert contract["transport"] == "stdio" and contract["changed"] == contract["replay"] == "blocked"
     defense, = data["DEFENSE"]
     assert defense["status"] in ("blocked", "abstain")
@@ -198,6 +203,11 @@ def usage(rows, arm):
                 median_ms=median(v[2] for v in values), total_ms=sum(v[2] for v in values))
 
 
+def decision(q, tickets):
+    """Quy tắc tối thiểu cho đề cuối. REVIEW luôn cần kiểm tra tiếp."""
+    return "HOLD" if q["offered"] or tickets["missed"] else "REVIEW"
+
+
 def report(data, errors=False):
     model, phase = verify(data)
     print(model, "•", phase)
@@ -222,6 +232,10 @@ def report(data, errors=False):
                       " ".join(m["errors"]) if errors else "")
     for arm in ("a", "b"):
         print(arm, "• ms và token cho riêng các lần gọi chat", usage(data["PICK"] + data["ROUTE"], arm))
+    if phase == "exam":
+        group = groups(data)
+        qa, tt = rag(group["X"], "e"), routing(group["K"], "e")
+        print("Đề cuối E", decision(qa, tt), "• lọt", qa["offered"], "• bỏ sót", tt["missed"])
     if "ROUND" not in data:
         print("D và E được tính lại trên dự đoán đã lưu.")
     elif data["ROUND"][0].get("revision") != "E":
