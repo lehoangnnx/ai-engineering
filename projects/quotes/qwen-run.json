@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/lehoangnnx/ai-engineering/actions/runs/53166212834/job/164637751466",
+  "revision": "d15909efc941b8553212fadaf697f0a80d59ab81",
+  "model": "qwen3:0.6b",
+  "predictions": {
+    "a1": {
+      "sku": "12",
+      "qty": 12,
+      "unit": "box"
+    },
+    "a2": {
+      "sku": "12",
+      "qty": 120,
+      "unit": "box"
+    },
+    "b1": {
+      "sku": "Z4-007",
+      "qty": 7,
+      "unit": "box"
+    },
+    "b2": {
+      "sku": "Z4-007",
+      "qty": 7,
+      "unit": "box"
+    },
+    "c1": {
+      "sku": "M8",
+      "qty": 0,
+      "unit": "box"
+    },
+    "c2": {
+      "sku": "M8",
+      "qty": 100,
+      "unit": "box"
+    },
+    "d1": {
+      "sku": "M8-9",
+      "qty": 9,
+      "unit": "box"
+    },
+    "d2": {
+      "sku": "M8-9",
+      "qty": 9,
+      "unit": "hộ",
+      "z4": 1
+    }
+  }
+}

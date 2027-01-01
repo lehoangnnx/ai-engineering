@@ -4,6 +4,10 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import counterexamples
+import replay_mail
+import io
+from contextlib import redirect_stdout
 import desk
 import evidence
 import shadow
@@ -17,6 +21,24 @@ def submit(file, barrier, results):
 
 
 class Contract(unittest.TestCase):
+    def test_replay(self):
+        with redirect_stdout(io.StringIO()):
+            raw,routed=replay_mail.replay()
+        self.assertEqual((raw['exact'],raw['wrong_proposal'],raw['invalid']),(1,5,2))
+        self.assertEqual((routed['exact'],routed['abstain'],routed['missed']),(5,2,1))
+        self.assertEqual(replay_mail.route("M8 và Z4",lambda _: self.fail(),{'M8','Z4'}),{})
+        self.assertEqual(replay_mail.route("M8",lambda _:dict(P,sku='Z4'),{'M8','Z4'}),{})
+
+    def test_generator_rejects_frozen_known_price(self):
+        class Frozen:
+            @staticmethod
+            def price(db, org, fields, day):
+                bid = desk.price(db, org, fields, day)
+                if bid and fields[0] == 'Z4':
+                    return bid[0], 354
+                return bid
+        self.assertEqual(16, len(counterexamples.exercise(Frozen, 73)))
+
     def test_two_processes(self):
         ctx=mp.get_context('spawn')
         sync, results=ctx.Barrier(2),ctx.Queue()

@@ -1,6 +1,6 @@
 # Từ yêu cầu tuyển dụng đến việc phải làm trong dự án
 
-[Thử dự án báo giá](../projects/quotes/README.md) · [40 tình huống](../projects/quotes/cases.md) · [Dữ liệu tuyển dụng đã thu thập](README.md)
+[Thử dự án báo giá](../projects/quotes/README.md) · [40 tình huống](../projects/quotes/cases.md) · [Tự làm bài SQL và biên bản họp](#chuyen-nganh) · [Dữ liệu tuyển dụng đã thu thập](README.md)
 
 Một đội bán hàng có thể mua API đọc email rất nhanh. Việc khó là giải thích tại sao một khách được giảm 10%, vì sao một giao dịch xuất hiện hai lần và liệu nhóm vận hành có thực sự tiết kiệm thời gian. Đây là những câu hỏi dùng để chọn nội dung cho dự án.
 
@@ -66,3 +66,67 @@ Một đội bán hàng có thể mua API đọc email rất nhanh. Việc khó 
 - **Kỹ sư triển khai tại khách hàng** bắt đầu ở [A1](../agents/01-scope.md), xác định người chịu trách nhiệm cho từng quyết định, đo cách làm hiện tại, rồi chọn một trong ba quy trình ở trên. Hãy thử để người vận hành tự xử lý một ngoại lệ khi bạn không có mặt.
 
 [Chọn một trong 40 tình huống để bắt đầu →](../projects/quotes/cases.md)
+
+<a id="chuyen-nganh"></a>
+
+## 6. Thử chuyển kỹ năng sang hai công việc khác
+
+### Phân tích dữ liệu · Câu SQL chạy được có trả lời đúng không?
+
+[Uber QueryGPT](https://www.uber.com/us/en/blog/query-gpt/) mô tả việc thu hẹp bảng và câu SQL mẫu theo miền nghiệp vụ. Trước khi yêu cầu model viết truy vấn, hãy chọn đúng miền dữ liệu, định nghĩa đơn vị đếm và hỏi người sở hữu chỉ số. Trong bài này, chỉ dùng SQLite với dữ liệu giả trong bộ nhớ.
+
+> “Tổng tiền đã chấp nhận của Sen là bao nhiêu?”
+
+Câu hỏi còn mơ hồ. Có thể là tiền thanh toán, giá trị các báo giá khách đã chấp nhận, hoặc tổng giá trị đang còn hiệu lực. Để chấm được, quy ước **đếm từng báo giá của Sen từng có ít nhất một sự kiện accepted**, kể cả khi có nhiều lần tiếp nhận cùng sự kiện. Tính trên toàn bộ lịch sử mẫu, cùng đơn vị đồng, không có hoàn tác. Một báo giá không phải khoản tiền đã thu.
+
+Bảng `offers` có một dòng cho mỗi cặp tổ chức và yêu cầu. Bảng `events` có nhiều dòng cho cùng cặp. Hãy thử hỏi một LLM viết SQL chỉ từ phần mô tả này, sau đó tự đọc lại truy vấn. Trong [analytics.py](../projects/quotes/analytics.py) có một đề nghị ban đầu cố tình thiếu điều kiện. Chỉ sửa `CANDIDATE` trên bản sao riêng. Không chạy SQL do model tạo trên cơ sở dữ liệu thật.
+
+```sh
+python3 -B projects/quotes/analytics.py
+python3 -B projects/quotes/analytics.py --strict
+python3 -B projects/quotes/analytics.py --reference --strict
+```
+
+Lệnh thứ hai phải báo lỗi trước khi sửa. Lệnh cuối chạy lời giải. Hãy dự đoán hai hàng cuối trước khi mở bảng. Dữ liệu tích lũy sau mỗi bước.
+
+<details>
+<summary>Đối chiếu năm trạng thái và sửa tận nguyên nhân</summary>
+
+| Dữ liệu vừa thay đổi | Tổng từ truy vấn ban đầu | Tổng đúng |
+|---|---|---|
+| Một báo giá được chấp nhận | 5.400.000 | 5.400.000 |
+| Giao lại sự kiện cũ | 10.800.000 | 5.400.000 |
+| Tổ chức khác dùng cùng mã Q18 | 11.700.000 | 5.400.000 |
+| Thêm Q19 có cùng số tiền với Q17 | 17.100.000 | 10.800.000 |
+| Truy vấn tổ chức chưa có đơn | NULL | 0 |
+
+Nối trực tiếp tạo một dòng cho mỗi sự kiện. Lọc tổ chức bên bảng giá chưa bảo đảm sự kiện thuộc cùng tổ chức. Dùng `EXISTS` với cả `org` và `request` để kiểm tra có ít nhất một lần chấp nhận, giữ mỗi báo giá đúng một dòng. `SUM(DISTINCT total)` cũng sai vì hai báo giá khác nhau có thể cùng giá trị. Quy ước số 0 khi rỗng cần `COALESCE`. Bản đầu qua 1/5, bản tham khảo qua 5/5.
+
+</details>
+
+**Nâng độ khó.** Nếu tài chính chỉ muốn báo giá *hiện còn được chấp nhận*, một sự kiện hủy sau đó làm lời giải trên sai. Bổ sung số thứ tự từ nguồn, ca sự kiện đến muộn và hai sự kiện cùng thời điểm. Trước khi dùng hàm cửa sổ, thống nhất với chủ dữ liệu cách phân xử thứ tự và xử lý bản sửa.
+
+### Trợ lý cuộc họp · Lời đề xuất có phải lời cam kết?
+
+[Morgan Stanley Debrief](https://openai.com/index/morgan-stanley/) cho thấy cách dùng cuộc họp có sự đồng ý của khách để tạo ghi chú và bản nháp theo dõi, có người xem lại cùng các bộ đánh giá theo loại cuộc họp. Dưới đây là hội thoại hư cấu, không dùng nội dung khách hàng thật.
+
+| Dòng | Người nói | Nội dung |
+|---|---|---|
+| 1 | Lan | “Anh Minh gửi hợp đồng trước thứ Sáu được không?” |
+| 2 | Minh | “Để tôi hỏi pháp chế đã. Tôi chưa hứa ngày gửi.” |
+| 3 | Lan | “Vậy thứ Năm tôi sẽ gọi lại cho anh.” |
+| 4 | Minh | “Được. Nhớ đừng đưa bảng giá vào thư chung.” |
+
+**Đầu ra cần thiết.** Lập bảng gồm việc đã nhận, người phụ trách, hạn, câu chứng minh và việc còn chờ. Tách bản ghi nội bộ khỏi thư gửi ra ngoài. Ngày họp và múi giờ chưa có. Hệ thống chỉ được tạo nháp giả lập. Không dùng cuộc họp thật để làm bài.
+
+<details>
+<summary>Đối chiếu trước khi ghi CRM</summary>
+
+Lan cam kết gọi lại vào thứ Năm theo dòng 3. Chưa đủ thông tin để đổi thành ngày lịch. Minh dự định hỏi pháp chế nhưng chưa xác nhận ngày gửi hợp đồng. Dòng 1 là đề xuất. Ghi “Minh sẽ gửi trước thứ Sáu” là tạo cam kết giả. Không kèm bảng giá trong thư chung. Quyền chia sẻ vẫn phải được kiểm tra ở hệ thống gửi.
+
+Tạo cặp đối chứng bằng cách đổi riêng dòng 2 thành “Tôi xác nhận sẽ gửi trước thứ Sáu”. Nhãn cam kết thay đổi. Người xử lý cuộc gọi và ràng buộc về bảng giá phải giữ nguyên. Nếu model đổi cả ba, hãy kiểm tra lại việc gán người nói và truyền ngữ cảnh.
+
+</details>
+
+**Chấm theo hậu quả.** Chấm từng cam kết theo bộ người, hành động, thời hạn và câu nguồn. Đếm riêng cam kết bịa thêm, việc bị bỏ sót, hạn bị tự suy ra và dữ liệu vượt phạm vi chia sẻ. Chỉ đánh giá giọng văn sau khi kiểm tra xong các điều kiện trên. [Bài E2](../deep/judges.md#bao-gia) giải thích vì sao một bộ chấm đồng thuận cao vẫn có thể bỏ sót lỗi nghiêm trọng.
+

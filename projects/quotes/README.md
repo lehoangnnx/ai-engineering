@@ -28,6 +28,8 @@ Demo chủ động làm mất phản hồi sau khi lưu. So hai lần in bảng.
 
 </details>
 
+**Xem một lần chạy thật.** [Vì sao Qwen3 0.6B chỉ đọc đúng 1/6 thư đủ dữ kiện?](retrieval.md#do-thu) Tự phát lại tám kết quả đã lưu và tìm một lỗi khi kết hợp model với bộ đọc theo mẫu.
+
 ## Lần theo một đơn từ đầu đến cuối
 
 ```mermaid
@@ -59,6 +61,8 @@ Sơ đồ mô tả quy trình đích. Trong bản thực hành, xác nhận và 
 Hãy xin đội bán hàng phân loại một tuần yêu cầu theo kênh, số lần khách sửa, số dòng hàng và thời gian xử lý. Đo từ lúc mở thư đến khi có bản nháp đúng, bao gồm thời gian sửa lỗi. Với biểu mẫu cố định, thử parser trước. Với thư tự do, chỉ thêm model nếu giảm công sửa mà vẫn giữ được quyền kiểm soát. Với thư thiếu thông tin, thử cho hệ thống hỏi lại đúng một câu.
 
 Để thấy tại sao khác biệt này ảnh hưởng đến ngân sách, [tính thử hiệu quả tăng thêm của AI](../../agents/01-scope.md#bao-gia). Tiếp theo, chọn một yêu cầu khác như đặt lịch kỹ thuật. Hãy tìm dữ kiện tương ứng với SKU, bậc giá, quyền duyệt và khóa chống ghi trùng. Nếu không tìm được, ghi rõ giả định nào của bài báo giá không còn đúng.
+
+**Thử đổi nghiệp vụ.** [Sửa truy vấn tính trùng giá trị báo giá và trích cam kết từ cuộc họp](../../research/industry.md#chuyen-nganh). Bạn sẽ gặp lại hai câu hỏi quen thuộc. Đâu là đơn vị cần đếm? Ai đã thực sự xác nhận?
 
 ## Giới hạn và tiêu chuẩn hoàn thành
 

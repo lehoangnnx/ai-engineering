@@ -51,6 +51,24 @@ python3 -B projects/quotes/counterexamples.py --seed 73 --reference
 
 [Bộ sinh](counterexamples.py) tạo 32 bảng giá nhỏ. Mỗi bảng có một tổ chức gây nhiễu và bốn ca gồm ngay dưới ngưỡng, đúng ngưỡng, trên ngưỡng ngay trước khi hết hạn và đúng ngày hết hạn. Mã hàng, đơn vị, phần trăm, giá và thứ tự thêm bản ghi thay đổi. Bộ tính kỳ vọng dùng `Decimal` làm tròn nửa lên để đối chiếu với phép tính số nguyên. Bản ban đầu trượt 64/128, bản tham khảo trượt 0/128 với seed 73.
 
+## Khi bộ sinh 128 ca vẫn bỏ lọt lỗi
+
+Trong lần tự kiểm tra giáo trình, chúng tôi cài một lỗi có chủ đích. Sau khi tìm được bậc giá hợp lệ, hàm luôn trả tổng 354 đồng cho Z4. Trường hợp không có giá hoặc trùng bậc vẫn bị từ chối. Đây là phép thử độ nhạy của bộ chấm, không phải kết quả do một coding agent tạo ra.
+
+| Lời giải | 31 kiểm tra ban đầu | Bộ sinh cũ, seed 73 | Bộ sinh đã sửa, cùng seed |
+|---|---|---|---|
+| Đúng theo hợp đồng | Đạt 31 | Đạt 128 | Đạt 128 |
+| Cố định tiền khi Z4 có giá | Đạt 31 | Đạt 128 | Trượt 16 |
+| Tính luôn ngày hết hiệu lực | Trượt 3 | Trượt 32 | Trượt 32 |
+
+[Bản cũ](https://github.com/lehoangnnx/ai-engineering/blob/d15909efc941b8553212fadaf697f0a80d59ab81/projects/quotes/counterexamples.py) chỉ sinh mã mới bắt đầu bằng X. Dù chạy thêm hàng nghìn seed, nó vẫn không bao giờ gặp Z4. Bản mới dành 8 trong 32 bảng cho mã đã biết và thay các điều khoản. Mỗi bảng có hai ngày và số lượng hợp lệ, do đó lộ 16 sai lệch. Mã xử lý giá không đổi. Xem [test tái hiện](test_quotes.py) rồi chạy từ gốc repo.
+
+```sh
+python3 -B -m unittest discover -s projects/quotes -v
+```
+
+**Nguyên tắc để chuyển sang dự án khác.** Hãy thử đồng thời hai hướng. Đổi danh tính nhưng giữ điều kiện để bắt lỗi học thuộc tên. Giữ danh tính nhưng đổi điều kiện để bắt lỗi dùng lại quyết định cũ. Với trợ lý nhân sự, hãy giữ nhân viên và đổi quyền sau khi chuyển phòng. Với hệ thống đặt lịch, giữ thiết bị nhưng thay đổi khung giờ còn trống.
+
 **Tự phá bộ chấm.** Trên bản sao tạm của lời giải của bạn, đổi phép so sánh ngày kết thúc từ `<` sang `<=`. Chạy lại. Nếu không phát hiện được lỗi, kiểm tra xem lệnh có đang chấm nhầm lời giải hay không. Sau đó tự hoàn tác đúng thay đổi thử. Bộ sinh chưa kiểm tra mọi bậc chồng lấn. Thêm hai bậc hợp lệ cùng ngưỡng rồi xác nhận hệ thống từ chối chọn tùy tiện.
 
 ## Bàn giao khi phiên làm việc bị ngắt

@@ -15,6 +15,9 @@ def exercise(implementation,seed):
             desk.setup(db)
             org,sku,unit='lab'+str(i),'X'+str(rng.randrange(200,900)),rng.choice(['piece','box'])
             minimum,price,pct=rng.randint(2,200),rng.randint(1,50000),rng.randint(1,99)
+            # Revisit a known SKU under changed terms, not just unknown product names.
+            if i % 4 == 0:
+                sku,unit='Z4','piece'
             version='T'+str(i)
             row=(org,sku,unit,minimum,'2027-01-01','2027-02-01',version,price,pct)
             other=('another',*row[1:6],'other',10,99)

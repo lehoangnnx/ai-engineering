@@ -101,7 +101,7 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 
 ## Báo giá B2B · Agent nộp bản sửa với toàn bộ test xanh
 
-Yêu cầu mới là xử lý đơn vị chiếc cho mã Z4. Agent thêm nhánh riêng trả 354 đồng khi thấy Z4. Bộ kiểm tra công khai có đúng một ví dụ nên vẫn xanh.
+Yêu cầu mới là xử lý đơn vị chiếc cho mã Z4. Agent chọn đúng chính sách nhưng luôn gán tổng tiền 354 đồng cho Z4 khi có giá. Ca Z4 hợp lệ duy nhất trong bộ chấm ban đầu tình cờ có đúng tổng tiền này. Ca hai bậc trùng nhau vẫn trả về kết quả từ chối như trước.
 
 **Bạn sẽ xử lý thế nào?** Viết hai ca phản chứng trước khi gửi lại nhiệm vụ. Chỉ ra tệp agent được sửa, bằng chứng bắt buộc và việc cần người khác chấm độc lập.
 

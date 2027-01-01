@@ -33,6 +33,41 @@ So từng dòng với nhãn trong `SAMPLES`. Ghi cả tên và digest model, phi
 
 Trong [adapter](desk.py), `format: "json"` chỉ yêu cầu JSON. Thử [JSON Schema của Ollama](https://docs.ollama.com/capabilities/structured-outputs) để tách hai dạng kết quả, một dạng thiếu thông tin và một dạng đủ ba trường. Với phiên bản mới, dùng cùng tám thư, sau đó tự tạo cặp đổi đơn vị và cặp đính chính chưa đưa vào prompt. So số lỗi cấu trúc **và** sai nội dung. Nếu model vẫn chọn số cũ, quay lại cách phân đoạn email, trích dẫn và xác nhận thay vì thêm một regex cho đúng a2.
 
+<a id="do-thu"></a>
+
+### Nhật ký thực nghiệm · Khi model thua cách đọc theo mẫu
+
+[Lượt chạy thật trên GitHub Actions](https://github.com/lehoangnnx/ai-engineering/actions/runs/53166212834/job/164637751466) dùng Qwen3 0.6B với tám thư giả. Xem [đầu ra đã lưu](qwen-run.json) và [mã phối hợp](replay_mail.py). Để tính lại kết quả mà không tải model, chạy từ gốc repo.
+
+```sh
+python3 -B projects/quotes/replay_mail.py
+```
+
+| Cách đọc | Đúng dòng hàng trên 6 thư đủ dữ kiện | Chủ động dừng đúng trên 2 thư cần xem lại | Sai nội dung nhưng hợp lệ về kiểu | Sai cấu trúc hoặc giá trị |
+|---|---|---|---|---|
+| Mẫu cố định | 4/6 | 2/2 | 0 | 0 |
+| Qwen3 0.6B một lượt | 1/6 | 0/2 | 5 | 2 |
+| Phối hợp trên đầu ra đã lưu | 5/6 | 2/2 | 0 | 0 |
+
+Hai kết quả không hợp lệ của model bị bộ kiểm tra chặn. Ta không tính chúng thành hai lần model chủ động xin xem lại. Với a2, model đã lấy số lượng cuối 120 nhưng trả mã hàng là `"12"`. Với b1, model biến Z4 thành Z4-007 và chiếc thành hộp. Ngược lại, c2 viết số lượng bằng chữ. Model đọc được ca này, bộ tìm mẫu thì không.
+
+**Thay cách phân việc.** Giả sử danh mục đóng chỉ có M8 và Z4. Chỉ xử lý thư có đúng một mã đã biết xuất hiện nguyên vẹn. Thử bộ đọc theo mẫu trước. Nếu chưa có kết quả, dùng đề nghị của model rồi kiểm tra schema và đối chiếu lại mã. Chỉ đưa đề nghị cho người duyệt. Mã không khớp hoặc có nhiều mã thì chuyển xem lại. a2 vẫn phải chuyển vì đầu ra model sai mã. Ở c2, chính model đóng góp thêm một dòng đúng.
+
+**Phản ví dụ ngoài tám thư.** Đọc dòng cuối khi chạy chương trình.
+
+> Lấy 12 hộp M8. Đính chính số lượng thành 120.
+
+Mẫu đầu tiên bắt được đủ ba trường nên luồng phối hợp dừng ở 12. Đúng mã, đúng kiểu, vẫn sai ý định. Đưa vào giao dịch với xác nhận 120 ở buổi 1 sẽ nhận `clarify`. Nếu bỏ bước xác nhận để tăng tỷ lệ tự động, lỗi này sẽ không còn bị chặn. Thử thiết kế bước lấy đoạn chứa bằng chứng cho từng trường và phát hiện nhiều giá trị cạnh tranh. Viết ba cặp câu mới trước khi sửa.
+
+**Giới hạn kết luận.** Phương án phối hợp được thiết kế sau khi đã xem tám thư và được cấp thêm danh mục. Đây là phát lại trên tập phát triển, không chứng minh tăng độ chính xác trên khách hàng mới. Muốn đo giá trị riêng của model, giữ nguyên danh mục cho cả hai nhánh, khóa trước cách chọn nhánh, lấy thư khác theo khách và thời gian, rồi đo cả số phút sửa.
+
+### Đừng gộp ba bộ số liệu
+
+Trong cùng [lần chạy lab tích hợp](https://github.com/lehoangnnx/ai-engineering/actions/runs/53166212834/job/164637751466), PostgreSQL 17.8 và pgvector 0.8.1 hoạt động, kiểm tra RLS và từ chối ghi đạt, MCP qua stdio hoạt động, dữ liệu được thu hồi đã bị chặn khi đọc lại. Tuy vậy, luồng RAG hỗ trợ khách chỉ quyết định đúng **19/24**, có bốn lần trả lời khi thiếu nguồn. Điều kiện phát hành trả **HOLD**. Đây là bộ câu hỗ trợ khách, tách khỏi tám thư và thí nghiệm tìm chính sách giá bên dưới.
+
+[Lần chạy hồi quy riêng](https://github.com/lehoangnnx/ai-engineering/actions/runs/53166212890/job/164637751504) trên bốn cặp và bốn ticket cũ lại đạt 4/4 ở cả hai với phương án E. Vì sao hai kết quả không mâu thuẫn? Trước tiên hãy đối chiếu tập câu, đường xử lý và đơn vị tính trong [bài cải tiến](../../live/improvement.md). Một workflow xanh xác nhận thí nghiệm chạy được, còn quyết định sử dụng phụ thuộc kết quả chất lượng.
+
+
 ## Thí nghiệm 2 · Dùng cùng đầu vào đã xác nhận, thay cách tìm nguồn
 
 ```sh
