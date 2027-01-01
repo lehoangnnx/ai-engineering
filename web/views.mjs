@@ -89,6 +89,7 @@ export function views({chapters, lessons}, repo) {
   }
 
   function shell(page, content) {
+    const rev = (process.env.GITHUB_SHA || 'local').replace(/[^a-z0-9]/gi,'').slice(0,12);
     const isHome = !page;
     const navActive = isHome || page.id;
     const title = (isHome ? 'Khóa học thực hành' : esc(page.title)) + ' · AI Engineering';
@@ -96,6 +97,7 @@ export function views({chapters, lessons}, repo) {
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="course-revision" content="${rev}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${isHome?'Học AI Engineering bằng tiếng Việt qua Python, RAG, agent và các bài thực hành có lời giải.':esc(page.title)}">
@@ -128,7 +130,8 @@ ${content}
 <button data-export class="cta">Tải tệp tiến độ</button><label>Nhập bản sao từ thiết bị khác<input type="file" accept=".json,application/json" data-import></label>
 <p>Thao tác nhập sẽ hỏi lại trước khi thay tiến độ hiện tại.</p></dialog>
 <div role="status" class="toast" aria-live="polite"></div>
-</body></html>\n`;
+</body></html>\n`.replace(/(src|href)="((?:vendor\/)?[\w.-]+\.(?:css|js|svg))"/g,
+      (_,attr,file) => attr + '="' + file + '?v=' + rev + '"');
   }
   return {home, reader, shell};
 }

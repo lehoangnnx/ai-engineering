@@ -38,6 +38,12 @@ async function exercise(context, mobile) {
 
   let page = await context.newPage();
   await page.goto(home.href);
+  if (process.env.GITHUB_SHA) {
+    const rev=process.env.GITHUB_SHA.slice(0,12);
+    assert.equal(await page.locator('meta[name="course-revision"]').getAttribute('content'),rev);
+    assert.equal(await page.locator('link[rel="stylesheet"]').first().getAttribute('href'),'style.css?v='+rev);
+    console.log('Verified release',rev,home.href);
+  }
   await page.locator('a[data-start]').waitFor();
   await checkWidth(page);
   const lens=page.locator('button[data-search] svg');

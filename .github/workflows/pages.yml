@@ -76,5 +76,9 @@ jobs:
           npm ci --prefix web --ignore-scripts --no-audit --no-fund
           export CHROME_PATH="$(command -v google-chrome)"
           url="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "$url" >/dev/null
+          # Wait for the published HTML, not a 200 from an earlier deployment.
+          for attempt in {1..12}; do
+            if curl -fsSL "$url" -o "$RUNNER_TEMP/live.html" && grep -q "course-revision.*${GITHUB_SHA:0:12}" "$RUNNER_TEMP/live.html"; then break; fi
+            sleep 5
+          done
           node web/e2e.mjs "$url"
