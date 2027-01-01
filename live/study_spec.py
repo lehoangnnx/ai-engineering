@@ -7,15 +7,15 @@ def items(batch):
     if batch == "cl":
         pairs, tickets = read("challenge.json"), list(CASES)
     else:
-        folder = {"xk": "exam", "yn": "transfer_check", "zd": "rooms"}[batch]
+        folder = {"xk": "exam", "yn": "transfer_check", "zd": "rooms", "mt": "mixed"}[batch]
         pairs = read(folder + "/pairs.json")
         tickets = [(t["id"], t["text"], t["label"], t["human"]) for t in read(folder + "/tickets.json")]
     records = read("documents.json")
-    if batch == "zd":
+    if batch in ("zd", "mt"):
         records.extend(read("rooms/documents.json"))
     docs = {d["id"]: {k: d[k] for k in ("id", "version", "text")}
             for d in records if d["tenant"] == "sen" and d["active"]}
-    assert len(docs) == (16 if batch == "zd" else 8)
+    assert len(docs) == (16 if batch in ("zd", "mt") else 8)
     questions = {}
     for p in pairs:
         assert p["source"] in docs
