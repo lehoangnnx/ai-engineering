@@ -17,6 +17,7 @@ from conditions import classify_rules, route, unsupported
 from store import confirm
 from revision import gaps as revised_gaps, route_again, policy
 from reviewed import audit, assess, recommend
+from sufficient import reason as infer_reason, supports
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "labs/local-llm"))
@@ -45,10 +46,15 @@ def classify(text, guided):
         reply["prompt_eval_count"], reply["eval_count"], round(reply["total_duration"]/1e6)]
 
 
-def tickets(phase):
+def tickets(phase, semantic):
     new = [] if phase == "regression" else read(phase + "/tickets.json")
     rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
     for key, text, label, human in rows:
+        if semantic:
+            result, trigger, usage = infer_reason(text)
+            log("INTENT", key=key, gold=[label, human], f=result, trigger=trigger,
+                uf=[usage[k] for k in ("in", "out", "ms")])
+            continue
         a, ua = classify(text, False)
         b, ub = classify(text, True)
         rule = baseline(text)
@@ -72,11 +78,21 @@ async def choose(query, data, guided):
     return result, [trace["usage"][k] for k in ("in", "out", "ms")]
 
 
-async def measure(key, query, gold, fetch):
+async def measure(key, query, gold, fetch, semantic):
     start = perf_counter()
     data = await fetch(query)
     ms = round((perf_counter() - start)*1000)
     ids = [d["id"] for d in data["documents"]]
+    if semantic:
+        async def first(text):
+            assert text == query
+            return {"status": data["status"], "documents": data["documents"][:1]}
+        result, trace = await answer(query, first, supports, confirm)
+        if result["status"] not in ("answer", "abstain") or not trace["usage"].get("out"):
+            raise RuntimeError("Không chấm khi lỗi kỹ thuật")
+        log("SINGLE", key=key, gold=gold, ranks=ids, f=result.get("id"),
+            uf=[trace["usage"][k] for k in ("in", "out", "ms")], fetch_ms=ms)
+        return
     a, ua = await choose(query, data, False)
     b, ub = await choose(query, data, True)
     gaps = {doc["id"]: unsupported(query, doc["text"]) for doc in data["documents"]}
@@ -110,20 +126,22 @@ async def main():
     params = StdioServerParameters(command=sys.executable, args=["-B", str(HERE / "mcp_server.py")],
                                    env={k: os.environ[k] for k in
                                         ("COURSE_READER_DSN", "COURSE_OLLAMA_PORT")})
-    phase = sys.argv[1]
+    semantic = sys.argv[1] == "semantic"
+    phase = "validation" if semantic else sys.argv[1]
     assert phase in ("validation", "extension", "regression")
-    log("ROUND", phase=phase, revision="E")
-    tickets(phase)
+    log("ROUND", phase=phase, revision="F" if semantic else "E")
+    tickets(phase, semantic)
     async with Client(params) as client:
         await probe(client, allowed)
         fetch = partial(retrieve, client, allowed)
+        run = partial(measure, fetch=fetch, semantic=semantic)
         if phase == "validation":
             for case in read("cases.json") + read("transfer.json"):
-                await measure(case["id"], case["query"], case["gold"], fetch)
+                await run(case["id"], case["query"], case["gold"])
         extra = [] if phase == "regression" else read(phase + "/pairs.json")
         for pair in read("challenge.json") + extra:
-            await measure(pair["id"] + "+", pair["inside"], pair["source"], fetch)
-            await measure(pair["id"] + "-", pair["outside"], None, fetch)
+            await run(pair["id"] + "+", pair["inside"], pair["source"])
+            await run(pair["id"] + "-", pair["outside"], None)
     log("COMPLETE", model=CHAT)
 
 

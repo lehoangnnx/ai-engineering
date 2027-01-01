@@ -97,10 +97,11 @@ def main():
     parser.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--compare", choices=CHAT_MODELS, help="So sánh prompt và bộ kiểm tra cho một model")
     cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument("--semantic", action="store_true", help="Thử một nguồn và phân loại lý do")
     cohort.add_argument("--regression", action="store_true", help="Chỉ bốn cặp C và bốn ticket L")
     cohort.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
     args = parser.parse_args()
-    if (args.extension or args.regression) and not args.compare:
+    if (args.extension or args.regression or args.semantic) and not args.compare:
         parser.error("Chọn --compare trước khi chọn bộ câu hỏi.")
     if args.compare and (args.smoke or args.repeat != 1):
         parser.error("Chạy --compare tách biệt với --smoke hoặc --repeat.")
@@ -153,6 +154,8 @@ def main():
                 return
             if args.compare:
                 phase = "extension" if args.extension else "validation"
+                if args.semantic:
+                    phase = "semantic"
                 if args.regression:
                     phase = "regression"
                 command(py, "-B", "-u", "live/compare.py", phase, env=common, timeout=1800)
