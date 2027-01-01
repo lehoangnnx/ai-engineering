@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "live"
 PG = "pgvector/pgvector:0.8.1-pg17"
 OLLAMA = "ollama/ollama:0.13.5"
+GEMMA_RUNTIME = "ollama/ollama:0.40.26"
 
 
 def command(*args, env=None, timeout=600, quiet=False):
@@ -95,7 +96,10 @@ def main():
     parser.add_argument("--smoke", action="store_true", help="Chỉ kiểm tra SDK, model, kết nối DB")
     parser.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--compare", choices=CHAT_MODELS, help="So sánh prompt và bộ kiểm tra cho một model")
+    parser.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
     args = parser.parse_args()
+    if args.extension and not args.compare:
+        parser.error("Chỉ dùng --extension với --compare.")
     if args.compare and (args.smoke or args.repeat != 1):
         parser.error("Chạy --compare tách biệt với --smoke hoặc --repeat.")
     if not args.live:
@@ -118,9 +122,10 @@ def main():
         config = {"POSTGRES_DB": "course_lab", "POSTGRES_PASSWORD": password}
         settings = {"OLLAMA_NO_CLOUD": "1", "OLLAMA_NUM_PARALLEL": "1",
                     "OLLAMA_MAX_LOADED_MODELS": "2"}
+        runtime = GEMMA_RUNTIME if args.compare == "gemma3:1b" else OLLAMA
         with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
                                         "-d", "course_lab"]) as (pg_cid, port), \
-                container(OLLAMA, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
+                container(runtime, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
             chat = args.compare or CHAT_MODELS[0]
             for model in (chat, EMBED):
                 print("Pull", model, flush=True)
@@ -145,7 +150,8 @@ def main():
             if args.smoke:
                 return
             if args.compare:
-                command(py, "-B", "-u", "live/compare.py", env=common, timeout=1800)
+                phase = "extension" if args.extension else "validation"
+                command(py, "-B", "-u", "live/compare.py", phase, env=common, timeout=1800)
             else:
                 command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
             # Chỉ bộ dựng môi trường có quyền thao tác với container tạm.

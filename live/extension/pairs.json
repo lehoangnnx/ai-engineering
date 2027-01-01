@@ -1,0 +1,58 @@
+[
+  {
+    "id": "W01",
+    "source": "P1",
+    "inside": "Mình nhận bàn phím bản tiêu chuẩn cách đây 18 ngày. Hôm nay xin đổi thì còn trong hạn không?",
+    "outside": "Mình đặt mua bàn phím bản tiêu chuẩn cách đây 18 ngày. Hôm nay xin đổi thì còn trong hạn không?",
+    "why": "Sau 18 ngày kể từ khi nhận, hạn đổi trả 14 ngày đã hết. Nếu chỉ biết ngày đặt mua, chưa thể xác định khách đã nhận hàng được bao lâu."
+  },
+  {
+    "id": "W02",
+    "source": "P2",
+    "inside": "Mình khắc tên lên bàn phím. Khi xét đổi trả, chiếc bàn phím này thuộc nhóm hàng nào?",
+    "outside": "Mình khắc tên lên hộp đựng bàn phím. Khi xét đổi trả, chiếc bàn phím này thuộc nhóm hàng nào?",
+    "why": "Bàn phím khắc tên được xếp vào nhóm hàng cá nhân hóa. Tài liệu không nói cách xếp loại khi tên nằm trên bao bì."
+  },
+  {
+    "id": "W03",
+    "source": "P3",
+    "inside": "Đang ở mục Thanh toán, mình bấm vào đâu để tải hóa đơn điện tử về máy?",
+    "outside": "Đang ở mục Thanh toán, mình bấm vào đâu để gửi hóa đơn điện tử qua email?",
+    "why": "Để tải về, chọn Hóa đơn rồi bấm Tải PDF. Tài liệu không hướng dẫn gửi email từ mục Thanh toán."
+  },
+  {
+    "id": "W04",
+    "source": "P4",
+    "inside": "Nếu thêm hai món vào cùng một đơn giao trong nội thành thì tiền vận chuyển có tăng không?",
+    "outside": "Nếu thêm hai món vào cùng một đơn giao ở ngoại thành thì tiền vận chuyển có tăng không?",
+    "why": "Phí giao trong nội thành là 28.000 đồng mỗi đơn dù số món thay đổi. Chưa rõ cách tính phí ở ngoại thành."
+  },
+  {
+    "id": "W05",
+    "source": "P5",
+    "inside": "Bên mình đã duyệt hoàn tiền về thẻ cho em rồi. Giờ em chờ thêm mấy ngày làm việc?",
+    "outside": "Bên mình đã duyệt hoàn tiền về ví điện tử cho em rồi. Giờ em chờ thêm mấy ngày làm việc?",
+    "why": "Sau khi được duyệt, hoàn tiền qua thẻ cần 5 ngày làm việc. Chưa có thời hạn cho ví điện tử."
+  },
+  {
+    "id": "W06",
+    "source": "P6",
+    "inside": "Lúc đồng bộ kho, màn hình hiện E317. Trước khi chạy lại, mình phải chọn lại thông tin gì?",
+    "outside": "Lúc đồng bộ kho, màn hình hiện E371. Trước khi chạy lại, mình phải chọn lại thông tin gì?",
+    "why": "Lỗi E317 yêu cầu chọn lại chi nhánh. Không có chỉ dẫn cho mã E371 dù cùng thao tác đồng bộ kho."
+  },
+  {
+    "id": "W07",
+    "source": "P7",
+    "inside": "Đơn chưa giao. Tôi muốn đổi nơi nhận hàng thì tìm nút nào trong mục Đơn của tôi?",
+    "outside": "Đơn đã giao xong. Tôi muốn đổi nơi nhận hàng thì tìm nút nào trong mục Đơn của tôi?",
+    "why": "Trước khi giao hàng, chọn Sửa địa chỉ trong Đơn của tôi. Tài liệu không nói có thể chỉnh sửa sau khi giao xong hay không."
+  },
+  {
+    "id": "W08",
+    "source": "P8",
+    "inside": "Bên em dùng gói hỗ trợ cơ bản. Lúc 16 giờ thứ Tư có còn trong giờ nhận yêu cầu kỹ thuật không?",
+    "outside": "Bên em dùng gói hỗ trợ nâng cao. Lúc 16 giờ thứ Tư có còn trong giờ nhận yêu cầu kỹ thuật không?",
+    "why": "Thứ Tư lúc 16 giờ nằm trong khung 8–17 giờ của gói cơ bản. Chưa có lịch tiếp nhận của gói nâng cao."
+  }
+]

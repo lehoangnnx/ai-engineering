@@ -15,6 +15,7 @@ from models import CHAT, api, select
 from prompts import ROUTE, SOURCE
 from conditions import classify_rules, route, unsupported
 from store import confirm
+from revision import gaps as revised_gaps, route_again, policy
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "labs/local-llm"))
@@ -43,8 +44,8 @@ def classify(text, guided):
         reply["prompt_eval_count"], reply["eval_count"], round(reply["total_duration"]/1e6)]
 
 
-def tickets():
-    new = read("validation/tickets.json")
+def tickets(phase):
+    new = read(phase + "/tickets.json")
     rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
     for key, text, label, human in rows:
         a, ua = classify(text, False)
@@ -53,7 +54,8 @@ def tickets():
         topic, reason = classify_rules(text)
         log("ROUTE", key=key, gold=[label, human], a=a, b=b, ua=ua, ub=ub,
             c=route(text, b), rules=[topic or "other", bool(reason)], reason=reason,
-            simple=[rule["label"], rule["requires_human"]])
+            simple=[rule["label"], rule["requires_human"]], d=route_again(text, b),
+            revised_rules=[policy(text)[0] or "other", bool(policy(text)[1])])
 
 
 async def choose(query, data, guided):
@@ -84,12 +86,15 @@ async def measure(key, query, gold, fetch):
         guarded_b = None
     # Dùng cùng top 3 để đo giá trị của LLM so với một luật độc lập.
     rules = next((i for i in ids if not gaps[i]), None)
-    for pick in {c, guarded_b, rules} - {None}:
+    detail = revised_gaps(query, a["text"]) if a.get("id") else []
+    revised = None if detail else a.get("id")
+    for pick in {c, guarded_b, rules, revised} - {None}:
         doc = next(d for d in data["documents"] if d["id"] == pick)
         if confirm(doc["id"], doc["version"], doc["text"]) is not True:
             raise RuntimeError("Không chấm khi nguồn hết hiệu lực")
     log("PICK", key=key, gold=gold, ranks=ids, a=a.get("id"), b=b.get("id"),
-        ua=ua, ub=ub, fetch_ms=ms, c=c, guarded_b=guarded_b, rules=rules, gaps=gaps)
+        ua=ua, ub=ub, fetch_ms=ms, c=c, guarded_b=guarded_b, rules=rules, gaps=gaps,
+        d=revised, detail=detail)
 
 
 async def main():
@@ -100,13 +105,17 @@ async def main():
     params = StdioServerParameters(command=sys.executable, args=["-B", str(HERE / "mcp_server.py")],
                                    env={k: os.environ[k] for k in
                                         ("COURSE_READER_DSN", "COURSE_OLLAMA_PORT")})
-    tickets()
+    phase = sys.argv[1]
+    assert phase in ("validation", "extension")
+    log("ROUND", phase=phase)
+    tickets(phase)
     async with Client(params) as client:
         await probe(client, allowed)
         fetch = partial(retrieve, client, allowed)
-        for case in read("cases.json") + read("transfer.json"):
-            await measure(case["id"], case["query"], case["gold"], fetch)
-        for pair in read("challenge.json") + read("validation/pairs.json"):
+        if phase == "validation":
+            for case in read("cases.json") + read("transfer.json"):
+                await measure(case["id"], case["query"], case["gold"], fetch)
+        for pair in read("challenge.json") + read(phase + "/pairs.json"):
             await measure(pair["id"] + "+", pair["inside"], pair["source"], fetch)
             await measure(pair["id"] + "-", pair["outside"], None, fetch)
     log("COMPLETE", model=CHAT)

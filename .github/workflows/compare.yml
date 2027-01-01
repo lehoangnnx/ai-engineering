@@ -17,7 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ['qwen3:0.6b', 'qwen3:1.7b', 'gemma3:1b', 'llama3.2:1b']
+        include:
+          - model: 'gemma3:1b'
+            phase: validation
+          - model: 'qwen3:0.6b'
+            phase: extension
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,4 +32,10 @@ jobs:
       - name: Run measured comparison
         env:
           MODEL: ${{ matrix.model }}
-        run: python -B live/run.py --live --compare "$MODEL"
+          PHASE: ${{ matrix.phase }}
+        run: |
+          if [ "$PHASE" = extension ]; then
+            python -B live/run.py --live --compare "$MODEL" --extension
+          else
+            python -B live/run.py --live --compare "$MODEL"
+          fi
