@@ -50,6 +50,8 @@ flowchart TD
 
 ## Kiến trúc AI trong doanh nghiệp
 
+**[Dự án xuyên suốt K1–K4](../../projects/refund/README.md)** · [Xem kết quả và lỗi](../../projects/refund/results.md). Khi đã chạy xong bài nhỏ, mở dự án Docker Compose và kiểm chứng toàn bộ luồng trên cùng một hồ sơ.
+
 [Báo cáo InfoQ 2026 và cách áp dụng vào 7 dự án](../../projects/architecture/README.md). Chạy cả bốn thí nghiệm bằng `python3 -B projects/architecture/workshop.py`. Thời lượng gợi ý khoảng 3 giờ 20 phút, chưa gồm phần tự mở rộng.
 
 | Bài | Nên đọc trước | Kết quả cần bảo vệ |

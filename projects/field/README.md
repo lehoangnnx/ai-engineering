@@ -31,6 +31,8 @@ Nếu muốn xây hệ thống tự động hóa cho doanh nghiệp, hãy đi th
 3. Chụp lại phiên bản đơn, phiên bản chính sách và số tiền khi yêu cầu duyệt. Đọc lại ngay trước khi ghi. Nếu có thay đổi, hủy hiệu lực lần xác nhận cũ.
 4. Thử một luồng hợp lệ, một lần thu hồi quyền, một chứng từ sai, một thay đổi giá trong lúc chờ và một lần gửi lại. Kết quả cuối phải có đúng một khoản hoàn cho yêu cầu hợp lệ, không có dòng nào do ba ca bị chặn và không phát sinh thêm tiền vì gửi lại. Chỉ dùng sổ thử nghiệm.
 
+**[Dự án nối tiếp D2 · Hoàn tiền qua gateway, checkpoint và biên nhận HTTP](../refund/README.md)** · [Đối chiếu số liệu](../refund/results.md).
+
 **Sau khi chạy D1–D7**, học [bốn bài về kiến trúc](../architecture/README.md) để thử sự cố và quyết định khi nào một thay đổi đủ điều kiện phát hành.
 
 ## Không cài gì trên máy

@@ -8,6 +8,8 @@ Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học
 
 **[Bản đồ kiến thức AI Software Engineer](paths/master/README.md)** · [6 bài chuyên sâu](paths/master/H1.md) · [7 hệ thống doanh nghiệp](projects/systems/README.md)
 
+**[Dự án K1–K4 · Hoàn tiền qua AI Gateway và LangGraph](projects/refund/README.md)** · [Báo cáo chạy thật](projects/refund/results.md). Chạy bằng `bash projects/refund/run.sh` từ thư mục gốc với Docker Compose.
+
 **[Kiến trúc AI trong doanh nghiệp · 4 bài từ báo cáo InfoQ 2026](projects/architecture/README.md)** · [Học từ K1](paths/master/K1.md). Thử mất tuyến model, dừng tiến trình sau khi ghi, đánh giá thay đổi và kiểm tra kiến trúc bằng FINOS CALM.
 
 Nếu đã quen Python và SQL, thử ngay [D1 · Nối hai nguồn thông tin khác quyền](paths/master/D1.md). Mỗi bài D có dữ liệu giả, một hàm cần viết và bộ kiểm tra chạy tại máy.

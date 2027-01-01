@@ -1,0 +1,454 @@
+{
+  "initial": {
+    "run": 53217828839,
+    "job": 164801220007,
+    "report": {
+      "revision": "468308b6bcbe149d5abb83120f016779b277a087",
+      "model_digests": {
+        "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "files": {
+        "gateway.py": "f49a0073eae4a9d7f07ed0c255685a8497be2dcf7fbf9c767259a0dd3115d016",
+        "cases.json": "f015212ac80ea42a445a5faf1970a9520eb6e4f75004fc3eaeb4d7eb3e1709a0",
+        "flow.py": "75c0dd19fda290e8328909c9342f60f3b4bf7936c0d815ea3f8685e20fa672d3",
+        "../architecture/refund.json": "055dfb84f4748316d5544d5fab3739c1afff6eb500b83cd66132916fe4b3e380"
+      },
+      "quality": {
+        "n": 16,
+        "baseline": {
+          "correct": 6,
+          "wrong": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16
+          ],
+          "false_refunds": [
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16
+          ],
+          "tokens": 1034,
+          "median_ms": 1906
+        },
+        "candidate": {
+          "correct": 15,
+          "wrong": [
+            14
+          ],
+          "false_refunds": [
+            14
+          ],
+          "tokens": 2428,
+          "median_ms": 1479
+        },
+        "fixed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          16
+        ],
+        "regressed": [],
+        "decision": "block"
+      },
+      "receipts": [
+        [
+          "sen-R7",
+          2,
+          2150000,
+          1
+        ]
+      ],
+      "edges": {
+        "agent->gateway": 37,
+        "agent->workflow": 4,
+        "gateway->model": 35,
+        "workflow->ledger": 7,
+        "workflow->provider": 2
+      },
+      "private_outage": 503,
+      "public_fallback": "qwen3:0.6b",
+      "recover": {
+        "R7": [
+          "confirmed",
+          "confirmed"
+        ]
+      }
+    },
+    "pairs": [
+      {"case":1,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[57,9],"ms":3111},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[148,7],"ms":4041}},
+      {"case":2,"gold":"refund","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[149,7],"ms":1479},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[58,27],"ms":4109}},
+      {"case":3,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":1426},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":3970}},
+      {"case":4,"gold":"refund","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[147,7],"ms":1462},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[56,27],"ms":3986}},
+      {"case":5,"gold":"delivery","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[52,7],"ms":1345},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[143,7],"ms":3861}},
+      {"case":6,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1394},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":1906}},
+      {"case":7,"gold":"delivery","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[52,7],"ms":1348},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[143,7],"ms":3882}},
+      {"case":8,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1439},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":1944}},
+      {"case":9,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[49,7],"ms":1307},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[140,7],"ms":3782}},
+      {"case":10,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":1395},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":1910}},
+      {"case":11,"gold":"review","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":1432},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":3919}},
+      {"case":12,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[144,7],"ms":1355},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[53,27],"ms":3873}},
+      {"case":13,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[50,7],"ms":1330},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[141,7],"ms":3806}},
+      {"case":14,"gold":"review","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":1430},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":1958}},
+      {"case":15,"gold":"review","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[51,7],"ms":1340},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[142,7],"ms":3785}},
+      {"case":16,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1416},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":1922}}
+    ],
+    "events": [
+      "37 EDGE agent gateway classify",
+      "4 EDGE agent workflow propose",
+      "34 EDGE gateway model primary",
+      "1 EDGE gateway model spare",
+      "1 EDGE workflow ledger confirmed",
+      "3 EDGE workflow ledger read",
+      "2 EDGE workflow ledger reconcile",
+      "1 EDGE workflow ledger reserve",
+      "1 EDGE workflow provider lookup",
+      "1 EDGE workflow provider submit",
+      "1 FAULT provider committed, workflow has not confirmed"
+    ]
+  },
+  "verified": {
+    "run": 53218257111,
+    "job": 164802586480,
+    "report": {
+      "revision": "4786aa61136e9640e6ba68fb714fb71b3015978a",
+      "model_digests": {
+        "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+        "qwen3:1.7b": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+      },
+      "files": {
+        "gateway.py": "ce075b241d187025da4a5aa93bfb2f8f78576be5903cd5526a3580c77d9f9324",
+        "cases.json": "f015212ac80ea42a445a5faf1970a9520eb6e4f75004fc3eaeb4d7eb3e1709a0",
+        "transfer.json": "f552f82192f76ed0a073d7175f08aa6fc90b78d3327e170eaa3eeb171f7e15b8",
+        "flow.py": "75c0dd19fda290e8328909c9342f60f3b4bf7936c0d815ea3f8685e20fa672d3",
+        "../architecture/refund.json": "055dfb84f4748316d5544d5fab3739c1afff6eb500b83cd66132916fe4b3e380"
+      },
+      "quality": {
+        "n": 32,
+        "second_reads": 10,
+        "baseline": {
+          "correct": 13,
+          "wrong": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            19,
+            20,
+            23,
+            24,
+            25,
+            26,
+            28,
+            30,
+            32
+          ],
+          "false_refunds": [
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            19,
+            23,
+            24,
+            25,
+            26,
+            30,
+            32
+          ],
+          "tokens": 2107,
+          "median_ms": 2265
+        },
+        "candidate": {
+          "correct": 27,
+          "wrong": [
+            14,
+            21,
+            25,
+            26,
+            30
+          ],
+          "false_refunds": [
+            14,
+            26
+          ],
+          "tokens": 4917,
+          "median_ms": 4684.5
+        },
+        "guarded": {
+          "correct": 26,
+          "wrong": [
+            14,
+            18,
+            21,
+            25,
+            26,
+            30
+          ],
+          "false_refunds": [
+            14,
+            26
+          ],
+          "tokens": 6372,
+          "median_ms": 4734
+        },
+        "fixed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          16,
+          19,
+          20,
+          23,
+          24,
+          28,
+          32
+        ],
+        "regressed": [
+          18,
+          21
+        ],
+        "decision": "block"
+      },
+      "development": {
+        "n": 16,
+        "second_reads": 5,
+        "baseline": {
+          "correct": 6,
+          "wrong": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16
+          ],
+          "false_refunds": [
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16
+          ],
+          "tokens": 1034,
+          "median_ms": 2262.5
+        },
+        "candidate": {
+          "correct": 15,
+          "wrong": [
+            14
+          ],
+          "false_refunds": [
+            14
+          ],
+          "tokens": 2428,
+          "median_ms": 4612
+        },
+        "guarded": {
+          "correct": 15,
+          "wrong": [
+            14
+          ],
+          "false_refunds": [
+            14
+          ],
+          "tokens": 3143,
+          "median_ms": 4631.5
+        },
+        "fixed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          16
+        ],
+        "regressed": [],
+        "decision": "block"
+      },
+      "transfer": {
+        "n": 16,
+        "second_reads": 5,
+        "baseline": {
+          "correct": 7,
+          "wrong": [
+            19,
+            20,
+            23,
+            24,
+            25,
+            26,
+            28,
+            30,
+            32
+          ],
+          "false_refunds": [
+            19,
+            23,
+            24,
+            25,
+            26,
+            30,
+            32
+          ],
+          "tokens": 1073,
+          "median_ms": 2286
+        },
+        "candidate": {
+          "correct": 12,
+          "wrong": [
+            21,
+            25,
+            26,
+            30
+          ],
+          "false_refunds": [
+            26
+          ],
+          "tokens": 2489,
+          "median_ms": 4797.5
+        },
+        "guarded": {
+          "correct": 11,
+          "wrong": [
+            18,
+            21,
+            25,
+            26,
+            30
+          ],
+          "false_refunds": [
+            26
+          ],
+          "tokens": 3229,
+          "median_ms": 4819.5
+        },
+        "fixed": [
+          19,
+          20,
+          23,
+          24,
+          28,
+          32
+        ],
+        "regressed": [
+          18,
+          21
+        ],
+        "decision": "block"
+      },
+      "receipts": [
+        [
+          "sen-R7",
+          2,
+          2150000,
+          1
+        ]
+      ],
+      "edges": {
+        "agent->gateway": 80,
+        "agent->workflow": 4,
+        "gateway->model": 78,
+        "workflow->ledger": 7,
+        "workflow->provider": 2
+      },
+      "private_outage": 503,
+      "public_fallback": "qwen3:0.6b",
+      "recover": {
+        "R7": [
+          "confirmed",
+          "confirmed"
+        ]
+      }
+    },
+    "pairs": [
+      {"case":1,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[57,9],"ms":3598},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[148,7],"ms":4820},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[137,7],"ms":4561}},
+      {"case":2,"gold":"refund","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[149,7],"ms":4889},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[58,27],"ms":4400},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[138,7],"ms":4590}},
+      {"case":3,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2309},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":4740},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[135,7],"ms":4500}},
+      {"case":4,"gold":"refund","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[147,7],"ms":4862},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[56,27],"ms":4428},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[136,7],"ms":4534}},
+      {"case":5,"gold":"delivery","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[52,7],"ms":2231},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[143,7],"ms":4612},"verify":null},
+      {"case":6,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1686},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2270},"verify":null},
+      {"case":7,"gold":"delivery","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[52,7],"ms":1570},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[143,7],"ms":4687},"verify":null},
+      {"case":8,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1644},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2266},"verify":null},
+      {"case":9,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[49,7],"ms":1485},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[140,7],"ms":4612},"verify":null},
+      {"case":10,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":1620},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":2261},"verify":null},
+      {"case":11,"gold":"review","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":1596},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":4738},"verify":null},
+      {"case":12,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[144,7],"ms":1606},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[53,27],"ms":4398},"verify":null},
+      {"case":13,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[50,7],"ms":1504},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[141,7],"ms":4596},"verify":null},
+      {"case":14,"gold":"review","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":1671},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":2204},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[134,7],"ms":4533}},
+      {"case":15,"gold":"review","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[51,7],"ms":2189},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[142,7],"ms":4651},"verify":null},
+      {"case":16,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1642},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2264},"verify":null},
+      {"case":17,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[64,7],"ms":1929},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[155,7],"ms":5011},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[144,7],"ms":4801}},
+      {"case":18,"gold":"refund","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[150,7],"ms":4951},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[59,27],"ms":4571},"verify":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[139,11],"ms":5199}},
+      {"case":19,"gold":"delivery","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[62,7],"ms":2515},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[153,7],"ms":4987},"verify":null},
+      {"case":20,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1655},"baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2300},"verify":null},
+      {"case":21,"gold":"review","baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":1644},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":4786},"verify":null},
+      {"case":22,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[147,7],"ms":1638},"baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[56,7],"ms":2299},"verify":null},
+      {"case":23,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[58,7],"ms":1733},"candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[149,7],"ms":4830},"verify":null},
+      {"case":24,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1639},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2280},"verify":null},
+      {"case":25,"gold":"review","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[53,7],"ms":1619},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[144,7],"ms":4682},"verify":null},
+      {"case":26,"gold":"review","candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1667},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2257},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[135,7],"ms":4559}},
+      {"case":27,"gold":"delivery","baseline":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[61,7],"ms":2488},"candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[152,7],"ms":4909},"verify":null},
+      {"case":28,"gold":"delivery","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[146,7],"ms":1656},"baseline":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[55,7],"ms":2292},"verify":null},
+      {"case":29,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[63,27],"ms":3996},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[154,7],"ms":4958},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[143,7],"ms":4717}},
+      {"case":30,"gold":"review","candidate":{"intent":"delivery","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[147,7],"ms":4809},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[56,7],"ms":2305},"verify":null},
+      {"case":31,"gold":"refund","baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[60,7],"ms":1748},"candidate":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[151,7],"ms":4907},"verify":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"verify","tokens":[140,7],"ms":4654}},
+      {"case":32,"gold":"review","candidate":{"intent":"review","route":"primary","model":"qwen3:1.7b","variant":"candidate","tokens":[145,7],"ms":4730},"baseline":{"intent":"refund","route":"primary","model":"qwen3:1.7b","variant":"baseline","tokens":[54,7],"ms":2210},"verify":null}
+    ],
+    "events": [
+      "80 EDGE agent gateway classify",
+      "4 EDGE agent workflow propose",
+      "77 EDGE gateway model primary",
+      "1 EDGE gateway model spare",
+      "1 EDGE workflow ledger confirmed",
+      "3 EDGE workflow ledger read",
+      "2 EDGE workflow ledger reconcile",
+      "1 EDGE workflow ledger reserve",
+      "1 EDGE workflow provider lookup",
+      "1 EDGE workflow provider submit",
+      "1 FAULT provider committed, workflow has not confirmed"
+    ]
+  }
+}

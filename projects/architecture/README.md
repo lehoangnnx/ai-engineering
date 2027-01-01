@@ -2,6 +2,8 @@
 
 [Học K1](../../paths/master/K1.md) · [Bản đồ khóa học](../../paths/master/README.md) · [Chạy bảy dự án](../field/README.md) · [Báo cáo gốc của InfoQ](https://www.infoq.com/articles/architecture-trends-2026/)
 
+**[Chạy dự án hoàn tiền K1–K4](../refund/README.md)** · [Kết quả chạy thật](../refund/results.md). Bắt đầu ở đây nếu đã có Docker. Bốn thí nghiệm Python bên dưới vẫn dùng được khi không có mạng.
+
 Bạn phụ trách một trợ lý xử lý yêu cầu hoàn tiền. Khi model nội bộ bị gián đoạn, có được chuyển dữ liệu cho dịch vụ bên ngoài? Khi bên nhận đã ghi tiền nhưng ứng dụng chưa kịp nhận phản hồi, nhân viên sẽ làm gì? Nếu agent đề xuất sửa mã để bỏ bước chờ, ai có thể chặn thay đổi đó?
 
 Hãy viết câu trả lời của bạn trước khi chạy. Sau bốn bài, nộp một quyết định kiến trúc có thể bảo vệ bằng test, dữ liệu thực nghiệm và quy trình xử lý sự cố.
@@ -50,7 +52,7 @@ python3 -B projects/architecture/test_workshop.py -v
 | K3 | 9 lỗi từ xuống 2, NDCG tăng 0,00614, cả hai cần xem lại | Tính từ [log đã lưu](../field/results.md), chưa có thử nghiệm người dùng mới |
 | K4 | Phát hiện cạnh agent → provider | Mẫu quan sát chủ động cài lỗi, không phải trace production |
 
-[Mã nguồn](workshop.py) · [12 kiểm thử](test_workshop.py) · [Mô hình CALM](refund.json) · [Quy trình CI](../../.github/workflows/check.yml). Bộ CLI chính thức trong K4 cần Node.js và npm. Các bài K mở rộng bảy dự án D. Từng thí nghiệm cô lập một rủi ro, chưa nối thành hệ thống thanh toán.
+[Mã nguồn](workshop.py) · [12 kiểm thử](test_workshop.py) · [Mô hình CALM](refund.json) · [Quy trình CI](../../.github/workflows/check.yml). Bộ CLI chính thức trong K4 cần Node.js và npm. Các bài K mở rộng bảy dự án D. Từng thí nghiệm cô lập một rủi ro. [Dự án tích hợp](../refund/README.md) nối các phần qua dịch vụ HTTP, model thật và sổ giao dịch thử nghiệm.
 
 ## Áp dụng vào cả bảy dự án
 

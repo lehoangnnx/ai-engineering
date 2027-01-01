@@ -139,6 +139,16 @@ async function exercise(context, mobile) {
   await follow(page,page.locator('article a[href="doc-projects-architecture-readme.html#bao-ve"]'));
   await page.locator('article #bao-ve').waitFor({state:'attached'});
   console.log('Architecture K1 to K4 and design review OK');
+  await follow(page,page.locator('article a[href="doc-projects-refund-readme.html"]').first());
+  const refund=page.url();
+  await follow(page,page.locator('article a[href="doc-projects-refund-results.html"]').first());
+  await page.locator('article #eval').waitFor({state:'attached'});
+  for (let n=1;n<=4;n++) {
+    await page.goto(new URL('bai-k'+n+'.html#tich-hop',home).href);
+    await follow(page,page.locator('article a[href="doc-projects-refund-readme.html#k'+n+'"]'),refund);
+    await page.locator('article #k'+n).waitFor({state:'attached'});
+  }
+  console.log('Refund workshop, evidence and four lesson links OK');
   assert.deepEqual(errors, []);
   console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
 }
