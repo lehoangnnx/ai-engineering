@@ -1,0 +1,29 @@
+name: Compare RAG and ticket routing
+on:
+  workflow_dispatch:
+  push:
+    branches: [course/paired-models-20270101]
+    paths:
+      - 'live/**'
+      - '.github/workflows/compare.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ['qwen3:0.6b', 'qwen3:1.7b', 'gemma3:1b']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run measured comparison
+        env:
+          MODEL: ${{ matrix.model }}
+        run: python -B live/run.py --live --compare "$MODEL"

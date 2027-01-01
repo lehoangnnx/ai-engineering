@@ -11,11 +11,12 @@ import tempfile
 import time
 import venv
 
+from roster import CHAT_MODELS, EMBED
+
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "live"
 PG = "pgvector/pgvector:0.8.1-pg17"
 OLLAMA = "ollama/ollama:0.13.5"
-MODELS = ("qwen3:0.6b", "embeddinggemma:300m")
 
 
 def command(*args, env=None, timeout=600, quiet=False):
@@ -83,7 +84,10 @@ def main():
     parser.add_argument("--live", action="store_true", help="Tải model và chạy container tạm")
     parser.add_argument("--smoke", action="store_true", help="Chỉ kiểm tra SDK, model, kết nối DB")
     parser.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--compare", choices=CHAT_MODELS, help="So sánh prompt và bộ kiểm tra cho một model")
     args = parser.parse_args()
+    if args.compare and (args.smoke or args.repeat != 1):
+        parser.error("Chạy --compare tách biệt với --smoke hoặc --repeat.")
     if not args.live:
         print("Chạy với --live để bật Docker, tải model và gọi SDK.")
         return
@@ -107,7 +111,8 @@ def main():
         with container(PG, 5432, config, ["pg_isready", "-h", "127.0.0.1", "-U", "postgres",
                                         "-d", "course_lab"]) as (pg_cid, port), \
                 container(OLLAMA, 11434, settings, ["ollama", "list"]) as (cid, llm_port):
-            for model in MODELS:
+            chat = args.compare or CHAT_MODELS[0]
+            for model in (chat, EMBED):
                 print("Pull", model, flush=True)
                 for attempt in range(3):
                     try:
@@ -120,7 +125,7 @@ def main():
             common = {k: v for k, v in os.environ.items() if k in
                       {"PATH", "HOME", "LANG", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR"}}
             db = f"@127.0.0.1:{port}/course_lab?sslmode=disable"
-            common.update(COURSE_OLLAMA_PORT=str(llm_port),
+            common.update(COURSE_OLLAMA_PORT=str(llm_port), COURSE_CHAT_MODEL=chat,
                           COURSE_READER_DSN=f"postgresql://course_sen:{reader}{db}",
                           PYTHONUTF8="1")
             seed = dict(common, COURSE_ADMIN_DSN=f"postgresql://postgres:{password}{db}")
@@ -128,7 +133,10 @@ def main():
             check_r2(pg_cid)
             if args.smoke:
                 return
-            command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
+            if args.compare:
+                command(py, "-B", "-u", "live/compare.py", env=common, timeout=1800)
+            else:
+                command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)
             # Chỉ bộ dựng môi trường có quyền thao tác với container tạm.
             command(py, "-B", "live/revoke.py", "before", env=common)
             changed = command("docker", "exec", pg_cid, "psql", "-U", "postgres",
