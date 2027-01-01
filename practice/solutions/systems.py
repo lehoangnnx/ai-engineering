@@ -36,7 +36,7 @@ def register_order_tool(server, tenant, db):
     read = read_tools(tenant, db)["lookup_order"]
 
     @server.tool()
-    def lookup_order(order_id: str) -> dict:
+    def lookup_order(order_id: str) -> dict[str, str]:
         """Tra trạng thái một đơn trong phạm vi hiện hành."""
         return read({"order_id": order_id})
 

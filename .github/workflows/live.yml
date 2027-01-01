@@ -26,4 +26,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Real Ollama, MCP SDK, PostgreSQL and pgvector
-        run: python -B live/run.py --smoke
+        run: python -B live/run.py --live --smoke

@@ -195,6 +195,7 @@ def checks(query: str, vector: list[float]) -> dict:
         lexical_count = len(db.execute(_LEXICAL, (query, k)).fetchall())
         explain = "EXPLAIN (ANALYZE, FORMAT JSON) "
         db.execute("SET LOCAL enable_indexscan = off")
+        db.execute("SET LOCAL enable_bitmapscan = off")
         plan = db.execute(explain + _EXACT, args).fetchone()[0][0]["Plan"]
         if not any(p["Node Type"] == "Seq Scan" for p in _scans(plan)):
             raise RuntimeError("Chưa chứng minh quét chính xác")
@@ -202,6 +203,8 @@ def checks(query: str, vector: list[float]) -> dict:
 
         db.execute("SET LOCAL enable_indexscan = on")
         db.execute("SET LOCAL enable_seqscan = off")
+        # Nếu chỉ tắt Seq Scan, planner vẫn có thể chọn B-tree rồi Sort.
+        db.execute("SET LOCAL enable_sort = off")
         db.execute("SET LOCAL hnsw.iterative_scan = strict_order")
         plan = db.execute(explain + _ANN, args).fetchone()[0][0]["Plan"]
         if not any(p.get("Index Name") == "docs_hnsw" for p in _scans(plan)):

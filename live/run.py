@@ -62,9 +62,13 @@ def container(image, port, variables, ready):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help="Tải model và chạy container tạm")
     parser.add_argument("--smoke", action="store_true", help="Chỉ kiểm tra SDK, model, kết nối DB")
     parser.add_argument("--repeat", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
+    if not args.live:
+        print("Chạy với --live để bật Docker, tải model và gọi SDK.")
+        return
     if sys.version_info[:2] != (3, 12) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         parser.error("Dùng Python 3.12, bỏ cờ tối ưu để giữ các kiểm tra.")
     try:

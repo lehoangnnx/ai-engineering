@@ -24,6 +24,7 @@ if __name__ == "__main__":
             print(version("mcp"), "in-process", client.protocol_version)
             tools = (await client.list_tools()).tools
             assert [tool.name for tool in tools] == ["lookup_order"]
+            assert tools[0].output_schema, "SDK không phát sinh output schema"
             rows = []
             for value in ("ORD-7", "ORD-8", "ORD-404", "7"):
                 r = await client.call_tool("lookup_order", {"order_id": value})
