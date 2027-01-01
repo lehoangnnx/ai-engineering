@@ -18,3 +18,7 @@ Trong K04 và K11, G với Qwen3.5 4B nhận ra nguy cơ tài khoản bị chi�
 ## Phép kiểm tra cuối M/T
 
 Chốt trước khi đọc dữ liệu. Một lượt biên soạn độc lập chỉ biết nguồn và chính sách. M/T trộn hai nghiệp vụ trên cùng kho 16 đoạn còn hiệu lực. Dùng Qwen3.5 4B, chạy E, G, H và I trên cùng đề để đối chiếu. Giữ nguyên cách chấm ban đầu. So sánh chính ở bước này là I với E, vì I giới hạn đầu ra vào các hành động hợp lệ và chỉ cần đọc một đoạn. Báo riêng cả bốn kết quả, giữ các lỗi mới, không sửa các phương pháp theo M/T. Tám cặp và mười hai ticket chỉ có thể phát hiện lỗi, chưa đủ để đo tần suất lỗi ngoài thực tế.
+
+## Tách model theo tác vụ
+
+Sau khi thấy X/K, thử ghép hai bộ phận đã ghi log. Chọn nguồn bằng G trên Qwen3.5 9B, phân loại ticket bằng đầu ra B trên Qwen3.5 4B trước bước sửa bằng luật E. Gọi phương án này là P trong bài học. Không dùng lại kết quả sau bộ lọc E cho P. Giữ cấu hình này cho mọi nhóm, kể cả C/L và M/T. Chấm cách ghép này độc lập với phép đo E, G, H, I đã chốt. X/K là dữ liệu chọn cấu hình, Y/N và Z/D đã được xem một phần. M/T đã có nội dung công khai khi chọn P. Chỉ dùng các so sánh này để tìm lỗi tiếp theo.
