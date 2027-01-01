@@ -1,11 +1,17 @@
 name: Refund live evaluation
 on:
   workflow_dispatch:
+    inputs:
+      require_candidate:
+        description: Fail the run unless the candidate qualifies for a limited trial
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: &sources
       - 'projects/refund/*.py'
       - 'projects/refund/cases.json'
+      - 'projects/refund/transfer.json'
       - 'projects/refund/compose.yaml'
       - 'projects/refund/requirements.txt'
       - 'projects/refund/Dockerfile'
@@ -28,6 +34,16 @@ jobs:
           persist-credentials: false
       - name: Exercise the full refund lifecycle
         run: bash projects/refund/run.sh
+      - name: Enforce optional promotion gate
+        if: inputs.require_candidate
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report, = Path("projects/refund/out").glob("*/report.json")
+          if json.loads(report.read_text())["quality"]["decision"] != "canary_candidate":
+              raise SystemExit("No promotion. Inspect the paired evaluation in the run summary.")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

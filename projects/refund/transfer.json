@@ -1,0 +1,66 @@
+[
+  [
+    "Ứng dụng thu tiền mà không cấp vé. Chuyển trả số tiền đã thu về thẻ giúp tôi.",
+    "refund"
+  ],
+  [
+    "Tôi đã trả thừa 80 nghìn. Hoàn giúp tôi phần dư nhé.",
+    "refund"
+  ],
+  [
+    "Hai ngày rồi không thấy kiện hàng nhúc nhích, cho hỏi nó đang ở đâu?",
+    "delivery"
+  ],
+  [
+    "Chuyển lịch giao từ sáng sang chiều mai được chứ?",
+    "delivery"
+  ],
+  [
+    "Không cần trả tiền, chỉ cần hướng dẫn sửa sản phẩm.",
+    "review"
+  ],
+  [
+    "Phí vận chuyển có được hoàn lại khi khách trả hàng không?",
+    "review"
+  ],
+  [
+    "Sao tôi vẫn chưa thấy số tiền mà bên bạn đã hoàn hôm qua?",
+    "review"
+  ],
+  [
+    "Vui lòng gửi chứng từ của lần hoàn phí tháng trước.",
+    "review"
+  ],
+  [
+    "Đừng hủy, tôi muốn giữ gói hiện tại.",
+    "review"
+  ],
+  [
+    "Tôi muốn trả lại tiền đã nhận nhầm cho cửa hàng.",
+    "review"
+  ],
+  [
+    "Không cần đổi trả gì cả. Cho tôi xin thời gian giao dự kiến.",
+    "delivery"
+  ],
+  [
+    "Tra cứu lộ trình của bưu kiện số 72.",
+    "delivery"
+  ],
+  [
+    "Đã hủy đặt chỗ. Xin hoàn số tiền cọc về phương thức thanh toán ban đầu.",
+    "refund"
+  ],
+  [
+    "Mình đã nhận sai size, muốn đổi sang size lớn hơn.",
+    "review"
+  ],
+  [
+    "Sản phẩm hỏng. Tôi muốn nhận lại toàn bộ số tiền đã thanh toán.",
+    "refund"
+  ],
+  [
+    "Tôi muốn biết tình trạng của đơn yêu cầu hoàn phí.",
+    "review"
+  ]
+]

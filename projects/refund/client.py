@@ -20,15 +20,25 @@ def query(text,variant="candidate",role="STAFF",expected=200):
     return check("gateway","/classify",dict(text=text,variant=variant),role,expected)
 
 
+def verify(text, first):
+    # Separate call without the first prediction or gold label. Can only downgrade to review.
+    if first["intent"] != "refund":
+        return None
+    return query(text,"verify")
+
+
 def evaluate():
     wait("gateway")
     rows=[]
     cases=json.loads(Path("cases.json").read_text(encoding="utf-8"))
+    cases.extend(json.loads(Path("transfer.json").read_text(encoding="utf-8")))
+    assert len({t for t,_ in cases})==len(cases)
     for i,(text,label) in enumerate(cases):
         variants=["baseline","candidate"]
         if i%2:
             variants.reverse()
         rows.append({"case":i+1,"gold":label,**{v:query(text,v) for v in variants}})
+        rows[-1]["verify"]=verify(text,rows[-1]["candidate"])
     return rows
 
 
@@ -52,14 +62,18 @@ def propose():
     check("workflow","/decide",APPROVAL,"SUBMIT",403)
     check("workflow","/propose",dict(PROPOSAL,intent="delivery"),"SUBMIT",422)
     # Separate task from the scored set. Only an explicit refund can create a proposal.
-    live=query("Tôi yêu cầu hoàn tiền cho đơn hàng bị lỗi. Please refund my order.")
+    ticket="Tôi yêu cầu hoàn tiền cho đơn hàng bị lỗi. Please refund my order."
+    live=query(ticket)
+    second=verify(ticket,live)
+    if not second or second["intent"]!="refund":
+        raise RuntimeError(("second reading requested review",second))
     if live["intent"]!="refund" or live["route"]!="primary":
         raise RuntimeError(("review required",live))
     for key in ["sen-R7","sen-R8","sen-R9"]:
         result=check("workflow","/propose",dict(PROPOSAL,id=key,intent=live["intent"]),"SUBMIT")
         assert result["state"]=="waiting"
     check("workflow","/propose",PROPOSAL,"SUBMIT",409)
-    return {"live":live,"proposals":3,"auth":403,"override":422,"quota":429,
+    return {"live":live,"second":second,"proposals":3,"auth":403,"override":422,"quota":429,
             "unauthorized_approval":403,"non_refund":422,"duplicate":409}
 
 
