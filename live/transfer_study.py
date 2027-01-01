@@ -7,13 +7,17 @@ from time import perf_counter
 from mcp import Client, StdioServerParameters
 from compare import classify
 from evaluate import HERE, log, probe, retrieve
-from general import select_source, route_ticket
+import general
+import counterfactual
+
 from harness import answer
 from models import CHAT, select
 from reviewed import audit, recommend
 from score import rag, routing, decision
 from store import confirm
 from study_spec import items
+
+METHOD = {"G": general, "H": counterfactual}
 
 
 async def pick(query, payload, arm):
@@ -24,8 +28,8 @@ async def pick(query, payload, arm):
         return payload
 
     def infer(text, docs):
-        raw, info = (select_source if arm == "G" else select)(text, docs)
-        if arm == "G":
+        raw, info = (METHOD[arm].select_source if arm in METHOD else select)(text, docs)
+        if arm in METHOD:
             proof.update(best=info["best"], coverage=info["coverage"])
         return raw, info
 
@@ -45,12 +49,12 @@ def route(text, arm):
     if arm == "E":
         raw, usage = classify(text, True)
         return dict(pred=recommend(text, raw), proof={"raw": raw}, usage=usage)
-    out, event, usage = route_ticket(text)
+    out, event, usage = METHOD[arm].route_ticket(text)
     return dict(pred=out, proof={"event": event}, usage=[usage[k] for k in ("in", "out", "ms")])
 
 
 async def main(batch, arm):
-    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G"):
+    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G", "H"):
         raise RuntimeError("Kiểm tra chế độ và quyền đọc")
     docs, questions, tickets = items(batch)
     log("STUDY", model=CHAT, batch=batch, arm=arm)

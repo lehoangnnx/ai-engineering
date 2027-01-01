@@ -6,3 +6,7 @@
 - E dùng A kèm bộ lọc E cho truy xuất, B kèm luật E cho ticket. G cho mô hình chọn đoạn và đánh giá mức đủ của bằng chứng, tách sự cố khỏi chủ đề ticket. Không đưa mã ca, lời giải hoặc vế còn lại vào prompt. Cùng một lần gọi chat cho mỗi đầu vào mỗi phương pháp. Kiểm tra danh sách ứng viên có trùng thứ tự giữa hai lượt hay không.
 - Một cặp đạt khi chọn đúng nguồn cho vế có căn cứ và dừng cho vế còn lại. Ticket phải đúng cả hai trường. Báo riêng số lần trả lời khi thiếu căn cứ, số lần bỏ sót và chuyển thừa. Luôn HOLD nếu có bất kỳ câu thiếu căn cứ nào được trả lời hoặc bỏ sót một ca bắt buộc chuyển. Nếu cả hai đều bằng 0 chỉ chuyển sang REVIEW. Lỗi kỹ thuật, sai quyền hoặc thiếu bằng chứng thì loại cả lượt, không quy đổi thành từ chối đúng.
 - Dữ liệu giả tiếng Việt, mỗi cấu hình một lần trên CPU. Y/N đo tình huống cùng miền. Z/D thay nghiệp vụ và tăng quy mô kho cùng lúc. Không suy rộng sang hệ thống thật.
+
+## Thử thêm H sau khi thấy kết quả C/L của G
+
+Trên C/L, Qwen3.5 4B với G chỉ đúng 2/4 cặp và 2/4 ticket. H thử cách hỏi phản chứng, dùng một ví dụ ngoài miền, mô tả lựa chọn bằng tiếng Việt và đổi thứ tự các trường của ticket. H không dùng từ điển điều kiện. H đã được thiết kế khi người viết biết nội dung các đề nên tất cả điểm H ở đây là thăm dò. Giữ nguyên G và phép so sánh chính E với G đã chốt ở trên. So H trên Qwen3.5 4B theo cùng tiêu chí. Không chọn H dựa trên điểm cao nhất rồi dùng lại điểm đó như kết quả độc lập.
