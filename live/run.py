@@ -103,7 +103,7 @@ def main():
     cohort.add_argument("--extension", action="store_true", help="Thử vòng hai trên nhóm W/J và C/L")
     parser.add_argument("--study", choices=STUDY_MODELS, help="Thử khả năng áp dụng cho câu mới")
     parser.add_argument("--batch", choices=("xk", "yn", "cl", "zd"))
-    parser.add_argument("--policy", choices=("G", "E", "H"))
+    parser.add_argument("--policy", choices=("G", "E", "H", "I"))
     args = parser.parse_args()
     if args.study:
         if args.compare or args.smoke or args.repeat != 1 or not args.batch or not args.policy:

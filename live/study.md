@@ -10,3 +10,7 @@
 ## Thử thêm H sau khi thấy kết quả C/L của G
 
 Trên C/L, Qwen3.5 4B với G chỉ đúng 2/4 cặp và 2/4 ticket. H thử cách hỏi phản chứng, dùng một ví dụ ngoài miền, mô tả lựa chọn bằng tiếng Việt và đổi thứ tự các trường của ticket. H không dùng từ điển điều kiện. H đã được thiết kế khi người viết biết nội dung các đề nên tất cả điểm H ở đây là thăm dò. Giữ nguyên G và phép so sánh chính E với G đã chốt ở trên. So H trên Qwen3.5 4B theo cùng tiêu chí. Không chọn H dựa trên điểm cao nhất rồi dùng lại điểm đó như kết quả độc lập.
+
+## Thử I sau khi thấy mâu thuẫn của G trên X/K
+
+Trong K04 và K11, G với Qwen3.5 4B nhận ra nguy cơ tài khoản bị chiếm nhưng lại gán nhãn thanh toán. I cho mô hình chọn một mã hành động có sẵn cả chủ đề và sự cố. Với RAG, I nhận đúng một đoạn đứng đầu và chỉ trả lời câu hỏi đoạn đó có đủ thông tin hay không. Khi câu trả lời là có, mã nguồn do chương trình lấy từ chính đoạn đã đánh giá. Không thêm từ khóa của đề vào mã. Đây là phép thử thăm dò sau khi đã đọc đề. Thử cả X/K, C/L, Y/N, Z/D trên Qwen3.5 4B. Giữ nguyên phép so chính.

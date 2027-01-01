@@ -9,6 +9,7 @@ from compare import classify
 from evaluate import HERE, log, probe, retrieve
 import general
 import counterfactual
+import joint
 
 from harness import answer
 from models import CHAT, select
@@ -17,7 +18,7 @@ from score import rag, routing, decision
 from store import confirm
 from study_spec import items
 
-METHOD = {"G": general, "H": counterfactual}
+METHOD = {"G": general, "H": counterfactual, "I": joint}
 
 
 async def pick(query, payload, arm):
@@ -54,7 +55,7 @@ def route(text, arm):
 
 
 async def main(batch, arm):
-    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G", "H"):
+    if not __debug__ or "COURSE_ADMIN_DSN" in os.environ or arm not in ("E", "G", "H", "I"):
         raise RuntimeError("Kiểm tra chế độ và quyền đọc")
     docs, questions, tickets = items(batch)
     log("STUDY", model=CHAT, batch=batch, arm=arm)
