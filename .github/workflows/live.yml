@@ -1,0 +1,29 @@
+name: Live AI lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, course/live-rag-20270101]
+    paths:
+      - 'live/**.py'
+      - 'live/requirements*.txt'
+      - '.github/workflows/live.yml'
+      - 'practice/solutions/sdk_trial.py'
+      - 'labs/local-llm/chat.py'
+permissions:
+  contents: read
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Real Ollama, MCP SDK, PostgreSQL and pgvector
+        run: python -B live/run.py --smoke

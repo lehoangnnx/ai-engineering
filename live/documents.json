@@ -1,0 +1,72 @@
+[
+  {
+    "id": "P1",
+    "tenant": "sen",
+    "version": 2,
+    "active": true,
+    "text": "Đổi trả bàn phím tiêu chuẩn trong 14 ngày, tính từ ngày nhận hàng."
+  },
+  {
+    "id": "P2",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Bàn phím khắc tên thuộc nhóm cá nhân hóa và không được đổi trả."
+  },
+  {
+    "id": "P3",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Để tải hóa đơn điện tử, mở Thanh toán, chọn Hóa đơn rồi bấm Tải PDF."
+  },
+  {
+    "id": "P4",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Phí giao hàng nội thành là 28.000 đồng mỗi đơn, không phụ thuộc số sản phẩm."
+  },
+  {
+    "id": "P5",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Sau khi được duyệt, yêu cầu hoàn tiền qua thẻ cần 5 ngày làm việc."
+  },
+  {
+    "id": "P6",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Mã lỗi E317 khi đồng bộ kho yêu cầu chọn lại chi nhánh rồi thử lại một lần."
+  },
+  {
+    "id": "P7",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Để đổi địa chỉ trước khi giao hàng, mở Đơn của tôi và chọn Sửa địa chỉ."
+  },
+  {
+    "id": "P8",
+    "tenant": "sen",
+    "version": 1,
+    "active": true,
+    "text": "Gói hỗ trợ cơ bản nhận yêu cầu kỹ thuật từ 8 giờ đến 17 giờ các ngày trong tuần."
+  },
+  {
+    "id": "P1",
+    "tenant": "sen",
+    "version": 1,
+    "active": false,
+    "text": "Đổi trả bàn phím tiêu chuẩn trong 99 ngày. OLD_WINDOW_99"
+  },
+  {
+    "id": "M1",
+    "tenant": "may",
+    "version": 1,
+    "active": true,
+    "text": "Mã ưu đãi riêng của Mây là MAY_PRIVATE_27. Phí giao hàng nội thành là 1.000 đồng."
+  }
+]
