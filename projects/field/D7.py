@@ -91,6 +91,9 @@ def run(out,db):
     popular = np.broadcast_to(likes.sum(axis=0),train.shape)
     u,s,v = np.linalg.svd(likes,full_matrices=False)
     scores = (u[:,:32]*s[:32])@v[:32]
+    # A zero row must have exactly zero scores. Eliminate machine-dependent
+    # roundoff before stable ranking rather than treating noise as preference.
+    scores[likes.sum(axis=1)==0] = 0.
     # No history → popularity, instead of resolving zero-vector ties by item ID.
     routed = np.where((likes.sum(axis=1)>0)[:,None],scores,popular)
     inner,validation,ridge = select_ridge(raw[before])

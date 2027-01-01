@@ -12,14 +12,14 @@ import wave
 from aiortc import AudioStreamTrack, RTCConfiguration, RTCPeerConnection
 from aiortc import RTCRtpSender
 import numpy as np
-from media import load_model
+from media import load_model, rate, MODEL, REVISION
 
 RATE = 8000
 N = 160
 
 
-def speak(text):
-    wav = subprocess.check_output(["espeak-ng","-v","en-us","-s","145","--stdout",text],timeout=20)
+def speak(text,voice="en-us",speed=145):
+    wav = subprocess.check_output(["espeak-ng","-v",voice,"-s",str(speed),"--stdout",text],timeout=20)
     # Use a file header to obtain the sample rate (stdout WAV length is not seekable).
     from io import BytesIO
     with wave.open(BytesIO(wav)) as f:
@@ -78,7 +78,7 @@ def decode(model,pcm,path):
     return " ".join(s.text.strip() for s in segments)
 
 
-async def session(model,out):
+async def session(model,out,voice,speed,tag):
     conf = RTCConfiguration(iceServers=[])
     caller, agent = RTCPeerConnection(conf), RTCPeerConnection(conf)
     tx,rx = Speaker(),Speaker()
@@ -127,11 +127,11 @@ async def session(model,out):
         await asyncio.sleep(.4)
         pcm = bytes(incoming[offset:])
         t0 = time.monotonic()
-        transcript = await asyncio.to_thread(decode,model,pcm,out/"D6-input.wav")
+        transcript = await asyncio.to_thread(decode,model,pcm,out/f"D6{tag}-input.wav")
         asr_ms = round((time.monotonic()-t0)*1000)
         intent = bool(re.search(r"\border\b",transcript,re.I))
         answer = "Please tell me your order number." if intent else "Could you repeat the request?"
-        response = await asyncio.to_thread(speak,answer)
+        response = await asyncio.to_thread(speak,answer,voice,speed)
         mark = len(outgoing)
         rx.play(1,response)
         print("ASR",transcript,"RESPONSE",answer)
@@ -141,7 +141,7 @@ async def session(model,out):
         while rx.samples:
             await asyncio.sleep(.02)
         await asyncio.sleep(.4)
-        reply = await asyncio.to_thread(decode,model,bytes(outgoing[mark:]),out/"D6-reply.wav")
+        reply = await asyncio.to_thread(decode,model,bytes(outgoing[mark:]),out/f"D6{tag}-reply.wav")
         assert transcript and reply and len(tasks)==2
         for task in tasks:
             if task.done():
@@ -149,7 +149,9 @@ async def session(model,out):
         stats = await caller.getStats()
         packets = [s.packetsReceived for s in stats.values() if s.type=="inbound-rtp"]
         assert packets and min(packets)>0
-        return dict(codec="PCMU",transcript=transcript,decision=answer,reply_asr=reply,order_intent=intent,
+        words = lambda line: re.findall(r"[a-z]+",line.lower())
+        return dict(codec="PCMU",voice=voice,speed=speed,
+                    reply_wer=rate(words(answer),words(reply)),transcript=transcript,decision=answer,reply_asr=reply,order_intent=intent,
                     reply_ok=bool(re.search(r"\bnumber\b",reply,re.I)),received_packets=packets,
                     asr_ms=asr_ms,after_capture_to_audio_ms=latency,
                     cancelled_seconds=round(removed,3),stale_chunks_rejected=rx.rejected)
@@ -170,4 +172,12 @@ def run(out):
         logging.basicConfig(level=logging.WARNING)
         logging.getLogger("aiortc.rtcdtlstransport").setLevel(logging.DEBUG)
         with patch("aioice.ice.get_host_addresses",return_value=["127.0.0.1"]):
-            return asyncio.run(asyncio.wait_for(session(model,out),55))
+            async def compare():
+                calls = []
+                for voice,speed,tag in [("en-us",145,""),("en-us",120,"-slow"),("en-gb",145,"-gb")]:
+                    call = await asyncio.wait_for(session(model,out,voice,speed,tag),55)
+                    assert call["received_packets"] and call["cancelled_seconds"]>0
+                    calls.append(call)
+                baseline,slow,gb = calls
+                return dict(**baseline, slow=slow, gb=gb, model=MODEL, revision=REVISION)
+            return asyncio.run(compare())
