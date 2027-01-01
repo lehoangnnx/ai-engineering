@@ -9,7 +9,7 @@ from time import perf_counter
 
 from mcp import Client, StdioServerParameters
 
-from evaluate import retrieve, probe, log
+from evaluate import retrieve, probe, log as write_event
 from harness import answer
 from models import CHAT, api, select
 from prompts import ROUTE, SOURCE
@@ -23,6 +23,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "labs/local-llm"))
 from chat import make_request, parse
 from demo import CASES, baseline
+from score import groups, rag, routing
+
+
+def summarize(rows, semantic):
+    for group, items in groups(rows).items():
+        ticket = group in {"J", "L", "H"}
+        arms = ("rules", "a", "b", "c", "d", "e", "e_rules") if ticket else (
+            "rules", "a", "b", "guarded_b", "c", "d", "e")
+        for arm in (("f",) if semantic else arms):
+            score = routing(items, arm) if ticket else rag(items, arm)
+            write_event("SCORE", group=group, arm=arm, **score)
 
 
 def read(name):
@@ -46,7 +57,7 @@ def classify(text, guided):
         reply["prompt_eval_count"], reply["eval_count"], round(reply["total_duration"]/1e6)]
 
 
-def tickets(phase, semantic):
+def tickets(phase, semantic, log):
     new = [] if phase == "regression" else read(phase + "/tickets.json")
     rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
     for key, text, label, human in rows:
@@ -78,7 +89,7 @@ async def choose(query, data, guided):
     return result, [trace["usage"][k] for k in ("in", "out", "ms")]
 
 
-async def measure(key, query, gold, fetch, semantic):
+async def measure(key, query, gold, fetch, semantic, log):
     start = perf_counter()
     data = await fetch(query)
     ms = round((perf_counter() - start)*1000)
@@ -128,13 +139,19 @@ async def main():
                                         ("COURSE_READER_DSN", "COURSE_OLLAMA_PORT")})
     semantic = sys.argv[1] == "semantic"
     phase = "validation" if semantic else sys.argv[1]
+    rows = {}
+
+    def log(name, **kwargs):
+        write_event(name, **kwargs)
+        rows.setdefault(name, []).append(kwargs)
+
     assert phase in ("validation", "extension", "regression")
     log("ROUND", phase=phase, revision="F" if semantic else "E")
-    tickets(phase, semantic)
+    tickets(phase, semantic, log)
     async with Client(params) as client:
         await probe(client, allowed)
         fetch = partial(retrieve, client, allowed)
-        run = partial(measure, fetch=fetch, semantic=semantic)
+        run = partial(measure, fetch=fetch, semantic=semantic, log=log)
         if phase == "validation":
             for case in read("cases.json") + read("transfer.json"):
                 await run(case["id"], case["query"], case["gold"])
@@ -142,6 +159,7 @@ async def main():
         for pair in read("challenge.json") + extra:
             await run(pair["id"] + "+", pair["inside"], pair["source"])
             await run(pair["id"] + "-", pair["outside"], None)
+    summarize(rows, semantic)
     log("COMPLETE", model=CHAT)
 
 
