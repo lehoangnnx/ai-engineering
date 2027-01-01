@@ -2,7 +2,7 @@
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from threading import Lock
 from typing import Callable
 
@@ -120,7 +120,7 @@ class Preview:
     action: str
     doc_id: str
     version: int
-    text: str
+    text: str = field(repr=False)
 
     def __post_init__(self):
         for label in (self.request_id, self.tenant, self.viewer, self.action):
@@ -133,7 +133,8 @@ def approve_preview(draft: Preview, reviewer: str, grants: _Grants,
                     now: int) -> Callable[[Preview, _Grants, int], bool]:
     """Gọi từ giao diện duyệt tin cậy. Đồng hồ và quyền đều do máy chủ cấp."""
     def authorized(current_grants):
-        return (draft.action == "preview" and draft.viewer != reviewer
+        return (type(current_grants) is set and draft.action == "preview"
+                and draft.viewer != reviewer
                 and (draft.tenant, draft.viewer, "view") in current_grants
                 and (draft.tenant, reviewer, "review") in current_grants)
 
