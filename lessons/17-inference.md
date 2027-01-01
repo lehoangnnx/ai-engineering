@@ -1,0 +1,100 @@
+# 17 · Phục vụ mô hình và tính dung lượng GPU
+
+[← Mục lục](../README.md)
+
+**Mục tiêu.** Ước lượng bộ nhớ GPU và thiết kế phép đo cân bằng thời gian chờ, năng suất và chất lượng đầu ra.
+
+Một mô hình 8 tỷ tham số nạp vừa GPU 24 GiB. Khi tăng lên 12 phiên cùng lúc, dịch vụ hết bộ nhớ. Điều gì đã bị bỏ sót? Chương này xây dựng phép ước lượng trước khi thuê máy và kế hoạch đo để kiểm tra giả thuyết đó.
+
+## 1. Tách hai giai đoạn suy luận
+
+Với Transformer tự hồi quy dạng decoder, **prefill** xử lý prompt và tạo trạng thái ban đầu cho quá trình sinh. Nhiều vị trí trong prompt có thể được tính song song. **Decode** sinh tiếp từng token, dùng lại trạng thái từ các token đã có. Với cùng một yêu cầu, token sau phụ thuộc token trước.
+
+Máy chủ thường lưu các vector key và value của từng lớp attention trong **KV cache**. Nhờ vậy, ở bước kế tiếp mô hình có thể dùng lại các key và value cũ. Với full attention, lượng trạng thái cần đọc vẫn tăng theo chiều dài ngữ cảnh. Prefill dài có thể chiếm nhiều năng lực tính toán. Decode với batch nhỏ thường chịu ảnh hưởng lớn từ băng thông bộ nhớ. Cần profile trên phần cứng dự định dùng để xác định giới hạn thực tế.
+
+Ba phép đo trả lời ba câu hỏi khác nhau.
+
+| Chỉ số | Cách đo | Câu hỏi |
+| --- | --- | --- |
+| TTFT | Từ lúc gửi đến lúc nhận token đầu tiên | Người dùng chờ bao lâu để thấy phản hồi? |
+| Thời gian giữa các token | Khoảng cách giữa hai token liên tiếp tại điểm đo | Văn bản có bị ngắt quãng? |
+| Throughput | Tổng token đầu ra chia thời gian đo của cả hệ thống | Một máy phục vụ được bao nhiêu tải? |
+
+Nếu client nhận nhiều token trong một chunk, khoảng cách giữa các chunk chỉ đo nhịp giao dữ liệu. Ghi thêm thời điểm sinh tại server để phân tách độ trễ mạng và độ trễ mô hình.
+
+## 2. Ước lượng trọng số và KV cache
+
+Với trọng số lưu ở cùng độ chính xác, dung lượng thô là số tham số nhân số byte mỗi tham số. 8 tỷ tham số BF16 cần 16 tỷ byte, tương đương khoảng 14,90 GiB vì một GiB bằng $2^{30}$ byte.
+
+Mô hình minh họa dùng full attention, không chia trạng thái qua nhiều GPU, không chia sẻ prefix và không giới hạn cửa sổ. Khi mọi lớp có cùng cấu trúc, dung lượng KV cache cho các phiên đang xử lý xấp xỉ
+
+$$
+M_{KV}=2 L H_{KV} D b \sum_{i=1}^{n} T_i.
+$$
+
+Kết quả tính theo byte. Hệ số 2 biểu thị key và value. $L$ là số lớp, $H_{KV}$ là số head key/value ở mỗi lớp, $D$ là số chiều mỗi head, $b$ là số byte mỗi phần tử cache. $T_i$ gồm token prompt và phần đã sinh được lưu của phiên thứ $i$. Với grouped-query attention, nhiều query head dùng chung một KV head. Dùng số query head ở đây sẽ tính dư.
+
+```python
+GIB = 2 ** 30
+params = 8_000_000_000
+weight_bytes = params * 2
+per_token = 2 * 32 * 8 * 128 * 2
+
+
+def kv_bytes(lengths):
+    return per_token * sum(lengths)
+
+
+def memory_ceiling(tokens_per_session):
+    free = 24 * GIB - weight_bytes - 4 * GIB
+    return max(0, free // kv_bytes([tokens_per_session]))
+
+
+assert per_token == 128 * 1024
+assert kv_bytes([4096, 4096]) == GIB
+assert memory_ceiling(4096) == 10
+assert memory_ceiling(8192) == 5
+print(round(weight_bytes / GIB, 2), kv_bytes([4096] * 12) / GIB)
+```
+
+Mỗi token tốn 128 KiB. Một phiên 4.096 token cần 0,5 GiB. Mười hai phiên cần thêm 6 GiB. Giả định dành riêng 4 GiB cho runtime, workspace, activation tạm và phần dự phòng, tổng là 24,90 GiB. Trần tính theo bộ nhớ là 10 phiên dưới giả định này. Tải an toàn thực tế còn chịu giới hạn bởi độ trễ, phân mảnh, cách cấp phát và biến động chiều dài.
+
+## 3. Ba cách tăng năng lực phục vụ
+
+**Batching.** Một batch tĩnh có thể để các yêu cầu ngắn chờ yêu cầu dài nhất. Continuous batching cho phép thêm phiên mới khi phiên cũ hoàn tất giữa các bước sinh. Nếu nhận quá nhiều prompt dài trong một lượt, các phiên đang decode có thể chờ lâu. Thử giới hạn tổng token mỗi lượt và chia nhỏ prefill nếu runtime hỗ trợ.
+
+**Cấp phát theo khối.** PagedAttention quản lý KV cache theo block, giúp tránh việc phải tìm một vùng nhớ lớn liên tục cho mỗi phiên. Block cuối có thể còn chỗ trống. Với block 16 token và phiên 33 token cần 3 block, 15 vị trí chưa dùng. Khi dự toán, làm tròn lên từng phiên theo chính sách cấp phát thực tế.
+
+**Quantization.** Lưu trọng số 4 bit cho 8 tỷ tham số cho con số lý tưởng 4 tỷ byte, xấp xỉ 3,73 GiB. Scale, metadata và các lớp giữ độ chính xác cao hơn làm tăng nhu cầu bộ nhớ. Nén trọng số không tự đổi định dạng KV cache. Khả năng tăng tốc còn phụ thuộc kernel và phần cứng. Chấm lại đặc biệt kỹ các trường nhạy với lỗi nhỏ như mã đơn, ngày và số tiền.
+
+## 4. Một benchmark đáng tin
+
+Chạy thử cùng tập prompt ngắn, vừa, dài với các mức đồng thời 1, 4 và 8. Giữ cố định phiên bản runtime, phần cứng, giới hạn token, cách giải mã và phân phối yêu cầu. Ghi tách lúc khởi động lạnh và sau warm-up. Nêu rõ tải được gửi theo lịch cố định hay chỉ gửi tiếp khi nhận được phản hồi.
+
+Báo cáo số yêu cầu hoàn thành, lỗi, p50/p95 TTFT, độ trễ toàn phần, token/giây, đỉnh VRAM và điểm chất lượng. Nếu quá tải, giới hạn chiều dài, xếp hàng có hạn hoặc trả tín hiệu thử lại. Một cấu hình đạt nhiều token/giây hơn có thể khiến ít yêu cầu hoàn tất đúng hẹn hơn.
+
+## Bài tập
+
+Tám người cùng gửi prompt 4.096 token, mỗi người có thể nhận thêm 2.048 token. Nếu muốn dành trước đủ KV cache cho mọi người theo mô hình trên, máy có đủ không? Tìm số phiên tối đa theo dự toán.
+
+<details>
+<summary>Xem lời giải</summary>
+
+Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cần 6 GiB, vượt phần còn lại khoảng 5,10 GiB. Dự toán cho phép 6 phiên. Thử `memory_ceiling(6144)` để kiểm tra. Cần đo lại trước khi áp dụng hạn mức thực tế.
+
+</details>
+
+**Đạt khi** bạn tính được trọng số và KV cache riêng, chỉ ra giả định có thể làm sai dự toán và lập được bảng đo để chọn mức đồng thời.
+
+## Đọc tiếp
+
+- [Hugging Face – Các chiến lược KV cache](https://huggingface.co/docs/transformers/en/kv_cache)
+- [Hugging Face – Continuous batching](https://huggingface.co/docs/transformers/en/continuous_batching)
+- [Kwon và cộng sự – PagedAttention](https://arxiv.org/abs/2309.06180)
+- [Hugging Face – Quantization](https://huggingface.co/docs/transformers/en/quantization/overview)
+
+<!-- nav -->
+
+---
+
+[← Bài 16](16-finetuning.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 18 →](18-system-design.md)

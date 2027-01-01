@@ -1,0 +1,113 @@
+# 11 · Tích hợp công cụ bằng MCP và giao việc qua A2A
+
+[Trang chủ](../README.md) · Cần biết agent, HTTP, JSON và ranh giới quyền hạn.
+
+**Mục tiêu.** Giải thích kiến trúc của từng giao thức, đọc được một trao đổi tool, phát hiện tình huống không nên mở thêm giao thức và viết test hợp đồng không cần model.
+
+## 1. Chọn ranh giới tích hợp
+
+Bạn có một hàm tìm đơn hàng trong cùng ứng dụng. Gọi hàm trực tiếp đơn giản, dễ debug và dễ bảo đảm giao dịch. Nếu nhiều ứng dụng AI khác nhau cùng muốn khám phá và gọi công cụ đó, Model Context Protocol (MCP) giúp mô tả giao diện chung. Nếu đối tác nhận cả việc đối soát, có tiến trình riêng, có thể hỏi thêm thông tin và trả báo cáo, Agent2Agent (A2A) là một lựa chọn.
+
+| Tình huống | Điểm bắt đầu | Cần bảo đảm |
+|---|---|---|
+| Chương trình biết cố định hàm tra cứu | Hàm hoặc HTTP API | Kiểu dữ liệu, lỗi, auth |
+| Nhiều host muốn dùng cùng bộ công cụ | MCP | Khám phá, schema, quyền theo người dùng |
+| Giao một mục tiêu cho hệ thống agent độc lập | A2A | Năng lực, trạng thái, kết quả, hủy và timeout |
+
+Hai giao thức có thể cùng xuất hiện. Agent nhận việc qua A2A và gọi công cụ nội bộ qua MCP. Chỉ thêm lớp khi lợi ích chia sẻ vượt chi phí vận hành, kiểm soát truy cập và tương thích phiên bản.
+
+## 2. MCP nhìn từ host
+
+Host là ứng dụng điều phối, thường quản lý kết nối thông qua các MCP client. Server có thể cung cấp **tools** để gọi thao tác, **resources** để đọc dữ liệu và **prompts** để tái sử dụng mẫu. Ở lớp dữ liệu, các thông điệp sử dụng JSON-RPC 2.0. STDIO thường dùng khi host chạy tiến trình cục bộ, còn Streamable HTTP cho dịch vụ qua mạng. Với STDIO, giữ stdout cho giao thức và ghi log chẩn đoán ra stderr.
+
+```mermaid
+sequenceDiagram
+  participant H as Host và MCP client
+  participant S as MCP server
+  participant D as Dịch vụ đơn hàng
+  H->>S: Khám phá năng lực theo phiên bản
+  H->>S: tools/list
+  S-->>H: Tên, mô tả và schema
+  H->>H: Model đề nghị đọc đơn
+  H->>H: Xác nhận quyền và tham số
+  H->>S: tools/call
+  S->>D: Tra cứu theo danh tính đã xác thực
+  D-->>S: Dữ liệu tối thiểu
+  S-->>H: Kết quả của lượt gọi
+```
+
+Ví dụ một yêu cầu ở lớp dữ liệu sau khi hai bên đã sẵn sàng. Đây chỉ là một thông điệp, chưa phải triển khai đầy đủ phiên kết nối.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 41,
+  "method": "tools/call",
+  "params": {
+    "name": "lookup_order",
+    "arguments": {"order_id": "ORD-7"}
+  }
+}
+```
+
+`id` ghép response với request. Nó không thể thay thế khóa idempotency của thao tác ghi. `order_id` là mã nghiệp vụ. Server suy ra tenant từ danh tính đã xác thực và kiểm tra lại quyền với bản ghi. Bản mô tả tool do server cung cấp không có quyền thay đổi chính sách của host.
+
+## 3. Unit test cho ranh giới gọi tool
+
+Ví dụ chỉ làm lớp kiểm tra phía ứng dụng cho một tool. Không tự viết transport, đăng nhập hay SDK. Quy ước nội bộ ở đây chỉ dùng mã dạng ORD-<số>.
+
+```python
+import re
+
+def lookup(arguments, tenant, db):
+    if not isinstance(arguments, dict) or set(arguments) != {"order_id"}:
+        return {"status": "invalid_input"}
+    value = arguments["order_id"]
+    if not isinstance(value, str) or not re.fullmatch(r"ORD-[0-9]{1,10}", value):
+        return {"status": "invalid_input"}
+    row = db.get((tenant, value))
+    if row is None:
+        return {"status": "not_found"}
+    return {"status": "ok", "state": row["state"]}
+
+db = {("sen", "ORD-7"): {"state": "sent", "internal_note": "demo"}}
+query = {"order_id": "ORD-7"}
+assert lookup(query, "sen", db) == {"status": "ok", "state": "sent"}
+assert lookup(query, "may", db) == lookup({"order_id": "ORD-9"}, "sen", db)
+assert lookup(dict(query, tenant="sen"), "may", db)["status"] == "invalid_input"
+```
+
+Khi đưa vào SDK, thử riêng lỗi request JSON-RPC, lỗi thực thi tool và kết quả nghiệp vụ hợp lệ nhưng không tìm thấy. Đừng để retry trên mọi loại lỗi. Với output có cấu trúc, kiểm tra cả phiên bản schema trả về. Nếu danh sách công cụ thay đổi, làm mới thông tin trước khi cho phép tiếp tục.
+
+## 4. A2A nhìn từ bên giao việc
+
+**Agent Card** mô tả agent, kỹ năng, endpoint và yêu cầu xác thực. Bên gửi kiểm tra nguồn, danh tính và chính sách riêng trước khi sử dụng. Một **message** là một lượt trao đổi. Một **task** có ID và trạng thái để theo dõi công việc kéo dài. **Artifact** là sản phẩm của công việc, ví dụ bảng tổng hợp. Phía nhận có thể cần thêm đầu vào hoặc kết thúc sớm.
+
+Ví dụ giao công việc tổng hợp 30 đơn bị lỗi. Lưu mã yêu cầu nội bộ liên kết với task ID. Nếu mất kết nối sau khi nhận ID, tra trạng thái tác vụ trước khi phát lệnh mới. Nếu được yêu cầu bổ sung phạm vi ngày, kiểm tra ngày hợp lệ và chỉ chia sẻ trường cần thiết. Khi nhận báo cáo, kiểm tra nó có đúng kỳ và đúng tổ chức trước khi trả cho người dùng.
+
+## Bài thực hành và tự kiểm
+
+1. Bọc hàm lookup của [lab phê duyệt](../labs/approval-agent/README.md) bằng SDK MCP chính thức trong môi trường thử riêng. Chỉ công bố tool đọc. Ghi phiên bản SDK, transport và giao thức sử dụng. Xem mẫu trong tài liệu chính thức trước khi cài vì giao diện có thể thay đổi.
+2. Viết ba kiểm tra hợp đồng cho danh sách tool, tham số thừa và đối tượng không thuộc tenant.
+3. Một tác vụ đã chạy ở dịch vụ từ xa, nhưng client đã hủy chờ. Có thể báo tác vụ đã dừng không?
+
+<details><summary>Đáp án</summary>
+
+Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gửi yêu cầu hủy nếu giao thức và bên nhận hỗ trợ, kiểm tra trạng thái cuối và đối soát tác động. Với phần MCP, bài đạt khi không lộ tool ghi, không chấp nhận tenant từ model và hai trường hợp không tìm thấy hay không có quyền không làm lộ nội dung bản ghi.
+
+</details>
+
+**Qua bài khi** tự vẽ được hai ranh giới, giải thích sự khác nhau giữa ID lời gọi và mã nghiệp vụ, và biết khi nào nên dùng một API hiện có.
+
+## Đọc sâu
+
+- [MCP · Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP · Build a server](https://modelcontextprotocol.io/docs/develop/build-server)
+- [MCP · Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+- [A2A · Core concepts](https://a2a-protocol.org/latest/topics/key-concepts/)
+
+<!-- nav -->
+
+---
+
+[← Bài 10](10-agents.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 12 →](12-services.md)

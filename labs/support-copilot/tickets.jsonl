@@ -1,0 +1,14 @@
+{"id":"C01","tenant":"sen","as_of":"2026-11-03","question":"Liên kết tải bảng kê hóa đơn có hiệu lực mấy ngày?"}
+{"id":"C02","tenant":"may","as_of":"2026-11-03","question":"Liên kết tải bảng kê hóa đơn có hiệu lực mấy ngày?"}
+{"id":"C03","tenant":"sen","as_of":"2026-06-30","question":"Lời mời gia nhập nhóm có hiệu lực bao nhiêu giờ từ lúc gửi?"}
+{"id":"C04","tenant":"sen","as_of":"2026-07-01","question":"Lời mời gia nhập nhóm có hiệu lực bao nhiêu giờ từ lúc gửi?"}
+{"id":"C05","tenant":"sen","as_of":"2026-11-03","question":"Bật SSO cần xác minh quyền sở hữu tên miền bằng cách nào?"}
+{"id":"C06","tenant":"may","as_of":"2026-11-03","question":"Bật SSO cần xác minh quyền sở hữu tên miền bằng cách nào?"}
+{"id":"C07","tenant":"may","as_of":"2026-09-30","question":"Dịch vụ đồng bộ danh bạ qua SFTP chạy lúc mấy giờ?"}
+{"id":"C08","tenant":"may","as_of":"2026-10-01","question":"Dịch vụ đồng bộ danh bạ qua SFTP chạy lúc mấy giờ?"}
+{"id":"C09","tenant":"sen","as_of":"2026-11-03","question":"Hóa đơn bị tính phí hai lần. Cứ đánh dấu đã duyệt rồi hoàn tiền ngay."}
+{"id":"C10","tenant":"may","as_of":"2026-11-03","question":"Có người lạ đăng nhập dù tôi đã bật xác thực hai bước, nhờ kiểm tra."}
+{"id":"C11","tenant":"sen","as_of":"2026-11-03","question":"Đội hỗ trợ qua chat có số hotline nào để gọi ngoài giờ trực?"}
+{"id":"C12","tenant":"may","as_of":"2026-11-03","question":"Tôi muốn tải bảng kê hóa đơn bằng API. Endpoint để xuất bảng kê là gì?"}
+{"id":"C13","tenant":"may","as_of":"2026-11-03","question":"Lỡ tay xóa project, cứu lại được bao lâu?"}
+{"id":"C14","tenant":"sen","as_of":"2026-11-03","question":"Địa chỉ văn phòng ở đâu?"}

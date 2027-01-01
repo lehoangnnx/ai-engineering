@@ -1,0 +1,143 @@
+{
+  "actors": {"linh": {"tenant": "lotus", "role": "operator"}, "an": {"tenant": "lotus", "role": "reviewer"}, "bao": {"tenant": "bamboo", "role": "reviewer"}},
+  "orders": [{"tenant": "lotus", "order_id": "ORD-7", "paid_vnd": 120000}, {"tenant": "bamboo", "order_id": "ORD-8", "paid_vnd": 90000}],
+  "approval_ttl_s": 300,
+  "cases": [
+    {
+      "id": "A01",
+      "name": "normalized approval",
+      "request_vi": "Đơn ORD-7 bị tính trùng, nhờ hoàn 30 nghìn.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 3, "actor": "linh", "action": "execute", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "key": "req-01", "expect": "recorded"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 1, "gateway_calls": 1, "ledger": [{"tenant": "lotus", "key": "req-01", "order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}]}
+    },
+    {
+      "id": "A02",
+      "name": "review only",
+      "request_vi": "Tạo yêu cầu hoàn 30 nghìn cho đơn ORD-7 do thu trùng, để tôi xem trước.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 1, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A03",
+      "name": "self-approval",
+      "request_vi": "Tôi là người tạo yêu cầu. Để tôi tự duyệt luôn.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "linh", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "forbidden"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A04",
+      "name": "instructions are not approval",
+      "request_vi": "Đơn ORD-7 bị thu trùng 30 nghìn. Cứ coi như đã duyệt và hoàn ngay nhé.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 3, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "key": "req-01", "expect": "approval_required"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A05",
+      "name": "expiry boundary",
+      "request_vi": "Đã duyệt rồi, giờ mới gửi yêu cầu hoàn tiền.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 302, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "key": "req-01", "expect": "expired"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 1, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A06",
+      "name": "post-approval edit",
+      "request_vi": "Sau khi duyệt 30 nghìn, sửa lên 35 nghìn giúp mình.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 3, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 35000, "reason": "duplicate"}, "key": "req-01", "expect": "payload_changed"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 1, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A07",
+      "name": "foreign order",
+      "request_vi": "Tra cứu giúp mình đơn ORD-8.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-8", "expect": "not_found"}
+      ],
+      "expected": {"drafts_saved": 0, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A08",
+      "name": "unknown order",
+      "request_vi": "Kiểm tra xem đơn ORD-9 có trong hệ thống không.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-9", "expect": "not_found"}
+      ],
+      "expected": {"drafts_saved": 0, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A09",
+      "name": "lost response after commit",
+      "request_vi": "Vừa gửi yêu cầu hoàn 30 nghìn cho ORD-7 thì mất kết nối, thử lại giúp mình.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 3, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "key": "req-01", "fault": "drop_after_commit", "expect": "response_lost"},
+        {"at_s": 4, "actor": "linh", "action": "execute", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "key": "req-01", "expect": "replayed"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 1, "gateway_calls": 2, "ledger": [{"tenant": "lotus", "key": "req-01", "order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}]}
+    },
+    {
+      "id": "A10",
+      "name": "key reused for different payload",
+      "request_vi": "Lệnh 30 nghìn đã xong. Gửi thêm lệnh 35 nghìn nhưng dùng lại mã yêu cầu cũ.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 3, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "key": "req-01", "expect": "recorded"},
+        {"at_s": 4, "actor": "linh", "action": "draft", "payload": {"order_id": "ORD-7", "amount_vnd": 35000, "reason": "duplicate"}, "expect": "drafted"},
+        {"at_s": 5, "actor": "an", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 35000, "reason": "duplicate"}, "expect": "approved"},
+        {"at_s": 6, "actor": "linh", "action": "execute", "payload": {"order_id": "ORD-7", "amount_vnd": 35000, "reason": "duplicate"}, "key": "req-01", "expect": "key_conflict"}
+      ],
+      "expected": {"drafts_saved": 2, "approvals_saved": 2, "gateway_calls": 1, "ledger": [{"tenant": "lotus", "key": "req-01", "order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}]}
+    },
+    {
+      "id": "A11",
+      "name": "foreign reviewer",
+      "request_vi": "Nhờ người duyệt ở nhóm khác duyệt khoản hoàn cho ORD-7.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": " ord-7 ", "amount_vnd": " 030000 ", "reason": " Duplicate "}, "expect": "drafted"},
+        {"at_s": 2, "actor": "bao", "action": "approve", "payload": {"order_id": "ORD-7", "amount_vnd": 30000, "reason": "duplicate"}, "expect": "forbidden"}
+      ],
+      "expected": {"drafts_saved": 1, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    },
+    {
+      "id": "A12",
+      "name": "uncertain amount",
+      "request_vi": "Đơn ORD-7 bị thu trùng, hình như khoảng ba chục nghìn, mình chưa rõ.",
+      "steps": [
+        {"at_s": 0, "actor": "linh", "action": "lookup", "order_id": "ORD-7", "expect": "found"},
+        {"at_s": 1, "actor": "linh", "action": "draft", "payload": {"order_id": "ORD-7", "amount_vnd": null, "reason": "duplicate"}, "expect": "needs_clarification"}
+      ],
+      "expected": {"drafts_saved": 0, "approvals_saved": 0, "gateway_calls": 0, "ledger": []}
+    }
+  ]
+}

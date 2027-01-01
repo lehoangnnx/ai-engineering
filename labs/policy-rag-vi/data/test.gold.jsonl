@@ -1,0 +1,16 @@
+{"id": "T01", "gold_doc_id": "P02", "expected_facts": ["Lời mời có hiệu lực 24 giờ kể từ khi gửi."], "reason": "supported"}
+{"id": "T02", "gold_doc_id": null, "expected_facts": [], "reason": "wrong_tenant"}
+{"id": "T03", "gold_doc_id": "P03", "expected_facts": ["Đọc trường Retry-After trong phản hồi.", "Chờ đủ số giây được chỉ định trước khi gửi lại."], "reason": "supported"}
+{"id": "T04", "gold_doc_id": null, "expected_facts": [], "reason": "expired"}
+{"id": "T05", "gold_doc_id": "P07", "expected_facts": ["Bảng kê ở định dạng XLSX."], "reason": "supported"}
+{"id": "T06", "gold_doc_id": "P04", "expected_facts": ["Có thể khôi phục trong vòng 14 ngày kể từ khi xóa.", "Sau đó dự án bị xóa vĩnh viễn."], "reason": "supported"}
+{"id": "T07", "gold_doc_id": "P05", "expected_facts": ["Từ 9 giờ đến 17 giờ theo giờ Việt Nam.", "Từ thứ Hai đến thứ Sáu, trừ ngày lễ."], "reason": "supported"}
+{"id": "T08", "gold_doc_id": null, "expected_facts": [], "reason": "missing"}
+{"id": "T09", "gold_doc_id": "P06", "expected_facts": ["Liên kết tải bảng kê có hiệu lực 30 ngày kể từ khi tạo."], "reason": "supported"}
+{"id": "T10", "gold_doc_id": "P08", "expected_facts": ["Quản trị viên tổ chức phải xác minh tên miền.", "Dùng bản ghi DNS TXT."], "reason": "supported"}
+{"id": "T11", "gold_doc_id": "P09", "expected_facts": ["Quản trị viên xem được 45 ngày gần nhất."], "reason": "supported"}
+{"id": "T12", "gold_doc_id": null, "expected_facts": [], "reason": "missing"}
+{"id": "T13", "gold_doc_id": "P10", "expected_facts": ["Dịch vụ chạy lúc 2 giờ sáng hằng ngày theo giờ Việt Nam."], "reason": "supported"}
+{"id": "T14", "gold_doc_id": "P12", "expected_facts": ["Mỗi tệp tối đa 4 GB.", "Liên kết hết hiệu lực sau 48 giờ kể từ lúc tạo."], "reason": "supported"}
+{"id": "T15", "gold_doc_id": "P01", "expected_facts": ["Lời mời có hiệu lực 72 giờ kể từ khi gửi.", "Quản trị viên nhóm phải gửi lời mời mới."], "reason": "supported"}
+{"id": "T16", "gold_doc_id": null, "expected_facts": [], "reason": "missing"}

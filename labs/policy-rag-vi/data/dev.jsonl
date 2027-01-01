@@ -1,0 +1,8 @@
+{"id": "D01", "tenant": "sen", "as_of": "2026-09-04", "question": "Link mời đồng nghiệp vào nhóm dùng được mấy tiếng?"}
+{"id": "D02", "tenant": "sen", "as_of": "2026-12-20", "question": "Bên mình xuất bảng kê hóa đơn thì tải về định dạng gì?"}
+{"id": "D03", "tenant": "may", "as_of": "2026-12-27", "question": "Một khóa API gửi được tối đa bao nhiêu request trong một phút?"}
+{"id": "D04", "tenant": "may", "as_of": "2026-12-20", "question": "Bên mình cần xác minh tên miền thế nào để kích hoạt SSO?"}
+{"id": "D05", "tenant": "sen", "as_of": "2026-07-18", "question": "Mất điện thoại rồi, một mã dự phòng đăng nhập lại được mấy lần?"}
+{"id": "D06", "tenant": "may", "as_of": "2026-12-06", "question": "Ai được quyền lấy lại dự án trong Thùng rác?"}
+{"id": "D07", "tenant": "may", "as_of": "2026-11-11", "question": "Link tải bảng kê của tháng trước tồn tại bao nhiêu ngày từ lúc tạo?"}
+{"id": "D08", "tenant": "sen", "as_of": "2026-11-12", "question": "Mật khẩu đăng nhập phải dài tối thiểu mấy ký tự?"}

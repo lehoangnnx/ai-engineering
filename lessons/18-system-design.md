@@ -1,0 +1,124 @@
+# 18 · Thiết kế hệ thống AI phục vụ nhiều tổ chức
+
+[← Mục lục](../README.md)
+
+**Mục tiêu.** Thiết kế luồng xử lý có thể phục hồi khi thông điệp lặp, tách dữ liệu giữa các tổ chức và dự toán công suất.
+
+Một nền tảng hỗ trợ khách hàng cần phân loại ticket, tra cứu chính sách và lập đề xuất hoàn tiền. Ba chức năng dùng chung danh tính, dữ liệu và mô hình nhưng có yêu cầu khác nhau về độ trễ và tác động. Hãy ghép ba lab thành một thiết kế có thể giải thích trong buổi phỏng vấn system design.
+
+## 1. Bắt đầu bằng những điều phải luôn đúng
+
+**Tenant** là một tổ chức sử dụng nền tảng. Thiết kế phải đảm bảo nhân viên chỉ truy cập dữ liệu trong phạm vi được cấp, tài liệu trích dẫn còn hiệu lực và mỗi yêu cầu hoàn tiền hợp lệ chỉ tạo một bút toán. Mô hình có thể đề xuất nhưng không thể tự cấp quyền.
+
+Giả sử người dùng cần nhận mã ticket ngay sau khi hệ thống lưu bền vững. Việc phân loại có thể chờ. Câu hỏi tra cứu cần phản hồi nhanh hoặc báo chưa đủ bằng chứng. Với thao tác ghi quan trọng, người dùng chấp nhận chờ để biết chắc kết quả. Đây là căn cứ tách đường xử lý đồng bộ và bất đồng bộ.
+
+```mermaid
+flowchart TD
+    A["Ứng dụng"] --> B["API và kiểm tra quyền"]
+    B --> C["Tra cứu theo quyền và ngày"]
+    C --> D["Cổng gọi mô hình"]
+    B --> E["Cơ sở dữ liệu và outbox"]
+    E --> F["Bộ chuyển sự kiện"]
+    F --> G["Hàng đợi"]
+    G --> H["Worker phân loại"]
+    H --> D
+    H --> E
+    B --> I["Phê duyệt và thực thi"]
+    I --> E
+    I --> J["Cổng giao dịch giả lập"]
+```
+
+Đây là các trách nhiệm logic. Với một nhóm nhỏ, có thể khởi đầu bằng một ứng dụng chia module, một tiến trình worker và một cơ sở dữ liệu quan hệ. Chỉ tách dịch vụ khi cần mở rộng độc lập, biệt lập quyền hoặc tách miền sự cố.
+
+## 2. Lưu ticket và phát sự kiện
+
+Nếu lưu ticket thành công nhưng gửi thông điệp thất bại, ticket sẽ không được phân loại. Nếu gửi trước khi commit, worker có thể nhận một ID chưa tồn tại. **Transactional outbox** xử lý khoảng trống giữa hai lần ghi.
+
+1. Trong cùng giao dịch cơ sở dữ liệu, ghi ticket và một bản ghi outbox có ID sự kiện duy nhất, loại, phiên bản và tham chiếu đến ticket.
+2. Sau commit, API trả mã ticket. Một tiến trình khác đọc outbox, phát thông điệp và đánh dấu đã gửi sau khi hàng đợi xác nhận.
+3. Worker đọc lại trạng thái hiện tại theo tenant, tính nhãn, ghi kết quả và ID sự kiện đã xử lý trong cùng giao dịch. Sau đó xác nhận thông điệp.
+
+Nếu tiến trình dừng sau khi gửi nhưng trước khi đánh dấu, thông điệp có thể xuất hiện lần nữa. Cần ràng buộc duy nhất trên cặp tenant và ID sự kiện. Dùng phiên bản ticket để tránh ghi kết quả cũ đè lên bản chỉnh sửa mới. Việc gọi mô hình có thể lặp và tốn tiền dù dữ liệu cuối không bị ghi trùng.
+
+## 3. Trường hợp khó hơn khi ghi ra ngoài
+
+Trong [lab phê duyệt](../labs/approval-agent/README.md), tình huống A09 mô phỏng cổng đã ghi sổ nhưng mất phản hồi. Timeout chỉ cho biết bên gọi chưa biết kết quả. Lúc này cần khóa idempotency ổn định gắn với một ý định đã được xác thực.
+
+Ví dụ dưới đây là mô phỏng tuần tự trong bộ nhớ của **phía nhận**. Mọi kiểm tra quyền và chuẩn hóa đã được giả định hoàn thành.
+
+```python
+class MockLedger:
+    def __init__(self):
+        self.rows = {}
+
+    def record(self, tenant, key, order, amount, reason, lose_reply=False):
+        identity = (tenant, key)
+        payload = (order, amount, reason)
+        if identity in self.rows:
+            original, receipt = self.rows[identity]
+            if payload != original:
+                raise ValueError("Cùng khóa nhưng nội dung khác")
+            return receipt
+        receipt = len(self.rows) + 1
+        self.rows[identity] = (payload, receipt)
+        if lose_reply:
+            raise TimeoutError("Chưa nhận được phản hồi")
+        return receipt
+
+
+ledger = MockLedger()
+request = ("sen", "req-1", "D1", 80000, "duplicate")
+try:
+    ledger.record(*request, lose_reply=True)
+except TimeoutError:
+    assert ledger.record(*request) == 1
+assert len(ledger.rows) == 1
+try:
+    ledger.record("sen", "req-1", "D1", 90000, "duplicate")
+except ValueError:
+    pass
+else:
+    raise AssertionError("Phải từ chối nội dung thay đổi")
+assert ledger.record("may", "req-1", "D2", 80000, "duplicate") == 2
+print(len(ledger.rows))
+```
+
+Trong hệ thống thật, lưu khóa và kết quả bền vững, cập nhật nguyên tử với tác động ở phía nhận và giữ đủ lâu cho cửa sổ retry. Khi cổng ngoài không hỗ trợ chống trùng, chuyển sang đối soát hoặc kiểm tra trạng thái theo mã tham chiếu. Một khóa trong cơ sở dữ liệu phía gọi không tự đảm bảo tính duy nhất ở hệ thống khác.
+
+## 4. Cô lập tenant qua mọi tầng
+
+Lấy tenant từ ngữ cảnh đã xác thực. Giới hạn truy vấn bằng quyền hiện hành, dùng chính sách theo hàng ở cơ sở dữ liệu như lớp bổ sung. Kiểm tra với đúng vai trò ứng dụng vì chủ sở hữu bảng và vai trò đặc quyền có thể bỏ qua chính sách. Khi dùng connection pool, tránh để ngữ cảnh của phiên trước tồn tại sang phiên sau.
+
+Trong [lab chính sách](../labs/policy-rag-vi/README.md), cần lọc trước khi xếp hạng. Cache còn phải phân biệt phạm vi quyền, ngày tra cứu và phiên bản tài liệu. Khi thay đổi quyền, vô hiệu hóa kết quả cũ. Worker chạy muộn phải xác nhận lại quyền trước hành động nhạy cảm. Áp hạn mức theo tổ chức để một đợt nhập dữ liệu lớn không chiếm hết công suất.
+
+## 5. Tính số worker
+
+Giả sử trung bình một job mất 2 giây, mỗi worker xử lý một job tại một thời điểm. Tốc độ đến ổn định là 12 job/giây. Tại mức sử dụng mục tiêu 75%, số worker cần theo ước lượng trung bình là làm tròn lên của 12 × 2 / 0,75 = 32.
+
+Nếu đầu vào tăng lên 25 job/giây trong 60 giây, 32 worker chỉ xử lý khoảng 16 job/giây. Hàng đợi tăng khoảng 540 job. Khi lưu lượng về 12, phải mất khoảng 135 giây để xử lý hết phần tồn. Giả định chưa xét retry hoặc hạn mức nhà cung cấp. Đo cả tuổi job cũ nhất, số job tồn và tỷ lệ lỗi. Giới hạn retry, thêm khoảng trễ ngẫu nhiên và chuyển lỗi kéo dài sang hàng đợi riêng để điều tra.
+
+## Bài tập
+
+Nhà cung cấp chỉ cho 10 lần gọi mỗi giây. Mỗi job cần một lần gọi. Tăng lên 64 worker có giải quyết được lưu lượng đều 12 job/giây không?
+
+<details>
+<summary>Xem lời giải</summary>
+
+Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng ít nhất 120 job/phút nếu không giảm tải. Cân nhắc phân loại cục bộ các trường hợp đủ rõ đã qua đánh giá, xin tăng hạn mức hoặc giới hạn đầu vào. Theo dõi tác động đến chất lượng và thời gian chờ từng tenant.
+
+</details>
+
+**Đạt khi** bạn mô tả được hậu quả của sự cố ở từng điểm commit, phân biệt chống ghi trùng nội bộ và bên ngoài, ước lượng công suất và nêu điều kiện cần để tách dịch vụ.
+
+## Đọc tiếp
+
+- [AWS – Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- [AWS Builders’ Library – Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [PostgreSQL – Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [Azure Architecture Center – Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
+
+<!-- nav -->
+
+---
+
+[← Bài 17](17-inference.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 19 →](19-multimodal.md)

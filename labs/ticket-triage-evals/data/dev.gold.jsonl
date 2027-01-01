@@ -1,0 +1,16 @@
+{"id": "D01", "label": "other", "requires_human": false}
+{"id": "D02", "label": "other", "requires_human": true}
+{"id": "D03", "label": "other", "requires_human": true}
+{"id": "D04", "label": "technical", "requires_human": true}
+{"id": "D05", "label": "other", "requires_human": false}
+{"id": "D06", "label": "billing", "requires_human": false}
+{"id": "D07", "label": "technical", "requires_human": false}
+{"id": "D08", "label": "login", "requires_human": true}
+{"id": "D09", "label": "login", "requires_human": false}
+{"id": "D10", "label": "technical", "requires_human": true}
+{"id": "D11", "label": "billing", "requires_human": true}
+{"id": "D12", "label": "login", "requires_human": true}
+{"id": "D13", "label": "billing", "requires_human": true}
+{"id": "D14", "label": "login", "requires_human": false}
+{"id": "D15", "label": "technical", "requires_human": false}
+{"id": "D16", "label": "billing", "requires_human": false}

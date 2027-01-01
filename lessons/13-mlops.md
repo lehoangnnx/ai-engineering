@@ -1,0 +1,109 @@
+# 13 · MLOps và phát hành một hệ thống AI
+
+[← Mục lục](../README.md)
+
+**Mục tiêu.** Lập bản kê khai phiên bản cho một hệ thống RAG, chặn hồi quy và hoàn tác cả phần mềm lẫn chỉ mục khi cần.
+
+Một nhóm vừa đổi cách cắt tài liệu và mô hình embedding cho trợ lý hỏi đáp. Dịch vụ vẫn trả HTTP 200, nhưng nhân viên nhận câu trả lời của chính sách cũ. Nhóm đưa container về phiên bản hôm qua. Lỗi vẫn còn. **Thứ gì đã thay đổi ngoài mã nguồn?**
+
+Bài này dùng hệ thống giả định dựa trên [lab tra cứu chính sách](../labs/policy-rag-vi/README.md). Các con số dưới đây phục vụ việc luyện ra quyết định. Chúng chưa được đo trên lab.
+
+## 1. Xác định đơn vị phát hành
+
+MLOps là tập hợp các thực hành để quản lý vòng đời dữ liệu, mô hình và phần mềm vận hành chúng. Với dịch vụ dùng API của bên thứ ba, nhóm vẫn kiểm soát phiên bản prompt, chỉ mục, quy tắc và cách đánh giá. Có thể thay đổi hành vi toàn hệ thống bằng một lần ghi đè chỉ mục.
+
+Hãy gắn mỗi lần phát hành với một **manifest**, tức bản kê khai các thành phần bất biến. Ví dụ rút gọn cho bản `r42`.
+
+| Thành phần | Ví dụ định danh | Khi điều tra cần biết |
+| --- | --- | --- |
+| Ứng dụng | Git commit, image digest, dependency lock | Đúng mã và thư viện nào đang chạy? |
+| Dữ liệu | Snapshot `docs-19`, phiên bản schema, mã xử lý | Nguồn nào có hiệu lực tại thời điểm hỏi? |
+| Truy xuất | `split-3`, `encoder-7`, `index-44` | Query và tài liệu có cùng không gian vector? |
+| Sinh câu trả lời | Model revision, `prompt-8`, tham số giải mã | Nhà cung cấp cho cố định phiên bản nào? |
+| Đánh giá | `eval-12`, phiên bản bộ chấm, báo cáo | Ai duyệt và dựa trên kết quả gì? |
+
+Registry lưu quan hệ giữa lần chạy, cấu hình và artifact. Một bí danh như `champion` có thể đổi đích. Ghi cả ID cụ thể sau khi phân giải bí danh vào trace. Với dịch vụ không đảm bảo phiên bản bất biến, ghi tên dịch vụ, mốc chạy và thông tin phiên bản nhận được. Giữ bộ câu kiểm tra định kỳ để biết khi hành vi thay đổi. Khả năng truy vết vẫn có ích ngay cả khi không thể lặp lại từng token.
+
+## 2. Từ commit đến người dùng
+
+```mermaid
+flowchart TD
+    A["Thay đổi mã hoặc dữ liệu"] --> B["Kiểm tra hợp đồng dữ liệu"]
+    B --> C["Đóng gói và lập chỉ mục mới"]
+    C --> D{"Đạt tiêu chí offline?"}
+    D -->|Không| E["Giữ bản hiện tại"]
+    D -->|Có| F["Thử trên một nhóm nhỏ"]
+    F --> G{"Đạt tiêu chí vận hành?"}
+    G -->|Có| H["Mở rộng dần"]
+    G -->|Không| I["Chuyển lại bộ phiên bản cũ"]
+```
+
+- **CI** chạy test khi có thay đổi. Kiểm tra trường bắt buộc, ngày hiệu lực, phạm vi truy cập, tính duy nhất của ID và tương thích giữa encoder với index. Tạo fixture cố ý thiếu tenant để chắc chắn pipeline chặn được lỗi.
+- **Continuous delivery** tạo bản có thể phát hành sau khi qua kiểm tra. Quyết định đưa bản đó đến người dùng có thể cần người duyệt. **Continuous deployment** tự động thực hiện cả bước này khi đủ điều kiện.
+- **Continuous training** thêm khả năng huấn luyện lại khi có dữ liệu hoặc tín hiệu mới. Một hệ thống RAG có thể chỉ cần cập nhật chỉ mục. Không có lý do mặc định để huấn luyện mỗi lần sửa văn bản.
+
+Một **shadow run** gửi bản sao yêu cầu đã được phép xử lý đến phiên bản mới, chặn mọi tác động bên ngoài và chỉ trả kết quả cũ cho người dùng. Một **canary** cho nhóm nhỏ dùng kết quả mới thật. Gán nhóm ổn định theo phiên hoặc tổ chức. So sánh với nhóm đối chứng cùng thời điểm để giảm nhiễu do thay đổi lưu lượng.
+
+## 3. Đặt tiêu chí trước khi xem kết quả
+
+Giả sử chỉ được giảm Hit@3 tối đa 2 điểm phần trăm so với bản cũ trên cùng bộ câu hỏi có đáp án. Mọi trường hợp trả tài liệu ngoài phạm vi đều chặn phát hành. Chương trình sau mô phỏng quyết định đó bằng số nguyên để tránh lỗi làm tròn ở biên.
+
+```python
+def evaluate_release(previous, candidate, out_of_scope):
+    if not previous or previous.keys() != candidate.keys():
+        raise ValueError("Cần cùng tập câu hỏi có đáp án, khác rỗng")
+    if any(type(v) is not bool for v in [*previous.values(), *candidate.values()]):
+        raise ValueError("Mỗi kết quả phải là True hoặc False")
+    if type(out_of_scope) is not int or out_of_scope < 0:
+        raise ValueError("Số vi phạm không hợp lệ")
+    gained = sum(candidate[k] and not previous[k] for k in previous)
+    lost = sum(previous[k] and not candidate[k] for k in previous)
+    allowed = out_of_scope == 0 and 100 * (lost - gained) <= 2 * len(previous)
+    return allowed, gained, lost
+
+
+old = {i: i < 45 for i in range(50)}
+new = {**old, 0: False, 1: False, 45: True}
+assert evaluate_release(old, new, 0) == (True, 1, 2)
+assert evaluate_release(old, new, 1) == (False, 1, 2)
+assert evaluate_release(old, {**new, 2: False}, 0)[0] is False
+print(evaluate_release(old, new, 0))
+```
+
+Từ 45/50 xuống 44/50, bản mới đạt đúng ngưỡng. Có hai câu từng đúng nay sai. Nếu cả hai là câu hỏi hủy hợp đồng, cần xem lại nhóm đó trước khi mở canary. Một bộ 50 câu không đủ để khẳng định mức giảm thực tế chỉ là 2 điểm phần trăm. Kiểm tra riêng câu không có đáp án, độ đúng của trích dẫn và các nhóm rủi ro cao.
+
+## 4. Hoàn tác sao cho có hiệu lực
+
+Giữ hai chỉ mục riêng trong cửa sổ rollback. Sau khi kiểm tra tương thích, chuyển một tham chiếu đến **cả bộ** encoder và index. Mỗi yêu cầu lấy một cấu hình cố định từ đầu đến cuối. Cache phải phân biệt bộ phiên bản, tổ chức và quyền hiện tại. Đừng khôi phục quyền đã thu hồi hay dữ liệu bắt buộc phải xóa.
+
+Khi có sự cố, dừng mở rộng, chuyển lưu lượng về bản đã xác minh, chạy lại truy vấn từng lỗi và so sánh số liệu vận hành. Kubernetes có thể hoàn tác template của Pod. Nó không tự phục hồi chỉ mục hay cơ sở dữ liệu bên ngoài. Nếu dữ liệu cũ không được phép phục hồi, vô hiệu hóa tính năng liên quan và dựng lại chỉ mục từ nguồn hợp lệ.
+
+## 5. Phân biệt drift với lỗi phát hành
+
+**Data drift** là thay đổi phân phối đầu vào, chẳng hạn tỷ lệ câu hỏi về hóa đơn tăng từ 10% lên 35%. **Concept drift** xảy ra khi quan hệ giữa đầu vào và nhãn đúng thay đổi. Ví dụ quy định mới yêu cầu mọi yêu cầu hủy gói chuyển cho người thật. Muốn kiểm tra nhận định thứ hai cần nhãn cập nhật hoặc căn cứ nghiệp vụ. Khi chất lượng giảm ngay sau một lần đổi index, hãy so sánh cùng truy vấn trên hai bản trước khi kết luận dữ liệu đã đổi.
+
+## Bài tập
+
+Bản `r43` có Hit@3 cao hơn nhưng phát hiện một tài liệu của tổ chức khác trong context. Bản cũ dùng encoder có cùng số chiều với bản mới. Có thể đổi lại riêng encoder để xử lý nhanh không?
+
+<details>
+<summary>Xem lời giải</summary>
+
+Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi ảnh hưởng theo quy trình sự cố. Cùng số chiều chỉ cho phép tính toán, không đảm bảo hai encoder biểu diễn cùng ý nghĩa. Khôi phục bộ tương thích, giữ nguyên quyền hiện hành và kiểm tra bộ lọc trước xếp hạng. Thêm trường hợp này vào kiểm thử hồi quy bằng dữ liệu giả lập.
+
+</details>
+
+**Đạt khi** bạn có thể đưa ra manifest, giải thích từng điều kiện chặn phát hành và trình diễn rollback bằng một truy vấn từng thất bại.
+
+## Đọc tiếp
+
+- [Google Cloud – MLOps và tự động hóa pipeline](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning)
+- [MLflow – Model Registry và lineage](https://mlflow.org/docs/latest/ml/model-registry/)
+- [Kubernetes – Deployments và rollback](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Google Cloud – Model Monitoring và drift](https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview)
+
+<!-- nav -->
+
+---
+
+[← Bài 12](12-services.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 14 →](14-observability.md)

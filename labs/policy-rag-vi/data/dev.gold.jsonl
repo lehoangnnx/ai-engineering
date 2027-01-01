@@ -1,0 +1,8 @@
+{"id": "D01", "gold_doc_id": "P01", "expected_facts": ["Lời mời có hiệu lực 72 giờ kể từ khi gửi."], "reason": "supported"}
+{"id": "D02", "gold_doc_id": "P06", "expected_facts": ["Bảng kê ở định dạng CSV."], "reason": "supported"}
+{"id": "D03", "gold_doc_id": "P03", "expected_facts": ["Mỗi khóa được gửi tối đa 120 yêu cầu mỗi phút."], "reason": "supported"}
+{"id": "D04", "gold_doc_id": null, "expected_facts": [], "reason": "wrong_tenant"}
+{"id": "D05", "gold_doc_id": "P11", "expected_facts": ["Mỗi mã dự phòng chỉ dùng được một lần."], "reason": "supported"}
+{"id": "D06", "gold_doc_id": "P04", "expected_facts": ["Chủ sở hữu không gian làm việc có quyền khôi phục dự án."], "reason": "supported"}
+{"id": "D07", "gold_doc_id": "P07", "expected_facts": ["Liên kết tải bảng kê có hiệu lực 7 ngày kể từ khi tạo."], "reason": "supported"}
+{"id": "D08", "gold_doc_id": null, "expected_facts": [], "reason": "missing"}

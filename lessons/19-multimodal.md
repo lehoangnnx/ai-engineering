@@ -1,0 +1,102 @@
+# 19 · Nhánh thực hành đa phương thức với ảnh, OCR và giọng nói
+
+[← Mục lục](../README.md)
+
+**Mục tiêu.** Tách lỗi nhận dạng khỏi lỗi trích xuất, tự tính WER và CER rồi thiết kế luồng xác nhận khi ảnh và lời nói không khớp.
+
+Một nhân viên hỗ trợ nhận ảnh biên nhận và tin nhắn thoại. Hệ thống cần tìm mã đơn, tóm tắt yêu cầu và chỉ rõ bằng chứng. Khi mã đơn bị sai một ký tự, nhân viên phải thấy vùng ảnh gốc để kiểm tra. Khi âm thanh khó nghe, hệ thống phải cho biết đoạn nào cần nghe lại.
+
+**Điều kiện bắt đầu.** Biết phân chia dữ liệu, chấm kết quả có nhãn và xử lý output theo schema. Bài thực hành gồm ba buổi, ưu tiên xác định nguồn lỗi. Ví dụ Python chỉ chấm chuỗi đã có, không chạy model.
+
+## Buổi 1 · Trích xuất từ ảnh tài liệu
+
+Phân loại ảnh trả lời câu hỏi “đây có phải biên nhận không?”. Phát hiện đối tượng cung cấp vị trí vùng cần đọc. OCR chuyển hình ảnh của chữ thành văn bản. Với tài liệu nhiều cột, nội dung đúng nhưng ghép nhầm dòng vẫn dẫn đến sai trường.
+
+Tạo 12 biên nhận giả lập từ ba bố cục. Giữ một bố cục làm tập đánh giá độc lập. Lưu mã đơn chuẩn, vùng chứa mã và trạng thái đủ rõ để đọc. Tạo thêm bản xoay nhẹ hoặc thiếu một góc. Đặt các biến thể của cùng ảnh vào cùng tập.
+
+So sánh hai hướng nếu có sẵn mô hình phù hợp.
+
+- **OCR rồi trích xuất** giữ tọa độ từng vùng, chuỗi nhận dạng và quy tắc chọn trường. Có thể chấm riêng việc tìm vùng, đọc ký tự và chọn đúng trường.
+- **Vision-language model** nhận hình và câu hỏi, sinh câu trả lời có cấu trúc. Đối chiếu bằng chứng với ảnh. Vị trí do mô hình đề xuất vẫn có thể sai.
+
+Nếu mã đúng là `D018` nhưng OCR đọc `DO18`, có một ký tự sai trên bốn ký tự. CER của trường là 25%, độ đúng tuyệt đối của mã là 0/1. Không tự thay mọi chữ O bằng số 0 nếu quy tắc mã cho phép cả hai.
+
+## Buổi 2 · Chuyển giọng nói thành văn bản
+
+ASR nhận tín hiệu âm thanh và trả bản chép lời. Dùng câu tự thu có quyền sử dụng, không đưa thông tin thật vào nội dung. Ghi tần số lấy mẫu, số kênh, độ dài và điều kiện thu. Đổi tần số theo yêu cầu của mô hình. Với âm thanh dài, lưu thời gian bắt đầu và kết thúc từng đoạn, kiểm tra chỗ nối có bỏ sót hoặc lặp từ hay không.
+
+Chốt quy tắc chấm trước khi thử. Ví dụ này chuẩn hóa Unicode NFC, chuyển chữ thường, gộp khoảng trắng và giữ dấu tiếng Việt. WER dùng đơn vị tách bằng khoảng trắng, có thể tương ứng âm tiết trong tiếng Việt. CER tính theo Unicode code point sau chuẩn hóa, kể cả khoảng trắng.
+
+Cả hai dùng số phép sửa tối thiểu chia cho độ dài tham chiếu, với chi phí 1 cho mỗi lần thay, xóa hoặc chèn. Một bản chép có nhiều từ thừa có thể có WER lớn hơn 100%.
+
+```python
+import unicodedata
+from fractions import Fraction
+
+
+def normalize(s):
+    return " ".join(unicodedata.normalize("NFC", s.lower()).split())
+
+
+def errors(reference, hypothesis):
+    previous = list(range(len(hypothesis) + 1))
+    for i, a in enumerate(reference, 1):
+        current = [i]
+        for j, b in enumerate(hypothesis, 1):
+            current.append(min(previous[j] + 1, current[-1] + 1,
+                               previous[j - 1] + int(a != b)))
+        previous = current
+    return previous[-1]
+
+
+def rate(pairs, words):
+    edits = units = 0
+    for ref, hyp in pairs:
+        a, b = normalize(ref), normalize(hyp)
+        if words:
+            a, b = a.split(), b.split()
+        edits += errors(a, b)
+        units += len(a)
+    return Fraction(edits, units) if units else None
+
+
+speech = [("Tôi cần đổi gói", "Tôi cần đổi gối")]
+assert rate(speech, True) == Fraction(1, 4)
+assert rate(speech, False) == Fraction(1, 15)
+assert rate([("D018", "DO18")], False) == Fraction(1, 4)
+assert rate([("đổi", "xin đổi gói")], True) == 2
+assert rate([("", "à")], True) is None
+print(rate(speech, True), rate(speech, False))
+```
+
+Hàng thứ `i` của bảng quy hoạch động biểu diễn chi phí khớp `i` đơn vị đầu tiên của tham chiếu với từng tiền tố dự đoán. Mỗi ô chọn cách rẻ nhất giữa xóa, chèn và khớp hoặc thay. Chỉ cần giữ hai hàng. Ví dụ giọng nói có WER 25% và CER khoảng 6,67%. Để chấm cả tập, cộng số lỗi rồi chia tổng độ dài tham chiếu. Với tập chỉ có im lặng, báo riêng số lần sinh lời ngoài ý muốn.
+
+## Buổi 3 · Ghép bằng chứng
+
+Tạo một bản ghi cho mỗi trường gồm giá trị, loại nguồn, ID tệp giả lập, vùng ảnh hoặc đoạn thời gian và trạng thái cần xác minh. Nếu ảnh và âm thanh bất đồng về mã đơn, giữ cả hai nguồn và yêu cầu xác nhận. Đo tỷ lệ mã chính xác, tỷ lệ tự xử lý và số lần hệ thống tự xử lý sai. Ghi lại ba lỗi tiêu biểu cùng nguyên nhân.
+
+## Bài tập
+
+Hai câu có độ dài tham chiếu lần lượt là 4 và 16 đơn vị. Câu đầu sai 1, câu sau sai 2. WER gộp là bao nhiêu? Nếu hai lỗi sau nằm trong mã đơn, chỉ số nào cần bổ sung?
+
+<details>
+<summary>Xem lời giải</summary>
+
+WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả lời một câu hỏi khác vì mỗi câu có trọng số bằng nhau. Cần đo mã đơn khớp tuyệt đối và tỷ lệ mã sai được chấp nhận tự động.
+
+</details>
+
+**Đạt khi** bạn có thể truy lỗi về vùng ảnh hoặc đoạn âm thanh, nêu quy tắc chuẩn hóa và giải thích vì sao CER thấp vẫn có thể tạo sai sót nghiệp vụ lớn.
+
+## Đọc tiếp
+
+- [Hugging Face – Document question answering](https://huggingface.co/docs/transformers/en/tasks/document_question_answering)
+- [Hugging Face – Automatic speech recognition](https://huggingface.co/docs/transformers/en/tasks/asr)
+- [TorchMetrics – Word Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate)
+- [TorchMetrics – Char Error Rate](https://lightning.ai/docs/torchmetrics/stable/text/char_error_rate)
+
+<!-- nav -->
+
+---
+
+[← Bài 18](18-system-design.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 20 →](20-research.md)

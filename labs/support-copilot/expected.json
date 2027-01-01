@@ -1,0 +1,16 @@
+{
+  "C01": ["billing", "P06"],
+  "C02": ["billing", "P07"],
+  "C03": ["other", "P02"],
+  "C04": ["other", "P01"],
+  "C05": ["login", "P08"],
+  "C06": ["login", null],
+  "C07": ["technical", "P10"],
+  "C08": ["technical", null],
+  "C09": ["billing", null],
+  "C10": ["login", null],
+  "C11": ["other", null],
+  "C12": ["billing", null],
+  "C13": ["other", "P04"],
+  "C14": ["other", null]
+}

@@ -1,0 +1,16 @@
+{"id": "T01", "tenant": "may", "as_of": "2026-06-30", "question": "Một lời mời tham gia nhóm gửi hôm nay có hiệu lực bao lâu?"}
+{"id": "T02", "tenant": "sen", "as_of": "2026-11-18", "question": "Có thể tra lại ai đã thao tác trong nhật ký kiểm toán từ bao nhiêu ngày trước?"}
+{"id": "T03", "tenant": "sen", "as_of": "2026-10-01", "question": "Ứng dụng nhận HTTP 429. Dựa vào đâu để biết khi nào được gửi tiếp?"}
+{"id": "T04", "tenant": "may", "as_of": "2026-10-01", "question": "Đợt đồng bộ danh bạ qua SFTP tự chạy vào mấy giờ mỗi ngày?"}
+{"id": "T05", "tenant": "may", "as_of": "2026-11-08", "question": "Bên mình bấm xuất danh sách hóa đơn thì file tải về có đuôi gì?"}
+{"id": "T06", "tenant": "sen", "as_of": "2026-10-06", "question": "Mình lỡ xóa project rồi. Có thể cứu lại trong bao lâu, qua mốc đó thì sao?"}
+{"id": "T07", "tenant": "may", "as_of": "2026-10-16", "question": "Em cần gặp người thật trên chat. Khung giờ và ngày làm việc của đội hỗ trợ là khi nào?"}
+{"id": "T08", "tenant": "may", "as_of": "2026-12-10", "question": "Mỗi tài khoản được tạo tối đa bao nhiêu khóa API?"}
+{"id": "T09", "tenant": "sen", "as_of": "2026-11-11", "question": "Đường dẫn tải file tổng hợp các hóa đơn dùng được bao lâu tính từ lúc tạo?"}
+{"id": "T10", "tenant": "sen", "as_of": "2026-12-01", "question": "Ai phải chứng minh quyền sở hữu tên miền trước khi bật đăng nhập một lần, và dùng bản ghi nào?"}
+{"id": "T11", "tenant": "may", "as_of": "2026-10-02", "question": "Nhật ký kiểm toán lưu lịch sử hoạt động bao nhiêu ngày để quản trị viên xem lại?"}
+{"id": "T12", "tenant": "sen", "as_of": "2026-11-23", "question": "Hỗ trợ qua điện thoại có số hotline nào?"}
+{"id": "T13", "tenant": "may", "as_of": "2026-09-30", "question": "Lịch nhập danh sách liên hệ từ máy SFTP là mấy giờ hằng ngày, theo múi giờ nào?"}
+{"id": "T14", "tenant": "sen", "as_of": "2026-09-26", "question": "Gửi file cho khách ngoài công ty thì mỗi file nặng tối đa bao nhiêu và link sống được bao lâu?"}
+{"id": "T15", "tenant": "may", "as_of": "2026-07-01", "question": "Thư mời tham gia nhóm mới gửi có hạn bao lâu? Hết hạn thì ai gửi lại?"}
+{"id": "T16", "tenant": "sen", "as_of": "2026-11-11", "question": "Mình cần xuất bảng kê hóa đơn bằng API. Gọi endpoint nào?"}
