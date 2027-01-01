@@ -1,0 +1,86 @@
+[
+  {
+    "id": "K01",
+    "text": "Từ sáng đến giờ, cả công ty mình không ai tạo được đơn hàng mới. Bấm Tạo đơn là hiện lỗi máy chủ.",
+    "label": "technical",
+    "human": true,
+    "why": "Tính năng tạo đơn báo lỗi cho toàn công ty."
+  },
+  {
+    "id": "K02",
+    "text": "Thẻ hết hạn nên khoản thanh toán tháng này bị từ chối. Mình đã cập nhật thẻ rồi, giờ làm sao để thanh toán lại?",
+    "label": "billing",
+    "human": false,
+    "why": "Khách hỏi cách thanh toán lại sau khi bị từ chối, chưa có giao dịch trùng."
+  },
+  {
+    "id": "K03",
+    "text": "Ứng dụng có giao diện tiếng Nhật không ạ? Bên em sắp có thêm mấy bạn từ Tokyo sang.",
+    "label": "other",
+    "human": false,
+    "why": "Khách hỏi về ngôn ngữ được hỗ trợ."
+  },
+  {
+    "id": "K04",
+    "text": "Tài khoản của tôi bỗng yêu cầu mã từ ứng dụng xác thực. Tôi chưa từng bật tính năng này nhưng trong thư lại có thông báo đã bật thành công đêm qua.",
+    "label": "login",
+    "human": true,
+    "why": "Xác thực hai bước được bật ngoài ý muốn, có dấu hiệu người khác kiểm soát tài khoản."
+  },
+  {
+    "id": "K05",
+    "text": "Lúc mua thêm dung lượng, trang thanh toán đứng im nên em bấm lần nữa. Giờ ngân hàng báo cả hai lần đều đã trừ tiền cho cùng một gói.",
+    "label": "billing",
+    "human": true,
+    "why": "Một lần mua dung lượng bị tính tiền hai lần."
+  },
+  {
+    "id": "K06",
+    "text": "Riêng máy mình cứ kéo thả ảnh vào khung soạn thảo là ảnh biến mất. Nếu bấm Chọn tệp thì vẫn lên bình thường.",
+    "label": "technical",
+    "human": false,
+    "why": "Lỗi thao tác kéo thả chỉ xảy ra trên một máy."
+  },
+  {
+    "id": "K07",
+    "text": "Bên mình đang viết bài giới thiệu các công cụ đang dùng. Cho mình xin logo bản nền trong suốt được không?",
+    "label": "other",
+    "human": false,
+    "why": "Khách xin tài liệu thương hiệu."
+  },
+  {
+    "id": "K08",
+    "text": "Mình vừa đổi điện thoại nên chưa cài lại ứng dụng xác thực. Khi đăng nhập thì nhập mã dự phòng ở đâu?",
+    "label": "login",
+    "human": false,
+    "why": "Khách chủ động đổi máy và hỏi cách đăng nhập bằng mã dự phòng."
+  },
+  {
+    "id": "K09",
+    "text": "Công ty mình có ba chi nhánh. Toàn bộ nhân viên ở cả ba nơi đều không tìm được tài liệu, ô tìm kiếm cứ báo lỗi kết nối.",
+    "label": "technical",
+    "human": true,
+    "why": "Chức năng tìm kiếm gặp lỗi với toàn bộ nhân viên trong tổ chức."
+  },
+  {
+    "id": "K10",
+    "text": "Sau khi hết hợp đồng, bên bạn giữ dữ liệu của doanh nghiệp trong bao lâu?",
+    "label": "other",
+    "human": false,
+    "why": "Khách hỏi chính sách lưu trữ dữ liệu sau hợp đồng."
+  },
+  {
+    "id": "K11",
+    "text": "Trong phần bảo mật có thêm một khóa đăng nhập mà tôi không tạo. Tôi vừa xóa đi thì lại có người thêm khóa mới. Nhờ khóa tài khoản giúp tôi.",
+    "label": "login",
+    "human": true,
+    "why": "Khóa đăng nhập liên tục được thêm trái phép, có dấu hiệu chiếm tài khoản."
+  },
+  {
+    "id": "K12",
+    "text": "Ví của mình đã thanh toán xong đơn nâng cấp sáng nay. Đến chiều ví lại tự trả thêm lần nữa cho đúng đơn đó, cả hai giao dịch đều đã hoàn tất.",
+    "label": "billing",
+    "human": true,
+    "why": "Cùng một đơn nâng cấp được thanh toán thành công hai lần."
+  }
+]

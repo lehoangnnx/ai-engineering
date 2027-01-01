@@ -28,7 +28,7 @@ from score import groups, rag, routing
 
 def summarize(rows, semantic):
     for group, items in groups(rows).items():
-        ticket = group in {"J", "L", "H"}
+        ticket = group in {"J", "L", "H", "K"}
         arms = ("rules", "a", "b", "c", "d", "e", "e_rules") if ticket else (
             "rules", "a", "b", "guarded_b", "c", "d", "e")
         for arm in (("f",) if semantic else arms):
@@ -59,7 +59,7 @@ def classify(text, guided):
 
 def tickets(phase, semantic, log):
     new = [] if phase == "regression" else read(phase + "/tickets.json")
-    rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
+    rows = ([] if phase == "exam" else CASES) + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
     for key, text, label, human in rows:
         if semantic:
             result, trigger, usage = infer_reason(text)
@@ -145,7 +145,7 @@ async def main():
         write_event(name, **kwargs)
         rows.setdefault(name, []).append(kwargs)
 
-    assert phase in ("validation", "extension", "regression")
+    assert phase in ("validation", "extension", "regression", "exam")
     log("ROUND", phase=phase, revision="F" if semantic else "E")
     tickets(phase, semantic, log)
     async with Client(params) as client:
@@ -156,7 +156,8 @@ async def main():
             for case in read("cases.json") + read("transfer.json"):
                 await run(case["id"], case["query"], case["gold"])
         extra = [] if phase == "regression" else read(phase + "/pairs.json")
-        for pair in read("challenge.json") + extra:
+        initial = [] if phase == "exam" else read("challenge.json")
+        for pair in initial + extra:
             await run(pair["id"] + "+", pair["inside"], pair["source"])
             await run(pair["id"] + "-", pair["outside"], None)
     summarize(rows, semantic)

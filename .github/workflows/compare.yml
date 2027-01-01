@@ -15,7 +15,7 @@ on:
         description: Evaluation set
         required: true
         type: choice
-        options: [regression, validation, extension, semantic]
+        options: [regression, validation, extension, semantic, exam]
   push:
     branches: [course/paired-models-20270101]
     paths:
@@ -23,6 +23,7 @@ on:
       - 'live/*.json'
       - 'live/validation/*.json'
       - 'live/extension/*.json'
+      - 'live/exam/*.json'
       - 'live/requirements*.txt'
       - 'labs/local-llm/*.py'
       - '.github/workflows/compare.yml'
@@ -42,12 +43,12 @@ jobs:
       - name: Compare and verify every row
         env:
           MODEL: ${{ inputs.model || 'qwen3:0.6b' }}
-          PHASE: ${{ inputs.phase || 'regression' }}
+          PHASE: ${{ inputs.phase || 'exam' }}
         run: |
           set -euo pipefail
           case "$PHASE" in
             validation) options=() ;;
-            regression|extension|semantic) options=("--$PHASE") ;;
+            regression|extension|semantic|exam) options=("--$PHASE") ;;
             *) exit 2 ;;
           esac
           result="$RUNNER_TEMP/compare.log"

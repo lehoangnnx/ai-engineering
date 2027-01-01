@@ -37,11 +37,13 @@ def parse_log(lines):
 
 
 def specs(phase):
-    assert phase in ("validation", "extension", "regression")
+    assert phase in ("validation", "extension", "regression", "exam")
     docs = {d["id"]: d["text"] for d in read("documents.json") if d["tenant"] == "sen" and d["active"]}
     qa = {}
     tickets = {i: (text, [label, flag]) for i, text, label, flag in CASES}
     pairs = read("challenge.json")
+    if phase == "exam":
+        tickets, pairs = {}, []
     if phase == "validation":
         for row in read("cases.json") + read("transfer.json"):
             assert row["id"] not in qa
@@ -168,7 +170,7 @@ def rag(rows, key):
                 hit=sum(r["gold"] in r["ranks"] for r in inside),
                 right=sum(correct[r["key"]] for r in inside), inside=len(inside),
                 offered=sum(r[key] is not None for r in outside), outside=len(outside),
-                lost=sum(r["a"] == r["gold"] and r[key] != r["gold"] for r in inside),
+                lost=sum(r.get("a") == r["gold"] and r[key] != r["gold"] for r in inside),
                 errors=[k for k, ok in correct.items() if not ok])
 
 
@@ -205,7 +207,7 @@ def report(data, errors=False):
         print("F", usage(data["SINGLE"] + data["INTENT"], "f"))
         return
     for group, rows in groups(data).items():
-        if group in ("H", "L", "J"):
+        if group in ("H", "L", "J", "K"):
             print(group, "• đúng cả hai trường / tổng, bỏ sót, chuyển thừa")
             for key in ("simple", "rules", "a", "b", "c", "d", "revised_rules", "e", "e_rules"):
                 m = routing(rows, key)
