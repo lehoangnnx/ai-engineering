@@ -1,0 +1,86 @@
+[
+  {
+    "id": "V01",
+    "source": "P1",
+    "inside": "Bàn phím tiêu chuẩn được đổi trả trong bao lâu kể từ ngày nhận hàng?",
+    "outside": "Bàn phím tiêu chuẩn được bảo hành trong bao lâu kể từ ngày nhận hàng?",
+    "why": "Mốc 14 ngày áp dụng cho đổi trả. Tài liệu không nêu thời hạn bảo hành."
+  },
+  {
+    "id": "V02",
+    "source": "P8",
+    "inside": "Với gói cơ bản, bộ phận kỹ thuật bắt đầu tiếp nhận yêu cầu lúc mấy giờ?",
+    "outside": "Với gói cơ bản, bộ phận kỹ thuật bắt đầu giải quyết yêu cầu lúc mấy giờ?",
+    "why": "Khung 8–17 giờ chỉ xác định giờ tiếp nhận. Không có quy định về giờ bắt đầu xử lý."
+  },
+  {
+    "id": "V03",
+    "source": "P3",
+    "inside": "Mình cần lưu hóa đơn điện tử dưới dạng PDF thì bấm vào đâu?",
+    "outside": "Mình cần lưu hóa đơn điện tử dưới dạng XML thì bấm vào đâu?",
+    "why": "Có hướng dẫn tải PDF trong mục Hóa đơn. Chưa có thông tin về XML."
+  },
+  {
+    "id": "V04",
+    "source": "P6",
+    "inside": "Ứng dụng báo E317 khi đồng bộ kho. Em cần làm gì trước khi thử lại?",
+    "outside": "Ứng dụng báo E317 khi đồng bộ danh bạ. Em cần làm gì trước khi thử lại?",
+    "why": "Chỉ có hướng dẫn chọn lại chi nhánh cho lỗi E317 khi đồng bộ kho. Cùng mã lỗi ở thao tác khác chưa đủ căn cứ."
+  },
+  {
+    "id": "V05",
+    "source": "P2",
+    "inside": "Mình có thể trả lại chiếc bàn phím đã khắc tên theo yêu cầu không?",
+    "outside": "Mình có thể trả lại chiếc bút máy đã khắc tên theo yêu cầu không?",
+    "why": "Quy định loại trừ bàn phím khắc tên. Chưa có quy định tương ứng cho bút máy."
+  },
+  {
+    "id": "V06",
+    "source": "P7",
+    "inside": "Đơn chưa giao. Muốn sửa địa chỉ người nhận thì vào mục nào?",
+    "outside": "Đơn chưa giao. Muốn sửa số điện thoại người nhận thì vào mục nào?",
+    "why": "Mục Đơn của tôi có thao tác Sửa địa chỉ. Không có chỉ dẫn sửa số điện thoại."
+  },
+  {
+    "id": "V07",
+    "source": "P5",
+    "inside": "Hoàn tiền qua thẻ mất bao nhiêu ngày làm việc tính từ lúc yêu cầu được duyệt?",
+    "outside": "Hoàn tiền qua thẻ mất bao nhiêu ngày làm việc tính từ lúc tôi gửi yêu cầu?",
+    "why": "Năm ngày làm việc được tính từ khi duyệt. Khoảng chờ từ lúc gửi đến lúc duyệt chưa được nêu."
+  },
+  {
+    "id": "V08",
+    "source": "P4",
+    "inside": "Đơn nội thành của tôi có ba món. Tổng phí giao hàng cho đơn này là bao nhiêu?",
+    "outside": "Đơn nội thành của tôi có ba món. Tổng phí đóng gói cho đơn này là bao nhiêu?",
+    "why": "Mức 28.000 đồng tính cho việc giao một đơn nội thành. Chưa có giá đóng gói."
+  },
+  {
+    "id": "V09",
+    "source": "P1",
+    "inside": "Em mua bàn phím bản tiêu chuẩn. Hạn trả hàng bắt đầu tính từ ngày nào?",
+    "outside": "Em mua chuột bản tiêu chuẩn. Hạn trả hàng bắt đầu tính từ ngày nào?",
+    "why": "Với bàn phím tiêu chuẩn, ngày nhận hàng là mốc bắt đầu. Chưa biết mốc áp dụng cho chuột."
+  },
+  {
+    "id": "V10",
+    "source": "P6",
+    "inside": "Khi đồng bộ kho gặp lỗi E317, sau khi đã chọn lại chi nhánh, tôi cần thử lại mấy lần?",
+    "outside": "Khi đồng bộ kho gặp lỗi E317, sau khi đã chọn lại chi nhánh, tôi cần đợi mấy phút trước khi thử lại?",
+    "why": "Tài liệu nêu số lần thử lại là một. Không có thời gian chờ tính theo phút."
+  },
+  {
+    "id": "V11",
+    "source": "P5",
+    "inside": "Yêu cầu hoàn tiền qua thẻ đã được phê duyệt. Cho mình hỏi thời gian xử lý tính theo ngày làm việc là bao nhiêu?",
+    "outside": "Yêu cầu hoàn tiền qua thẻ đã được phê duyệt. Cho mình hỏi mức phí xử lý tính theo phần trăm là bao nhiêu?",
+    "why": "Có thời gian xử lý là năm ngày làm việc, nhưng không có biểu phí hoàn tiền."
+  },
+  {
+    "id": "V12",
+    "source": "P3",
+    "inside": "Trong mục Thanh toán, tôi muốn tải hóa đơn điện tử về máy dưới dạng PDF. Tôi chọn gì tiếp theo?",
+    "outside": "Trong mục Thanh toán, tôi muốn tải bảng đối soát về máy dưới dạng PDF. Tôi chọn gì tiếp theo?",
+    "why": "Chọn Hóa đơn rồi Tải PDF để lấy hóa đơn điện tử. Không thể áp dụng đường dẫn này cho bảng đối soát."
+  }
+]

@@ -4,7 +4,9 @@ on:
   push:
     branches: [course/paired-models-20270101]
     paths:
-      - 'live/**'
+      - 'live/*.py'
+      - 'live/*.json'
+      - 'live/validation/*.json'
       - '.github/workflows/compare.yml'
 permissions:
   contents: read
@@ -15,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ['qwen3:0.6b', 'qwen3:1.7b', 'gemma3:1b']
+        model: ['qwen3:0.6b', 'qwen3:1.7b', 'gemma3:1b', 'llama3.2:1b']
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:

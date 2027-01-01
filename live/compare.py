@@ -13,6 +13,7 @@ from evaluate import retrieve, probe, log
 from harness import answer
 from models import CHAT, api, select
 from prompts import ROUTE, SOURCE
+from conditions import classify_rules, route, unsupported
 from store import confirm
 
 HERE = Path(__file__).resolve().parent
@@ -43,11 +44,15 @@ def classify(text, guided):
 
 
 def tickets():
-    for key, text, label, human in CASES:
+    new = read("validation/tickets.json")
+    rows = CASES + [(t["id"], t["text"], t["label"], t["human"]) for t in new]
+    for key, text, label, human in rows:
         a, ua = classify(text, False)
         b, ub = classify(text, True)
         rule = baseline(text)
+        topic, reason = classify_rules(text)
         log("ROUTE", key=key, gold=[label, human], a=a, b=b, ua=ua, ub=ub,
+            c=route(text, b), rules=[topic or "other", bool(reason)], reason=reason,
             simple=[rule["label"], rule["requires_human"]])
 
 
@@ -69,8 +74,22 @@ async def measure(key, query, gold, fetch):
     ids = [d["id"] for d in data["documents"]]
     a, ua = await choose(query, data, False)
     b, ub = await choose(query, data, True)
+    gaps = {doc["id"]: unsupported(query, doc["text"]) for doc in data["documents"]}
+    # C chỉ giữ hoặc loại đề xuất A theo các điều kiện xuất hiện trong đoạn.
+    c = a.get("id")
+    if c is not None and gaps[c]:
+        c = None
+    guarded_b = b.get("id")
+    if guarded_b is not None and gaps[guarded_b]:
+        guarded_b = None
+    # Dùng cùng top 3 để đo giá trị của LLM so với một luật độc lập.
+    rules = next((i for i in ids if not gaps[i]), None)
+    for pick in {c, guarded_b, rules} - {None}:
+        doc = next(d for d in data["documents"] if d["id"] == pick)
+        if confirm(doc["id"], doc["version"], doc["text"]) is not True:
+            raise RuntimeError("Không chấm khi nguồn hết hiệu lực")
     log("PICK", key=key, gold=gold, ranks=ids, a=a.get("id"), b=b.get("id"),
-        ua=ua, ub=ub, fetch_ms=ms)
+        ua=ua, ub=ub, fetch_ms=ms, c=c, guarded_b=guarded_b, rules=rules, gaps=gaps)
 
 
 async def main():
@@ -85,7 +104,9 @@ async def main():
     async with Client(params) as client:
         await probe(client, allowed)
         fetch = partial(retrieve, client, allowed)
-        for pair in read("challenge.json"):
+        for case in read("cases.json") + read("transfer.json"):
+            await measure(case["id"], case["query"], case["gold"], fetch)
+        for pair in read("challenge.json") + read("validation/pairs.json"):
             await measure(pair["id"] + "+", pair["inside"], pair["source"], fetch)
             await measure(pair["id"] + "-", pair["outside"], None, fetch)
     log("COMPLETE", model=CHAT)

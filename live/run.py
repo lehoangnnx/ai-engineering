@@ -62,6 +62,16 @@ def container(image, port, variables, ready):
         print("Removed", name, flush=True)
 
 
+def pull_reason(message):
+    # Không chép stderr chứa URL có chữ ký vào log công khai.
+    for marker in ("not found", "does not exist", "no such host", "connection refused",
+                   "requires a newer version", "unauthorized", "timeout", "too many requests",
+                   "forbidden", "no space left", "tls", "401", "403", "404", "429", "500", "502", "503"):
+        if marker in (message or "").lower():
+            return marker
+    return "unclassified"
+
+
 def check_r2(pg_cid):
     """Chạy đúng bài SQL sáu dòng trong DB tạm, sau khi đã cài vector."""
     fixture = (LIVE / "r2.sql").read_text(encoding="utf-8")
@@ -119,9 +129,10 @@ def main():
                         command("docker", "exec", cid, "ollama", "pull", model, quiet=True)
                         break
                     except subprocess.CalledProcessError as failure:
+                        print("PULL_FAILED", model, attempt+1, pull_reason(failure.stderr), flush=True)
                         if attempt == 2:
                             raise RuntimeError(f"Không tải được {model}") from None
-                        time.sleep(3)
+                        time.sleep(4 * (attempt+1))
             common = {k: v for k, v in os.environ.items() if k in
                       {"PATH", "HOME", "LANG", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR"}}
             db = f"@127.0.0.1:{port}/course_lab?sslmode=disable"
