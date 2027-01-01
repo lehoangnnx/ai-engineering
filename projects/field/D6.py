@@ -180,4 +180,29 @@ def run(out):
                     calls.append(call)
                 baseline,slow,gb = calls
                 return dict(**baseline, slow=slow, gb=gb, model=MODEL, revision=REVISION)
-            return asyncio.run(compare())
+            report = asyncio.run(compare())
+
+        # Re-score the same received audio. Never feed the expected words to the decoder.
+        from faster_whisper import WhisperModel
+        from huggingface_hub import hf_hub_download
+        from pathlib import Path
+        import os
+        repo = "Systran/faster-whisper-small.en"
+        rev = os.getenv("D6_ASR_REVISION","main")
+        for name in ("config.json","tokenizer.json","model.bin"):
+            downloaded = Path(hf_hub_download(repo,name,revision=rev,token=False))
+            rev = downloaded.parent.name
+        judge = WhisperModel(str(downloaded.parent), device="cpu", compute_type="int8",
+                             cpu_threads=2, local_files_only=True)
+        audit = []
+        for tag,call in zip(("", "-slow", "-gb"),(report,report["slow"],report["gb"])):
+            with wave.open(str(out/f"D6{tag}-reply.wav")) as f:
+                assert f.getframerate()==16000 and f.getnchannels()==1
+                samples = np.frombuffer(f.readframes(f.getnframes()),dtype="<i2").astype("float32")/32768
+            segments,_ = judge.transcribe(samples,language="en",beam_size=5,temperature=0.)
+            text = " ".join(segment.text.strip() for segment in segments)
+            ref = re.findall(r"[a-z]+",call["decision"].lower())
+            observed = re.findall(r"[a-z]+",text.lower())
+            audit.append(dict(tag=tag,reply_asr=text,reply_wer=rate(ref,observed),
+                              number_present="number" in observed))
+        return dict(**report,rescore=dict(model=repo,revision=rev,results=audit))

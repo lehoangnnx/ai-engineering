@@ -93,5 +93,20 @@ def run(out):
         diff = git("diff","--","price.py")
         assert diff and git("status","--porcelain","--untracked-files=no").strip()=="M price.py"
         (out/"D5.diff").write_text(diff)
-        return dict(baseline_failures=baseline,attempts=attempts,tests_passed=4,
+        # Post-selection check using a different implementation of rounding.
+        grid = execute(sys.executable,"-B","-c","""
+from decimal import Decimal, ROUND_HALF_UP
+from price import total
+checked = 0
+for qty in range(1,26):
+    for price in range(97,107):
+        for pct in (0,10,33,50,80):
+            correct = (Decimal(qty*price)*(100-pct)/100).quantize(Decimal(1),rounding=ROUND_HALF_UP)
+            if total(qty,price,pct)!=correct:
+                raise ValueError((qty,price,pct))
+            checked+=1
+print(checked)
+""")
+        assert grid.returncode==0 and grid.stdout.strip()=="1250",grid.stderr
+        return dict(baseline_failures=baseline,attempts=attempts,tests_passed=4,grid_passed=int(grid.stdout),
                     generated=generated,model_usage=usage,fallback_count=len(OPTIONS)-len(remaining),decision="ready_for_human_review")
