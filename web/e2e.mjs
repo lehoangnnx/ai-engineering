@@ -40,6 +40,8 @@ async function exercise(context, mobile) {
   await page.goto(home.href);
   await page.locator('a[data-start]').waitFor();
   await checkWidth(page);
+  const lens=page.locator('button[data-search] svg');
+  assert.ok(await lens.evaluate(el=>el.getBoundingClientRect().width>=16 && parseFloat(getComputedStyle(el).paddingLeft)===0),'Search icon must be visible');
   const links = await page.locator('main a[data-lesson]').evaluateAll(as => as.map(a => a.href));
   assert.equal(links.length, count);
   assert.equal(new Set(links).size, count);
@@ -74,8 +76,9 @@ async function exercise(context, mobile) {
   await follow(page, page.locator('a[data-next]:visible').first(), links[1]);
 
   await page.locator('[data-search]:visible').first().click();
-  await page.locator('input[type=search]:visible').first().fill('Transformer');
-  const result = page.locator('a[data-result]').filter({ hasText: /transformer/i }).first();
+  const term=await page.locator('a[data-lesson] .code').last().textContent();
+  await page.locator('input[type=search]:visible').first().fill(term);
+  const result = page.locator('a[data-result]').filter({ hasText: term }).first();
   await result.waitFor();
   await follow(page, result);
   if (mobile) {

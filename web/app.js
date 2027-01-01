@@ -71,7 +71,10 @@
       const amount=Math.round(100*(p?.progress||0));
       const time=$('.time',a);
       if(time && p?.done) time.textContent='Hoàn thành';
-      else if(time && amount>0) time.textContent='Đã đọc '+amount+'%';
+      else if(time && amount>0) {
+        a.classList.add('in-progress');
+        time.textContent='Đã đọc '+amount+'%';
+      }
     }
     for (const section of all('[data-chapter]')) {
       $('.cnum b',section).textContent=all('.done',section).length;
@@ -230,12 +233,23 @@
   });
   if(current) {here();state.last=current.id;commit();}
   draw();
+  window.addEventListener('storage',e=>{
+    if(e.key!==key || document.hidden)return;
+    if(!current){state=readState();draw();return;}
+    const newer=readState();
+    for(const id of Object.keys(newer.pages)){
+      if(id!==current.id)state.pages[id]=newer.pages[id];
+    }
+  });
   window.addEventListener('pageshow',e=>{
     if(e.persisted) {state=readState();if(current)state.last=current.id;draw();}
   });
-  if (!article) return;
+  if (!article) {
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){state=readState();draw();}});
+    return;
+  }
   const selected=$('.rail .selected');
-  if(selected) $('.rail').scrollTop=selected.offsetTop-180;
+  if(selected && current && selected.offsetTop>$('.rail').clientHeight-100) $('.rail').scrollTop=selected.offsetTop-180;
   const answers=all('details',article);
   if(current)answers.forEach((d,n)=>{if(here().opened?.includes(n))d.open=true;});
   const headings=all('h2[id]',article);
@@ -266,7 +280,7 @@
   let ready=false,timer;
   const fraction=()=>bound(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1);
   function save(){
-    if(!current||!ready)return;
+    if(!current||!ready||document.hidden&&readState().last!==current.id)return;
     const p=here();
     Object.assign(p,position(),{progress:Math.max(p.progress||0,fraction())});
     state.last=current.id;commit();
@@ -280,7 +294,10 @@
   window.addEventListener('scroll',track,{passive:true});
   answers.forEach(el=>el.addEventListener('toggle',track));
   window.addEventListener('pagehide',save);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)save();
+    else if(current){state=readState();state.last=current.id;here();draw();}
+  });
 
   async function prepare(){
     if(window.Prism)Prism.highlightAllUnder(article);
@@ -305,7 +322,7 @@
   function apply(){
     if(interacted)return;
     if(location.hash){
-      const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      let el;try{el=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}
       if(el){const d=el.closest('details');if(d)d.open=true;el.scrollIntoView();}
     }else if(current) restore(pos);
   }

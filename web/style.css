@@ -23,7 +23,7 @@ img{max-width:100%;height:auto}
 .bar,.header,.meta,.tools>div,.numbers{display:flex;align-items:center}
 .bar,.numbers{justify-content:space-between;gap:12px}
 .square{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--body);flex:none}
-.square:hover,.search:hover{background:var(--wash);color:var(--accent)}
+.square:hover,button.search:hover{background:var(--wash);color:var(--accent)}
 .skip{position:fixed;top:-200px;left:15px;background:var(--paper);padding:15px;z-index:100}
 .skip:focus{top:6px}
 header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -33,9 +33,9 @@ nav{margin-left:44px;display:flex;gap:30px;align-self:stretch}
 nav a{display:flex;align-items:center;position:relative;font-size:14px;font-weight:600;color:var(--dim)}
 nav a[aria-current]{color:var(--accent)}
 nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;width:100%;background:var(--accent);border-radius:5px 5px 0 0}
-.search{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:8px;width:230px;font-size:13px;background:var(--soft);color:var(--dim);padding:0 11px;height:39px;border:1px solid var(--line);border-radius:10px}
-.search .icon{width:17px}
-.search kbd{font:500 11px Be,Arial,sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:auto;white-space:nowrap}
+button.search{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:8px;width:230px;font-size:13px;background:var(--soft);color:var(--dim);padding:0 11px;height:39px;border:1px solid var(--line);border-radius:10px}
+button.search .icon{width:17px}
+button.search kbd{font:500 11px Be,Arial,sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:auto;white-space:nowrap}
 .git{width:22px;height:22px}
 [data-mode=dark] .moon,:root:not([data-mode=dark]) .sun,[data-menu],.scrim,.rail [data-close],.mini{display:none}
 .line{position:absolute;bottom:-1px;width:100%;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
@@ -70,8 +70,8 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;width
 details[open]>summary .down{transform:rotate(180deg)}
 .ctitle{display:grid;gap:2px;line-height:1.45;font-weight:600;letter-spacing:-.022em;font-size:16px;flex:1}
 .ctitle small{font-size:12px;color:var(--dim);font-weight:500;letter-spacing:0}
-.chip{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ede9ff;color:#6746da}
-.chip .icon{height:23px;width:23px}
+span.chip{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ede9ff;color:#6746da}
+span.chip .icon{height:23px;width:23px}
 .c1{background:#d9f6f3;color:#117e7a}.c2{background:#fff0db;color:#ae5c00}.c3{background:#e3edff;color:#3264d0}.c4{background:#fce8fc;color:#ad3395}.c5{background:#e2f6e2;color:#208348}
 .cnum{font-size:12px;line-height:1.5;font-weight:500;color:var(--dim);background:var(--soft);border:1px solid var(--line);padding:2px 9px;border-radius:20px}
 .cnum b{font-weight:inherit}
@@ -241,16 +241,16 @@ dialog input[type=search]{flex:1;padding:6px 10px;min-width:0;background:none;bo
  .personal progress{margin:8px 0 12px}
  .cover p{font-size:15px}
  nav{margin-left:16px;gap:18px}
- .search{width:170px}
- .search kbd{display:none}
+ button.search{width:170px}
+ button.search kbd{display:none}
  .last{font-size:12px;max-width:46%}
 }
 @media(max-width:760px){
  :root{--bar:60px;--size:16px;--radius:14px}
  nav,.gh{display:none}
- .search{width:40px;justify-content:center;background:none;border:0;margin-right:0;height:42px;color:var(--body)}
- .search .icon{width:20px}
- .search span{display:none}
+ button.search{width:40px;justify-content:center;background:none;border:0;margin-right:0;height:42px;color:var(--body)}
+ button.search .icon{width:20px}
+ button.search span{display:none}
  .header,.reading .header{gap:2px;padding:0 12px}
  .brand{font-size:18px;gap:7px;margin-left:5px}
  .brand img{width:28px}
@@ -279,11 +279,12 @@ dialog input[type=search]{flex:1;padding:6px 10px;min-width:0;background:none;bo
  .syllabus>.bar{margin-bottom:12px}
  .list summary{padding:14px;gap:10px}
  .ctitle{font-size:14px}
- .chip{width:36px;height:36px;border-radius:10px}
- .chip .icon{width:20px}
+ span.chip{width:36px;height:36px;border-radius:10px}
+ span.chip .icon{width:20px}
  .cnum{padding:2px 6px;font-size:11px}
  .list a{padding:13px 16px;gap:9px;font-size:14px}
  .list a .time{display:none}
+ .list a.in-progress .time{display:inline;font-size:11px;color:var(--accent);white-space:nowrap}
  .reader{padding:0 20px}
  .lesson{padding-top:14px}
  .lesson h1{font-size:28px;margin-bottom:18px}
@@ -299,26 +300,27 @@ dialog input[type=search]{flex:1;padding:6px 10px;min-width:0;background:none;bo
  footer{font-size:12px;gap:9px}
 }
 @media(max-width:560px){
- .cover{display:block;padding:21px 18px;border-radius:18px}
+ .cover{display:block;min-height:0;padding:21px 18px;border-radius:18px}
  .cover>div{padding:0}
  .cover h1{font-size:clamp(25px,7vw,36px);margin:13px 0 11px;line-height:1.25}
  .cover .meta{gap:5px}
  .cover .meta .icon{width:15px}
- .cover>img{position:absolute;width:34%;right:-3%;top:5px}
+ .cover>img{position:absolute;width:32%;max-width:145px;right:2%;top:6px}
  .cover .cta{font-size:14px;padding:12px 18px}
- .cover p{margin-top:19px}
+ .cover p{margin-top:21px}
  .last:not(:empty){display:inline-block;max-width:calc(100% - 180px);font-size:11px;margin:0 0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .reader{padding:0 17px}
 }
 @media(max-width:400px){
- .cover>img{width:32%;top:10px}
+ .cover>img{width:31%;top:9px}
  .cover h1{font-size:24px}
  .cover .meta{font-size:11px}
  .cover p{margin-top:14px}
  .syllabus h2{font-size:18px}
  [data-expand]{font-size:12px}
  .brand{font-size:16px}
- .tools .meta .clock,.tools .meta span{display:none}
+ .tools .meta .clock{display:none}
+ .tools .meta span{margin:0 1px}
  .tools .meta{gap:6px}
  .cnum{display:none}
 }

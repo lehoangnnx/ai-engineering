@@ -191,7 +191,8 @@ def check_navigation(cards, pages, syllabus):
     index = ROOT / "practice/map.md"
     home = ROOT / "README.md"
     start = LINK.findall(home.read_text(encoding="utf-8"))
-    assert start[:2] == [pages[0].relative_to(ROOT).as_posix(), "practice/map.md"]
+    assert start[0] == "https://lehoangnnx.github.io/ai-engineering/"
+    assert start[1:3] == [pages[0].relative_to(ROOT).as_posix(), "practice/map.md"]
     assert re.findall(r"^\| \[(\w{2}) · ", syllabus, re.M) == [row["id"] for row in cards]
     final = ROOT / "practice/release/README.md"
 

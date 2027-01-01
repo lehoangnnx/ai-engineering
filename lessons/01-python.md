@@ -61,6 +61,8 @@ print(total)  # 2
 
 Tin thứ ba nhắc đến “hoàn tiền” hai lần. Vì sao chương trình chỉ cộng một? Điều kiện `if` chỉ kiểm tra xem tin đó có chứa cụm từ hay không. Trong cả danh sách có hai tin khớp, nhưng cụm từ xuất hiện tổng cộng ba lần. Trước khi viết kiểm thử, hãy xác định bạn muốn đếm tin nhắn hay đếm số lần xuất hiện.
 
+![Sau chuẩn hóa, tin thứ ba đóng góp một tin khớp nhưng hai lần nhắc. Tổng cộng có hai tin và ba lần nhắc.](images/counting.svg)
+
 ## 3. Tách phần xử lý khỏi cách nhận dữ liệu
 
 Lưu đoạn mã độc lập dưới đây thành `count_tickets.py` trong thư mục thực hành. Phần xử lý chính trả về số nguyên, còn `main` nhận tham số và in kết quả.

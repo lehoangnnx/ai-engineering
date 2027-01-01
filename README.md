@@ -1,12 +1,14 @@
 # AI Engineering · 40 bài thực hành bằng tiếng Việt
 
-## [Bắt đầu học → Bài 01 · Viết chương trình Python đầu tiên](lessons/01-python.md)
+## [Mở website học AI Engineering](https://lehoangnnx.github.io/ai-engineering/)
+
+Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học tiếp** để quay lại đoạn đang đọc trên cùng trình duyệt. Khi làm xong bài tập, chọn **Đánh dấu đã học xong**. Nếu đổi máy, dùng mục **Chuyển tiến độ** để tải và nhập tệp JSON.
+
+**Đọc ngay trên GitHub** · [Bài 01 · Viết chương trình Python đầu tiên](lessons/01-python.md) · [Mục lục 40 bài](practice/map.md)
 
 Một khách viết “hoàn tiền” hai lần trong cùng một tin. Nên đếm là một hay hai? Bạn sẽ viết chương trình đếm tin nhắn, kiểm tra bằng dữ liệu mẫu rồi dùng SQL để xử lý trường hợp một khách gửi nhiều tin.
 
-**Đã học vài bài?** [Mở mục lục 40 bài](practice/map.md) và chọn bài đang dở. Nếu đã lưu tiến độ trên máy, chạy `python3 practice/learn.py`.
-
-## Học bài đầu tiên như thế nào?
+## Nếu bạn học trực tiếp trên GitHub
 
 1. Mở [bài 01](lessons/01-python.md). Thử trả lời câu hỏi đầu bài ngay trên GitHub. Nếu chỉ có 10 phút, bắt đầu từ đó.
 2. Khi có máy tính, làm lần lượt các mục 1–4. Chạy chương trình, kiểm tra kết quả và tự thêm một ca kiểm thử. Bạn cần Python và Git. Phần này chưa cần API key, Docker hay GPU.
@@ -32,6 +34,8 @@ Học từ trên xuống. Sau bài 20 là A1, tức bài thứ 21. Các mã ch�
 - [Thư viện lab, nghiên cứu và dự án](RESOURCES.md) gồm các ví dụ chạy ngoại tuyến, nguồn tham khảo và gợi ý làm portfolio.
 - [Lab tích hợp với LLM thật](live/README.md) dùng MCP SDK, PostgreSQL và pgvector. Nên học xong bài P2 và R2 trước khi chạy.
 - [Lịch học theo tuần và vai trò](paths/README.md) dành cho người muốn chọn một phần của khóa học.
+
+[Cách thêm bài và cập nhật website](web/README.md)
 
 ## Phạm vi và cách tham gia
 

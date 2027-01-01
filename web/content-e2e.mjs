@@ -10,7 +10,7 @@ try {
   page.on('response',r=>{if (r.url().startsWith(base.href)&&r.status()>=400)errors.push(r.url());});
   await page.goto(base.href);
   const urls=await page.locator('[data-lesson]').evaluateAll(links=>links.map(a=>a.href));
-  let formulas=0,diagrams=0;
+  let formulas=0,diagrams=0,images=0;
   for (const [n,url] of urls.entries()) {
     const res=await page.goto(url);
     assert.equal(res.status(),200,url);
@@ -29,6 +29,14 @@ try {
     if (n<urls.length-1)assert.equal(data.next,urls[n+1]);
     if(data.width>data.viewport+1||data.rendered!==data.formulas||data.failures.length||data.fragments.length)
       errors.push([url,data]);
+    if(await page.locator('article .photo img').count()){
+      const photo=page.locator('article .photo').first();
+      assert.ok(await photo.locator('img').evaluate(el=>el.naturalWidth>0));
+      await photo.click();
+      await page.locator('#zoom[open] .canvas img').waitFor();
+      await page.locator('#zoom [data-close]').click();
+      images++;
+    }
     if(!diagrams&&data.diagrams) {
       await page.locator('figure [data-enlarge]').first().click();
       await page.locator('#zoom[open] .canvas svg').waitFor();
@@ -37,7 +45,7 @@ try {
     diagrams+=data.diagrams;
     formulas+=data.formulas;
   }
-  console.log('Mobile reading audit',urls.length,'lessons',diagrams,'diagrams',formulas,'formulas');
+  console.log('Mobile reading audit',urls.length,'lessons',diagrams,'diagrams',formulas,'formulas',images,'pages with zoomable images');
   await page.goto(urls[0]);
   await page.locator('[data-save]').click();
   await page.locator('[data-theme]').click();
