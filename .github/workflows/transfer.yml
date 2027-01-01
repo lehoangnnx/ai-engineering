@@ -1,32 +1,22 @@
 name: Evaluate transfer
 on:
-  workflow_dispatch:
-    inputs:
-      model:
-        description: Ollama model
-        required: true
-        type: choice
-        options: ['qwen3.5:4b', 'qwen3.5:9b', 'qwen3:4b-instruct', 'gemma3:4b', 'qwen3:0.6b']
-      batch:
-        description: Dataset
-        required: true
-        type: choice
-        options: [cl, xk, yn, zd, mt]
-      policy:
-        description: Method
-        required: true
-        type: choice
-        options: [G, E, H, I]
   push:
     branches: [course/generalization-20270101]
-    paths:
-      - 'live/mixed/*.json'
 permissions:
   contents: read
 jobs:
   evaluate:
+    name: ${{ matrix.arm }} ${{ matrix.model }} ${{ matrix.batch }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: 'qwen3.5:4b', arm: I, batch: mt}
+          - {model: 'qwen3.5:4b', arm: E, batch: mt}
+          - {model: 'qwen3.5:4b', arm: G, batch: mt}
+          - {model: 'qwen3.5:4b', arm: H, batch: mt}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -36,11 +26,7 @@ jobs:
           python-version: '3.12'
       - name: Study with Ollama, MCP and pgvector
         env:
-          MODEL: ${{ inputs.model || 'qwen3.5:4b' }}
-          ARM: ${{ inputs.policy || 'G' }}
-          BATCH: ${{ inputs.batch || 'cl' }}
-        run: |
-          set -euo pipefail
-          result="$RUNNER_TEMP/study.log"
-          python -B live/run.py --live --study "$MODEL" --batch "$BATCH" --policy "$ARM" | tee "$result"
-          python -B live/study_report.py --log "$result"
+          MODEL: ${{ matrix.model }}
+          ARM: ${{ matrix.arm }}
+          BATCH: ${{ matrix.batch }}
+        run: python -B live/run.py --live --study "$MODEL" --batch "$BATCH" --policy "$ARM"
