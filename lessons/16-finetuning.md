@@ -30,6 +30,8 @@ Khi huấn luyện, mô hình dự đoán từng token dựa trên phần đáp 
 
 Với dữ liệu hội thoại, hãy dùng mẫu định dạng (chat template) tương thích với mô hình. Xem văn bản sau khi áp dụng mẫu và kiểm tra những token nào được tính vào hàm mất mát (loss). Nếu chỉ chấm lượt trả lời của trợ lý, hãy kiểm tra mặt nạ (mask) sau khi giới hạn độ dài. Nếu cắt mất toàn bộ câu trả lời, ví dụ đó không còn tín hiệu để học.
 
+**Thử cắt một mẫu.** Giả sử sau khi áp dụng mẫu hội thoại, năm token có mặt nạ `[0, 0, 0, 1, 1]`. Số 1 đánh dấu token được chấm. Nếu chỉ giữ ba token đầu, JSONL vẫn đọc được nhưng không còn token đích. Khi dùng [TRL SFT Trainer](https://huggingface.co/docs/trl/en/sft_trainer) với `assistant_only_loss=True`, kiểm tra mẫu hội thoại có đánh dấu vùng sinh bằng `{% generation %}` và `{% endgeneration %}` sau khi thư viện áp dụng cấu hình. Đếm số mẫu không còn token đích trước khi chạy train.
+
 ## 3. Chuẩn bị dữ liệu có đối chứng
 
 Ví dụ dưới đây tạo các dòng JSONL minh họa theo quy tắc của [lab phân loại ticket](../labs/ticket-triage-evals/README.md). Hai ticket cùng từ khóa “giao diện” nhưng khác ý định. Cặp còn lại tách việc hỏi chính sách hoàn tiền khỏi yêu cầu hoàn thật. Tất cả đều là dữ liệu tổng hợp mới.
@@ -117,3 +119,5 @@ Recall giảm từ 98% xuống 92%, không đủ điều kiện. Xem các trư�
 [← Bài 15](15-safety.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 17 →](17-inference.md)
 
 **Kiểm tra sau bài** · So retrieval và SFT trên lỗi dữ kiện với lỗi định dạng. [Tự ôn 16](../practice/README.md) với lệnh `python3 practice/study.py --topic 16 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-16) hoặc chạy `python3 practice/solutions/run.py --topic 16` từ thư mục gốc.

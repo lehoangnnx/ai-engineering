@@ -90,6 +90,22 @@ print(usable)
 
 Kết quả ở đầu danh sách có độ tương đồng 0,99 nhưng đã lỗi thời. `compact` là sở thích về bố cục, chưa trả lời câu hỏi ngôn ngữ. Nếu cần chính xác trường `language` và biết khóa của nó, hãy đọc trực tiếp theo khóa. Với dữ liệu ít cấu trúc hơn, xem [tìm kiếm kết hợp và xếp hạng lại](retrieval.md).
 
+### Quyền có thể đổi ngay trong lúc tạo tệp
+
+Lúc 8 giờ, Mai còn trong nhóm. Hệ thống tra tùy chọn và bắt đầu kết xuất báo cáo. Lúc 8 giờ 01, quản trị viên rút quyền. Lúc 8 giờ 02, tệp mới sẵn sàng. Nếu dịch vụ gửi chỉ nhìn dòng “được phép” đã lưu khi nhận việc, nó sẽ gửi tệp cho người vừa mất quyền.
+
+Hãy chia lần chạy thành ba bước. Mỗi bước chỉ chứng minh được một điều.
+
+| Bước | Bằng chứng cần có | Khi thiếu bằng chứng |
+|---|---|---|
+| Chuẩn bị dữ liệu | Quyền đọc từng nguồn và phiên bản còn hiệu lực | Loại nguồn đó rồi xét lại khả năng trả lời |
+| Khôi phục sau khi bị gián đoạn | Mã việc trùng với yêu cầu đã xác minh | Tách thành việc khác, không mang theo ngoại lệ |
+| Giao tệp | Dịch vụ giao kiểm tra người nhận được phép nhận đúng tệp tại lúc thực hiện | Giữ lại, không đưa liên kết tải vào thông báo |
+
+Kiểm tra ở máy khách rồi xếp hàng gửi vẫn để hở khoảng thời gian từ kiểm tra đến lúc gửi. Nếu dịch vụ không bảo đảm được điều kiện khi giao, có thể để tệp trong kho riêng và kiểm tra quyền mỗi lần tải. Thiết kế ấy cũng cần quy định cách thu hồi liên kết và dọn tệp chờ.
+
+**Thử ngay.** Trong [mô phỏng giao báo cáo](reports/README.md), chạy `python3 deep/reports/demo.py`. Tìm lần đầu T3 biến mất khỏi danh sách lỗi. Đối chiếu T2 và T5. Bước kiểm tra quyền có giải quyết được mất phản hồi và cập nhật ngôn ngữ đến trễ không?
+
 ## 4. Đánh giá riêng từng bước
 
 [LongMemEval](https://arxiv.org/abs/2410.10813) phân biệt trích xuất, suy luận qua nhiều phiên, thời gian, cập nhật kiến thức và biết khi nào cần từ chối. [LongMemEval-V2](https://arxiv.org/abs/2605.12493) mở rộng sang kinh nghiệm agent thu được khi thao tác trên môi trường web. [Mã và dữ liệu tham khảo](https://github.com/xiaowu0162/LongMemEval-V2) cho thấy cách tách việc tìm bằng chứng khỏi câu trả lời cuối.
@@ -117,3 +133,5 @@ Thứ ba, dùng tiếng Việt cho đúng bản có ngoại lệ, còn ngôn ng�
 ---
 
 **Tự ôn M1** · Phân biệt mặc định của nhóm với ngoại lệ trong một yêu cầu. Chạy `python3 practice/study.py --topic M1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-m1) hoặc chạy `python3 practice/solutions/run.py --topic M1` từ thư mục gốc.

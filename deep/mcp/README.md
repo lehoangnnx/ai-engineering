@@ -54,6 +54,32 @@ Thêm công cụ chỉ đọc `lookup_delivery_window`. Đơn có thể đã g�
 
 **Tiêu chí qua bài** · Người khác có thể chạy lại từ bản sao sạch và giải thích từng mã. Tên client hay trường do mô hình đề xuất không đổi được phạm vi đọc. Máy chủ không trả ghi chú nội bộ và không tạo tác động ghi.
 
+<a id="sdk"></a>
+
+### Từ kiểm tra hàm tới SDK chính thức
+
+Chọn mức thử theo điều mình muốn xác minh. Tất cả dùng dữ liệu giả của hai tổ chức.
+
+| Mức | Cách thử | Bằng chứng còn thiếu |
+|---|---|---|
+| Hàm thuần | Chạy `python3 practice/solutions/run.py --topic 11`. Kiểm tra đối số được phép và tổ chức do ứng dụng gắn | Chưa có trao đổi JSON-RPC |
+| Hai tiến trình | Dùng `--wire` với máy chủ gốc. Chạy tiếp `python3 practice/solutions/run.py --topic P2` trên bản mở rộng gồm hai công cụ | Chỉ kiểm tra tập con trong ví dụ |
+| SDK trong cùng tiến trình | Đăng ký lại hàm qua decorator và dùng `Client(app)` | Chưa đi qua HTTP, phiên đăng nhập hay mạng thực |
+
+Mức thứ ba là bài mở rộng cần mạng để cài gói. Từ thư mục gốc trên macOS hoặc Linux, dùng môi trường riêng bên ngoài repo. [Gói mcp 2.4.1](https://pypi.org/project/mcp/2.4.1/) dùng Python 3.11 trở lên. Ví dụ này dùng Python 3.12.
+
+```sh
+python3.12 -m venv ../mcp-course-env
+../mcp-course-env/bin/python -m pip install "mcp==2.4.1"
+../mcp-course-env/bin/python practice/solutions/sdk_trial.py
+```
+
+Đọc [mã thử SDK](../../practice/solutions/sdk_trial.py) cùng [hướng dẫn Client](https://py.sdk.modelcontextprotocol.io/client/) và [thương lượng phiên bản](https://py.sdk.modelcontextprotocol.io/protocol-versions/). Bản thử dùng chung hàm đăng ký với bài 11. Ghi lại phiên bản giao thức từ `client.protocol_version`. So kết quả tra đơn khác tổ chức với mã không tồn tại. Nếu SDK bỏ qua trường thừa, tổ chức cũng phải giữ nguyên. Ghi riêng việc trường bị bỏ qua hay bị từ chối.
+
+**Điểm dễ nhầm.** Trong [ví dụ đặc tả](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), công cụ không xác định có thể dẫn tới lỗi giao thức. Máy chủ của P2 trả `-32602`. Tài liệu Python SDK cũng minh họa trường hợp server trả kết quả có `is_error=True`. Hãy xem cả trường `error` trên đường truyền và cách client biểu diễn lỗi. Trong bản thử SDK, chuỗi `"7"` hợp kiểu `str` nên có thể vào thân hàm và trả `status=invalid_input`. Ở bản stdio, công cụ kiểm tra mẫu mã và trả `isError`. So hợp đồng của từng bản trước khi so giá trị.
+
+Phần cài gói tách khỏi kiểm thử ngoại tuyến. Nếu không tải được gói, ghi “chưa kiểm tra SDK”.
+
 ## 4. Điểm dừng của mô hình thực hành
 
 Bài tập chỉ cài đặt một phần của MCP. Không có xác thực thật, bộ xác thực JSON Schema tổng quát, phân trang, luồng đăng ký, hỏi bổ sung, quản lý phiên bản cũ hay kiểm thử tương thích với mọi SDK. Phần nhận thông điệp giả định đầu vào cục bộ, nhỏ và tin cậy. Không dùng máy chủ này cho dữ liệu khách hàng.
@@ -63,3 +89,5 @@ Nếu chuyển sang dự án thật, dùng [SDK chính thức](https://github.co
 ---
 
 **Tự ôn P2** · Phân biệt sai giao thức, sai tham số công cụ và không tìm thấy đơn. Chạy `python3 practice/study.py --topic P2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](../README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../../practice/solutions/advanced.md#bai-p2) hoặc chạy `python3 practice/solutions/run.py --topic P2` từ thư mục gốc.

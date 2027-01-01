@@ -107,6 +107,8 @@ assert p95([100] * 18 + [2000] * 2) == 2000
 
 Máy A có 19 lượt 100 ms, B có một lượt 2.000 ms. Hạng 19 của mẫu gộp vẫn là 100 ms. Chỉ cần có hai lượt chậm trong tổng 20 lượt thì hạng 19 thành 2.000 ms. Khi có ít mẫu, hãy báo cả số lượt chậm để người đọc hiểu giá trị p95 trong bối cảnh đo. Nếu chỉ còn histogram, gộp các bucket cùng biên và cùng cửa sổ rồi ước lượng phân vị. Không thể khôi phục mẫu gốc từ hai p95 riêng.
 
+**Gộp số đo cho đúng.** Hai ví dụ ở mục 5 và 6 dùng hai tập khác nhau. Để tính cả hai chỉ số trên một báo cáo, dùng 20 yêu cầu ở mục 6, giả sử mỗi yêu cầu gọi một lần hết 0,0025 USD và đều đạt chất lượng. Thêm yêu cầu thứ 21 thất bại ở 3.000 ms, vẫn bị tính đủ phí. Báo cáo này tính thời gian đến kết quả cuối, kể cả lỗi. Tính lại hạng p95, tổng phí và số việc đạt. Nếu lưu số liệu bằng histogram, xem [hướng dẫn gộp của Prometheus](https://prometheus.io/docs/practices/histograms/).
+
 ## Bài tập
 
 Trong một giờ, 400/5.000 yêu cầu xấu. Năm phút gần nhất, 1/500 yêu cầu xấu. Có cần gọi người trực theo luật trên? Nếu đúng lúc đó độ chính xác trích dẫn giảm mạnh, bạn kiểm tra điều gì?
@@ -136,3 +138,5 @@ Hai tốc độ là 16 và 0,4. Luật này không gọi người trực. Điề
 **Đào sâu** · [Vì sao thông lượng tăng nhưng nhiều yêu cầu bị trễ?](../deep/serving-lab.md)
 
 **Kiểm tra sau bài** · Thêm một lượt thất bại vào báo cáo, tính lại chi phí và p95. [Tự ôn 14](../practice/README.md) với lệnh `python3 practice/study.py --topic 14 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-14) hoặc chạy `python3 practice/solutions/run.py --topic 14` từ thư mục gốc.

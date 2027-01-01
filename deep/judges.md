@@ -65,6 +65,21 @@ print(mapped)
 
 Hai trong bốn cặp đổi lựa chọn khi đảo thứ tự. Một cặp luôn chọn bản mới, một cặp luôn chọn bản cũ. Không âm thầm bỏ hai cặp bất ổn khỏi báo cáo. Muốn phân biệt ảnh hưởng vị trí và dao động giữa các lần chấm, lặp lại cả thứ tự cố định và thứ tự đảo, cho phép hòa hoặc từ chối khi thiếu chứng cứ.
 
+### Bài tập nhỏ · Hai lần đảo thứ tự chưa đủ
+
+Bốn phiếu sau ứng với cùng câu hỏi. Ký hiệu trái và phải chỉ vị trí trên màn hình. Trước khi đếm, hãy đổi chúng thành tên phương án.
+
+| Lượt | Thứ tự | Giám khảo X | Giám khảo Y |
+|---|---|---|---|
+| 1 | A, B | Trái | Trái |
+| 2 | A, B | Trái | Phải |
+| 3 | B, A | Trái | Trái |
+| 4 | B, A | Trái | Phải |
+
+Nếu chỉ nhìn lượt 1 và 3, X và Y đều đổi từ A sang B. Khi giữ nguyên thứ tự và lặp lại, Y đã tự đổi lựa chọn. X luôn chọn bên trái trên bốn lượt này. Từng ấy dữ liệu đủ đặt giả thuyết, chưa đủ kết luận về mọi câu hỏi.
+
+**Thử thiết kế lại.** Xáo trộn thứ tự chạy giữa các cặp, khởi tạo ngữ cảnh mới mỗi lần, giữ nguyên tiêu chí và ghi riêng hòa, thiếu chứng cứ, lỗi gọi dịch vụ. Với lỗi sai tổ chức, kiểm tra trực tiếp trường tổ chức trong bằng chứng trước khi cho giám khảo đọc văn phong. [Anthropic mô tả cách chấm agent](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) qua cả quá trình lẫn kết quả quan sát được.
+
 ## 4. Tạo bộ hiệu chuẩn của riêng bạn
 
 1. Chọn các tình huống thông thường và lỗi hiếm ở cả bản cũ lẫn bản mới. Giữ một tập gần phân bố vận hành, tách tập cố ý tăng số lỗi khó để kiểm tra sức chịu đựng. Nếu trộn mà không hiệu chỉnh, tỷ lệ báo nhầm trong hàng đợi xử lý có thể khác hẳn ngoài thực tế.
@@ -86,3 +101,5 @@ Nếu chỉ dựa vào lời báo giống nhau, không đủ căn cứ phân bi�
 ---
 
 **Tự ôn E2** · Đảo thứ tự đáp án để đo độ ổn định của giám khảo. Chạy `python3 practice/study.py --topic E2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-e2) hoặc chạy `python3 practice/solutions/run.py --topic E2` từ thư mục gốc.

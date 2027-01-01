@@ -100,6 +100,8 @@ print(f"{w:.1f} -> {updated:.1f}")                # 1.0 -> 1.8
 print(f"{loss(w):.2f} -> {loss(updated):.2f}")  # 8.00 -> 2.88
 ```
 
+**Một kiểm tra có thể qua vì tình cờ.** Nếu quên nhân với `x`, công thức sai `w*x - y` vẫn cho 0 ở `w=3`, đúng bằng đạo hàm thật tại điểm tối ưu. Hãy thử hai phía của điểm này. Với `w=1` và `w=4`, công thức sai cho −4 và 2. Sai phân trung tâm cho xấp xỉ −8 và 4. Độ lớn đo được gấp đôi giá trị tính tay ở cả hai phía. Hãy kiểm tra hệ số trong quy tắc dây chuyền. Khi so sánh với 0, đặt [sai số tuyệt đối cho phép](https://docs.python.org/3/library/math.html#math.isclose) để chấp nhận sai lệch rất nhỏ do làm tròn.
+
 Khi mô hình có nhiều trọng số, các đạo hàm riêng theo từng trọng số tạo thành một vector gọi là **gradient**. Nếu hàm mất mát trơn và gradient khác 0, đi một bước đủ nhỏ theo hướng ngược với gradient sẽ làm giảm mất mát. Nếu bước quá lớn, ta có thể đi qua điểm tốt nhất và làm mất mát tăng trở lại.
 
 ## Lỗi thường gặp
@@ -111,7 +113,7 @@ Khi mô hình có nhiều trọng số, các đạo hàm riêng theo từng tr�
 ## Bài tập
 
 1. Trong bảng trên, lấy ngẫu nhiên một yêu cầu không có cờ. Xác suất thực nghiệm nó vẫn cần nhân viên là bao nhiêu?
-2. Lặp lại bước cập nhật với $\eta=0.5$ và $\eta=0.6$. Vì sao dấu đạo hàm đúng vẫn chưa đủ?
+2. Mỗi lần bắt đầu lại từ $w=1$. Lặp lại bước cập nhật với $\eta=0.5$ và $\eta=0.6$. Vì sao dấu đạo hàm đúng vẫn chưa đủ?
 3. Có 32 ví dụ, mỗi ví dụ gồm 8 đặc trưng. Muốn mô hình cho ra 4 điểm số trên mỗi ví dụ, bạn cần ma trận trọng số kích thước bao nhiêu?
 
 <details>
@@ -143,3 +145,5 @@ Bốn chương trong giáo trình *Dive into Deep Learning* có cả phần toá
 [← Bài 02](02-data.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 04 →](04-ml.md)
 
 **Kiểm tra sau bài** · Tính tay một gradient rồi đối chiếu với sai phân ở hai điểm. [Tự ôn 03](../practice/README.md) với lệnh `python3 practice/study.py --topic 03 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-03) hoặc chạy `python3 practice/solutions/run.py --topic 03` từ thư mục gốc.

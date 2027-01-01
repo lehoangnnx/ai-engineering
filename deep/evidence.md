@@ -75,6 +75,18 @@ Hạng đầu đo khác biệt giữa công việc. Hạng sau đo sự bất đ
 
 **Thực hành trên dự án riêng** · Chọn đơn vị độc lập phù hợp, dành riêng tập chấm cuối, ghi cấu hình mô hình và môi trường. Nếu lấy mẫu ngẫu nhiên số lượt lớn thay vì liệt kê, lưu seed, số mẫu và cách tính phân vị. Với [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html), `paired=True` dùng chung chỉ số rút cho hai mảng. Hãy tạo mỗi hàng đúng theo đơn vị cần rút trước. Phương pháp mặc định BCa khác cách lấy phân vị trực tiếp trong bài, nên kết quả không nhất thiết trùng.
 
+### Ba câu hỏi nghe giống nhau nhưng dùng trọng số khác nhau
+
+| Bạn muốn biết điều gì? | Cách dựng một đơn vị | Điều dễ làm sai |
+|---|---|---|
+| Một yêu cầu bất kỳ ngoài thực tế tốt hơn bao nhiêu? | Gán trọng số theo lưu lượng mục tiêu, ghi rõ khoảng thời gian | Xem tỷ lệ trong tập cố ý tăng số lỗi là lưu lượng thật |
+| Một công việc trong bộ chấm tốt hơn bao nhiêu? | Lấy trung bình các lần lặp của từng việc rồi cho mỗi việc một phiếu | Máy tự chạy lại nhiều hơn trên việc khó, làm lệch tỷ trọng |
+| Một tổ chức điển hình trong tập tốt hơn bao nhiêu? | Tính mức thay đổi trong từng tổ chức rồi cho mỗi tổ chức một phiếu | Dùng số lượt thay cho số tổ chức độc lập |
+
+Trong ví dụ, Sen có ba việc, Mây có hai. Nếu đã tính ra mức cải thiện của từng tổ chức, hãy thử nhân đôi **mọi** dòng của riêng Sen trên giấy. Phép tính theo lượt sẽ đổi. Phép tính cho mỗi tổ chức một phiếu phải giữ nguyên. Đừng đưa các bản sao này vào bộ chấm như mẫu quan sát mới.
+
+[Phân tích của Anthropic](https://www.anthropic.com/research/statistical-approach-to-model-evals) phân biệt ghép cặp và phụ thuộc giữa các quan sát trong cụm. Chọn trọng số trả lời câu hỏi về đối tượng cần ước lượng. Chọn đơn vị rút lại mẫu trả lời câu hỏi về sự phụ thuộc. Hai quyết định cần được giải thích riêng.
+
 ## 5. Quyết định khi đang trực vận hành
 
 Bạn được báo bản mới cải thiện 20 điểm phần trăm và mọi công việc đều thành công ít nhất một lần. Người phụ trách muốn mở cho 5% khách hàng. Viết quyết định ba câu, mỗi câu có một bằng chứng kiểm tra lại được.
@@ -100,3 +112,5 @@ Theo lưu lượng, thay đổi bằng 0,8 × 10 − 0,2 × 2 = +7,6 điểm ph�
 ---
 
 **Tự ôn E1** · Tính lại mức thay đổi khi chuyển từ trọng số theo việc sang theo tổ chức. Chạy `python3 practice/study.py --topic E1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-e1) hoặc chạy `python3 practice/solutions/run.py --topic E1` từ thư mục gốc.

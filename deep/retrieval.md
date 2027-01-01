@@ -181,6 +181,14 @@ Với $w=3$, A và B cùng nhận $1/11 + 1/13 = 24/143$, nhỉnh hơn C với $
 
 **Kiểm tra xem có cần cả hai nhánh.** Riêng BM25 có tiêu đề ở độ sâu 3 cũng đã chứa cả A lẫn B. Nếu tập ứng viên ba đoạn giống nhau, thử cùng một bộ xếp hạng lại trên hai phương án. Tiết kiệm được một lần tìm vector có thể đáng giá hơn nếu chất lượng tương đương trên tập câu hỏi dành riêng để đánh giá. Một câu hỏi này chưa cho biết phương án nào tốt nhất.
 
+### Hãy thử đổi tên tài liệu trước khi đổi mô hình
+
+Ở độ sâu 2 với danh sách `BCAD` và `ACBD`, C có hai phiếu hạng 2. A và B mỗi đoạn có một phiếu hạng 1. Thử đổi thứ tự ưu tiên giữa A và B khi hòa. Bạn có giữ được cả hai ý với hai chỗ trống ban đầu không?
+
+Ở độ sâu 3, điểm của A và B đều là $1/11 + 1/13$, còn C nhận $2/12$. Khoảng cách chỉ là $1/858$. Nếu cắt bỏ phần sau chữ số thập phân thứ hai trước khi sắp xếp, cả ba đều thành 0,16. Nếu **làm tròn tới số gần nhất**, cả ba thành 0,17. Hãy giữ điểm gốc khi xếp hạng và chỉ làm tròn ở giao diện.
+
+**Thử thêm.** Ở độ sâu 3, đổi B thành Z nhưng giữ nguyên vị trí ở hai nhánh. So top 2 trước và sau khi làm tròn. Tách phần mã dùng để phá hòa khỏi phần định danh tài liệu rồi đổi ngược mã khi chấm. [PostgreSQL giải thích về LIMIT](https://www.postgresql.org/docs/current/queries-limit.html) và nhu cầu xác định thứ tự duy nhất. Phá hòa ổn định giúp chạy lại được. Thứ tự chữ cái vẫn chưa nói lên điều khoản nào quan trọng hơn.
+
 ## 6. Đọc code trước khi thay thư viện
 
 Trong [ví dụ gộp RRF của pgvector-python](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/rrf.py), tìm `FULL OUTER JOIN` và `COALESCE`. Vì sao một đoạn xuất hiện ở một nhánh vẫn được giữ lại? Xem tiếp [ví dụ dùng cross-encoder](https://github.com/pgvector/pgvector-python/blob/master/examples/hybrid_search/cross_encoder.py) để xác định thời điểm truy vấn hai nguồn và chấm lại.
@@ -199,3 +207,5 @@ Phép nối giữ các mã xuất hiện ở một hoặc cả hai phía. Đóng
 ---
 
 **Tự ôn R1** · Tìm ca hợp nhất thứ hạng làm mất một ngoại lệ quan trọng. Chạy `python3 practice/study.py --topic R1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r1) hoặc chạy `python3 practice/solutions/run.py --topic R1` từ thư mục gốc.

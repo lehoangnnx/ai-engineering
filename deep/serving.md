@@ -125,6 +125,14 @@ Nếu cả tám phiên vào cùng lúc khi chưa có khối nào được tính 
 
 </details>
 
+### Tự tính khoản chênh chỉ một token
+
+Một phiên giữ 3.073 token trong các khối 16 vị trí. Cần 193 khối để chứa chúng. Khối cuối mới dùng một vị trí, còn 15 vị trí đã cấp phát. Với 128 KiB KV mỗi token, phần dư là 1.920 KiB, tức 1,875 MiB. Nếu phiên ấy tiếp tục sinh, 15 vị trí này có thể được dùng dần.
+
+Đừng đồng nhất **phần trống đã cấp phát** với **phần tiền tố không thể dùng chung**. Hai phiên cùng bắt đầu bằng 3.073 token có thể chia sẻ 192 khối đầy theo giả định của bài. Mỗi phiên vẫn cần chỗ cho phần riêng. Nếu token khác nhau đầu tiên nằm ở vị trí 3.072 tính từ 1, hãy tính lại số khối đầy giống nhau từ đầu. Theo [thiết kế prefix cache của vLLM](https://docs.vllm.ai/en/stable/design/prefix_caching/), cần xem cả thông tin đi kèm khối và điều kiện cách ly khi dùng lại.
+
+**Tự kiểm.** Nếu giảm hạn mức đầu ra 1 token ở một phiên đang dự trù 6.144 token, số khối dự trù chưa đổi. Hãy tính mức giảm nhỏ nhất giúp giải phóng một khối trước khi đề nghị thay hạn mức cho khách.
+
 ## 5. Một token đổi chỗ có thể làm mất bao nhiêu lượt tính?
 
 Trong [thiết kế vLLM 0.36.0](https://docs.vllm.ai/en/v0.36.0/design/prefix_caching/), việc nhận diện một khối dựa vào cả tiền tố phía trước, mã token của khối và thông tin bổ sung như bộ điều chỉnh LoRA hay dữ liệu đa phương thức. Khi tái sử dụng qua tiền tố, hệ thống chỉ lưu để dùng chung các khối đã đầy. [RadixAttention trong SGLang](https://www.lmsys.org/blog/2024-01-17-sglang/) minh họa hướng khác, tổ chức các tiền tố dưới dạng cây nén và tìm nhánh chung dài nhất. Hai cách cùng khai thác trật tự token, nhưng cách quản lý và thu hồi khác nhau.
@@ -194,3 +202,5 @@ Không chèn thêm văn bản vô ích để đạt con số này. Phép tính g
 ---
 
 **Tự ôn I1** · Dự toán bộ nhớ KV và đo phần dư do cấp phát theo khối. Chạy `python3 practice/study.py --topic I1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-i1) hoặc chạy `python3 practice/solutions/run.py --topic I1` từ thư mục gốc.

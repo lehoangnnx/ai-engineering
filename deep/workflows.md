@@ -132,6 +132,16 @@ Một lần chạy lại của bộ điều phối, một lần gọi lại API 
 - [SeatGeek](https://chairnerd.seatgeek.com/transactional-outbox-pattern/) mô tả một biến thể ghi thông điệp trực tiếp vào WAL của PostgreSQL bằng `pg_logical_emit_message()` trong giao dịch. Nhóm dùng Debezium trên Kafka Connect, tự viết bước chuyển đổi để phù hợp với hệ thống quản lý lược đồ và phát tín hiệu định kỳ để theo dõi tiến độ. Bài học ở đây là phải phân biệt “không có đơn mới” với “bộ đọc đã ngừng hoạt động”.
 - [Clear Street](https://www.clearstreet.io/news/blog/transactional-outboxes) chỉ ra vấn đề khi truyền thẳng mô hình lưu trữ nội bộ cho dịch vụ khác. Hãy so việc phát cả dòng trong bảng nhóm với việc chỉ phát sự kiện `SeatsAdded` đã định nghĩa rõ các trường cần dùng. Đổi tên cột nội bộ sẽ ảnh hưởng tới những bên nào?
 
+### Hai sự cố cùng làm báo cáo lệch ba chỗ
+
+| Dữ liệu lúc kiểm tra | Giả thuyết phù hợp | Việc nên làm trước |
+|---|---|---|
+| Một biên nhận mua, một mã E8, hai lần xử lý E8 | Hàng đợi giao lại hoặc tiến trình chuyển tiếp phát lại | Đối chiếu vị trí thông điệp trong hàng đợi và dấu đã xử lý ở bên nhận |
+| Một biên nhận mua, hai mã E8 và E9 cùng trỏ đến lần mua đó | Nguồn đã tạo hai sự kiện cho cùng một lần mua | Xem quy tắc duy nhất của cặp mã mua và loại sự kiện ở nguồn |
+| Hai biên nhận khác nhau cho một ý định mua | Ứng dụng tạo khóa mới khi gửi lại | Dừng ghi thêm, đối chiếu lịch sử yêu cầu với dịch vụ cấp chỗ |
+
+[Hướng dẫn outbox của AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) nêu khả năng phát trùng và cách theo dõi thông điệp đã xử lý. Điều kiện “một sự kiện cho một lần mua” thuộc hợp đồng của bài. Nếu một lần mua được phép giao thành nhiều đợt, khóa theo mã mua đơn thuần sẽ chặn nhầm đợt tiếp theo. Hãy đề xuất khóa có mã đợt rồi thử hai lần giao lại đợt đầu và một lần giao đợt hai.
+
 ### Bài tính cho buổi trực vận hành
 
 Bộ đọc dừng 10 phút. Nguồn phát đều 30 sự kiện/giây. Khi chạy lại, phía nhận xử lý thành công 50 sự kiện/giây và nguồn vẫn tiếp tục phát. Mỗi sự kiện chiếm trung bình 2.000 byte trong dữ liệu gửi đi. Tính số việc tồn, số byte dữ liệu tương ứng và thời gian tối thiểu để bắt kịp theo mô hình này. Có thể dùng kết quả đó để cấp ổ đĩa cho WAL không?
@@ -150,3 +160,5 @@ WAL còn chứa thay đổi từ giao dịch khác cùng nhiều thông tin ph�
 ---
 
 **Tự ôn W1** · Vẽ ranh giới giao dịch của bên gửi và bên nhận. Chạy `python3 practice/study.py --topic W1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-w1) hoặc chạy `python3 practice/solutions/run.py --topic W1` từ thư mục gốc.

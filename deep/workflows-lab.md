@@ -278,6 +278,20 @@ assert replay("buffer") == ([(7, 10)], [9])
 
 Bài giả định mỗi phiên bản tương ứng đúng một thay đổi số chỗ. Nếu phiên bản 8 chỉ đổi tên nhóm và dịch vụ báo cáo không nhận sự kiện đổi tên, đợi đủ tất cả phiên bản của nhóm sẽ khiến báo cáo bị kẹt. Có thể dùng số thứ tự riêng cho luồng cấp chỗ, gửi cả thông báo khi số chỗ không đổi hoặc đồng bộ bằng tổng đã xác nhận. Bộ đệm trong ví dụ nằm trong RAM và chỉ kiểm tra xung đột ở các phiên bản đang chờ. Trước khi xác nhận với kênh truyền rằng đã tiếp nhận sự kiện, hệ thống thật cần lưu cả tiến độ lẫn dữ liệu chờ ở nơi có thể khôi phục sau sự cố.
 
+### Vì sao kiểm tra trạng thái cuối có thể bỏ sót lỗi?
+
+Thử bên nhận có hai thao tác, ghi dấu đã xem và cộng ba chỗ. Ở lần đầu, dừng ngay sau khi ghi dấu. Lần thứ hai, dừng sau khi giao dịch hoàn tất nhưng trước khi báo cho hàng đợi. Trong cả hai ca, đóng kết nối, mở lại rồi đọc **cả hai bảng** trước khi giao lại.
+
+| Lúc dừng | Dấu E8 trong inbox | Tổng ở kho báo cáo | Sau khi giao lại đúng một lần |
+|---|---:|---:|---:|
+| Giữa giao dịch bị hủy | 0 | 10 | 13 |
+| Sau khi xác nhận giao dịch, trước khi báo cho hàng đợi | 1 | 13 | 13 |
+| Đã lưu riêng dấu E8 rồi dừng trước khi cộng | 1 | 10 | 10 nếu bên nhận bỏ qua E8 |
+
+Trong hai ca đầu, tổng cuối đều đúng. Chỉ kiểm tra số 13 sẽ không phân biệt được công việc đã hoàn thành trước hay sau lần giao lại. [Amazon SQS Standard](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) là một ví dụ thực tế về việc thông điệp có thể được giao nhiều lần. Mô phỏng SQLite giúp kiểm tra cách xử lý phía ứng dụng.
+
+**Áp dụng sang bài tiếp.** Với chuỗi thu hồi, cập nhật cũ, thu hồi lặp lại, trạng thái cuối có thể đúng ở cả phiên bản có lỗi. Đặt phép kiểm ngay sau từng sự kiện và xác định cửa sổ thời gian mà người dùng có thể đọc nhầm.
+
 ## 4. Bài nộp · Từ báo cáo chỗ ngồi sang chỉ mục tìm kiếm
 
 Agent hỗ trợ tìm quy định. Dịch vụ tài liệu gửi phiên bản 8 cập nhật nội dung, sau đó phiên bản 9 thu hồi tài liệu. Bộ lập chỉ mục nhận 9 trước rồi mới nhận 8. Một người dùng vẫn còn câu trả lời đã lưu trong bộ nhớ đệm.
@@ -298,3 +312,5 @@ Giữ dấu thu hồi kèm phiên bản theo từng tổ chức và mã tài li�
 ---
 
 **Tự ôn W2** · Gây lỗi giữa lúc bên nhận lưu kết quả và lúc xác nhận đã nhận. Chạy `python3 practice/study.py --topic W2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-w2) hoặc chạy `python3 practice/solutions/run.py --topic W2` từ thư mục gốc.

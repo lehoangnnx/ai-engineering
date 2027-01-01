@@ -32,6 +32,8 @@ Bản mới còn bốn lỗi nghiêm trọng. Hệ thống làm lộ dữ liệu
 
 **Bộ thứ hai** lấy kết quả từ [chương trình cấp chỗ](../labs/durable-agent/export_trace.py) rồi dùng lại chính grader. Hai cách phục hồi, ba kịch bản, tổng sáu lượt với SQLite mới. Đọc toàn bộ biên nhận, kiểm số chỗ và so với lời báo của harness. Gửi lại với khóa mới đạt 2/3, đối soát và giữ khóa cũ đạt 3/3. Hai cơ chế thay đổi cùng lúc nên chưa thể quy chênh lệch cho riêng việc tra biên nhận. Muốn kiểm tra tính lũy đẳng độc lập, xem test `test_service_idempotency_and_conflicts` trong [bộ kiểm thử dịch vụ](../labs/durable-agent/test_durable.py). Thử nghiệm này có một lượt mỗi ca, chưa đo việc lộ dữ liệu. `REVIEW` nghĩa là chuyển người đánh giá, chưa phải giấy phép chạy thật.
 
+**Phân biệt ghi trùng với nhật ký bị lặp.** Mở [trace S04 lượt 3](../labs/trace-evals/traces.jsonl) của bản mới rồi đối chiếu [tác động được phép](../labs/trace-evals/manifest.json). Hai dòng có cùng mã biên nhận trong log truyền tải có thể do một sự kiện được chuyển hai lần. Trong bộ này, `effects` giả định mỗi phần tử là một tác động đã xác minh ở dịch vụ. [Grader](../labs/trace-evals/evaluator.py) vì vậy gắn cờ nếu có hơn một phần tử. Trước khi dùng cùng cách chấm với log thật, cần đối chiếu các mã biên nhận, yêu cầu gốc và biến động số dư. Đây là cách kiểm tra [kết quả trong môi trường thực thi](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+
 ## 3. Chọn chỉ số theo trải nghiệm người dùng
 
 ```python
@@ -80,3 +82,5 @@ Không. Một timeout ở bản cũ đã biến thành ghi thiếu phê duyệt 
 **Đào sâu** · [Kiểm chứng chính bộ chấm](../deep/judges.md)
 
 **Kiểm tra sau bài** · Chỉ ra trace đủ chứng minh ghi trùng và phần chưa biết về nguyên nhân. [Tự ôn A8](../practice/README.md) với lệnh `python3 practice/study.py --topic A8 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a8) hoặc chạy `python3 practice/solutions/run.py --topic A8` từ thư mục gốc.

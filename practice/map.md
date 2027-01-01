@@ -56,6 +56,10 @@ Xem [sáu nhánh chuyên sâu](../deep/README.md) để chọn bài theo dự á
 | [E1 · Độ bất định khi so sánh hai phiên bản](../deep/evidence.md) | [09](../lessons/09-evaluation.md), [A8](../agents/08-evals.md) | Tính lại mức thay đổi khi chuyển từ trọng số theo việc sang theo tổ chức. |
 | [E2 · Kiểm tra độ tin cậy của bộ chấm](../deep/judges.md) | [E1](../deep/evidence.md) | Đảo thứ tự đáp án để đo độ ổn định của giám khảo. |
 
+## Đối chiếu sau khi tự làm
+
+[Mở bảng 40 tình huống dễ làm sai](solutions/README.md) để tìm bài tương ứng và kiểm tra cách giải. Ví dụ, `python3 practice/solutions/run.py --topic A5` chạy mã mẫu trên dữ liệu tạm. Để kiểm tra **bài bạn viết**, dùng bộ chấm của [máy chiếu](workflow/README.md), [phát hành](release/README.md) hoặc [cache RAG](detect/README.md).
+
 ## Bốn mốc để thử lại trên tình huống lạ
 
 1. **Dữ liệu và mô hình** · Sau 01–06, thay đơn vị đếm, thay ngưỡng và thử trên nhóm chưa thấy. Đừng tối ưu theo tập chấm cuối.

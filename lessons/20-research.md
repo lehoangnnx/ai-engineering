@@ -61,6 +61,8 @@ print([round(x, 4) for x in (same, better, worse)])
 
 Kết quả lần lượt là 0,6931, 0,3133 và 1,3133. Dạng tính trên tránh lấy lũy thừa của số dương quá lớn. Đây là kiểm tra giá trị loss trên log xác suất giả lập. Đoạn mã chưa tính gradient, chưa dùng bộ tối ưu và chưa huấn luyện mô hình.
 
+**Loss giảm có nghĩa là câu được chọn dễ sinh hơn không?** Giữ tham chiếu `(-4, -5)`. Đổi hai log xác suất của policy từ `(-4, -5)` sang `(-5, -8)`. Xác suất của cả hai câu cùng giảm, nhưng chênh lệch tăng từ 1 lên 3. Với cùng hệ số beta 0,5, loss giảm từ 0,6931 xuống 0,3133. [DPO cơ bản tối ưu chênh lệch tương đối](https://huggingface.co/docs/trl/en/dpo_trainer). Muốn biết mô hình có còn trả lời khi đủ nguồn, phải chấm cả câu nó thực sự sinh ra.
+
 ## Buổi 4 · Viết một báo cáo có thể kiểm chứng
 
 1. **Giả thuyết.** DPO giúp giảm câu khẳng định thiếu căn cứ mà không làm tăng từ chối vô lý. Chốt thước đo cho cả hai mặt.
@@ -95,3 +97,5 @@ Chưa nên phát hành khi tiêu chí trả lời có căn cứ thất bại. Ch
 [← Bài 19](19-multimodal.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Dự án tích hợp →](../labs/support-copilot/README.md)
 
 **Kiểm tra sau bài** · Đặt giả thuyết có thể bị bác bỏ, định trước nhãn, đối chứng và ngân sách. [Tự ôn 20](../practice/README.md) với lệnh `python3 practice/study.py --topic 20 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-20) hoặc chạy `python3 practice/solutions/run.py --topic 20` từ thư mục gốc.

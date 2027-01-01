@@ -146,6 +146,19 @@ def check_agent_examples():
     print("Verified agent lab comparisons, SQLite receipts and recorded CLI trial")
 
 
+def check_solutions(cards):
+    folder = ROOT / "practice/solutions"
+    for path in folder.glob("*.py"):
+        compile(path.read_text(encoding="utf-8"), path.name, "exec")
+    result = run(["practice/solutions/run.py"], ROOT)
+    solved = [line.split(" • ", 1)[0] for line in result.splitlines() if " • " in line]
+    assert solved == [card["id"] for card in cards], solved
+    assert "Đã chạy 40 bài đối chiếu" in result
+    assert "18/18" in result and "23/23" in result
+    assert "7/7" in run(["practice/detect/grade.py", "--reference", "--strict"], ROOT).splitlines()[0]
+    print("Verified 40 worked examples in order and all 7 injected cache faults")
+
+
 def check_practice():
     practice = ROOT / "practice"
     with (practice / "checkpoints.csv").open(encoding="utf-8", newline="") as f:
@@ -161,12 +174,14 @@ def check_practice():
         assert ROOT in page.parents and page.is_file()
         body = page.read_text(encoding="utf-8")
         assert f"--topic {key} --quiz" in body and row["task"] in body and row["task"] in line, key
+        assert f"#bai-{key.lower()})" in body and f"solutions/run.py --topic {key}`" in body, key
         dependencies = LINK.findall(line.split("|")[2])
         assert all((practice / p.split("#")[0]).resolve() in linked for p in dependencies), key
         if ROOT / "deep" in page.parents:
             assert f"]({page.relative_to(ROOT / 'deep').as_posix()})" in deep, key
         linked.add(page)
     assert len(linked) == 40
+    check_solutions(cards)
     wire = run(["deep/mcp/demo.py", "--wire"], ROOT)
     assert "JSON-RPC -32602" in wire and "JSON-RPC -32022" in wire and "tool_error" in wire
     simulation = run(["deep/reports/demo.py"], ROOT)
@@ -174,7 +189,7 @@ def check_practice():
     assert "437 / 3125" in run(["labs/trace-evals/paired.py"], ROOT)
     assert "0 / 4" in run(["labs/trace-evals/paired.py", "--unit", "tenant"], ROOT)
     total = 0
-    for folder in (practice, practice / "workflow", practice / "release", ROOT / "deep/mcp", ROOT / "deep/reports"):
+    for folder in (practice, practice / "workflow", practice / "release", practice / "detect", ROOT / "deep/mcp", ROOT / "deep/reports"):
         output = run(["-m", "unittest", "discover", "-s", str(folder)], ROOT)
         found = re.search(r"Ran (\d+) test", output)
         assert found and int(found[1]) > 0, output

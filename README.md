@@ -10,6 +10,8 @@
 
 Nếu đã làm phần mềm và muốn xây agent, hãy dành [90 phút đầu tiên](practice/README.md) để tái hiện một lỗi cấp quyền sử dụng trùng. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md). Đã có sản phẩm chạy thử? Chọn [một trong sáu sự cố](deep/README.md) gần với vấn đề bạn đang gặp.
 
+- **Tự kiểm tra từng bài** · [40 bài giải có thể chạy lại](practice/solutions/README.md). Hãy tự làm trước rồi so kết quả. Mỗi bài có một tình huống dễ làm sai và cách phát hiện.
+- **Tự viết ca kiểm thử** · [Cache RAG có đang trả sai nguồn?](practice/detect/README.md) Viết dữ liệu để tìm bảy lỗi, từ nhầm tổ chức đến dùng lại đoạn vừa hết hạn.
 - **Tự viết thuật toán** · [Đặt máy chiếu khi mất phản hồi](practice/workflow/README.md). Viết hàm ra quyết định và kiểm tra bằng 18 tình huống.
 - **Tự đánh giá sau một tuần** · [Chấm bản phát hành agent xuất báo cáo](practice/release/README.md). Xem bạn có nhận ra rủi ro khi đổi bài toán.
 - **Đọc và làm theo** · [Tìm công cụ và nén ngữ cảnh](practice/frontier.md) · [Học từ Shopify và Meta qua bài kiểm tra hành vi](practice/december.md).

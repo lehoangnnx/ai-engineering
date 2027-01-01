@@ -77,12 +77,21 @@ good = db.execute("""
 print(bad)   # (5, 0.6)
 print(good)  # (3, 0.3333333333333333, 5)
 assert bad == (5, 3/5) and good == (3, 1/3, 5)
+# Đếm trực tiếp sau khi nối, lần này giữ cả D.
+counts = db.execute("""
+    SELECT COUNT(*), COUNT(m.message_id), COUNT(DISTINCT t.ticket_id)
+    FROM tickets t LEFT JOIN messages m USING (ticket_id)
+""").fetchone()
+print(counts)
+assert counts == (6, 5, 4)
 db.close()
 ```
 
 `WHERE` giữ các hàng thỏa điều kiện. Dấu `?` nhận giá trị qua tham số. Dấu phẩy trong `(cutoff,)` tạo tuple một phần tử. Các ngày dùng định dạng cố định `YYYY-MM-DD` nên so sánh chuỗi cho thứ tự ngày đúng trong ví dụ này. Với dữ liệu có giờ, cần thống nhất múi giờ và định dạng trước khi so sánh.
 
 Yêu cầu A có ba tin nhắn nên nhãn 1 xuất hiện ba lần sau phép nối. B và C mỗi yêu cầu có một tin mang nhãn 0. Do đó, 60% là tỷ lệ **tin nhắn** thuộc các yêu cầu cần nhân viên hỗ trợ. Ở truy vấn sau, `GROUP BY` đếm số tin của từng yêu cầu trước khi nối bảng. `LEFT JOIN` giữ lại cả yêu cầu chưa có tin trong bảng phụ, còn `COALESCE` thay số lượng bị thiếu bằng 0. Tính theo **yêu cầu**, chỉ 1/3 cần nhân viên hỗ trợ. Tổng số tin giúp ta đối chiếu kết quả. Tại thời điểm nhận tin đầu tiên, hệ thống chưa biết khách sẽ gửi bao nhiêu tin nên không thể dùng tổng số tin để dự đoán.
+
+**Hàng thứ sáu đến từ đâu?** Viết các cặp `(ticket_id, message_id)` sau phép nối cuối. A có ba cặp, B và C mỗi yêu cầu một cặp. D có `first_text` trong bảng chính nhưng chưa có bản ghi tương ứng ở bảng phụ. SQLite thêm hàng `(D, NULL)` để giữ D. [Ba phép đếm](https://www.sqlite.org/lang_aggfunc.html) lần lượt cho 6 hàng, 5 mã tin có giá trị và 4 yêu cầu khác nhau. Đổi riêng `COUNT(*)` thành `COUNT(DISTINCT t.ticket_id)` ở truy vấn đầu vẫn để A đóng góp **ba lần** vào `AVG`. Cần đưa cả dữ liệu tính trung bình về một hàng mỗi yêu cầu.
 
 ## 3. Chia tập theo câu hỏi triển khai
 
@@ -111,7 +120,7 @@ Quy tắc tương tự áp dụng cho từ điển học từ dữ liệu, trọ
 ## Bài tập
 
 1. Trong bốn hàng trên, lấy các yêu cầu tháng Một để huấn luyện và các yêu cầu tháng Hai để kiểm tra. Kết quả có cho biết mô hình xử lý khách hàng mới tốt đến đâu không?
-2. Bỏ bộ lọc ngày và nhãn trong truy vấn thứ hai. Dự đoán kết quả. Số nào dễ bị hiểu sai?
+2. Trong truy vấn `good`, bỏ dòng `WHERE` và đối số `(cutoff,)` truyền vào `execute`. Tạm bỏ dòng `assert bad == ...` đang kiểm tra kết quả cũ. Dự đoán kết quả. Số nào dễ bị hiểu sai?
 
 <details>
 <summary>Lời giải và cách tự kiểm tra</summary>
@@ -139,3 +148,5 @@ Bạn đã sẵn sàng học tiếp khi mô tả được mỗi hàng đại di�
 [← Bài 01](01-python.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 03 →](03-math.md)
 
 **Kiểm tra sau bài** · Tạo dữ liệu SQLite có ticket chưa có tin. So ba cách đếm và giải thích. [Tự ôn 02](../practice/README.md) với lệnh `python3 practice/study.py --topic 02 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-02) hoặc chạy `python3 practice/solutions/run.py --topic 02` từ thư mục gốc.

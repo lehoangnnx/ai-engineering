@@ -92,6 +92,14 @@ Mcp-Name: lookup_order
 
 Đây là ba trường cần đối chiếu, chưa phải một HTTP request hoàn chỉnh. Nếu tên trong header và thân khác nhau, máy chủ phải từ chối theo đặc tả. Ngắt luồng phản hồi không chứng minh dịch vụ phía sau đã hoàn tác. Khi chuyển từ stdio sang HTTP, cần thiết kế lại xác thực, giới hạn thời gian, xử lý ngắt kết nối và cách truyền thông tin quan sát.
 
+### Khi một phản hồi về muộn
+
+Một client ngừng chờ lệnh 41 rồi dùng lại số 41 cho một lệnh mới trên cùng kênh. Phản hồi cũ đến đúng lúc lệnh mới đang chờ. Kiểm tra `id in waiting` có thể thành công, dù phản hồi bị giao sai người. [Quy tắc ID của MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic) là điểm bắt đầu để đọc lại thiết kế.
+
+Trong bài này, cấp ID mới cho mỗi lần gọi và không tái sử dụng trong suốt vòng đời kênh. Chỉ gỡ mục đang chờ sau khi xác minh kiểu và cấu trúc. Phản hồi về sau khi đã bỏ chờ thì đánh dấu là đến muộn. Lưu riêng mã công việc để đối soát nếu dịch vụ đã ghi. Khi thử lại **cùng ý định**, ID của lần gọi có thể thay đổi còn khóa nghiệp vụ cần giữ nguyên.
+
+**Thử trên giấy.** Với hai yêu cầu mang ID `41` và `"41"`, liệt kê kết quả của ba phép ghép bằng thứ tự đến, bằng `str(id)` và bằng ID còn nguyên kiểu. Cách nào vẫn đúng nếu đảo phản hồi? Trong Python, thêm `True` và `1` để kiểm tra vì sao phải kiểm tra kiểu trước khi tra bảng.
+
 ## 5. Bài kiểm tra thiết kế
 
 Một khách yêu cầu tổng hợp 500 đơn. Lệnh mất 4 phút, người dùng có thể đóng ứng dụng rồi quay lại tải báo cáo. Có cần dùng A2A ngay không? Chọn một thiết kế và vẽ luồng khôi phục khi ứng dụng đóng đúng lúc máy chủ nhận việc.
@@ -110,3 +118,5 @@ Dù chọn đường nào, lưu khóa ý định trước khi tạo việc, ánh
 ---
 
 **Tự ôn P1** · Ghép đúng hai phản hồi trả về theo thứ tự đảo ngược. Chạy `python3 practice/study.py --topic P1 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-p1) hoặc chạy `python3 practice/solutions/run.py --topic P1` từ thư mục gốc.

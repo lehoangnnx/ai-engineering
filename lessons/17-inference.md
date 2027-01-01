@@ -59,6 +59,8 @@ print(round(weight_bytes / GIB, 2), kv_bytes([4096] * 12) / GIB)
 
 Mỗi token tốn 128 KiB. Một phiên 4.096 token cần 0,5 GiB. Mười hai phiên cần thêm 6 GiB. Giả định dành riêng 4 GiB cho runtime, workspace, activation tạm và phần dự phòng, tổng là 24,90 GiB. Trần tính theo bộ nhớ là 10 phiên dưới giả định này. Tải an toàn thực tế còn chịu giới hạn bởi độ trễ, phân mảnh, cách cấp phát và biến động chiều dài.
 
+**Hai cách tính cho hai thời điểm.** Để lý giải đỉnh bộ nhớ đã quan sát, dùng số token thực sự đang được lưu và cách runtime cấp phát. Để quyết định nhận thêm phiên khi cam kết đủ chỗ đến cuối, dự trù cả số token còn có thể sinh. Chẳng hạn, 1.024 token prompt và tối đa 1.024 token mới cần dự trù 2.048 vị trí. [Transformers phân biệt cache động và cache cấp phát trước](https://huggingface.co/docs/transformers/en/kv_cache). Với cache tĩnh, kiểm tra kích thước đã cấp phát dù nhiều vị trí chưa có dữ liệu.
+
 ## 3. Ba cách tăng năng lực phục vụ
 
 **Batching.** Với một lô cố định, các yêu cầu ngắn có thể phải chờ yêu cầu dài nhất. Khi ghép lô liên tục (continuous batching), máy chủ có thể thay phiên đã hoàn tất bằng một phiên mới giữa hai bước sinh token. Nếu nhận quá nhiều prompt dài trong một lượt, các phiên đang decode có thể chờ lâu. Thử giới hạn tổng token mỗi lượt và chia nhỏ prefill nếu runtime hỗ trợ.
@@ -102,3 +104,5 @@ Mỗi phiên có tối đa 6.144 token, tương ứng 0,75 GiB. Tám phiên cầ
 **Đào sâu** · [Tính bộ nhớ khi nhiều phiên dùng chung tiền tố](../deep/serving.md)
 
 **Kiểm tra sau bài** · Tính dung lượng ở hai mức đồng thời, tách trọng số khỏi KV. [Tự ôn 17](../practice/README.md) với lệnh `python3 practice/study.py --topic 17 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-17) hoặc chạy `python3 practice/solutions/run.py --topic 17` từ thư mục gốc.

@@ -128,6 +128,24 @@ Truyền mã yêu cầu hiện tại từ dịch vụ. So khóa, mã yêu cầu 
 
 </details>
 
+### D · Cùng đọc phiên bản 4 nhưng ghi khác thứ tự
+
+Trước khi xem mã, ghi lại kết quả nếu hai bên chỉ so với số 4 đã đọc trong bộ nhớ. Bên có bản 6 ghi trước. Bên có bản 5 ghi sau. Cả hai đều cho rằng dữ liệu của mình mới hơn 4.
+
+Thử dùng [UPSERT của SQLite](https://sqlite.org/lang_upsert.html) trên bảng `prefs(k TEXT PRIMARY KEY, rev INTEGER NOT NULL, val TEXT)`. Dùng khóa cố định trong ví dụ, thay ba dấu hỏi bằng tham số của trình điều khiển cơ sở dữ liệu.
+
+```sql
+INSERT INTO prefs(k, rev, val) VALUES (?, ?, ?)
+ON CONFLICT(k) DO UPDATE SET rev = excluded.rev, val = excluded.val
+WHERE excluded.rev > prefs.rev;
+```
+
+`excluded.rev` là phiên bản muốn ghi. `prefs.rev` là phiên bản trong bảng ở thời điểm kho xử lý câu lệnh. Khi không cập nhật dòng nào, đọc lại để phân biệt dữ liệu cũ, bản sao đúng và hai nội dung khác nhau cùng phiên bản. Không tự đặt phiên bản theo đồng hồ của từng máy.
+
+**Tự kiểm.** Đặt `val` thành `NULL` tại phiên bản 6, đóng kết nối rồi thử ghi lại 5. Sau đó chỉ thay một điều kiện, xóa hẳn dòng 6 trước khi phát lại. Hãy chỉ ra lần nào câu `INSERT` không gặp xung đột. Nếu chính sách yêu cầu xóa cả khóa định danh, cần một cách chặn phát lại khác, chẳng hạn kiểm tra trạng thái hiện hành với nguồn trước khi tái tạo.
+
+Bài đối chiếu mở hai kết nối và ấn định thứ tự ghi để tái hiện một lịch cụ thể. [SQLite tuần tự hóa các lần ghi](https://sqlite.org/isolation.html). Kết quả này chưa đo tranh chấp khóa hoặc độ trễ trên hệ phân tán.
+
 ## 4. Từ bài mô phỏng tới một dự án có thể kiểm chứng
 
 Tạo bộ dữ liệu giả gồm cập nhật đến trễ, trùng lặp, đổi tổ chức, đổi ý trong cùng lượt, xóa và rút quyền. Giữ riêng các câu có cách diễn đạt mới. So ba cách lưu trên cùng dữ liệu, gồm ghi đè theo thứ tự đến, giữ phiên bản nhưng bỏ dấu xóa, và giữ phiên bản cùng dấu xóa. Đếm số lần dùng dữ liệu đã xóa, số lần hỏi lại không cần thiết và số lần trả kết quả đúng. Với lỗi vượt quyền, giữ nguyên ca lỗi và dừng thử nghiệm có tác động thật.
@@ -137,3 +155,5 @@ Tạo bộ dữ liệu giả gồm cập nhật đến trễ, trùng lặp, đ�
 ---
 
 **Tự ôn M2** · Tái hiện lỗi dữ liệu quay lại sau khi dọn dấu xóa quá sớm. Chạy `python3 practice/study.py --topic M2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-m2) hoặc chạy `python3 practice/solutions/run.py --topic M2` từ thư mục gốc.

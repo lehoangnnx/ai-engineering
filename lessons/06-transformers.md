@@ -83,6 +83,8 @@ Ba hàng lần lượt có 1, 2 và 3 ô hợp lệ. Nếu chuyển PAD lên đ�
 
 </details>
 
+**Kiểm tra chiều của mặt nạ.** Chuyển PAD ra đầu dãy. Ở hàng B, theo thứ tự cột `[PAD, A, B, C]`, chỉ A và B được phép. Viết rõ `True` nghĩa là gì trước khi đổi bảng sang mã. Trong [PyTorch Transformer](https://docs.pytorch.org/docs/main/generated/torch.nn.Transformer.html), `True` ở `tgt_mask` dạng boolean có nghĩa là chặn. Trong `scaled_dot_product_attention`, `True` ở `attn_mask` dạng boolean lại có nghĩa là cho phép. Thử đổi giá trị ở một ô bị chặn và kiểm tra đầu ra không đổi.
+
 Transformer gốc có cả encoder và decoder. Encoder có thể nhìn ngữ cảnh hai phía trong tác vụ hiểu văn bản. Phần tính ở trên chỉ minh họa một đầu self-attention có mặt nạ của mô hình sinh.
 
 | Giai đoạn | Tín hiệu học hoặc thao tác | Tham số có thay đổi? |
@@ -143,3 +145,5 @@ Bạn có thể mô tả đường đi từ chuỗi đến logits, tính một h
 **Đào sâu** · [Từ attention đến dung lượng KV cache](../deep/serving.md)
 
 **Kiểm tra sau bài** · Vẽ mặt nạ cho một chuỗi có padding và chỉ ra ô bị chặn. [Tự ôn 06](../practice/README.md) với lệnh `python3 practice/study.py --topic 06 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-06) hoặc chạy `python3 practice/solutions/run.py --topic 06` từ thư mục gốc.

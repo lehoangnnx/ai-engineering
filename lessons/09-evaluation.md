@@ -46,6 +46,8 @@ Quy ước chi phí của một lần chuyển nhầm là một đơn vị. Nế
 
 Xét ba câu hỏi đều có đáp án. Hai câu đầu tìm được tài liệu đúng ở hạng 1 và 2. Câu cuối không có tài liệu đúng trong ba kết quả đầu nên đóng góp 0 vào cả hai phép tính. Ta có Hit@3 = 2/3 và MRR@3 = (1 + 0,5 + 0)/3 = 0,5. Nếu một câu có nhiều tài liệu đúng, Recall@k của câu đó bằng số tài liệu đúng **khác nhau** trong k kết quả đầu chia cho tổng số tài liệu đúng của câu. Nếu mỗi câu chỉ có một tài liệu đúng, Recall@k trung bình bằng Hit@k. Hãy quy định trước cách xử lý câu không có đáp án để tránh chia cho 0.
 
+**Thử một hệ thống thận trọng quá mức.** Trong 10 câu, có 2 câu thiếu nguồn. Hệ thống từ chối cả 2 câu này cùng 3 câu đủ nguồn. Xem “cần từ chối” là lớp dương. Precision từ chối là 2/5, recall từ chối là 2/2. Độ phủ trả lời (coverage) là 5/10 dù chưa biết 5 câu trả lời đúng được bao nhiêu. Nếu hệ thống trả lời hết, precision từ chối [không xác định](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html) vì chưa từng từ chối. Ghi rõ mẫu số và quy ước thay vì âm thầm gán 0 hoặc 1.
+
 ## 4. Nếu chạy lại, kết quả có thay đổi không?
 
 Giữ nguyên input và lặp một số lần. Đo riêng tỷ lệ có ít nhất một lần thành công trong k lần và tỷ lệ cả k lần đều thành công. Nếu các lần độc lập, cùng xác suất thành công p = 0,8, ba lượt sẽ có ít nhất một thành công với xác suất 1 − 0,2³ = 0,992. Cả ba đều đúng chỉ đạt 0,8³ = 0,512. Lần chạy thực có thể tương quan. Ước lượng trực tiếp trên nhiều tác vụ thay vì mặc định độc lập.
@@ -71,7 +73,7 @@ Khi đã dùng lỗi trong tập kiểm tra để sửa hệ thống, bạn cầ
 
 ## Bài tập
 
-Bộ kiểm tra có 16 câu, gồm 11 câu trả lời được và 5 câu cần từ chối. Hệ thống trả lời 11 câu, đúng 8 câu. Trong 5 lần từ chối, có 2 lần từ chối đúng. Hãy tính tỷ lệ đúng trong số câu đã trả lời, precision và recall của quyết định từ chối. Bạn có phát hành nếu yêu cầu là mọi câu trả lời đều phải có đủ căn cứ không?
+Dùng kết quả của bản BM25 có ngưỡng trong [lab chính sách](../labs/policy-rag-vi/README.md). Bộ kiểm tra có 16 câu, gồm 11 câu trả lời được và 5 câu cần từ chối. Hệ thống trả lời 11 câu, đúng 8 câu. Trong 5 lần từ chối, có 2 lần từ chối đúng. Hãy tính tỷ lệ đúng trong số câu đã trả lời, precision và recall của quyết định từ chối. Bạn có phát hành nếu yêu cầu là mọi câu trả lời đều phải có đủ căn cứ không?
 
 <details><summary>Đáp án và giới hạn</summary>
 
@@ -96,3 +98,5 @@ Trong số các câu hệ thống đã trả lời, tỷ lệ đúng là 8/11. P
 **Đào sâu** · [Đo độ bất định của chênh lệch giữa hai phiên bản](../deep/evidence.md)
 
 **Kiểm tra sau bài** · Viết ba ca không đủ bằng chứng và chấm quyết định từ chối riêng. [Tự ôn 09](../practice/README.md) với lệnh `python3 practice/study.py --topic 09 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-09) hoặc chạy `python3 practice/solutions/run.py --topic 09` từ thư mục gốc.

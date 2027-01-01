@@ -67,11 +67,19 @@ print(order)
 
 B đứng thứ hai khi tìm theo từ khóa và thứ nhất khi tìm theo vector. A lần lượt đứng thứ nhất và thứ ba. B có tổng điểm RRF cao hơn dù ta chưa biết điểm gốc. Tuy nhiên, nếu cả hai cách tìm kiếm đều xếp một đoạn không phù hợp ở thứ hạng cao, RRF vẫn có thể đưa đoạn đó lên đầu. Hãy lưu kết quả của từng cách tìm để truy nguyên lỗi.
 
+**Từ “đúng” đang đếm gì?** Với danh sách `[D, C, A]` và hai tài liệu đúng `{A, C}`, hai vị trí đầu chứa một tài liệu đúng. Precision@2 là 1/2 vị trí, Recall@2 là 1/2 tài liệu cần tìm. Mở rộng lên ba vị trí thì precision thành 2/3, recall thành 2/2. Nếu không có tài liệu đúng trong phạm vi người hỏi, tách câu đó ra để chấm khả năng từ chối.
+
 ## 5. Từ tìm đúng tới trả lời đúng
 
 Khi câu trả lời sai, hãy kiểm tra ba khả năng. Tài liệu có thể chưa được lập chỉ mục, đoạn cần thiết có thể bị xếp quá thấp hoặc mô hình có thể suy diễn vượt quá bằng chứng. Thử đưa thẳng đoạn chuẩn do người chấm chọn vào ngữ cảnh. Nếu lỗi biến mất, hãy xem lại cách tìm kiếm và chọn đoạn đưa vào mô hình. Nếu lỗi vẫn còn, kiểm tra tài liệu, nhãn, chỉ dẫn và bước sinh câu trả lời. Một trích dẫn có thật chưa chắc đã chứng minh được điều mô hình khẳng định.
 
 Trong [lab chính sách](../labs/policy-rag-vi/README.md), có hai tài liệu cùng tên về bảng kê, một bên dùng CSV và bên kia dùng XLSX. Kiểm thử với cùng câu hỏi, đổi tổ chức trong danh tính tin cậy. Thử ngày cuối và đầu hai phiên bản chính sách liên tiếp.
+
+**Dựng hai danh sách cho bài tập 3.** [RRF](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion) cần các danh sách đầu vào. Lab đã có BM25. Bạn có thể tạo danh sách thứ hai chỉ bằng tiêu đề, không cần tải mô hình.
+
+1. Dùng tám câu trong [dev](../labs/policy-rag-vi/data/dev.jsonl). Đọc từng dòng JSON thành một đối tượng Python. Với mỗi câu, gọi `retrieve` trong [policy.py](../labs/policy-rag-vi/policy.py) lấy ba kết quả BM25 đầu nếu có. Lấy mã bằng `row[0]["doc_id"]`. Để xếp hạng tiêu đề, lọc **toàn bộ kho** bằng `visible` với đúng tổ chức và ngày của câu hỏi. Đổi `as_of` sang kiểu ngày bằng `date.fromisoformat` như trong hàm `retrieve`.
+2. Tính `len(set(words(question)) & set(words(title)))` với hai chuỗi văn bản. Bỏ điểm 0, xếp giảm dần theo điểm, hòa thì lấy mã tăng dần, giữ tối đa ba kết quả. Gộp hai danh sách bằng hàm trên với `k=10`. Đừng so trực tiếp điểm RRF với ngưỡng BM25 của lab.
+3. Cho cả hai cách trích nguyên văn đoạn hạng nhất khi có kết quả. Ghi mã trước và sau khi gộp rồi mới so với [nhãn dev](../labs/policy-rag-vi/data/dev.gold.jsonl). Đếm số câu tìm đúng ở hạng nhất và trong ba hạng đầu trên các câu có nguồn. Ghi riêng những câu cần từ chối.
 
 ## Tự làm
 
@@ -103,3 +111,5 @@ Câu đầu thiếu thông tin. Một đoạn cùng chủ đề API không cung 
 **Đào sâu** · [Từ BM25 đến hợp nhất thứ hạng và xếp hạng lại](../deep/retrieval.md)
 
 **Kiểm tra sau bài** · So truy vấn từ khóa và truy vấn theo ID khi tên tài liệu đổi. [Tự ôn 08](../practice/README.md) với lệnh `python3 practice/study.py --topic 08 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-08) hoặc chạy `python3 practice/solutions/run.py --topic 08` từ thư mục gốc.

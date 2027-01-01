@@ -24,7 +24,7 @@ python -c "import sys; print(sys.executable)"
 
 Trên Windows PowerShell, dùng `py -m venv .venv` và `.\.venv\Scripts\Activate.ps1`. Nếu không kích hoạt, có thể gọi trực tiếp `.venv/bin/python` trên macOS/Linux hoặc `.\.venv\Scripts\python.exe` trên Windows.
 
-Đường dẫn vừa in ra có chứa `.venv` không? Nếu có, bạn đang dùng Python trong môi trường ảo của dự án. Môi trường này giúp mỗi dự án dùng các gói riêng. Khi cần cài gói, chạy `python -m pip` để dùng đúng trình quản lý gói của phiên bản Python đang chạy. Ghi vào README phiên bản Python và các bước tạo lại môi trường.
+Kiểm tra đường dẫn vừa in ra có trỏ tới `.venv` của đúng dự án hay không. Chạy thêm `python -c "import sys; print(sys.prefix != sys.base_prefix)"`. Kết quả `True` [xác nhận Python đang chạy trong một môi trường ảo](https://docs.python.org/3/library/venv.html#how-venvs-work). Kiểm tra cả hai để tránh dùng nhầm môi trường ảo của dự án khác. Môi trường này giúp mỗi dự án dùng các gói riêng. Khi cần cài gói, chạy `python -m pip` để dùng đúng trình quản lý gói của phiên bản Python đang chạy. Ghi vào README phiên bản Python và các bước tạo lại môi trường.
 
 ## 2. Xác định đơn vị đếm
 
@@ -104,7 +104,7 @@ python count_tickets.py --keyword "hóa đơn" "Gửi hóa đơn" "Xin chào"
 python -m unittest -v count_tickets
 ```
 
-Khi `unittest` nạp mô-đun để chạy kiểm thử, điều kiện `__name__ == "__main__"` không thỏa mãn nên chương trình sẽ bỏ qua phần đọc tham số dòng lệnh. Bạn có thể dùng lại cùng một hàm đếm trong bài kiểm thử, trên dòng lệnh và sau này trong API. Thử chạy `python count_tickets.py --keyword " "` để xem thông báo lỗi. Khi đó chương trình trả về mã thoát khác 0.
+Khi `unittest` nạp mô-đun để chạy kiểm thử, điều kiện `__name__ == "__main__"` không thỏa mãn nên chương trình sẽ bỏ qua phần đọc tham số dòng lệnh. Bạn có thể dùng lại cùng một hàm đếm trong bài kiểm thử, trên dòng lệnh và sau này trong API. Thử chạy `python count_tickets.py --keyword " "` để xem thông báo lỗi. [Hàm `parser.error`](https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.error) ghi lỗi vào luồng lỗi và trả mã thoát 2. Gõ `echo $?` ngay sau lệnh đó trên macOS/Linux, hoặc `$LASTEXITCODE` trong PowerShell. So với lần chạy đầu cũng in số 2 nhưng kết thúc thành công với mã 0. Một số là kết quả đếm, số kia cho biết lệnh có chạy thành công hay không.
 
 ## 4. Lưu một thay đổi có thể xem lại
 
@@ -149,7 +149,7 @@ git commit -m "Count support messages matching a normalized phrase"
 
 ## Khi nào học tiếp?
 
-Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ được đếm một lần rồi viết một kiểm thử mà chương trình hiện tại chưa vượt qua. Khi bạn sửa được lỗi và chỉ ra chính xác những gì sắp lưu trong lần commit tiếp theo, bạn đã sẵn sàng học bài 02.
+Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ được đếm một lần rồi viết một kiểm thử mà chương trình hiện tại chưa vượt qua. Ví dụ, bổ sung yêu cầu báo `TypeError` với thông điệp “Cần chuỗi” nếu một phần tử là `None`. Dùng `self.assertRaisesRegex(TypeError, "Cần chuỗi")` trong khối `with`. Nếu chỉ kiểm tra loại lỗi, thư viện Unicode đã ném `TypeError` và test sẽ qua ngay cả khi bạn chưa xử lý đầu vào. Khi bạn sửa được lỗi và chỉ ra chính xác những gì sắp lưu trong lần commit tiếp theo, bạn đã sẵn sàng học bài 02.
 
 ## Đọc thêm
 
@@ -165,3 +165,5 @@ Hãy thử tạo lại môi trường, giải thích vì sao một tin chỉ đ�
 [← Tự đánh giá](../reference/diagnostic.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 02 →](02-data.md)
 
 **Kiểm tra sau bài** · Thêm test khoảng trắng, chữ hoa và ticket nhắc cùng từ hai lần. [Tự ôn 01](../practice/README.md) với lệnh `python3 practice/study.py --topic 01 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-01) hoặc chạy `python3 practice/solutions/run.py --topic 01` từ thư mục gốc.

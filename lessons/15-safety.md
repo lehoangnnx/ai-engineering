@@ -87,6 +87,8 @@ Lập danh mục dữ liệu cho cả đầu vào, cache, embedding, log, bản 
 
 Chất lượng trung bình có thể che khuất trải nghiệm của một nhóm. Giả sử tất cả yêu cầu trong mẫu đều cần nhân viên xử lý. Hệ thống nhận ra 95/100 yêu cầu viết có dấu và 15/20 yêu cầu viết không dấu. Recall gộp là 110/120, khoảng 91,7%. Nhóm không dấu đạt 75%, thấp hơn 20 điểm phần trăm. Mẫu chỉ có 20 trường hợp nên cần kiểm tra thêm bằng các cặp cùng ý nghĩa. Cung cấp cách yêu cầu nhân viên hỗ trợ cho mọi người ngay trong lúc điều tra.
 
+**Kiểm tra cache khi quyền thay đổi.** Cho cùng người dùng thuộc cả Sen và Mây. Hai nơi đều có tài liệu mã D nhưng nội dung khác nhau. Lưu câu trả lời cho một câu hỏi ở Sen vào cache, chuyển sang Mây và hỏi lại. Sau đó quay về Sen, thu hồi quyền đọc D nhưng cố tình giữ bản lưu. Kiểm tra cả văn bản lẫn nguồn ở hai lượt sau. [OWASP khuyến nghị kiểm tra quyền trên từng yêu cầu](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). Thêm tenant vào khóa cache chỉ xử lý được ca chuyển tổ chức.
+
 ## 5. Khi xảy ra sự cố
 
 Dừng đường xử lý có rủi ro, giữ khả năng chuyển sang nhân viên. Lưu bằng chứng tối thiểu theo quyền đã cấp, khoanh vùng phiên bản và phạm vi tác động. Thông báo đầu mối chịu trách nhiệm theo quy trình nội bộ. Chỉ mở lại sau khi xác minh bản sửa bằng dữ liệu mô phỏng và có người chịu trách nhiệm theo dõi.
@@ -120,3 +122,5 @@ Kiểm tra khóa dùng để lưu đệm câu trả lời, bước ghép ngữ c
 **Đào sâu** · [Quyền truy cập khi bộ nhớ đã cũ](../deep/memory.md)
 
 **Kiểm tra sau bài** · Viết test cache sau khi đổi tổ chức và thu hồi quyền. [Tự ôn 15](../practice/README.md) với lệnh `python3 practice/study.py --topic 15 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-15) hoặc chạy `python3 practice/solutions/run.py --topic 15` từ thư mục gốc.

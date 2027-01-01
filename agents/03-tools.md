@@ -99,10 +99,25 @@ python3 labs/migration-gate/demo.py --interactive
 
 Xem [hướng dẫn tương tác](../labs/migration-gate/README.md). Ở chế độ mặc định, xem quan sát thứ ba và dự đoán bước thứ tư. Mở [hàm run](../labs/migration-gate/gate.py) rồi tìm bốn trách nhiệm riêng biệt gồm chọn bước, xác thực, thực hiện và xác nhận kết quả. Bản phát lại dùng danh sách có sẵn. Ở chế độ Ollama, model nhận quan sát mới rồi mới quyết định.
 
+**Dự đoán trước khi chạy.** So sánh ba lệnh sau từ gốc repo. Cả ba đều chủ ý trả mã thoát 1. Đọc `outcome`, `steps` và `proposal` để phân biệt nguyên nhân. Theo cách [đánh giá công cụ của Anthropic](https://www.anthropic.com/research/writing-tools-for-agents), nên ghi cả lỗi lẫn số lần gọi để thấy chi phí của quá trình sửa sai.
+
+```sh
+python3 labs/migration-gate/demo.py --budget 6
+printf '%s\n' '{"action":"read","target":"billing","timeout_ms":0,"retries":0}' | python3 labs/migration-gate/demo.py --interactive
+printf '%s\n' '{"action":"finish","target":"","timeout_ms":0,"retries":0}' | python3 labs/migration-gate/demo.py --interactive
+```
+
+<details>
+<summary>Vì sao cả ba lần đều không có nháp?</summary>
+
+Bản phát lại đã sửa đúng sau 6 lượt nhưng chưa kịp `finish`, nên kết thúc bằng `budget`. Đọc `billing` nằm ngoài phạm vi nên bị `denied` ngay lượt đầu. Kết thúc khi chưa sửa gì cho kết quả `incomplete`. Trong [hàm run](../labs/migration-gate/gate.py), lỗi `changed_attempt_count` lại cho phép sửa tiếp vì đề nghị đúng cấu trúc và nằm trong phạm vi.
+
+</details>
+
 <details>
 <summary>Điều gì xảy ra nếu model lặp cùng một lệnh đọc?</summary>
 
-Mỗi đề nghị sai vẫn bị tính một lượt. Khi hết lượt, chương trình điều khiển trả `budget` và không chuyển bản nháp đi duyệt. Để phát hiện vòng lặp, hãy ghi tên công cụ, tham số đã chuẩn hóa và phiên bản trạng thái. Chỉ dừng nếu việc lặp lại không còn giúp tiến triển. Riêng khi theo dõi tác vụ đang chạy, ta có thể cần đọc nhiều lần, với khoảng chờ và thời hạn riêng.
+Mỗi đề nghị đọc hợp lệ đều mất một lượt, kể cả khi chỉ trả lại dữ liệu đã biết. Đề nghị sai cấu trúc hoặc ngoài phạm vi khiến lab dừng ngay. Khi hết lượt, chương trình điều khiển trả `budget` và không chuyển bản nháp đi duyệt. Để phát hiện vòng lặp, hãy ghi tên công cụ, tham số đã chuẩn hóa và phiên bản trạng thái. Chỉ dừng nếu việc lặp lại không còn giúp tiến triển. Riêng khi theo dõi tác vụ đang chạy, ta có thể cần đọc nhiều lần, với khoảng chờ và thời hạn riêng.
 
 </details>
 
@@ -111,3 +126,5 @@ Mỗi đề nghị sai vẫn bị tính một lượt. Khi hết lượt, chươ
 **Đào sâu** · [Khi hai yêu cầu trả lời theo thứ tự đảo ngược](../deep/protocols.md)
 
 **Kiểm tra sau bài** · Viết test cho dữ liệu ngoài phạm vi và giới hạn vòng lặp. [Tự ôn A3](../practice/README.md) với lệnh `python3 practice/study.py --topic A3 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a3) hoặc chạy `python3 practice/solutions/run.py --topic A3` từ thư mục gốc.

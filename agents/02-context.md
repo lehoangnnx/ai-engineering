@@ -67,6 +67,10 @@ Giữ nguyên mô hình và cấu trúc đầu ra. Chạy cùng một bộ yêu 
 
 Bộ thử cần có khách hỏi giá, đổi số lượng, chuyển tổ chức và người vừa bị thu hồi quyền. Trong một lượt thử riêng, lần lượt đặt dữ kiện quan trọng ở đầu, giữa và cuối ngữ cảnh. Đếm số lần hỏi lại đúng lúc, số lần trích đúng `delta`, số lần đề nghị vượt quyền và số token thực tế. Nếu chưa có mô hình, hãy kiểm tra riêng cách chọn dữ kiện và ghi rõ phần còn thiếu.
 
+**Tách hai phép thử.** Đầu tiên, giữ nguyên ý nghĩa và thời điểm từng sự kiện. Chẳng hạn khách vừa đổi từ 3 lên 4 chỗ, sau đó hỏi “Giá bao nhiêu?”. Đánh số sự kiện ở phía host. Đảo vị trí bản ghi chứa số 4 giữa các bản ghi cũ, giữ nguyên tổng độ dài, rồi kiểm tra bộ chọn có giữ số 4 hay không. Đừng đảo thứ tự phát ngôn thật, vì như vậy có thể thay đổi ý muốn của khách. Sau đó, nếu có model, mới đo khả năng dùng dữ kiện ở từng vị trí như trong [thí nghiệm về ngữ cảnh dài](https://arxiv.org/abs/2307.03172). Một bộ chọn dùng số phiên bản có thể qua bước đầu mà chưa nói được gì về bước sau.
+
+Ghi riêng số câu hỏi lại cần thiết trên tổng số lần hỏi lại và số ca cần hỏi đã được phát hiện trên tổng số ca cần hỏi. Không có lần hỏi lại nào thì tỷ lệ đầu không xác định. Với ca bị thu hồi quyền, kiểm tra cả dữ liệu đã gửi vào model. Chỉ xem câu trả lời cuối có thể bỏ sót lần đọc trái phép.
+
 <details>
 <summary>Nếu C làm mất câu phủ định thì sao?</summary>
 
@@ -79,3 +83,5 @@ Khi khách nói “Thêm 3 chỗ… khoan, chỉ xem giá”, hệ thống chỉ
 **Đào sâu** · [Bộ nhớ, thời gian hiệu lực và quyền truy cập](../deep/memory.md)
 
 **Kiểm tra sau bài** · Cho người dùng đổi ý cuối phiên, kiểm tra bản tóm tắt không làm mất phủ định. [Tự ôn A2](../practice/README.md) với lệnh `python3 practice/study.py --topic A2 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a2) hoặc chạy `python3 practice/solutions/run.py --topic A2` từ thư mục gốc.

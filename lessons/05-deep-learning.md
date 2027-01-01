@@ -98,6 +98,8 @@ print(round(loss(next_w1, next_w2), 5))   # 0.01445
 
 Cả hai gradient phải được tính ở cùng bộ tham số cũ. Nếu đổi $w_2$ trước khi tính $g_1$, ta sẽ kiểm tra hai điểm khác nhau. Với ReLU tại đúng 0, đạo hàm không tồn tại theo nghĩa thông thường. Tránh điểm gãy khi kiểm tra bằng sai phân.
 
+Thử đặt `w1 = 0` và giữ `w2 = 2`. Lệnh `assert` so sánh `g1` với `n1` sẽ thất bại. In hai giá trị ngay trước lệnh đó để tìm nguyên nhân. Nếu giảm `w1` một chút, ReLU vẫn cho 0 và mất mát giữ nguyên. Nếu tăng một chút, dự đoán thành $4w_1$, nên độ dốc bên phải tiến tới −4. Sai phân trung tâm lúc này xấp xỉ −2, còn điều kiện `a > 0` trong mã chọn 0. Sự bất đồng ở [điểm không khả vi](https://docs.pytorch.org/docs/main/generated/torch.autograd.gradcheck.gradcheck.html) chưa đủ để kết luận code sai. Thử lại ở hai điểm cách 0 xa hơn `eps`.
+
 ## 4. Từ ví dụ đơn đến vòng huấn luyện
 
 Một **lô nhỏ** (mini-batch) là nhóm mẫu dùng để ước lượng gradient. Một **epoch** thường là một lượt qua toàn bộ tập huấn luyện. Với 100 mẫu, mỗi lô tối đa 32 mẫu, ta có ba lô đủ 32 mẫu và một lô cuối chỉ có 4 mẫu. Nếu giữ cả lô cuối và cập nhật sau mỗi lô, ta có bốn lần cập nhật trong mỗi epoch.
@@ -117,7 +119,7 @@ Một **lô nhỏ** (mini-batch) là nhóm mẫu dùng để ước lượng gra
 
 1. Mạng phân loại tin nhắn trong bảng có bao nhiêu tham số học được, kể cả embedding và bias?
 2. Với $x=2$ và $w_1=-0.5$, gradient của cả hai trọng số trong ví dụ sẽ ra sao?
-3. Làm [bài thực hành mạng XOR](../labs/tiny-neural-net/README.md). Đổi một công thức đạo hàm rồi kiểm tra xem phép thử nào phát hiện lỗi đầu tiên.
+3. Làm [bài thực hành mạng XOR](../labs/tiny-neural-net/README.md). Mạng ở lab dùng tanh và mất mát trung bình trên bốn hàng. Với $h=\tanh(u)$, đạo hàm theo $u$ là $1-h^2$. Trong bản sao, bỏ hệ số này ở nhánh `dh`. Dự đoán những tham số bị ảnh hưởng, chạy riêng `test_gradients` rồi xem toàn bộ sai số bằng `python3 demo.py`. Khôi phục công thức trước khi so hai seed.
 
 <details>
 <summary>Lời giải và cách tự kiểm tra</summary>
@@ -146,3 +148,5 @@ Bạn có thể tự lập bảng kích thước, tính gradient qua hai tầng 
 [← Bài 04](04-ml.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 06 →](06-transformers.md)
 
 **Kiểm tra sau bài** · Tự kiểm một phần tử gradient của mạng XOR. [Tự ôn 05](../practice/README.md) với lệnh `python3 practice/study.py --topic 05 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-05) hoặc chạy `python3 practice/solutions/run.py --topic 05` từ thư mục gốc.

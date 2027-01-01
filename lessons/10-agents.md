@@ -92,6 +92,8 @@ assert len(calls) == 3
 
 Nếu các đề nghị được tạo lần lượt bằng một hàm sinh (generator), mỗi lần lấy phần tử kế tiếp bằng `next()` có thể khiến ứng dụng gọi mô hình và phát sinh chi phí. Vì vậy, vòng lặp phải kiểm tra số lượt còn lại trước khi lấy đề nghị tiếp theo. Khi đã dùng đủ ba lượt mà chưa có đáp án, hãy trả về `limit` ngay. Chỉ để kiểm tra còn dữ liệu hay không mà gọi thêm lần thứ tư cũng là vượt ngân sách.
 
+**Đếm cả đề nghị lẫn lần đọc.** Với tổ chức `may` trong ví dụ, hai đề nghị tra `A1` liên tiếp dẫn tới một lần đọc và kết quả `repeat`. Nếu lần thứ hai dùng `" A1 "`, hàm hiện tại đọc lần nữa vì hai chuỗi khác nhau. Khi hệ thống đơn hàng quy định khoảng trắng hai đầu không có ý nghĩa, hãy gọi `strip()` trước cả kiểm tra lặp và tra cứu, rồi từ chối mã rỗng. Không tự đổi chữ hoa thường nếu mã phân biệt chúng. Lặp một lệnh đọc sau khi trạng thái đã thay đổi cũng có thể cho kết quả mới. Ở đây ta chỉ xét một lượt trên dữ liệu cố định.
+
 Một lần gọi có thể kéo dài quá hạn, tiêu tốn nhiều token hoặc đề nghị nhiều thao tác cùng lúc. Khi triển khai, hãy đặt giới hạn riêng cho tổng thời gian, số lượt gọi, số token và số lần thay đổi dữ liệu. Lưu lý do dừng và chuyển việc cho nhân viên khi cần.
 
 ## 4. Trạng thái, ngữ cảnh, bộ nhớ và phê duyệt
@@ -104,6 +106,8 @@ Một lần gọi có thể kéo dài quá hạn, tiêu tốn nhiều token ho�
 Trong ví dụ hoàn tiền, người duyệt xác nhận một phiên bản cụ thể của bản nháp. Duyệt hoàn 30.000 đồng không có nghĩa là duyệt hoàn 300.000 đồng. Nếu người dùng sửa số tiền, hãy đưa bản nháp mới về trạng thái chờ duyệt. Ngay trước khi ghi, kiểm tra lại quyền và thời hạn phê duyệt theo đồng hồ của hệ thống. Nếu phê duyệt đã hết hạn, phải dừng.
 
 Bản lưu tiến độ (checkpoint) giúp ứng dụng tiếp tục công việc sau sự cố. Nhưng nếu dịch vụ bên ngoài đã ghi dữ liệu mà tiến trình dừng trước khi lưu kết quả, lần khôi phục có thể gửi lại cùng một lệnh. Hãy dùng mã yêu cầu gắn với đúng tổ chức và ý định, đối chiếu nội dung rồi kiểm tra xem bên nhận có hỗ trợ chống ghi trùng hay không. Nếu chưa xác định được kết quả, hãy đối soát trước khi quyết định bước tiếp theo.
+
+Trong [kịch bản A09](../labs/approval-agent/scenarios.json), cổng giả lập nhận hai lượt gọi nhưng ghi một giao dịch vì có lưu khóa. Nếu bỏ khả năng đó, khi mất phản hồi hãy ghi trạng thái “chưa rõ kết quả”, khóa thao tác ghi tiếp theo cho cùng ý định và tra biên nhận. Một kết quả tra cứu trống có thể do dữ liệu chưa cập nhật. Khi chưa đủ bằng chứng, chuyển người phụ trách đối soát. Xem [RFC 9110, mục 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) về điều kiện thử lại tự động.
 
 ## 5. Tách hai bộ kiểm tra
 
@@ -137,3 +141,5 @@ Số tiền có thể là đề xuất cho bản nháp. Câu khẳng định đ�
 **Đào sâu** · [Ghép phản hồi với đúng lượt gọi](../deep/protocols.md)
 
 **Kiểm tra sau bài** · Thêm test một model lặp truy vấn không tiến triển. [Tự ôn 10](../practice/README.md) với lệnh `python3 practice/study.py --topic 10 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-10) hoặc chạy `python3 practice/solutions/run.py --topic 10` từ thư mục gốc.

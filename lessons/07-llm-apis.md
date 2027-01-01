@@ -69,7 +69,11 @@ for bad in [valid.replace("false", '"false"'), valid.replace("false", "1"),
     raise AssertionError("Đã chấp nhận dữ liệu không hợp lệ")
 ```
 
+Thử bỏ `object_pairs_hook=unique_fields` rồi chạy lại. Với hai trường cùng tên `label`, [bộ đọc JSON của Python](https://docs.python.org/3/library/json.html#repeated-names-within-an-object) mặc định chỉ giữ giá trị cuối. Khi đã chuyển thành `dict`, kiểm tra `set(obj)` không còn thấy sự trùng lặp. Khôi phục hook, thêm trường `"team":"T2"` vào mẫu hợp lệ và kiểm tra trường thừa bị từ chối.
+
 Chuỗi `valid` trong ví dụ đáp ứng mọi yêu cầu về cấu trúc. Tuy nhiên, nếu khách viết “Bị trừ hai lần”, giá trị `requires_human` bằng `false` sẽ khiến hệ thống bỏ sót một giao dịch cần kiểm tra. Vì vậy, ta còn phải đối chiếu từng trường với nhãn tham chiếu và kiểm tra xem yêu cầu cuối cùng có đến đúng nơi hay không.
+
+**Ai được nhận ticket?** Giả sử cấu hình máy chủ ánh xạ `billing` sang nhóm T2. Người dùng hiện tại chỉ được chuyển đến T1. Giữ nguyên chuỗi `valid` và cho nó qua `validate`. Ngay trước khi chuyển, dịch vụ phải [kiểm tra quyền trên nhóm đích](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request) và dừng nếu T2 nằm ngoài phạm vi. Đổi quyền thử nghiệm sang T2 và kiểm tra lại. Như vậy bạn có hai ca cùng đầu ra mô hình, khác quyết định của dịch vụ.
 
 ## 4. Đặt ngân sách và xử lý lỗi
 
@@ -82,8 +86,8 @@ Giả sử cửa sổ chứa 8.192 token tính chung đầu vào và đầu ra, 
 
 ## 5. Thực hành
 
-1. Trong [lab phân loại](../labs/ticket-triage-evals/README.md), tạo bốn câu dev cùng chứa “đăng nhập”, nhưng chỉ hai câu là lỗi login. Viết trước nhãn cùng lý do.
-2. Chạy [lab model cục bộ](../labs/local-llm/README.md). So sánh việc kiểm tra hợp đồng bằng dữ liệu mô phỏng với đánh giá dự đoán từ model thật.
+1. Trong [lab phân loại](../labs/ticket-triage-evals/README.md), tạo riêng bốn câu dev cùng chứa “đăng nhập”, nhưng chỉ hai câu là lỗi login. Viết trước cả hai trường cùng lý do. Giữ chúng ngoài `data/dev.jsonl` vì lab dùng tệp đó để huấn luyện Naive Bayes. Thử gọi `triage.baseline(text)` trên từng câu.
+2. Chạy [lab model cục bộ](../labs/local-llm/README.md). Chạy mặc định bằng `python3 demo.py` trong thư mục lab. Tìm một phản hồi sai kiểu và một phản hồi đúng kiểu nhưng sai nội dung. Nêu thêm những gì cần đo khi dùng model thật. Phần chạy thật là tùy chọn nếu đã có dịch vụ và mô hình cục bộ phù hợp.
 3. Nếu 7/100 lượt model bị lỗi định dạng và mọi lỗi đều được người xử lý đúng, có thể báo model đúng 100% không?
 
 <details><summary>Gợi ý và lời giải</summary>
@@ -109,3 +113,5 @@ Trong 100 lượt, 7 lượt sai định dạng nên chỉ 93% đáp ứng yêu 
 [← Bài 06](06-transformers.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 08 →](08-retrieval.md)
 
 **Kiểm tra sau bài** · Viết test chặn trường thừa, kiểu sai và đối tượng hợp kiểu ngoài phạm vi. [Tự ôn 07](../practice/README.md) với lệnh `python3 practice/study.py --topic 07 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/basics.md#bai-07) hoặc chạy `python3 practice/solutions/run.py --topic 07` từ thư mục gốc.

@@ -4,6 +4,12 @@
 
 **Mục tiêu của buổi đầu** là tự tái hiện một lần agent báo thành công nhưng ghi sai, giải thích nguyên nhân bằng dữ liệu, rồi viết một test có thể phát hiện lỗi. Nếu bạn đã làm backend, hãy bắt đầu ở đây. Nếu chưa từng viết hàm hay chạy test, mở [bài 01](../lessons/01-python.md) và dùng `--track core` khi ôn.
 
+## Tự kiểm tra ở ba mức
+
+1. **Nhớ lại.** Chọn một bài trong [bản đồ](map.md) rồi tự trả lời câu ngắn. Chưa mở lời giải.
+2. **Làm lại.** Đóng bài, viết chương trình hoặc lập bảng quyết định từ đầu. Dùng [bài giải tương ứng](solutions/README.md) để so kết quả và giải thích mọi khác biệt.
+3. **Tìm lỗi trên bài mới.** Đổi một giả định. Sau A4 và R2, thử [bài cache](detect/README.md). Bộ chấm cho biết những phiên bản sai nào vẫn lọt qua dữ liệu kiểm thử của bạn.
+
 ## Buổi đầu cho software engineer · 90 phút
 
 Có thể dùng Git hoặc tải ZIP của repo. Chạy từ thư mục gốc với Python 3.9 trở lên, ưu tiên 3.12 hoặc 3.13. Không cần API key. Trên Windows thay `python3` bằng `py -3` nếu cần. Nếu đã có repo, bỏ qua hai dòng đầu.

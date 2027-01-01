@@ -191,6 +191,17 @@ Trong [báo cáo thí nghiệm](../projects/experiment.md), tách ba phép đo s
 
 **Qua bài khi** bạn tạo được một trường hợp trả đủ $k$ nhưng sai top $k$, một trường hợp đúng top $k$ nhưng thiếu căn cứ và một trường hợp buộc phải dừng vì quyền đã đổi.
 
+### Đóng băng mốc so sánh ở lần đọc nào?
+
+Giả sử lúc xếp hạng, Sen được phép xem A, B, C, D. Khi dựng câu trả lời, quyền xem B đã bị rút. Có hai phép kiểm khác nhau.
+
+1. **Đo thuật toán.** Đóng băng cùng tập tài liệu được phép, cùng phiên bản vector và cùng thứ tự khi bằng điểm tại lúc xếp hạng. So mốc chính xác và kết quả gần đúng trên tập đó.
+2. **Kiểm tra đầu ra.** Lấy lại quyền và phiên bản hiện hành trước khi trả. Bỏ đoạn B, mọi câu phụ thuộc vào B, trích dẫn và bản tóm tắt cũ có thể làm lộ B. Nếu không biết câu nào phụ thuộc vào đoạn nào, hủy cả câu trả lời đã lưu. Đánh giá lại xem câu hỏi còn đủ căn cứ để trả lời hay cần chuyển người.
+
+Nếu mốc chuẩn được dựng sau khi rút quyền, còn bản thử được lấy trước đó, chênh lệch có thể do hai ảnh chụp khác nhau. Hãy ghi mã phiên bản ở cả hai lần. Với [pgvector](https://github.com/pgvector/pgvector#filtering), thêm phiên bản extension và kế hoạch thực thi. Nếu chỉ biết câu SQL và số hàng trả về, chưa đủ căn cứ quy lỗi cho HNSW.
+
+Nếu đã tự giải được ba biến thể, hãy [viết ca kiểm thử để phát hiện lỗi trong bộ nhớ đệm](../practice/detect/README.md).
+
 ## Mở rộng · Đo trên PostgreSQL
 
 Dùng một phiên PostgreSQL riêng cho bài tập, đã có extension `vector` và quyền tạo bảng tạm. Mẫu SQL tạo sáu hàng như thí nghiệm đầu, lập chỉ mục HNSW trên bảng tạm rồi hoàn tác toàn bộ giao dịch. Dừng và kết thúc giao dịch bằng `ROLLBACK` nếu có lỗi. Giá trị `sen` chỉ là hằng số cho dữ liệu giả. Với ứng dụng thật, tham số phải đến từ phiên có thẩm quyền. Xem thêm [chính sách bảo vệ hàng của PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), nhất là trường hợp chủ bảng hoặc vai trò có quyền bỏ qua chính sách.
@@ -233,3 +244,5 @@ Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp b�
 ---
 
 **Tự ôn R2** · So kết quả sau lọc với tìm chính xác trong phạm vi được phép. Chạy `python3 practice/study.py --topic R2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r2) hoặc chạy `python3 practice/solutions/run.py --topic R2` từ thư mục gốc.

@@ -71,6 +71,8 @@ print(rate(speech, True), rate(speech, False))
 
 Hàng thứ `i` của bảng quy hoạch động biểu diễn chi phí khớp `i` đơn vị đầu tiên của tham chiếu với từng tiền tố dự đoán. Mỗi ô lưu chi phí nhỏ nhất trong ba phương án gồm xóa, chèn hoặc đối chiếu hai ký tự hay hai từ. Nếu hai đơn vị khớp nhau, bước đối chiếu không tốn thêm chi phí. Nếu khác, tính một lần thay thế. Chỉ cần giữ hai hàng. Ví dụ giọng nói có WER 25% và CER khoảng 6,67%. Để chấm cả tập, cộng số lỗi rồi chia tổng độ dài tham chiếu. Với tập chỉ có im lặng, báo riêng số lần sinh lời ngoài ý muốn.
 
+**Tách lỗi biểu diễn khỏi lỗi chính tả.** Giữ chuỗi chuẩn `"má"`. Thử `"ma\u0301"` (dấu sắc tách rời) và `"ma\u0300"` (dấu huyền tách rời) trong Python. So `errors(a, b) / len(a)` trước và sau khi chuẩn hóa cả hai vế. Theo [quy tắc chuẩn hóa Unicode](https://www.unicode.org/reports/tr15/), NFC đưa các biểu diễn tương đương về cùng dạng. Dấu huyền và dấu sắc vẫn khác nhau. Nếu bỏ dấu, ta có thể vô tình xóa chính lỗi cần đo.
+
 ## Buổi 3 · Ghép bằng chứng
 
 Tạo một bản ghi cho mỗi trường gồm giá trị, loại nguồn, ID tệp giả lập, vùng ảnh hoặc đoạn thời gian và trạng thái cần xác minh. Nếu mã đơn đọc được từ ảnh khác với mã đơn trong bản chép lời, giữ cả hai nguồn và yêu cầu xác nhận. Đo tỷ lệ mã chính xác, tỷ lệ tự xử lý và số lần hệ thống tự xử lý sai. Ghi lại ba lỗi tiêu biểu cùng nguyên nhân.
@@ -102,3 +104,5 @@ WER gộp là 3/20 = 15%. Trung bình tỷ lệ hai câu bằng 18,75% và trả
 [← Bài 18](18-system-design.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 20 →](20-research.md)
 
 **Kiểm tra sau bài** · Tạo mẫu tiếng Việt sai dấu và xem CER thay đổi sau chuẩn hóa. [Tự ôn 19](../practice/README.md) với lệnh `python3 practice/study.py --topic 19 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-19) hoặc chạy `python3 practice/solutions/run.py --topic 19` từ thư mục gốc.

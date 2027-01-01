@@ -97,9 +97,13 @@ Khi tích hợp SDK, hãy thử riêng lỗi ở tầng JSON-RPC, lỗi lúc ch�
 
 Ví dụ giao công việc tổng hợp 30 đơn bị lỗi. Lưu mã yêu cầu nội bộ liên kết với task ID. Nếu mất kết nối sau khi nhận ID, tra trạng thái tác vụ trước khi phát lệnh mới. Nếu được yêu cầu bổ sung phạm vi ngày, kiểm tra ngày hợp lệ và chỉ chia sẻ trường cần thiết. Khi nhận báo cáo, kiểm tra nó có đúng kỳ và đúng tổ chức trước khi trả cho người dùng.
 
+Khi mất kết nối, phân biệt ba mốc trên nhật ký. Lúc 10:00 client ngừng chờ. Lúc 10:01 client gửi yêu cầu hủy. Lúc 10:02 server trả trạng thái cuối. Trong ba mốc này, chỉ mốc cuối cho biết tác vụ kết thúc thế nào. Theo [A2A, mục Cancel Task](https://a2a-protocol.org/latest/specification/), tác vụ có thể đã hoàn tất trước khi yêu cầu hủy tới nơi. Kiểm tra riêng những tác động đã xảy ra.
+
 ## Bài thực hành và tự kiểm
 
-1. Bọc hàm `lookup(arguments, tenant, db)` ở mục 3 của bài này bằng SDK MCP chính thức trong môi trường thử riêng. Chỉ công bố tool đọc. Ghi phiên bản SDK, transport và giao thức sử dụng. Xem mẫu trong tài liệu chính thức trước khi cài vì giao diện có thể thay đổi.
+**Bắt đầu với Python chuẩn.** Chạy `python3 deep/mcp/demo.py --wire` từ gốc repo. Tìm yêu cầu số 4 và 5. Demo dùng stdio và một phần giao thức 2026-07-28. Đối chiếu trường `result.isError` với `result.structuredContent.status`. Hãy giải thích vì sao hai lần đều không nhận được dữ liệu đơn hàng nhưng chỉ một lần báo lỗi công cụ.
+
+1. Tạo một hàm đóng gói `lookup` sao cho người gọi chỉ nhập `order_id`. Truyền `tenant` và `db` lúc đăng ký công cụ. Chạy được bước này với thư viện chuẩn. Khi có Python 3.11 trở lên và môi trường thử riêng, hãy làm thêm [bài tích hợp SDK chính thức](../deep/mcp/README.md#sdk). Ghi riêng phiên bản gói, cách kết nối và phiên bản giao thức đã thương lượng.
 2. Giữ dữ liệu và trạng thái phiên không đổi sau khi tra cứu. Trong [lab phê duyệt](../labs/approval-agent/README.md), hành động cùng tên có thể làm thay đổi bản nháp và trạng thái, nên không dùng nó làm hàm chỉ đọc. Viết ba kiểm tra hợp đồng cho danh sách tool, tham số thừa và đối tượng không thuộc tenant.
 3. Một tác vụ đã chạy ở dịch vụ từ xa, nhưng client đã hủy chờ. Có thể báo tác vụ đã dừng không?
 
@@ -125,3 +129,5 @@ Không thể suy ra trạng thái từ xa từ việc client ngừng chờ. Gử
 [← Bài 10](10-agents.md) · [Lộ trình](../paths/README.md) · [Thuật ngữ](../reference/glossary.md) · [Bài 12 →](12-services.md)
 
 **Kiểm tra sau bài** · Bọc hàm đọc và chứng minh tenant không do model truyền vào. [Tự ôn 11](../practice/README.md) với lệnh `python3 practice/study.py --topic 11 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-11) hoặc chạy `python3 practice/solutions/run.py --topic 11` từ thư mục gốc.

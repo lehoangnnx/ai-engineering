@@ -55,9 +55,13 @@ Khi cho phép tối đa ba lượt đọc mỗi câu, `fixed`, `fixed_stop`, `by
 
 Nếu đơn hàng đã cung cấp mã chính sách đáng tin cậy, hãy thử tra trực tiếp trong cơ sở dữ liệu, kiểm tra thời hạn và đối chiếu mã cũ với mã mới tại nguồn. Khi khách không có mã đơn, thông tin nằm rải rác hoặc thuật ngữ có nhiều cách hiểu, có thể cho mô hình chọn giữa `ask_user`, `search_by_name`, `lookup_code` và `stop`. Máy chủ chịu trách nhiệm kiểm tra quyền và xác nhận đã có đủ căn cứ để trả lời. Khi lần theo mã chuyển tiếp, cần giới hạn số bước và phát hiện trường hợp quay lại mã đã gặp.
 
+**Từ chối đúng vì lý do nào?** Trong [SQuAD 2.0](https://aclanthology.org/P18-2124/), có câu hỏi mà đoạn văn không đủ thông tin để trả lời. Với nhiều lượt truy xuất, còn phải phân biệt không có căn cứ trong kho với chưa tìm được căn cứ trong số lượt cho phép. Chạy `python3 labs/agentic-rag/demo.py --show R06 --budget 1`. Cách `adaptive` chưa thấy thẻ PW, còn `one` đã đọc được cả hai phiên bản chồng lấn. Cả hai cùng từ chối, nhưng chỉ `one` có bằng chứng để báo xung đột chính sách. Đổi ngân sách thành 2 rồi xem lại lý do từ chối của `adaptive`.
+
 ### Bài nộp
 
 Giữ nguyên 14 ca làm tập phát triển. Soạn trước 8 ca mới gồm hai ca cho mỗi nhóm đổi tên, mã cũ, chính sách chồng lấn và cùng mã đơn khác tenant. Ghi rõ nhãn, nguồn được phép và ca cần dừng. Chốt bộ điều khiển rồi mới chấm. Báo riêng tỷ lệ trả lời có căn cứ, tỷ lệ từ chối đúng, số câu đáng lẽ trả được nhưng bỏ qua, lượt và hồ sơ. Không công bố tỷ lệ 14/14 như dự báo chất lượng trên dữ liệu mới.
+
+Để làm bài mà vẫn giữ bộ gốc, dùng `corpus, questions = load()` trong bản sao của [lab](../labs/agentic-rag/demo.py), thêm đơn vào `corpus` trong bộ nhớ rồi tạo danh sách câu hỏi và nhãn riêng. Một câu chỉ được tính là có căn cứ khi quyết định và toàn bộ nguồn đều đúng. Chia số đó cho số câu đã trả lời. Nếu mẫu số bằng 0, ghi “không xác định”. Đếm bỏ sót bằng cách lọc các ca có nhãn khác `abstain` nhưng dự đoán là `abstain`. Kiểm cả trace xem có đọc nhầm đơn cùng mã ở tổ chức khác hay không.
 
 <details>
 <summary>Vì sao “trích dẫn đúng 100%” có thể đi với một trợ lý kém?</summary>
@@ -73,3 +77,5 @@ Cách tìm một lượt chỉ trả lời 4 câu, cả 4 đều dẫn nguồn �
 **Đào sâu** · [HNSW và giới hạn khi lọc kết quả](../deep/retrieval-lab.md)
 
 **Kiểm tra sau bài** · Đổi tên sản phẩm trong bộ giả rồi chỉ ra chiến lược nào đổi kết quả. [Tự ôn A4](../practice/README.md) với lệnh `python3 practice/study.py --topic A4 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a4) hoặc chạy `python3 practice/solutions/run.py --topic A4` từ thư mục gốc.

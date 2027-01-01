@@ -60,9 +60,13 @@ print("Phút tiết kiệm:", minutes_saved(100, 20, 90))
 
 Nhóm tiết kiệm được 190 phút mỗi tuần. Để biết có đáng đầu tư, hãy so giá trị thời gian đó với chi phí API, hạ tầng và việc khắc phục sai sót. Nếu phải làm lại 52 lần, nhóm sẽ tốn nhiều hơn cách thủ công 2 phút. Chỉ một lần cấp chỗ nhầm tổ chức cũng đủ để dừng phát hành, dù tiết kiệm được bao nhiêu thời gian.
 
+**Tìm ngưỡng trước khi chọn agent.** Với giả định trên, mỗi tuần còn `310 − 6 × số lượt làm lại` phút. Ở 51 lượt chỉ còn 4 phút. Nếu dùng một hàm đã xử lý đúng các yêu cầu có đủ trường, hãy đo riêng số yêu cầu mơ hồ còn lại. Thời gian tiết kiệm trên phần việc đó mới giúp quyết định có đáng thêm model hay không. Đây là cách áp dụng [khuyến nghị bắt đầu từ giải pháp đơn giản của Anthropic](https://www.anthropic.com/research/building-effective-agents).
+
 ## 4. Bài nộp
 
 Chọn một việc thường làm và quan sát ít nhất một lượt từ đầu tới cuối. Ghi lại ai làm việc này, bao lâu một lần, vướng ở đâu, cần dữ liệu gì và làm sao biết đã xong. Xác định việc bị cấm, cách khôi phục nếu sai và mức đầu tư chấp nhận được. Làm thủ công hoặc dùng quy tắc cố định trên 10 tình huống được phép sử dụng, trong đó có ba tình huống cần dừng. Phân biệt thời gian đo được với ước tính trên dữ liệu giả.
+
+Với mỗi tình huống, ghi bốn cột gồm đầu vào, kết quả mong đợi, kết quả quan sát và lý do sai nếu có. Chốt hai cột đầu trước khi chạy. Nếu không có dữ liệu thật được phép dùng, dựng trọn một lượt giả từ yêu cầu đến khi kiểm tra nháp. Báo riêng số việc làm đúng và số lần dừng đúng. Một chương trình luôn từ chối có thể đạt cả ba ca cần dừng.
 
 <details>
 <summary>Đề mẫu và cách phản biện</summary>
@@ -74,3 +78,5 @@ Chọn một việc thường làm và quan sát ít nhất một lượt từ �
 **Qua bài khi** một người khác có thể lấy cùng đầu vào, chấm được kết quả và biết khi nào bạn sẽ bỏ phương án dùng agent.
 
 **Kiểm tra sau bài** · Đo một việc thật hoặc ghi rõ dữ kiện giả. Đề xuất điều kiện giữ bản thủ công. [Tự ôn A1](../practice/README.md) với lệnh `python3 practice/study.py --topic A1 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a1) hoặc chạy `python3 practice/solutions/run.py --topic A1` từ thư mục gốc.

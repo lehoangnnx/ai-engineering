@@ -93,6 +93,10 @@ Lấy tenant từ ngữ cảnh đã xác thực. Giới hạn truy vấn bằng 
 
 Trong [lab chính sách](../labs/policy-rag-vi/README.md), cần lọc trước khi xếp hạng. Cache còn phải phân biệt phạm vi quyền, ngày tra cứu và phiên bản tài liệu. Khi thay đổi quyền, vô hiệu hóa kết quả cũ. Worker chạy muộn phải xác nhận lại quyền trước hành động nhạy cảm. Áp hạn mức theo tổ chức để một đợt nhập dữ liệu lớn không chiếm hết công suất.
 
+**Hàng đợi đầy vào lúc nào?** Trước khi nhận việc mới, có thể giới hạn số việc chưa hoàn tất của mỗi tổ chức. Kiểm tra và giữ chỗ trong cùng giao dịch để hai yêu cầu đồng thời không cùng lấy chỗ cuối. Sau khi đã lưu ticket và outbox, nếu hàng đợi từ chối nhận, giữ sự kiện để phát lại. Theo dõi cả tuổi của bản ghi outbox chưa phát lẫn thời gian chờ trong hàng đợi.
+
+Luân phiên lấy một việc từ mỗi tổ chức đang chờ là một cách thử với các việc có chi phí gần nhau. Nếu một bên gửi toàn tệp dài, so thêm số token và thời gian chờ mỗi bên. [Amazon SQS fair queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) ưu tiên nhóm ít chiếm công suất khi có tranh chấp. Cơ chế này không áp hạn mức cứng cho từng tổ chức.
+
 ## 5. Tính số worker
 
 Giả sử mỗi công việc mất trung bình 2 giây. Mỗi worker chỉ xử lý một việc tại một thời điểm. Nếu cứ mỗi giây lại có 12 việc mới, trung bình sẽ có 12 × 2 = 24 worker bận. Để duy trì mức sử dụng 75%, ta cần 24 / 0,75 = 32 worker. Nếu kết quả không nguyên thì làm tròn lên.
@@ -130,3 +134,5 @@ Công suất hữu dụng vẫn không vượt 10 job/giây. Hàng đợi tăng 
 **Đào sâu** · [Đối soát sau khi nhận sự kiện sai thứ tự](../deep/workflows-lab.md)
 
 **Kiểm tra sau bài** · Vẽ luồng khi hàng đợi đầy và chính sách công bằng giữa các tổ chức. [Tự ôn 18](../practice/README.md) với lệnh `python3 practice/study.py --topic 18 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-18) hoặc chạy `python3 practice/solutions/run.py --topic 18` từ thư mục gốc.

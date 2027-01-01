@@ -52,22 +52,31 @@ Thử coi bài toán như một phép biến đổi dữ liệu thuần túy. D�
 
 ```python
 from decimal import Decimal
+import re
 
 def migrate(seconds, total):
-    ms = Decimal(seconds) * 1000
     if type(total) is not int or not 1 <= total <= 11:
         return None
-    if not ms.is_finite() or not 0 < ms <= 60000 or ms != ms.to_integral_value():
+    if type(seconds) is not str or len(seconds) > 64:
         return None
-    return {"timeout_ms": int(ms), "retries": total - 1}
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", seconds):
+        return None
+    numerator, denominator = Decimal(seconds).as_integer_ratio()
+    ms, remainder = divmod(numerator * 1000, denominator)
+    if remainder or not 0 < ms <= 60000:
+        return None
+    return {"timeout_ms": ms, "retries": total - 1}
 
 assert migrate("1.25", 3) == {"timeout_ms": 1250, "retries": 2}
 assert migrate("0.08", 1) == {"timeout_ms": 80, "retries": 0}
 assert migrate("0.0005", 1) is None
 assert migrate("1", True) is None
+assert migrate("1." + "0" * 28 + "1", 1) is None
+assert migrate("1e5", 1) is None
+assert migrate("60", 11) == {"timeout_ms": 60000, "retries": 10}
 ```
 
-Hàm giả định đầu vào là chuỗi số thập phân hợp lệ với độ chính xác như các ví dụ trong bài. Khi đọc tệp bên ngoài, cần kiểm tra định dạng và giới hạn độ dài đầu vào. Nếu đã biết đầy đủ quy tắc chuyển đổi, viết một hàm chuyên dụng sẽ dễ kiểm thử hơn. Agent hữu ích khi cần tìm các tệp liên quan, đối chiếu nhiều phiên bản tài liệu và giải thích ngoại lệ cho người quyết định.
+Vì sao dùng phép chia lấy dư? Với độ chính xác mặc định, phép nhân `Decimal("1." + "0" * 28 + "1") * 1000` có thể làm tròn thành đúng 1.000 trước khi ta kiểm tra phần lẻ. [Decimal.as_integer_ratio()](https://docs.python.org/3/library/decimal.html#decimal.Decimal.as_integer_ratio) chuyển số thành phân số chính xác. Phép chia số nguyên còn dư nghĩa là không thể giữ nguyên timeout. Hàm trên chỉ nhận chuỗi thập phân thông thường dài tối đa 64 ký tự, không nhận dạng số mũ. Đây là giới hạn của ví dụ. Bộ kiểm tra trong lab chỉ dùng các giá trị mẫu ngắn. Nếu đã biết đầy đủ quy tắc chuyển đổi, viết một hàm chuyên dụng sẽ dễ kiểm thử hơn. Agent hữu ích khi cần tìm các tệp liên quan, đối chiếu nhiều phiên bản tài liệu và giải thích ngoại lệ cho người quyết định.
 
 ## 4. Bài kiểm tra hai phiên · 60–90 phút
 
@@ -89,3 +98,5 @@ Mục tiêu là bảo toàn số lần gửi. Hai cấu hình mẫu đạt trên
 **Đào sâu** · [Kiểm thử ranh giới giữa client và máy chủ](../deep/mcp/README.md)
 
 **Kiểm tra sau bài** · Viết kiểm tra cho bản vá đúng kiểu nhưng đổi hành vi. [Tự ôn A7](../practice/README.md) với lệnh `python3 practice/study.py --topic A7 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a7) hoặc chạy `python3 practice/solutions/run.py --topic A7` từ thư mục gốc.

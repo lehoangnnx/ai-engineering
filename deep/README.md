@@ -13,6 +13,8 @@
 | GPU sinh nhiều token hơn nhưng người dùng phải đợi lâu hơn | [I1 · Dung lượng KV và chia sẻ tiền tố](serving.md) | [I2 · Lập lịch và số yêu cầu đúng hạn](serving-lab.md) | Phép tính dung lượng và bảng so sánh cùng một tải |
 | Điểm tăng nhưng chưa đủ căn cứ phát hành | [E1 · So sánh ghép cặp và bootstrap](evidence.md) | [E2 · Đo sai số của bộ chấm](judges.md) | Hai cách tính trọng số, ma trận lỗi và quyết định có căn cứ |
 
+Sau khi thử một cặp bài, xem [bảng đối chiếu chuyên sâu](../practice/solutions/advanced.md). Để tự kiểm tra khả năng thiết kế test trên tình huống khác, làm [bài phát hiện lỗi cache](../practice/detect/README.md).
+
 ## Một kỹ thuật dẫn tới câu hỏi nào tiếp theo?
 
 Ví dụ, việc chọn embedding chỉ giải quyết một phần bài toán tra cứu. Khi câu hỏi có mã sản phẩm, bạn cần kiểm tra cả tìm theo từ khóa. Khi kết hợp hai danh sách, phải chọn cách tính hạng. Khi tăng kích thước kho, phải đo lượng bằng chứng bị bỏ sót do tìm gần đúng và do lọc quyền. Mỗi bước thay đổi một giả định và cần một phép đo riêng.

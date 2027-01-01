@@ -80,6 +80,8 @@ flowchart TD
 
 Đặt ràng buộc duy nhất trên cặp mã tổ chức và khóa nghiệp vụ để hai yêu cầu đồng thời không tạo hai công việc cho cùng một thao tác. Trong cùng giao dịch, lưu cả công việc lẫn sự kiện cần gửi vào bảng outbox. Sau sự cố, tiến trình phát sự kiện có thể gửi lại nên bên nhận cần nhận biết bản trùng. Nếu một dịch vụ khác thực hiện thao tác ghi, ràng buộc tại cơ sở dữ liệu của bạn chưa đủ để ngăn dịch vụ đó ghi hai lần.
 
+**Thử ngắt ở hai thời điểm.** Dùng cùng khóa K, cùng số tiền và hai cơ sở dữ liệu rỗng độc lập. Lần thứ nhất, buộc giao dịch rollback trước commit. Lần thứ hai, bỏ phản hồi sau commit. Cả hai đều báo timeout ở client. Dự đoán số dòng ở phía nhận ngay sau lỗi và sau khi gửi lại K. Thử đổi số tiền nhưng giữ K. Ghi rõ bên nào có quyền kiểm tra sổ. Xem cách [AWS gắn khóa với ý định của bên gọi](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+
 ## Bài tập
 
 1. Ba tầng đều cho 3 lần thử **tính cả lần đầu**. Trong tình huống xấu nhất một request tạo bao nhiêu lần gọi cuối?
@@ -110,3 +112,5 @@ Có thể lên tới 3 × 3 × 3 = 27. Chỉ cho phép một tầng thử lại 
 **Đào sâu** · [Giữ nhất quán giữa cơ sở dữ liệu và hàng đợi](../deep/workflows.md)
 
 **Kiểm tra sau bài** · Mô phỏng lỗi trước và sau commit trên cùng một đầu vào. [Tự ôn 12](../practice/README.md) với lệnh `python3 practice/study.py --topic 12 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-12) hoặc chạy `python3 practice/solutions/run.py --topic 12` từ thư mục gốc.

@@ -78,6 +78,8 @@ Trong thời gian còn có thể phải quay lại bản cũ, hãy giữ hai ch�
 
 Khi có sự cố, dừng mở rộng, chuyển lưu lượng về bản đã xác minh, chạy lại các truy vấn từng gây lỗi và so sánh số liệu vận hành. Kubernetes có thể hoàn tác template của Pod. Nó không tự phục hồi chỉ mục hay cơ sở dữ liệu bên ngoài. Nếu dữ liệu cũ không được phép phục hồi, vô hiệu hóa tính năng liên quan và dựng lại chỉ mục từ nguồn hợp lệ.
 
+**Phép thử khôi phục.** Chọn một truy vấn và ghi trước các trường cần khớp gồm mã tài liệu, phiên bản, tenant và ngày hiệu lực. Giữ quyền và dữ liệu hợp lệ cố định trong lần thử. Đổi chỉ mục, chạy lại truy vấn, sau đó phục hồi bộ phiên bản cũ và chạy lần thứ ba. So từng trường với lần đầu. Hit@3 có thể trở về mức cũ dù một tài liệu sai phạm vi vẫn còn trong top 3. Ghi ID đã phân giải vì [bí danh trong MLflow có thể trỏ sang bản khác](https://mlflow.org/docs/latest/ml/model-registry/).
+
 ## 5. Phân biệt drift với lỗi phát hành
 
 **Data drift** là thay đổi phân phối đầu vào, chẳng hạn tỷ lệ câu hỏi về hóa đơn tăng từ 10% lên 35%. **Concept drift** xảy ra khi quan hệ giữa đầu vào và nhãn đúng thay đổi. Chẳng hạn, theo quy định mới, tất cả đề nghị hủy gói đều phải chuyển cho nhân viên xử lý. Muốn kiểm tra nhận định thứ hai cần nhãn cập nhật hoặc căn cứ nghiệp vụ. Khi chất lượng giảm ngay sau một lần đổi index, hãy so sánh cùng truy vấn trên hai bản trước khi kết luận dữ liệu đã đổi.
@@ -111,3 +113,5 @@ Dừng canary và cô lập đường truy xuất lỗi. Kiểm tra phạm vi �
 **Đào sâu** · [Kiểm tra sai số của chính bộ chấm](../deep/judges.md)
 
 **Kiểm tra sau bài** · Lập manifest phiên bản, thử quay lại một bản đo đã biết. [Tự ôn 13](../practice/README.md) với lệnh `python3 practice/study.py --topic 13 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-13) hoặc chạy `python3 practice/solutions/run.py --topic 13` từ thư mục gốc.

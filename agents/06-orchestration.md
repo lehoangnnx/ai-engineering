@@ -77,11 +77,15 @@ Ví dụ hai nhánh mất 4 và 6 giây. Tuần tự mất 10 giây. Song song t
 
 Trong [nghiên cứu của Google về 180 cấu hình](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), phối hợp giúp một số bài phân rã được nhưng làm kém đi các bài tuần tự như PlanCraft trong thí nghiệm. Đối chiếu [Anthropic Research](field-cases.md) và [Meta](coding-cases.md). Một bên tìm nhiều hướng độc lập, bên kia cố định thứ tự và chỉ giao phần đặc thù. Không suy ra cần một số agent cố định.
 
+Khi trích kết quả, ghi phiên bản nghiên cứu. [Bản đầu](https://arxiv.org/abs/2512.08296v1) và bài giới thiệu trên dùng 180 cấu hình, 4 bộ thử. [Bản thứ ba](https://arxiv.org/abs/2512.08296v3) báo cáo 260 cấu hình, 6 bộ thử. Các số đếm mô tả phạm vi thí nghiệm của từng bản.
+
 ### Bài thực nghiệm
 
 1. Lập 6 nhiệm vụ cần so ba nguồn độc lập và 6 nhiệm vụ buộc đọc A để biết ID của B. Dành thêm ca chưa xem cho lần chấm cuối.
 2. So một workflow, một agent và bộ điều phối có hai nhánh. Dùng cùng snapshot công cụ, phiên bản model và tổng ngân sách. Nếu 12 lượt đọc, có thể chia 5 + 5 và giữ 2 lượt đối soát. Tính cả chi phí điều phối và lượt hết hạn.
 3. Với từng nhóm nhiệm vụ, ghi số kết quả đúng, nguồn hợp lệ, số lần gọi trùng, độ trễ đo được, tổng chi phí, lỗi khi ghép và số việc cần người xử lý. Ghi rõ nếu thời gian chỉ là số liệu mô phỏng.
+
+**Thêm một đối chứng khi phát hiện chênh lệch.** Nếu một agent biết thử lại khi gặp phiên bản cũ còn workflow thì không, hãy cho workflow đọc lại đúng một lần rồi so tiếp. Nếu chênh lệch biến mất, bạn vừa tìm ra một quy tắc hữu ích. Tương tự, thử hai hàm chạy song song trước khi quy thời gian tiết kiệm được cho hai agent. Tách số lần gọi lại cùng truy vấn khỏi số phản hồi trùng ID. Có thể một lần gọi trả hai phản hồi, hoặc hai lần đọc cần thiết mới lấy được phiên bản đúng.
 
 <details>
 <summary>Một nhánh hết hạn. Có nên dùng kết quả còn lại?</summary>
@@ -95,3 +99,5 @@ Nếu người dùng cần so sánh, có thể trả phần đã có, ghi rõ ph
 **Đào sâu** · [Đo độ nhạy với cách chọn công việc](../deep/evidence.md)
 
 **Kiểm tra sau bài** · Thiết kế cách ghép kết quả có nhánh trả sai phiên bản. [Tự ôn A6](../practice/README.md) với lệnh `python3 practice/study.py --topic A6 --quiz` từ gốc repo.
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/agents.md#bai-a6) hoặc chạy `python3 practice/solutions/run.py --topic A6` từ thư mục gốc.

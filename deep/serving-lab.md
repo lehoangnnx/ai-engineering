@@ -201,6 +201,14 @@ vllm bench serve --base-url http://127.0.0.1:8000 \
 
 Khi so cấu hình, giữ lại phiên bản phần mềm, mô hình, bộ tách token, phần cứng, phân bố độ dài và cách phát tải. Chạy lặp, đảo thứ tự cấu hình, đo cả tải đều lẫn tải dồn. Với bộ nhớ đệm, ghi riêng chi phí chuẩn bị và thời gian duy trì. Chỉ nên công bố kết quả sau khi đối chiếu cả chất lượng trên tác vụ thật.
 
+### Kiểm tra phép đo trước khi chỉnh tham số
+
+Đang có tám người mới. Một người cũ vừa nhận token đầu ở mốc 0. Nếu bắt đầu đo từ mốc này, số token được **sinh thêm** khi mọi người hoàn tất là $8 × 64 + 63 = 575$. Dùng số 576 sẽ đếm cả token của phiên cũ đã có trước khi thử.
+
+Với người cũ, biết thời điểm nhận token đầu chưa đủ để suy ra thời gian chờ token đầu (TTFT) vì chưa có mốc gửi yêu cầu. Hãy chấm riêng khả năng **tiếp tục phục vụ** bằng thời gian trung bình mỗi token tiếp theo và khoảng ngắt dài nhất. Nếu đã vi phạm một trong hai, có thể kết luận phiên này trượt dù chưa biết TTFT. Nếu cả hai đều đạt, chỉ kết luận về giai đoạn đang đọc.
+
+Tách đơn vị “token mỗi giây” và “người được phục vụ đúng hạn”. [Tài liệu tối ưu của vLLM](https://docs.vllm.ai/en/stable/configuration/optimization/) mô tả quan hệ giữa ngân sách xử lý mỗi lượt, thời gian tới token đầu và thời gian giữa các token. Bộ mô phỏng trong bài không dự báo giá trị cụ thể trên GPU của bạn.
+
 ## 5. Bài chuyển giao · Người dùng đã bắt đầu đọc từ trước
 
 Sửa bộ mô phỏng để có một phiên vừa nhận token đầu ở mốc 0, còn phải nhận thêm 63 token. Ngay sau đó tám yêu cầu mới đến cùng lúc. So mức 1.024 và 8.192. Đo khoảng ngắt đầu của người đang đọc và số người mới đạt. Giữ riêng hai nhóm khi báo cáo.
@@ -221,3 +229,5 @@ Kết quả còn cho thấy một điểm dễ bỏ qua. Ở mức 1.024, khoả
 ---
 
 **Tự ôn I2** · Tìm cấu hình tăng thông lượng nhưng giảm số yêu cầu đúng hạn. Chạy `python3 practice/study.py --topic I2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
+
+Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-i2) hoặc chạy `python3 practice/solutions/run.py --topic I2` từ thư mục gốc.
