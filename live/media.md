@@ -51,6 +51,8 @@ Dòng đủ sai 1/11 ký tự, khoảng 9,09%. Nếu chỉ xét trường mã, s
 
 </details>
 
+**So với máy khác.** [Lần đo gốc và ba kết quả đã lưu](results.md) giúp bạn so riêng phần mã đơn và phần chép lời. Hai máy có thể khác nhau chỉ ở dấu chấm cuối câu. Hàm chấm ở đây giữ dấu câu, vì vậy hãy xem cả bản chép gốc khi giải thích chênh lệch CER.
+
 ## Khi kết quả khác dự kiến
 
 Điểm thấp hoặc bản chép rỗng vẫn là kết quả đo. Khi gặp lỗi thực thi, chương trình dừng với mã khác 0. Dòng JSON trên stderr cho biết bước `stage`, loại lỗi `error` và danh sách `frames` gồm tên tệp, số dòng và tên hàm. Đọc từ cuối danh sách để tìm vị trí phát sinh lỗi. Chương trình bỏ nội dung ngoại lệ vì thông báo tải tệp có thể chứa URL tạm.

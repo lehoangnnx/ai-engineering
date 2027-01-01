@@ -160,6 +160,9 @@ def check_solutions(cards):
 
 
 def check_live():
+    lab = (ROOT / "deep/retrieval-lab.md").read_text(encoding="utf-8")
+    sql = (ROOT / "live/r2.sql").read_text(encoding="utf-8")
+    assert ("sql", sql) in FENCE.findall(lab), "R2 SQL differs from executable fixture"
     output = run(["-m", "unittest", "discover", "-s", "live"], ROOT)
     found = re.search(r"Ran (\d+) test", output)
     assert found and int(found[1]) > 0, output

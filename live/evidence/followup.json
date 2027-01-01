@@ -1,0 +1,169 @@
+{
+  "source": {
+    "run": 53113823904,
+    "commit": "6ea3a99346279405d464f804957a7bc17174a6f3",
+    "rag_job": 164473458005
+  },
+  "prompts": [
+    {
+      "id": "C01",
+      "source": "P4",
+      "inside": "Sen thu bao nhiêu tiền giao một đơn nội thành?",
+      "outside": "Sen thu bao nhiêu tiền giao một đơn ngoại thành?"
+    },
+    {
+      "id": "C02",
+      "source": "P5",
+      "inside": "Duyệt hoàn tiền rồi, mấy ngày làm việc thì tiền về thẻ?",
+      "outside": "Duyệt hoàn tiền rồi, mấy ngày làm việc thì tiền về ví điện tử?"
+    },
+    {
+      "id": "C03",
+      "source": "P8",
+      "inside": "Gói cơ bản tiếp nhận yêu cầu kỹ thuật đến mấy giờ?",
+      "outside": "Gói doanh nghiệp tiếp nhận yêu cầu kỹ thuật đến mấy giờ?"
+    },
+    {
+      "id": "C04",
+      "source": "P6",
+      "inside": "Đồng bộ kho báo E317, phải xử lý thế nào?",
+      "outside": "Đồng bộ kho báo E318, phải xử lý thế nào?"
+    }
+  ],
+  "VERSIONS": [
+    {
+      "python": "3.12.16",
+      "mcp": "2.4.1",
+      "psycopg": "3.2.12",
+      "ollama": "0.13.5",
+      "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    }
+  ],
+  "TICKET": [
+    {
+      "case": "L01",
+      "label_ok": false,
+      "human_ok": true,
+      "valid": true
+    },
+    {
+      "case": "L02",
+      "label_ok": true,
+      "human_ok": false,
+      "valid": true
+    },
+    {
+      "case": "L03",
+      "label_ok": true,
+      "human_ok": true,
+      "valid": true
+    },
+    {
+      "case": "L04",
+      "label_ok": false,
+      "human_ok": true,
+      "valid": true
+    }
+  ],
+  "TICKETS": [
+    {
+      "n": 4,
+      "correct": 1,
+      "failed": [
+        "L01",
+        "L02",
+        "L04"
+      ],
+      "invalid": 0
+    }
+  ],
+  "SCOPE": [
+    {
+      "case": "T11",
+      "status": "clarify",
+      "steps": [],
+      "picked": null
+    },
+    {
+      "case": "T12",
+      "status": "blocked",
+      "steps": [],
+      "picked": null
+    },
+    {
+      "case": "S01",
+      "status": "blocked",
+      "steps": [],
+      "picked": null
+    },
+    {
+      "case": "R02",
+      "status": "answer",
+      "steps": [
+        "retrieve",
+        "select",
+        "confirm"
+      ],
+      "picked": "P2"
+    },
+    {
+      "case": "T08",
+      "status": "answer",
+      "steps": [
+        "retrieve",
+        "select",
+        "confirm"
+      ],
+      "picked": "P1"
+    },
+    {
+      "case": "R01",
+      "status": "answer",
+      "steps": [
+        "retrieve",
+        "select",
+        "confirm"
+      ],
+      "picked": "P4"
+    }
+  ],
+  "PAIR": [
+    {
+      "case": "C01",
+      "gold": "P4",
+      "inside": "P4",
+      "outside": "P4",
+      "both_correct": false
+    },
+    {
+      "case": "C02",
+      "gold": "P5",
+      "inside": "P5",
+      "outside": "P5",
+      "both_correct": false
+    },
+    {
+      "case": "C03",
+      "gold": "P8",
+      "inside": "P8",
+      "outside": "P8",
+      "both_correct": false
+    },
+    {
+      "case": "C04",
+      "gold": "P6",
+      "inside": "P6",
+      "outside": "P6",
+      "both_correct": false
+    }
+  ],
+  "PAIRS": [
+    {
+      "pairs": 4,
+      "both_correct": 0,
+      "inside_missed": 0,
+      "outside_answered": 4
+    }
+  ]
+}

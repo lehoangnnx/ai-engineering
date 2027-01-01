@@ -89,6 +89,7 @@ Chạy `python3 -B -m unittest discover -s live -v`. Chọn một dòng dưới 
 
 Trong lab, `answer` trả ứng viên có nguyên văn để chấm. `guard.gate` đánh giá thêm một quy tắc chuyển duyệt **ở chế độ quan sát**. Chưa có API gửi dữ liệu ra cho người dùng. Nếu biến thành dịch vụ, đặt quyết định này trước bước trả HTTP, chỉ trả đoạn khi đủ quyền và vượt qua quy tắc sản phẩm. Kiểm tra hành vi từ phía client sau khi thay đổi.
 
+- [OpenAI về harness engineering](https://openai.com/index/harness-engineering/) mô tả cách đưa một số quy tắc kiến trúc vào công cụ kiểm tra tự động cho coding agent. Áp dụng ý tưởng đó vào bài này, chọn một câu trong prompt và viết test chứng minh hệ thống vẫn tuân thủ yêu cầu khi LLM bỏ qua câu đó.
 - [Stripe Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) mô tả môi trường làm việc tách biệt và việc phối hợp bước xác định trước với agent. Trong bài này, thử gạch chân những bước bạn sẽ luôn giữ bằng code khi thay mô hình.
 - [Anthropic về harness chạy qua nhiều phiên](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) cho thấy vai trò của việc ghi tiến độ và kiểm tra lại khi chuyển phiên. Hãy thử dừng sau lúc truy xuất, đổi phiên bản tài liệu rồi khôi phục. Bước nào phải được chạy lại?
 - [Cách đánh giá agent](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) gợi ý đối chiếu trạng thái bên ngoài với lời báo trong hội thoại. Dùng `REVOKE` để giải thích vì sao cùng ID có thể cho hai kết luận khác nhau.

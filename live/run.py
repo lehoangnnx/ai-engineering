@@ -1,6 +1,7 @@
 """Dựng môi trường tạm, chạy demo và chỉ xóa những container vừa tạo."""
 import argparse
 import contextlib
+import json
 import os
 from pathlib import Path
 import secrets
@@ -60,6 +61,23 @@ def container(image, port, variables, ready):
         print("Removed", name, flush=True)
 
 
+def check_r2(pg_cid):
+    """Chạy đúng bài SQL sáu dòng trong DB tạm, sau khi đã cài vector."""
+    fixture = (LIVE / "r2.sql").read_text(encoding="utf-8")
+    result = subprocess.run(
+        ["docker", "exec", "-i", pg_cid, "psql", "-XqAt", "-v", "ON_ERROR_STOP=1",
+         "-U", "postgres", "-d", "course_lab"],
+        input=fixture, check=True, timeout=30, capture_output=True, text=True,
+    )
+    version, *lines = result.stdout.splitlines()
+    ids = [row.split("|", 1)[0] for row in lines]
+    if version != "0.8.1" or len(ids) != 6 or ids[3:] != ["A", "C", "B"]:
+        raise RuntimeError("Bài R2 không trả đủ hai bộ kết quả hoặc sai thứ tự mốc.")
+    if len(set(ids[:3])) != 3 or not set(ids[:3]) <= {"A", "B", "C", "D"}:
+        raise RuntimeError("Bài R2 trả hàng ngoài phạm vi hoặc lặp ID.")
+    print("R2", json.dumps({"default": ids[:3], "indexscan_off": ids[3:]}), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="Tải model và chạy container tạm")
@@ -107,6 +125,7 @@ def main():
                           PYTHONUTF8="1")
             seed = dict(common, COURSE_ADMIN_DSN=f"postgresql://postgres:{password}{db}")
             command(py, "-B", "-u", "live/seed.py", env=seed)
+            check_r2(pg_cid)
             if args.smoke:
                 return
             command(py, "-B", "-u", "live/evaluate.py", str(args.repeat), env=common, timeout=720)

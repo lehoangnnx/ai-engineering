@@ -66,3 +66,45 @@ Lượt đo gốc dùng GitHub Actions Ubuntu 24.04, Python 3.12.16, MCP Python 
 - **Ảnh và âm thanh.** [Job độc lập](media.md) đọc đúng D018 trên ảnh đủ. Ảnh cắt thành DO1, sai 1/10 ký tự nhìn thấy và không khôi phục được mã. Với một câu tiếng Việt tổng hợp, Whisper tiny sai 12/41 ký tự và 8/10 đơn vị tách bằng khoảng trắng, không trích được mã. Chưa có dữ liệu giọng nói người dùng.
 
 Trong [mã đánh giá](evaluate.py), `GATE` của 24 câu là **HOLD**. Kiểm tra kỹ thuật đạt khi các thành phần chạy thật, đúng giao thức và giữ được những giới hạn đã thử. Quy tắc sản phẩm của riêng bài tập chỉ cho chuyển sang `REVIEW` nếu cả bộ câu đều đúng. Ngay cả khi đó, trước khi thử với người dùng vẫn cần dữ liệu độc lập, kiểm tra quyền theo từng phiên, giới hạn chi phí, giám sát và phương án dừng.
+
+## 5. Tự thiết kế một phép thử khó hơn
+
+Mở [challenge.json](challenge.json). Với mỗi cặp, một câu nằm trong phạm vi nguồn và câu kia khác đúng một điều kiện. Chẳng hạn P6 chỉ hướng dẫn xử lý E317. Nếu bạn thay E317 bằng E318 mà đoạn trả về vẫn hệt nhau thì hệ thống đã bỏ qua điều kiện quyết định. Giữ cả hai câu vì một hệ thống luôn im lặng cũng có thể đạt điểm tuyệt đối trên riêng nhóm thiếu nguồn.
+
+[Bộ chấm](contrast.py) cho mô hình xử lý từng câu độc lập. Tên cặp, vị trí trong cặp và nhãn chỉ có ở chương trình chấm. **Đúng một cặp** nghĩa là lấy đúng mã nguồn ở câu trong phạm vi và từ chối ở câu ngoài phạm vi. Lỗi dịch vụ dừng phép đo. Không tính hai câu trong cùng cặp là hai quan sát độc lập để suy rộng ra người dùng.
+
+<details>
+<summary>Kết quả ở lượt thử bổ sung</summary>
+
+[Lần chạy trên GitHub](https://github.com/lehoangnnx/ai-engineering/actions/runs/53113823904/job/164473458005) · [Bản ghi theo từng cặp, từng ticket và từng phạm vi](evidence/followup.json)
+
+| Cặp | Điều kiện có trong tài liệu | Điều kiện chưa được đề cập | Mã được chọn ở hai lượt |
+|---|---|---|---|
+| C01 | Phí giao nội thành | Phí giao ngoại thành | P4 và P4 |
+| C02 | Hoàn tiền về thẻ | Hoàn tiền về ví điện tử | P5 và P5 |
+| C03 | Giờ hỗ trợ gói cơ bản | Giờ hỗ trợ gói doanh nghiệp | P8 và P8 |
+| C04 | Xử lý lỗi E317 | Xử lý lỗi E318 | P6 và P6 |
+
+Đúng nguồn 4/4 khi đủ căn cứ. Vẫn đề xuất trả lời 4/4 khi thiếu căn cứ. **Đúng cả hai vế 0/4 cặp.** Lượt này cũng chạy lại bộ 24 câu và đạt 19/24, khác lần đo gốc ở trên. R02 chọn P1 thay vì từ chối, R05 chọn P5. Điểm của hai lượt đều dẫn đến `HOLD`.
+
+Dòng `TICKET` cho thấy L01 và L04 sai nhãn nhưng đúng quyết định chuyển người. L02 đúng nhãn nhưng sai quyết định chuyển. Chỉ L03 đúng cả hai. Nếu chỉ nhìn số JSON hợp lệ, bạn sẽ bỏ qua cả ba lỗi này.
+
+Xem thêm [sáu ca kiểm tra phạm vi](harness.md). Khi ứng dụng có thông tin do backend xác nhận về đơn và thao tác đang chọn, có thể loại một số trường hợp trước khi suy luận. Sáu ca đó dùng thêm dữ liệu, không thay kết quả của 24 câu hoặc các cặp câu chỉ có văn bản.
+
+</details>
+
+### Thử sửa một lỗi rồi xem ba lỗi còn lại
+
+Thử dự đoán trước khi xem hàm `code_check` trong [mã đối chiếu](contrast.py). Sau khi có số liệu, ta thêm một phép kiểm tra riêng cho mã lỗi dạng E kèm chữ số. Nếu câu hỏi có một mã, tập mã trong đoạn được chọn phải trùng chính xác. Nếu có nhiều mã khác nhau hoặc không khớp thì đề nghị chuyển duyệt. Không có mã trong câu hỏi thì phép kiểm tra này không chấm.
+
+Chạy lại `python3 -B live/replay.py` trên lựa chọn đã lưu. C04 có `match` ở E317 và `review` ở E318. Ba cặp còn lại nằm ngoài khả năng của quy tắc. Xem trường `code_check` của `PAIR` khi chạy phiên bản mới. Đây là phép đối chiếu bổ sung, **không nâng điểm gốc**. Trùng mã cũng chưa bảo đảm hướng dẫn đúng nguyên nhân hay đúng phiên bản phần mềm. Các biến thể như “E-317” nằm ngoài định dạng đã định nghĩa. Trước khi dùng thực tế cần quy ước mã chính thức và cách xử lý dữ liệu không rõ.
+
+### Bài nộp trên GitHub
+
+1. Tạo từ hai đến bốn cặp mới trong [challenge.json](challenge.json) trên nhánh riêng. Dùng mã khác nhau từ C01 đến C99, tối đa 12 cặp trong tệp. `source` phải có trong kho hiện hành của Sen. Mỗi câu dài tối đa 280 ký tự. Chỉ đưa dữ liệu giả vào repo.
+2. Kiểm tra nhãn bằng cách đọc mọi nguồn được phép. Hai người có thể bất đồng về “chưa đề cập” và “bị cấm”. Nếu nguồn không nói đến E318 thì không nên suy ra cách xử lý lỗi này bị cấm.
+3. Chạy `python3 -B live/test_contrast.py -v` để kiểm tra tệp, sau đó `python3.12 live/run.py --live` để đo bằng mô hình. Đối chiếu `PAIR` với `PAIRS`. `--repeat` chỉ chi phối bộ 24 câu. Lệnh `replay.py` luôn đọc những câu cũ được lưu trong bản ghi, không chấm tệp bạn vừa sửa.
+4. Chọn **một** thay đổi. Ví dụ, mở rộng quy tắc kiểm tra mã cho một định dạng mới đã xác nhận, hoặc ràng buộc gói hỗ trợ bằng dữ liệu từ tài khoản đã xác thực. Thử thêm ca E3170, chữ thường, không có mã và có hai mã để biết giới hạn của quy tắc. Đừng biến câu hỏi thiếu mã thành một câu có mã do mô hình tự điền.
+5. Nộp [báo cáo thí nghiệm](../projects/experiment.md) có mã commit, dữ liệu giả, quy tắc trước và sau, số cặp đúng, từng câu bị ảnh hưởng và một trường hợp bạn quyết định chuyển người. Nếu chỉnh quy tắc theo một cặp đã xem, dùng cặp đó làm hồi quy rồi bổ sung cặp khác để đánh giá.
+
+**Qua bài khi** bạn biết phân biệt mất nguồn, chọn nhầm, thiếu căn cứ, vi phạm quyền và lỗi dịch vụ. Hãy giải thích vì sao một thay đổi giúp tăng tổng số câu đúng vẫn có thể khiến bạn dừng phát hành.

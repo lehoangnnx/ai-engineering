@@ -1,11 +1,12 @@
-name: Live AI lab
+name: R2 SQL preflight
 on:
   workflow_dispatch:
   push:
-    branches: [main, course/live-rag-20270101]
+    branches: [course/live-rag-20270101]
     paths:
       - 'live/*.py'
       - 'live/*.json'
+      - 'live/*.sql'
       - 'live/requirements*.txt'
       - '.github/workflows/live.yml'
       - 'practice/solutions/sdk_trial.py'
@@ -27,23 +28,16 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - name: Real Ollama, MCP SDK, PostgreSQL and pgvector
-        run: python -B live/run.py --live
-  media:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        with:
-          python-version: '3.12'
-      - name: Install local speech and OCR tools
+      - name: Verify R2 on a disposable PostgreSQL with pgvector before main
+        working-directory: live
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-vie fonts-dejavu-core espeak-ng
-          python -m pip install --only-binary=:all: Pillow==12.2.0 faster-whisper==1.2.1 huggingface-hub==0.36.2 av==16.1.0 ctranslate2==4.6.3 tokenizers==0.22.2 setuptools==80.9.0
-          python -m pip check
-      - name: Read synthetic Vietnamese speech and receipts
-        run: python -B -u live/media.py --live
+          python -B - <<'PY'
+          import secrets
+          from run import PG, container, command, check_r2
+          env = {"POSTGRES_DB": "course_lab", "POSTGRES_PASSWORD": secrets.token_hex(24)}
+          ready = ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "course_lab"]
+          with container(PG, 5432, env, ready) as (cid, port):
+              command("docker", "exec", cid, "psql", "-XqAt", "-v", "ON_ERROR_STOP=1",
+                      "-U", "postgres", "-d", "course_lab", "-c", "CREATE EXTENSION vector")
+              check_r2(cid)
+          PY

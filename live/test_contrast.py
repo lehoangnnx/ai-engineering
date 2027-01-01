@@ -1,11 +1,11 @@
-"""Kiểm tra cả lỗi tiện tay tính từ chối do dịch vụ hỏng thành câu đúng."""
+"""Chấm cặp câu hỏi và phân biệt lỗi dịch vụ với một lần từ chối."""
 import sys
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, AsyncMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contrast import challenge, dataset, validate
+from contrast import challenge, dataset, validate, code_check
 
 
 class PairTests(unittest.IsolatedAsyncioTestCase):
@@ -13,6 +13,13 @@ class PairTests(unittest.IsolatedAsyncioTestCase):
         self.rows = [{"id": "C01", "source": "P1", "inside": "A?", "outside": "B?"}]
         self.fetch = AsyncMock(return_value={"status": "ok", "documents": [
             {"id": "P1", "version": 2, "text": "A."}]})
+
+    def test_code_check_does_not_accept_prefixes_or_multiple_ids(self):
+        self.assertEqual(code_check("lỗi e842?", "Thử E842."), "match")
+        for reply in ("E8420", "E84", "XE842", "E842X", "E842 và E843", "lỗi khác"):
+            self.assertEqual(code_check("Lỗi E842", reply), "review")
+        self.assertEqual(code_check("E842 hay E843?", "E842"), "review")
+        self.assertEqual(code_check("Không có mã", "E842"), "unscored")
 
     def test_real_dataset(self):
         import json

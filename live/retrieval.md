@@ -69,6 +69,24 @@ Truy vấn từ khóa được rút gọn còn “đổi trả”. Cả P1 và P
 | `dense` | Tính khoảng cách cosine `<=>` trên tập được đọc, lấy nhỏ nhất | Hai quy định cùng chủ đề nhưng khác đơn vị |
 | `hybrid` | Lấy tối đa `2*k` kết quả mỗi nhánh, cộng điểm theo thứ hạng rồi cắt còn `k` | Đoạn chung chung xuất hiện ở cả hai nhánh lấn đoạn đúng |
 
+### Một đoạn văn sau khi bị tách khỏi tiêu đề
+
+Giả sử trang gốc có tiêu đề “Đổi trả bàn phím tiêu chuẩn”, còn đoạn vừa cắt được chỉ ghi “Trong 14 ngày kể từ ngày nhận hàng”. Nếu bạn đưa riêng đoạn này cho mô hình, nó có thể trả lời cả câu hỏi về tai nghe. Tên của sản phẩm đã mất trước khi truy xuất.
+
+Xem [hàm embed](models.py) và [hướng dẫn của EmbeddingGemma 300M](https://huggingface.co/google/embeddinggemma-300m#prompt-instructions). Câu tìm kiếm được thêm tiền tố `task: search result | query: `. Phía tài liệu dùng `title: none | text: ` khi chưa có tiêu đề riêng. Đây là quy ước cho mô hình đang thử. Khi đổi thư viện, kiểm tra xem thư viện đã tự thêm tiền tố hay chưa.
+
+**Thí nghiệm về cách chia đoạn.** Tạo một bản sao của kho. Tách P1 thành tiêu đề và phần thời hạn như trên. Giữ nguyên mã, phiên bản thử nghiệm, câu hỏi và quyền. Thử lần lượt ba cách lập chỉ mục.
+
+| Bản | Văn bản dùng để tìm kiếm | Điều cần kiểm tra |
+|---|---|---|
+| A | Chỉ có phần thời hạn | Câu hỏi về bàn phím và tai nghe khác nhau thế nào khi thiếu tên sản phẩm? |
+| B | Tên tài liệu và phần thời hạn | Hạng của P1 có cao hơn ở câu đúng sản phẩm không? |
+| C | B như trên và điều kiện áp dụng lấy từ danh mục đã duyệt | Phải hỏi lại bao nhiêu lần khi thiếu loại sản phẩm? |
+
+Lưu riêng chuỗi dùng để tạo chỉ mục và phần được phép trích dẫn kèm tiêu đề gốc. Mỗi khi đổi đầu vào embedding, tạo lại vector của tài liệu bị đổi. Nếu thay mô hình, dựng chỉ mục mới tương thích rồi so sánh trước khi chuyển lưu lượng. Giữ tiêu đề và ngữ cảnh bổ sung trong cùng phạm vi quyền với nguồn. Tự động thêm bối cảnh từ cả tập tài liệu có thể kéo vào dữ liệu mà người đọc đoạn này không được phép xem.
+
+Trong [nghiên cứu của Anthropic](https://www.anthropic.com/research/contextual-retrieval), nhóm thử thêm ngữ cảnh riêng cho từng đoạn trước khi tạo embedding và chỉ mục BM25, sau đó thử xếp hạng lại. Bài này dùng PostgreSQL `ts_rank_cd` và RRF. Nếu thử thêm bộ xếp hạng lại, đo số nguồn đúng bị mất trước và sau khi cắt danh sách cùng độ trễ tăng thêm. Kết quả của nghiên cứu kia không dự đoán sẵn kết quả trên kho tiếng Việt.
+
 ### Mở rộng trên PostgreSQL thật
 
 Trong **bản sao** của [`live/seed.py`](seed.py), thay phần từ `vectors = embed(...)` đến hết hàm `main` bằng phần thân sau, giữ nguyên dòng đọc `records` ở trước và phần gọi `main()` ở cuối tệp. Chạy lại đúng lệnh `--live --smoke` ở mục 1. Trình chạy vẫn tải mô hình, nhưng đoạn thay thế chỉ kiểm tra kho dữ liệu và bỏ bước sinh câu trả lời. Đừng dùng số đo của bản sao để báo chất lượng embedding thật.

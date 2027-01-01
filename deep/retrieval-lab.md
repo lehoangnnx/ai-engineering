@@ -206,7 +206,7 @@ Nếu đã tự giải được ba biến thể, hãy [viết ca kiểm thử đ
 
 Dùng một phiên PostgreSQL riêng cho bài tập, đã có extension `vector` và quyền tạo bảng tạm. Mẫu SQL tạo sáu hàng như thí nghiệm đầu, lập chỉ mục HNSW trên bảng tạm rồi hoàn tác toàn bộ giao dịch. Dừng và kết thúc giao dịch bằng `ROLLBACK` nếu có lỗi. Giá trị `sen` chỉ là hằng số cho dữ liệu giả. Với ứng dụng thật, tham số phải đến từ phiên có thẩm quyền. Xem thêm [chính sách bảo vệ hàng của PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), nhất là trường hợp chủ bảng hoặc vai trò có quyền bỏ qua chính sách.
 
-Đoạn SQL dưới đây lấy hai kết quả trên cùng một ảnh chụp dữ liệu. Đây là bài mở rộng chưa được kiểm thử trên máy chủ PostgreSQL. Mọi thay đổi thiết lập đều giới hạn trong giao dịch. Thêm `EXPLAIN (ANALYZE, BUFFERS)` trước từng câu truy vấn xếp hạng để kiểm tra kế hoạch, rồi chạy riêng câu truy vấn lấy ID.
+Đoạn SQL dưới đây lấy hai kết quả trên cùng một ảnh chụp dữ liệu. Chạy `python3.12 live/run.py --live --smoke` từ thư mục gốc để thực thi [bản SQL của bài](../live/r2.sql) trên PostgreSQL tạm. Xem dòng `R2` và [yêu cầu cài đặt](../live/README.md). Bộ kiểm tra ngoại tuyến so khớp hai bản SQL. Phiên này tạo bảng tạm bằng tài khoản dựng lab, tách biệt với kết nối chỉ đọc của agent. Mọi thay đổi thiết lập đều giới hạn trong giao dịch. Thêm `EXPLAIN (ANALYZE, BUFFERS)` trước từng câu truy vấn xếp hạng để kiểm tra kế hoạch, rồi chạy riêng câu truy vấn lấy ID.
 
 ```sql
 BEGIN ISOLATION LEVEL REPEATABLE READ;

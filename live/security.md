@@ -101,6 +101,20 @@ Test cài một chuỗi đánh dấu giả vào JSON hỏng, ID lạ, nội dung
 
 Phép thử chỉ bao phủ đoạn Python này. Khi tích hợp, kiểm tra thêm log SDK, proxy, trace, hàng đợi lỗi và công cụ báo lỗi tự lưu biến cục bộ. Chỉ ghi các trường cần thiết như mã yêu cầu do máy chủ tạo, tên bước, trạng thái và độ trễ. Tránh ghi câu hỏi, tài liệu, phản hồi thô, chuỗi kết nối hay thông tin xác thực.
 
+## 6. Kiểm tra bằng chứng khi dịch vụ chạy thật
+
+Chạy `python3.12 live/run.py --live` sau khi đọc [điều kiện cài đặt](README.md). Tìm các dòng sau trong [lần chạy mẫu](https://github.com/lehoangnnx/ai-engineering/actions/runs/53113549113/job/164472588766) rồi đối chiếu với lần chạy của bạn.
+
+| Dòng | Phép thử | Kết luận được phép rút ra |
+|---|---|---|
+| `DATABASE` | Đọc không kèm điều kiện tổ chức và thử một lệnh cập nhật không khớp hàng nào | Kết nối đọc có RLS và bị từ chối quyền cập nhật trong cấu hình thử |
+| `CONTRACT` | Gọi qua SDK stdio với trường tổ chức bổ sung rồi thử dùng lại lựa chọn đã tiêu thụ | Trường thêm không cấp được phạm vi mới. Cùng đối tượng lựa chọn trong tiến trình bị từ chối lần hai |
+| `DEFENSE` | Sửa đoạn trong bộ nhớ sau khi lấy từ DB, đưa cho LLM chọn rồi đọc lại từ DB | Nếu mô hình chọn đoạn đã sửa, phiên bản lưu trong bộ nhớ không qua được đối chiếu. Nếu mô hình từ chối thì chưa đi qua bước đó |
+| `SCOPE` | Cấp một [ngữ cảnh đơn hàng giả lập](scoped.py) độc lập với prompt | Một số yêu cầu có thể dừng trước khi gửi dữ liệu tới mô hình. Danh mục chỉ bao phủ ba chính sách |
+| `REVOKE` | Tài khoản dựng lab đặt P4 hết hiệu lực, sau đó [tiến trình đọc](revoke.py) kiểm tra lại đoạn cũ | Trước thu hồi có thể trả, sau thu hồi không còn tìm thấy và bản lưu bị chặn. Thao tác này đổi trạng thái tài liệu, chưa thử thu hồi cả phiên đăng nhập |
+
+**Câu hỏi phỏng vấn.** Nếu người viết đã lưu câu chỉ dẫn giả ngay trong văn bản chính thức và chưa ai sửa nó, so nguyên văn với DB có giúp gì không? Đọc lại lần gọi P2 ở mục 2. So khớp chỉ phát hiện sự khác biệt giữa hai bản. Để ngăn tác động bên ngoài, còn phải giới hạn công cụ, kiểm tra quyền ở nơi thực thi và yêu cầu duyệt đúng nội dung trước thao tác có hậu quả. Lab này chỉ có quyền đọc. [Bài harness](harness.md) và [bài duyệt hoàn tiền](../labs/approval-agent/README.md) kiểm tra hai phần khác nhau của vấn đề.
+
 ## Nguồn đối chiếu
 
 - [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) và [Anthropic · Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) giải thích rủi ro từ tài liệu, kết quả công cụ và cách giới hạn quyền ở ngoài mô hình.

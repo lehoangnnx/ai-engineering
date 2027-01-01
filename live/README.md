@@ -39,8 +39,10 @@ Lệnh trên tải phần mềm từ PyPI, Docker Hub và kho mô hình Ollama. 
 | Lệnh | Khi nào cần |
 |---|---|
 | `python3.12 live/run.py --live --smoke` | Xác nhận SDK trong cùng tiến trình, DB, chỉ mục HNSW, mô hình embedding và một lần suy luận. Chưa kiểm tra MCP qua stdio |
-| `python3.12 live/run.py --live` | Chạy toàn bộ luồng RAG, phân loại ticket, agent chọn bước tiếp theo, kiểm tra sau thu hồi |
+| `python3.12 live/run.py --live` | Chạy phân loại ticket, 24 câu RAG, sáu ca về phạm vi, [bốn cặp câu dễ nhầm](challenge.json), agent chọn bước tiếp theo và kiểm tra sau thu hồi |
 | `python3.12 live/run.py --live --repeat 2` | Chạy hai lượt cho mỗi câu của luồng RAG cố định. Không nhân đôi bộ dữ liệu hay số người dùng độc lập |
+
+**Tự thêm câu hỏi.** Sửa [challenge.json](challenge.json) trên bản sao của bạn rồi chạy `python3.12 live/run.py --live`. Dùng một cặp cùng chủ đề, chỉ thay một điều kiện như mã lỗi hoặc gói dịch vụ. Xem cách chấm tại [bài đánh giá](results.md). Giữ nguyên 24 câu gốc để có mốc so sánh.
 
 Chọn một lệnh. Mỗi lần chạy tạo môi trường Python và hai container mới, tự chọn cổng trên `127.0.0.1` rồi dọn tài nguyên tạm khi thoát bình thường hoặc gặp lỗi được xử lý. Image Docker và bộ nhớ đệm pip có thể còn trên máy. Không dùng PostgreSQL hay Ollama đã có sẵn của bạn. Hai container không gắn thư mục làm việc trên máy chủ. Để tránh dùng nhầm môi trường, không tự chạy `seed.py` với chuỗi kết nối của cơ sở dữ liệu có thật.
 
