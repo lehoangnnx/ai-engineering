@@ -124,3 +124,5 @@ Kiểm tra khóa dùng để lưu đệm câu trả lời, bước ghép ngữ c
 **Kiểm tra sau bài** · Viết test cache sau khi đổi tổ chức và thu hồi quyền. [Tự ôn 15](../practice/README.md) với lệnh `python3 practice/study.py --topic 15 --quiz` từ gốc repo.
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/systems.md#bai-15) hoặc chạy `python3 practice/solutions/run.py --topic 15` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Thực hành giới hạn quyền của agent](../live/security.md). Giữ nguyên câu hỏi và ID tài liệu, thu hồi quyền sau khi đọc rồi kiểm tra cả dữ liệu trả về lẫn nhật ký.

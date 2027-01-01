@@ -1,5 +1,7 @@
 # AI Agents & Harness Engineering
 
+**Thử trên mô hình thật** · [Đo lúc nào agent cần tìm thêm](../live/harness.md), [kiểm tra quyền và chống phát lại](../live/security.md), [đọc lại từng ca](../live/results.md).
+
 [Trang chủ](../README.md) · [Phiếu tự học](workbook.md) · [6 JD và 6 kho mã](jobs-and-code.md) · [Đồ án](capstone.md)
 
 **Khách mua thêm 3 chỗ, từ 10 lên 13. Agent báo thành công. Dịch vụ lại ghi 16.** Nếu chỉ nhìn câu trả lời cuối, bạn sẽ bỏ qua lỗi quan trọng nhất của cả hệ thống. Trong chuyên đề này, bạn sẽ tìm nguyên nhân, thiết kế môi trường để agent tự phát hiện một số lỗi, chặn những hành động không hợp lệ và chứng minh kết quả bằng trạng thái thực tế.

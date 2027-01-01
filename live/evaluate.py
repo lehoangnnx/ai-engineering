@@ -10,6 +10,7 @@ from time import perf_counter
 from mcp import Client, StdioServerParameters
 
 from guard import gate, score
+from scoped import regression
 from harness import answer, Budget
 from models import api, CHAT, embed, select, complete
 from policy import deliver, parse_choice
@@ -184,6 +185,7 @@ async def evaluate(client, cases, allowed, repeat):
     log("GATE", technical="pass", answered_without_source=len(unsafe), correct=n_ok,
         n=len(summary), decision="HOLD" if n_ok != len(summary) else "REVIEW")
     assert len(summary) == len(cases) * repeat and any(r["correct"] and r["picked"] for r in summary)
+    await regression(cases, fetch, select, confirm, log)
     for c in cases:
         if c["id"] in ("R01", "R03", "R05"):
             await asyncio.wait_for(adaptive(c, fetch), timeout=240)

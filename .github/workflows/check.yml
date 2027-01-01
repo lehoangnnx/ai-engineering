@@ -1,7 +1,7 @@
 name: Check handbook
 on:
   push:
-    branches: [main]
+    branches: [main, course/live-rag-20270101]
   pull_request:
   workflow_dispatch:
 permissions:

@@ -6,6 +6,14 @@
 
 [Kiểm tra đầu vào](reference/diagnostic.md) · [Tra thuật ngữ](reference/glossary.md) · [35 JD](research/README.md) · [22 repo tham khảo](research/repositories.md)
 
+## Từ bài học đến hệ thống chạy thật
+
+[Chạy lab tích hợp](live/README.md) · [Đọc kết quả thực nghiệm](live/results.md) · [Xem GitHub Actions](https://github.com/lehoangnnx/ai-engineering/actions/workflows/live.yml)
+
+Hỏi về một chiếc bàn phím khắc tên, hệ thống tìm đúng điều khoản ngoại lệ nhưng mô hình lại chọn quy định chung. Bạn sẽ tự lần theo câu hỏi qua [PostgreSQL và pgvector](live/retrieval.md), [MCP và harness](live/harness.md), rồi [kiểm tra quyền ngay trước khi trả lời](live/security.md). Bài riêng về [ảnh và giọng nói tiếng Việt](live/media.md) cho thấy vì sao không nên tự đoán mã đơn hàng.
+
+Có Python 3.9 trở lên, chạy `python3 -B live/replay.py` để tính lại chỉ số từ dữ liệu đã đo. Có Python 3.12, Docker và mạng, dùng `python3.12 live/run.py --live` để tải mô hình và chạy từ đầu. Xem yêu cầu dung lượng trong hướng dẫn trước khi chạy.
+
 ## Học từ đâu hôm nay?
 
 Nếu đã làm phần mềm và muốn xây agent, hãy dành [90 phút đầu tiên](practice/README.md) để tái hiện một lỗi cấp quyền sử dụng trùng. Nếu mới học lập trình, bắt đầu với [01 · Python](lessons/01-python.md). Đã có sản phẩm chạy thử? Chọn [một trong sáu sự cố](deep/README.md) gần với vấn đề bạn đang gặp.
@@ -142,7 +150,7 @@ flowchart TD
 
 [Chọn nhánh và làm bài tích hợp về báo cáo gửi sai sau khi đổi quyền →](deep/README.md)
 
-## Mười bài thực hành
+## Mười bài thực hành ngoại tuyến
 
 Mỗi thư mục có đề bài, dữ liệu hoặc tình huống mẫu, mã tham khảo, kiểm thử và hướng mở rộng. Hãy thử tự giải trước khi xem phần triển khai.
 

@@ -246,3 +246,5 @@ Khi có tập dữ liệu lớn hơn, chia nhóm theo tỷ lệ mục khớp b�
 **Tự ôn R2** · So kết quả sau lọc với tìm chính xác trong phạm vi được phép. Chạy `python3 practice/study.py --topic R2 --quiz` từ thư mục gốc. [Chọn bài tiếp theo](README.md)
 
 Sau khi tự làm, [đối chiếu cách giải và các ca kiểm tra](../practice/solutions/advanced.md#bai-r2) hoặc chạy `python3 practice/solutions/run.py --topic R2` từ thư mục gốc.
+
+**Thực hành mở rộng** · [Từ mô phỏng sang PostgreSQL thật](../live/retrieval.md). Hãy đọc kế hoạch thực thi và xác nhận cơ sở dữ liệu đã dùng chỉ mục trước khi báo độ trùng HNSW.

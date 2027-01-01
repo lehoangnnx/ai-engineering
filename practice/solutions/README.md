@@ -85,7 +85,7 @@ Ngày 01/01/2027, bốn tác nhân AI chia nhau giải các nhóm 01–10, 11–
 | Chuyển sang đề khác | Tệp khởi đầu của bài máy chiếu đạt 5/18 và bài phát hành đạt 6/23. Hai cách giải tự viết đạt 18/18 và 23/23 trên bộ công khai | Cho chạy bộ chấm trên bản sao tạm. Tệp người học được giữ nguyên |
 | Kiểm tra chính bộ test | Hai ca khởi đầu phát hiện 1/7 lỗi cache. Tám ca tự viết và chín ca tham khảo đều phát hiện 7/7 | Bài mới kiểm tra dự đoán trước rồi mới chấm khả năng tìm lỗi |
 
-**Giới hạn.** Các lần thử dùng chương trình cục bộ, SQLite, hai tiến trình qua stdio và mô phỏng. Chưa có phép đo trên người học thật, bài kiểm tra trí nhớ sau bảy ngày, dịch vụ sản xuất, GPU, mô hình ngôn ngữ, OCR hay ASR thực. Phần tích hợp SDK và truy vấn PostgreSQL có hướng dẫn riêng. Đừng đưa con số mô phỏng vào CV như kết quả vận hành.
+**Phạm vi đo.** Vòng học thử 40 bài ở trên dùng dữ liệu giả và các chương trình cục bộ. [Vòng thực nghiệm tiếp theo](../../live/results.md) đã chạy LLM, embedding, MCP SDK, PostgreSQL, pgvector, OCR và ASR trên CPU. Chưa có phép đo khả năng ghi nhớ của người học thật sau bảy ngày, chất lượng trên lưu lượng sản xuất hoặc hiệu năng GPU.
 
 **Cách dùng cho portfolio.** Chọn một lỗi mình từng bỏ sót. Đưa đầu vào tối thiểu, dự đoán ban đầu, lệnh tái hiện, kết quả trước và sau sửa, cùng một trường hợp còn chưa xử lý vào [báo cáo thí nghiệm](../../projects/experiment.md). Một tuần sau, thử lại bằng dữ liệu mới rồi so với bản đầu.
 

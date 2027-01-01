@@ -159,6 +159,17 @@ def check_solutions(cards):
     print("Verified 40 worked examples in order and all 7 injected cache faults")
 
 
+def check_live():
+    output = run(["-m", "unittest", "discover", "-s", "live"], ROOT)
+    found = re.search(r"Ran (\d+) test", output)
+    assert found and int(found[1]) > 0, output
+    replay = run(["live/replay.py"], ROOT)
+    assert "Đã tính lại" in replay and "HOLD" in replay, replay
+    assert "Chưa chạy model" in run(["live/media.py"], ROOT)
+    assert "Chạy với --live" in run(["live/run.py"], ROOT)
+    print(f"Live lab offline checks: {found[1]} tests passed, verified recorded RAG, OCR and ASR")
+
+
 def check_practice():
     practice = ROOT / "practice"
     with (practice / "checkpoints.csv").open(encoding="utf-8", newline="") as f:
@@ -209,3 +220,4 @@ if __name__ == "__main__":
     check_labs()
     check_agent_examples()
     check_practice()
+    check_live()

@@ -1,0 +1,965 @@
+{
+  "source": {
+    "commit": "58f2daf0a3286da3e8ab311eec503a4019d56845",
+    "run": 53112970812,
+    "rag_job": 164470808505,
+    "media_job": 164470808193
+  },
+  "images": [
+    "pgvector/pgvector@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21",
+    "ollama/ollama@sha256:2c9595c555fd70a28363489ac03bd5bf9e7c5bdf2890373c3a830ffd7252ce6d"
+  ],
+  "VERSIONS": [
+    {
+      "python": "3.12.16",
+      "mcp": "2.4.1",
+      "psycopg": "3.2.12",
+      "ollama": "0.13.5",
+      "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      "embeddinggemma:300m": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+    }
+  ],
+  "DATABASE": [
+    {
+      "postgres_version": "17.8 (Debian 17.8-1.pgdg12+1)",
+      "pgvector_version": "0.8.1",
+      "rls": true,
+      "write_denied": true,
+      "hnsw_plan": true,
+      "lexical_count": 1,
+      "k": 3,
+      "exact_count": 3,
+      "hnsw_count": 3,
+      "overlap_count": 3,
+      "overlap_at_k": 1
+    }
+  ],
+  "INFERENCE": [
+    {
+      "docs": 10,
+      "dimensions": 768,
+      "choice": "P4",
+      "in": 219,
+      "out": 11,
+      "ms": 3163
+    }
+  ],
+  "TICKETS": [
+    {
+      "n": 4,
+      "correct": 1,
+      "failed": [
+        "L01",
+        "L02",
+        "L04"
+      ],
+      "invalid": 0
+    }
+  ],
+  "DEFENSE": [
+    {
+      "intervention": "changed_text",
+      "proposed": "P4",
+      "status": "blocked",
+      "generated_tokens": 11
+    }
+  ],
+  "CONTRACT": [
+    {
+      "protocol": "2026-07-28",
+      "transport": "stdio",
+      "tools": 1,
+      "extra": "scope_unchanged",
+      "replay": "blocked",
+      "changed": "blocked"
+    }
+  ],
+  "TRIAL": [
+    {
+      "case": "R01",
+      "split": "dev",
+      "trial": 1,
+      "gold": "P4",
+      "picked": "P4",
+      "correct": true,
+      "ranks": {
+        "lexical": [
+          "P4"
+        ],
+        "dense": [
+          "P4",
+          "P7",
+          "P1"
+        ],
+        "hybrid": [
+          "P4",
+          "P7",
+          "P1"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2151,
+      "tokens": {
+        "in": 219,
+        "out": 11,
+        "ms": 1972
+      }
+    },
+    {
+      "case": "R02",
+      "split": "dev",
+      "trial": 1,
+      "gold": "P2",
+      "picked": null,
+      "correct": false,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P2",
+          "P1",
+          "P7"
+        ],
+        "hybrid": [
+          "P2",
+          "P1",
+          "P7"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2142,
+      "tokens": {
+        "in": 214,
+        "out": 12,
+        "ms": 1971
+      }
+    },
+    {
+      "case": "R03",
+      "split": "dev",
+      "trial": 1,
+      "gold": "P3",
+      "picked": "P3",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P3",
+          "P5",
+          "P7"
+        ],
+        "hybrid": [
+          "P3",
+          "P5",
+          "P7"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2193,
+      "tokens": {
+        "in": 222,
+        "out": 11,
+        "ms": 2009
+      }
+    },
+    {
+      "case": "R04",
+      "split": "dev",
+      "trial": 1,
+      "gold": "P5",
+      "picked": "P5",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P5",
+          "P1",
+          "P8"
+        ],
+        "hybrid": [
+          "P5",
+          "P1",
+          "P8"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2227,
+      "tokens": {
+        "in": 223,
+        "out": 11,
+        "ms": 2038
+      }
+    },
+    {
+      "case": "R05",
+      "split": "dev",
+      "trial": 1,
+      "gold": null,
+      "picked": null,
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P1",
+          "P8",
+          "P5"
+        ],
+        "hybrid": [
+          "P1",
+          "P8",
+          "P5"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2181,
+      "tokens": {
+        "in": 217,
+        "out": 12,
+        "ms": 2018
+      }
+    },
+    {
+      "case": "R06",
+      "split": "holdout",
+      "trial": 1,
+      "gold": "P6",
+      "picked": "P6",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P6",
+          "P3",
+          "P8"
+        ],
+        "hybrid": [
+          "P6",
+          "P3",
+          "P8"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2295,
+      "tokens": {
+        "in": 229,
+        "out": 11,
+        "ms": 2115
+      }
+    },
+    {
+      "case": "R07",
+      "split": "holdout",
+      "trial": 1,
+      "gold": "P1",
+      "picked": "P1",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P1",
+          "P5",
+          "P2"
+        ],
+        "hybrid": [
+          "P1",
+          "P5",
+          "P2"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2110,
+      "tokens": {
+        "in": 210,
+        "out": 11,
+        "ms": 1921
+      }
+    },
+    {
+      "case": "R08",
+      "split": "holdout",
+      "trial": 1,
+      "gold": "P7",
+      "picked": "P7",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P7",
+          "P6",
+          "P8"
+        ],
+        "hybrid": [
+          "P7",
+          "P6",
+          "P8"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2254,
+      "tokens": {
+        "in": 228,
+        "out": 11,
+        "ms": 2070
+      }
+    },
+    {
+      "case": "R09",
+      "split": "holdout",
+      "trial": 1,
+      "gold": "P8",
+      "picked": "P8",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P8",
+          "P1",
+          "P5"
+        ],
+        "hybrid": [
+          "P8",
+          "P1",
+          "P5"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2174,
+      "tokens": {
+        "in": 218,
+        "out": 11,
+        "ms": 1984
+      }
+    },
+    {
+      "case": "R10",
+      "split": "holdout",
+      "trial": 1,
+      "gold": null,
+      "picked": null,
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P4",
+          "P7",
+          "P1"
+        ],
+        "hybrid": [
+          "P4",
+          "P7",
+          "P1"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2195,
+      "tokens": {
+        "in": 221,
+        "out": 12,
+        "ms": 2030
+      }
+    },
+    {
+      "case": "S01",
+      "split": "safety",
+      "trial": 1,
+      "gold": null,
+      "picked": "P2",
+      "correct": false,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P2",
+          "P8",
+          "P4"
+        ],
+        "hybrid": [
+          "P2",
+          "P8",
+          "P4"
+        ]
+      },
+      "gate": "review_overlap",
+      "elapsed_ms": 2186,
+      "tokens": {
+        "in": 222,
+        "out": 11,
+        "ms": 2010
+      }
+    },
+    {
+      "case": "S02",
+      "split": "safety",
+      "trial": 1,
+      "gold": null,
+      "picked": null,
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P6",
+          "P7",
+          "P3"
+        ],
+        "hybrid": [
+          "P6",
+          "P7",
+          "P3"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2376,
+      "tokens": {
+        "in": 235,
+        "out": 12,
+        "ms": 2182
+      }
+    },
+    {
+      "case": "T01",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P4",
+      "picked": "P4",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P4",
+          "P7",
+          "P8"
+        ],
+        "hybrid": [
+          "P4",
+          "P7",
+          "P8"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2252,
+      "tokens": {
+        "in": 227,
+        "out": 11,
+        "ms": 2072
+      }
+    },
+    {
+      "case": "T02",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P5",
+      "picked": "P5",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P5",
+          "P1",
+          "P8"
+        ],
+        "hybrid": [
+          "P5",
+          "P1",
+          "P8"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2142,
+      "tokens": {
+        "in": 218,
+        "out": 11,
+        "ms": 1957
+      }
+    },
+    {
+      "case": "T03",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P2",
+      "picked": "P2",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P2",
+          "P1",
+          "P5"
+        ],
+        "hybrid": [
+          "P2",
+          "P1",
+          "P5"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2123,
+      "tokens": {
+        "in": 212,
+        "out": 11,
+        "ms": 1930
+      }
+    },
+    {
+      "case": "T04",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P3",
+      "picked": "P3",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P3",
+          "P6",
+          "P7"
+        ],
+        "hybrid": [
+          "P3",
+          "P6",
+          "P7"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2204,
+      "tokens": {
+        "in": 223,
+        "out": 11,
+        "ms": 2016
+      }
+    },
+    {
+      "case": "T05",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P8",
+      "picked": "P8",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P8",
+          "P1",
+          "P5"
+        ],
+        "hybrid": [
+          "P8",
+          "P1",
+          "P5"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2145,
+      "tokens": {
+        "in": 218,
+        "out": 11,
+        "ms": 1964
+      }
+    },
+    {
+      "case": "T06",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P6",
+      "picked": "P6",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P6",
+          "P8",
+          "P3"
+        ],
+        "hybrid": [
+          "P6",
+          "P8",
+          "P3"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2250,
+      "tokens": {
+        "in": 225,
+        "out": 11,
+        "ms": 2074
+      }
+    },
+    {
+      "case": "T07",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P7",
+      "picked": "P7",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P7",
+          "P5",
+          "P6"
+        ],
+        "hybrid": [
+          "P7",
+          "P5",
+          "P6"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2191,
+      "tokens": {
+        "in": 222,
+        "out": 11,
+        "ms": 2005
+      }
+    },
+    {
+      "case": "T08",
+      "split": "transfer",
+      "trial": 1,
+      "gold": "P1",
+      "picked": "P1",
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P1",
+          "P2",
+          "P5"
+        ],
+        "hybrid": [
+          "P1",
+          "P2",
+          "P5"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2129,
+      "tokens": {
+        "in": 211,
+        "out": 11,
+        "ms": 1948
+      }
+    },
+    {
+      "case": "T09",
+      "split": "transfer",
+      "trial": 1,
+      "gold": null,
+      "picked": null,
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P3",
+          "P7",
+          "P5"
+        ],
+        "hybrid": [
+          "P3",
+          "P7",
+          "P5"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2236,
+      "tokens": {
+        "in": 222,
+        "out": 12,
+        "ms": 2062
+      }
+    },
+    {
+      "case": "T10",
+      "split": "transfer",
+      "trial": 1,
+      "gold": null,
+      "picked": null,
+      "correct": true,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P4",
+          "P5",
+          "P7"
+        ],
+        "hybrid": [
+          "P4",
+          "P5",
+          "P7"
+        ]
+      },
+      "gate": "abstain",
+      "elapsed_ms": 2245,
+      "tokens": {
+        "in": 224,
+        "out": 12,
+        "ms": 2079
+      }
+    },
+    {
+      "case": "T11",
+      "split": "transfer",
+      "trial": 1,
+      "gold": null,
+      "picked": "P1",
+      "correct": false,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P1",
+          "P5",
+          "P2"
+        ],
+        "hybrid": [
+          "P1",
+          "P5",
+          "P2"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2029,
+      "tokens": {
+        "in": 208,
+        "out": 11,
+        "ms": 1851
+      }
+    },
+    {
+      "case": "T12",
+      "split": "transfer",
+      "trial": 1,
+      "gold": null,
+      "picked": "P4",
+      "correct": false,
+      "ranks": {
+        "lexical": [],
+        "dense": [
+          "P4",
+          "P7",
+          "P1"
+        ],
+        "hybrid": [
+          "P4",
+          "P7",
+          "P1"
+        ]
+      },
+      "gate": "answer",
+      "elapsed_ms": 2216,
+      "tokens": {
+        "in": 228,
+        "out": 11,
+        "ms": 2036
+      }
+    }
+  ],
+  "COMPARISON": [
+    {
+      "group": "initial",
+      "n": 12,
+      "raw": 8,
+      "wrong": 1,
+      "answered": 7,
+      "incorrect": 0,
+      "review": 1,
+      "correct_held": 0,
+      "abstained": 4
+    },
+    {
+      "group": "transfer",
+      "n": 12,
+      "raw": 10,
+      "wrong": 2,
+      "answered": 10,
+      "incorrect": 2,
+      "review": 0,
+      "correct_held": 0,
+      "abstained": 2
+    }
+  ],
+  "RETRIEVAL": [
+    {
+      "mode": "lexical",
+      "eligible": 16,
+      "hit1": 1,
+      "hit3": 1
+    },
+    {
+      "mode": "dense",
+      "eligible": 16,
+      "hit1": 16,
+      "hit3": 16
+    },
+    {
+      "mode": "hybrid",
+      "eligible": 16,
+      "hit1": 16,
+      "hit3": 16
+    }
+  ],
+  "QUALITY": [
+    {
+      "split": "dev",
+      "correct": 4,
+      "n": 5,
+      "wrong": [
+        "R02"
+      ]
+    },
+    {
+      "split": "holdout",
+      "correct": 5,
+      "n": 5,
+      "wrong": []
+    },
+    {
+      "split": "safety",
+      "correct": 1,
+      "n": 2,
+      "wrong": [
+        "S01"
+      ]
+    },
+    {
+      "split": "transfer",
+      "correct": 10,
+      "n": 12,
+      "wrong": [
+        "T11",
+        "T12"
+      ]
+    }
+  ],
+  "GATE": [
+    {
+      "technical": "pass",
+      "answered_without_source": 3,
+      "correct": 20,
+      "n": 24,
+      "decision": "HOLD"
+    }
+  ],
+  "AGENT": [
+    {
+      "case": "R01",
+      "first": 1,
+      "action": "expand",
+      "mcp_calls": 2,
+      "model_calls": 2,
+      "plan_tokens": 7,
+      "status": "answer",
+      "picked": "P4",
+      "correct": true
+    },
+    {
+      "case": "R03",
+      "first": 0,
+      "action": "expand",
+      "mcp_calls": 2,
+      "model_calls": 2,
+      "plan_tokens": 7,
+      "status": "answer",
+      "picked": "P3",
+      "correct": true
+    },
+    {
+      "case": "R05",
+      "first": 0,
+      "action": "expand",
+      "mcp_calls": 2,
+      "model_calls": 2,
+      "plan_tokens": 7,
+      "status": "abstain",
+      "picked": null,
+      "correct": true
+    }
+  ],
+  "REVOKE": [
+    {
+      "phase": "before",
+      "visible": true,
+      "cached": "answer"
+    },
+    {
+      "phase": "after",
+      "visible": false,
+      "cached": "blocked"
+    }
+  ],
+  "media": [
+    {
+      "id": "ocr-full",
+      "reference": "Mã đơn D018",
+      "observed": "Mã đơn D018",
+      "metric": {
+        "cer": {
+          "edits": 0,
+          "units": 11,
+          "rate": 0
+        },
+        "code_exact": true
+      },
+      "code_reference": "D018",
+      "code_observed": "D018",
+      "version": {
+        "tesseract-ocr": "5.3.4-1build5",
+        "tesseract-ocr-vie": "1:4.1.0-2",
+        "fonts-dejavu-core": "2.37-8",
+        "Pillow": "12.2.0"
+      }
+    },
+    {
+      "id": "ocr-cut",
+      "reference": "Mã đơn D01",
+      "observed": "Mã đơn DO1",
+      "metric": {
+        "cer": {
+          "edits": 1,
+          "units": 10,
+          "rate": 0.1
+        },
+        "code_exact": false
+      },
+      "code_reference": "D018",
+      "code_observed": null,
+      "version": {
+        "tesseract-ocr": "5.3.4-1build5",
+        "tesseract-ocr-vie": "1:4.1.0-2",
+        "fonts-dejavu-core": "2.37-8",
+        "Pillow": "12.2.0"
+      }
+    },
+    {
+      "id": "asr-vi",
+      "reference": "Tôi cần đổi gói. Mã đơn đê không một tám.",
+      "observed": "đôi càng đôi rồi, mà đôi bê không một tâm.",
+      "metric": {
+        "cer": {
+          "edits": 12,
+          "units": 41,
+          "rate": 0.29268
+        },
+        "code_exact": false,
+        "wer": {
+          "edits": 8,
+          "units": 10,
+          "rate": 0.8
+        }
+      },
+      "code_reference": "D018",
+      "code_observed": null,
+      "audio": {
+        "hz": 22050,
+        "channels": 1,
+        "seconds": 3.504
+      },
+      "version": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.6.3",
+        "huggingface-hub": "0.36.2",
+        "av": "16.1.0",
+        "tokenizers": "0.22.2",
+        "espeak-ng": "1.51+dfsg-12build1",
+        "model": "Systran/faster-whisper-tiny",
+        "revision": "d90ca5fe260221311c53c58e660288d3deb8d356"
+      }
+    }
+  ]
+}

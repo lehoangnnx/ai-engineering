@@ -78,7 +78,7 @@ python3.12 -m venv ../mcp-course-env
 
 **Điểm dễ nhầm.** Trong [ví dụ đặc tả](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), công cụ không xác định có thể dẫn tới lỗi giao thức. Máy chủ của P2 trả `-32602`. Tài liệu Python SDK cũng minh họa trường hợp server trả kết quả có `is_error=True`. Hãy xem cả trường `error` trên đường truyền và cách client biểu diễn lỗi. Trong bản thử SDK, chuỗi `"7"` hợp kiểu `str` nên có thể vào thân hàm và trả `status=invalid_input`. Ở bản stdio, công cụ kiểm tra mẫu mã và trả `isError`. So hợp đồng của từng bản trước khi so giá trị.
 
-Phần cài gói tách khỏi kiểm thử ngoại tuyến. Nếu không tải được gói, ghi “chưa kiểm tra SDK”.
+Xem [lỗi thực tế với kiểu trả về dict](../../live/harness.md) và [lệnh chạy client cùng server qua stdio](../../live/README.md). Phần cài gói tách khỏi kiểm thử ngoại tuyến. Nếu không tải được gói, ghi “chưa kiểm tra SDK”.
 
 ## 4. Điểm dừng của mô hình thực hành
 

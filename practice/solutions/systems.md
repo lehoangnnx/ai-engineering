@@ -30,7 +30,7 @@ Task ID dùng để theo dõi việc đã giao. ID của lần gọi MCP chỉ �
 
 [Demo stdio](../../deep/mcp/README.md) minh họa một phần MCP 2026-07-28. Ở yêu cầu 4, tra cứu hợp lệ nhưng không tìm thấy đơn trong phạm vi. Ở yêu cầu 5, công cụ báo lỗi tham số. Hàm `register_order_tool` dùng [cách đăng ký bằng decorator của SDK](https://py.sdk.modelcontextprotocol.io/servers/tools/) cho một server chỉ phục vụ Sen. Phép thử thay decorator bằng đối tượng giả để kiểm tra đúng một hàm được đăng ký, rồi gọi hàm đó.
 
-Có thể thử riêng [bài tích hợp tùy chọn](sdk_trial.py). Chưa chạy [SDK chính thức](https://github.com/modelcontextprotocol/python-sdk) hoặc xác thực thật. Khi thử SDK, so schema do SDK sinh với trường được phép, gửi cả tham số thừa qua transport để kiểm tra bộ giải mã, ghi phiên bản gói và giao thức. Khi phục vụ nhiều tổ chức, phải lấy danh tính từ ngữ cảnh đã xác thực của từng yêu cầu.
+Có thể thử riêng [bài tích hợp tùy chọn](sdk_trial.py). Đã chạy [SDK chính thức](https://github.com/modelcontextprotocol/python-sdk) với dữ liệu giả. [Lần thử đầu và bản sửa](../../live/harness.md) cho thấy tại sao kiểm tra decorator bằng đối tượng giả chưa đủ. Chưa thử xác thực người dùng thật. Khi thử SDK, so schema do SDK sinh với trường được phép, gửi cả tham số thừa qua transport để kiểm tra bộ giải mã, ghi phiên bản gói và giao thức. Khi phục vụ nhiều tổ chức, phải lấy danh tính từ ngữ cảnh đã xác thực của từng yêu cầu.
 
 </details>
 

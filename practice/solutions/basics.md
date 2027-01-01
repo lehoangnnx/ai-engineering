@@ -146,7 +146,7 @@ Bốn ca mới được giữ riêng khỏi dữ liệu huấn luyện của [la
 
 Cách dò từ khóa khớp cả hai trường ở 3/4 câu. Câu cuối cung cấp một ca hồi quy. Có thể thử chỉ thay chỉ dẫn bằng câu “Nếu truy cập được nhưng một tính năng bị treo, chọn technical”. Giữ nguyên model, thông số sinh và dữ liệu để so hai chỉ dẫn. Đây là đề xuất thử, chưa có số đo cho hai prompt.
 
-Trong [lab cục bộ](../../labs/local-llm/README.md), `python3 demo.py` mặc định dùng **bốn ca khác**. Luật khớp 3/4, phản hồi viết sẵn khớp 2/4. L03 sai nghĩa dù đúng kiểu. L04 trả chuỗi thay cho boolean. Bộ đọc cũng báo `invalid_json` khi nhận JSON bị cắt. Chưa chạy Ollama hay đo chất lượng, độ trễ của LLM thật.
+Trong [lab cục bộ](../../labs/local-llm/README.md), `python3 demo.py` mặc định dùng **bốn ca khác**. Luật khớp 3/4, phản hồi viết sẵn khớp 2/4. L03 sai nghĩa dù đúng kiểu. L04 trả chuỗi thay cho boolean. Bộ đọc cũng báo `invalid_json` khi nhận JSON bị cắt. Để so với mô hình thật, xem dòng TICKETS ở [bài chạy Ollama](../../live/results.md).
 
 Với cửa sổ đã cho, còn 8.192 − 1.024 − 700 − 300 − 500 = **5.668 token**. Nếu 7/100 lượt sai định dạng, tối đa 93/100 lượt có thể đúng cả định dạng lẫn nội dung. Dù người xử lý cứu đủ bảy lượt, vẫn cần chấm 93 lượt còn lại. Hàm `contracts` còn kiểm tra một phản hồi hợp lệ bị chặn vì nhóm đích nằm ngoài quyền của người yêu cầu.
 
