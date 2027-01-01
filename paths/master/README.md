@@ -48,6 +48,17 @@ flowchart TD
 | [D6 · Voice agent · Xử lý ngắt lời và độ trễ](D6.md) | [H2](H2.md), [I2](../../deep/serving-lab.md) | Dừng phát đúng lượt |
 | [D7 · Tìm kiếm và gợi ý sản phẩm](D7.md) | [H1](H1.md), [H3](H3.md) | Xếp hạng đúng trong tập sản phẩm đủ điều kiện |
 
+## Kiến trúc AI trong doanh nghiệp
+
+[Báo cáo InfoQ 2026 và cách áp dụng vào 7 dự án](../../projects/architecture/README.md). Chạy cả bốn thí nghiệm bằng `python3 -B projects/architecture/workshop.py`. Thời lượng gợi ý khoảng 3 giờ 20 phút, chưa gồm phần tự mở rộng.
+
+| Bài | Nên đọc trước | Kết quả cần bảo vệ |
+|---|---|---|
+| [K1 · AI Gateway và quyền sử dụng ngữ cảnh](K1.md) | [H3](H3.md), [D1](D1.md) | Chọn đúng nơi xử lý khi model nội bộ gặp sự cố |
+| [K2 · Khôi phục giao dịch khi mất phản hồi](K2.md) | [D2](D2.md), [W2](../../deep/workflows-lab.md) | Đối soát khi tiến trình dừng sau khi bên nhận đã ghi |
+| [K3 · Từ điểm eval đến quyết định phát hành](K3.md) | [D5](D5.md), [D6](D6.md), [D7](D7.md) | Phân biệt cải thiện chỉ số với cải thiện sản phẩm |
+| [K4 · Đặc tả, CALM và kiểm soát thay đổi do agent tạo](K4.md) | [K1](K1.md), [K2](K2.md), [K3](K3.md) | Phát hiện đường gọi sai và viết ADR |
+
 ## Chọn thứ tự theo vị trí
 
 - **AI Software Engineer thiên về sản phẩm** học D1 → D2 → D3 → D4 → H6. Dùng [dự án báo giá](../../projects/quotes/README.md) để nối các phần thành một quy trình có giao dịch và xử lý lỗi.
@@ -61,4 +72,4 @@ flowchart TD
 
 Trong mỗi buổi, chọn một câu hỏi có thể sai, ghi dự đoán, chạy đối chứng, chỉ thay một cơ chế rồi tìm phản ví dụ. Giữ lại cả lần sai. Tự chấm bằng [phiếu bảo vệ](../../projects/systems/README.md#bao-ve). Hai ngày sau, đổi một giả định về dữ liệu hoặc quyền rồi làm lại mà không nhìn lời giải.
 
-**Đang có 40 bài cũ?** Mã, URL và trạng thái từng bài vẫn giữ nguyên. Website tính tiến độ trên cả 53 bài. Các lệnh ôn tập bằng `practice/study.py` vẫn dành cho bộ 40 bài. Dùng `projects/systems/grade.py` cho bảy bài mới.
+**Đang có 40 bài cũ?** Mã, URL và trạng thái từng bài vẫn giữ nguyên. Website tính tiến độ trên cả 57 bài. Các lệnh ôn tập bằng `practice/study.py` vẫn dành cho bộ 40 bài. Dùng `projects/systems/grade.py` cho bảy bài D. Bốn bài K dùng [bộ kiểm tra kiến trúc](../../projects/architecture/test_workshop.py).

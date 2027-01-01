@@ -1,4 +1,4 @@
-# AI Engineering · 53 bài học và thực hành bằng tiếng Việt
+# AI Engineering · 57 bài học và thực hành bằng tiếng Việt
 
 ## [Mở website học AI Engineering](https://lehoangnnx.github.io/ai-engineering/)
 
@@ -7,6 +7,8 @@ Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học
 **Đọc ngay trên GitHub** · [Bài 01 · Viết chương trình Python đầu tiên](lessons/01-python.md) · [Mục lục 40 bài](practice/map.md)
 
 **[Bản đồ kiến thức AI Software Engineer](paths/master/README.md)** · [6 bài chuyên sâu](paths/master/H1.md) · [7 hệ thống doanh nghiệp](projects/systems/README.md)
+
+**[Kiến trúc AI trong doanh nghiệp · 4 bài từ báo cáo InfoQ 2026](projects/architecture/README.md)** · [Học từ K1](paths/master/K1.md). Thử mất tuyến model, dừng tiến trình sau khi ghi, đánh giá thay đổi và kiểm tra kiến trúc bằng FINOS CALM.
 
 Nếu đã quen Python và SQL, thử ngay [D1 · Nối hai nguồn thông tin khác quyền](paths/master/D1.md). Mỗi bài D có dữ liệu giả, một hàm cần viết và bộ kiểm tra chạy tại máy.
 
@@ -40,6 +42,7 @@ Học từ trên xuống. Sau bài 20 là A1, tức bài thứ 21. Các mã ch�
 | 35–40 | [Giao dịch, hiệu năng và đánh giá](practice/map.md#chang-6) | Thử gửi lại sự kiện, đo độ trễ và tìm lỗi bộ chấm bỏ lọt |
 | 41–46 | [Cơ chế bên trong hệ thống AI](paths/master/README.md) | Chẩn đoán lỗi ML, chọn cách truy xuất, thiết kế harness và đánh giá |
 | 47–53 | [Bảy hệ thống doanh nghiệp](projects/systems/README.md) | Viết bảy hàm, chạy 42 ca kiểm tra và bảo vệ một dự án |
+| 54–57 | [Kiến trúc AI trong doanh nghiệp](projects/architecture/README.md) | Kiểm soát dữ liệu, đối soát giao dịch, xét phát hành và duyệt kiến trúc |
 
 ## Khi cần thực hành thêm
 

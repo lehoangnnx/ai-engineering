@@ -130,6 +130,15 @@ async function exercise(context, mobile) {
     await page.locator('article #d'+n).waitFor({state:'attached'});
   }
   console.log('Seven applied projects and all report links OK');
+  await page.goto(home.href);
+  await follow(page,page.locator('[data-architecture]'));
+  await follow(page,page.locator('article a[href="bai-k1.html"]').first());
+  for(const n of [2,3,4]){
+    await follow(page,page.locator('a[data-next]:visible').first(),new URL('bai-k'+n+'.html',home).href);
+  }
+  await follow(page,page.locator('article a[href="doc-projects-architecture-readme.html#bao-ve"]'));
+  await page.locator('article #bao-ve').waitFor({state:'attached'});
+  console.log('Architecture K1 to K4 and design review OK');
   assert.deepEqual(errors, []);
   console.log(`${mobile ? 'Mobile' : 'Desktop'} OK · ${count} lessons · scroll ${snapshot.y} → ${restored} · completion, next, search${mobile ? ', drawer' : ''}`);
 }

@@ -36,3 +36,22 @@ jobs:
           node-version: '24'
       - name: Validate the refund architecture with FINOS CALM
         run: npm exec --yes --ignore-scripts --package=@finos/calm-cli@1.78.0 -- calm validate -a projects/architecture/refund.json
+      - name: Show why a valid schema still needs the K4 policy check
+        run: |
+          node -e 'const d=require("./projects/architecture/refund.json"); d.relationships.at(-1)["relationship-type"].connects.source.node="agent"; console.log(JSON.stringify(d))' > "$RUNNER_TEMP/bypass.json"
+          npm exec --yes --ignore-scripts --package=@finos/calm-cli@1.78.0 -- calm validate -a "$RUNNER_TEMP/bypass.json"
+          python3 -B - "$RUNNER_TEMP/bypass.json" <<'PY'
+          import json, sys
+          sys.path.insert(0, "projects/architecture")
+          from workshop import audit_edges
+          with open(sys.argv[1]) as f:
+              changed = json.load(f)
+          try:
+              audit_edges(changed)
+          except ValueError as exc:
+              if "('agent', 'provider')" not in str(exc):
+                  raise
+              print("K4 policy rejected a structurally valid change:", exc)
+          else:
+              raise SystemExit("Expected policy to reject direct payment")
+          PY

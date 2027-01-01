@@ -1,6 +1,8 @@
 # Lộ trình học từ nền tảng đến chuyên sâu
 
-[Bản đồ 53 bài và 7 hệ thống doanh nghiệp](master/README.md) · [Thực hành có bộ chấm](../projects/systems/README.md)
+[Bản đồ 57 bài và 7 hệ thống doanh nghiệp](master/README.md) · [Thực hành có bộ chấm](../projects/systems/README.md)
+
+**Đã làm xong các dự án D1–D7?** [Học kiến trúc vận hành K1–K4](../projects/architecture/README.md).
 
 **[Bắt đầu khóa học · 01 · Python và kiểm thử →](../lessons/01-python.md)** · [Mục lục 40 bài](../practice/map.md)
 

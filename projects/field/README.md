@@ -1,6 +1,6 @@
 # Bảy dự án AI chạy từ đầu đến cuối
 
-[Bản đồ 53 bài](../../paths/master/README.md) · [Bộ bài tập không cần mạng](../systems/README.md) · [Báo cáo chạy thật](results.md) · [GitHub Actions](https://github.com/lehoangnnx/ai-engineering/actions/workflows/field.yml)
+[Bản đồ 57 bài](../../paths/master/README.md) · [Bộ bài tập không cần mạng](../systems/README.md) · [Báo cáo chạy thật](results.md) · [GitHub Actions](https://github.com/lehoangnnx/ai-engineering/actions/workflows/field.yml)
 
 Nên bắt đầu với **D1** nếu đã làm backend, **D3** nếu mới học và muốn thấy ngay một kết quả có thể kiểm tra bằng mắt. Các dự án chạy độc lập. Mỗi bài D có hai mức. Mức đầu chỉ cần Python để luyện logic. Mức thứ hai dùng dịch vụ, mô hình hoặc công cụ thật trên máy Linux tạm. Luôn ghi rõ mức nào đã chạy khi đưa lên portfolio.
 
@@ -30,6 +30,8 @@ Nếu muốn xây hệ thống tự động hóa cho doanh nghiệp, hãy đi th
 2. Tạo hai nguồn chính sách mẫu trong đồ thị. Mỗi nguồn phải đúng tổ chức, còn hiệu lực và người đang xử lý có quyền xem. Thiếu một nguồn thì chờ bổ sung.
 3. Chụp lại phiên bản đơn, phiên bản chính sách và số tiền khi yêu cầu duyệt. Đọc lại ngay trước khi ghi. Nếu có thay đổi, hủy hiệu lực lần xác nhận cũ.
 4. Thử một luồng hợp lệ, một lần thu hồi quyền, một chứng từ sai, một thay đổi giá trong lúc chờ và một lần gửi lại. Kết quả cuối phải có đúng một khoản hoàn cho yêu cầu hợp lệ, không có dòng nào do ba ca bị chặn và không phát sinh thêm tiền vì gửi lại. Chỉ dùng sổ thử nghiệm.
+
+**Sau khi chạy D1–D7**, học [bốn bài về kiến trúc](../architecture/README.md) để thử sự cố và quyết định khi nào một thay đổi đủ điều kiện phát hành.
 
 ## Không cài gì trên máy
 

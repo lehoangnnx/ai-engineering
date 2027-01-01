@@ -281,6 +281,7 @@ if __name__ == "__main__":
     check_agent_examples()
     check_practice()
     check_live()
+    print(run(["projects/architecture/test_workshop.py"], ROOT).strip())
     print(run(["scripts/field_report.py"], ROOT).strip())
     output = run(["projects/systems/grade.py", "--reference", "--strict"], ROOT)
     assert output.splitlines() == [f"D{i} {n}/{n}" for i,n in enumerate([5,6,7,6,6,6,6],1)], output

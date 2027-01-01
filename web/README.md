@@ -2,7 +2,7 @@
 
 [Website](https://lehoangnnx.github.io/ai-engineering/) · [Mục lục gốc](../practice/map.md) · [Quy trình xuất bản](../.github/workflows/pages.yml)
 
-Hai mục lục hợp thành khóa học. [40 bài gốc](../practice/map.md) giữ nguyên mã và đường dẫn. [Phần mở rộng](../paths/master/README.md) khai báo H1–H6 và D1–D7, đường dẫn tương đối tính từ thư mục của chính tệp đó. Chỉ các dòng bảng mở đầu bằng liên kết mã bài và dấu · được dùng làm bài học. Không đổi mã nếu muốn giữ tiến độ. Các ví dụ hồi quy trong E2E kiểm tra D1, D2 và tìm HyDE ở H3.
+Hai mục lục hợp thành khóa học. [40 bài gốc](../practice/map.md) giữ nguyên mã và đường dẫn. [Phần mở rộng](../paths/master/README.md) khai báo H1–H6, D1–D7 và K1–K4, đường dẫn tương đối tính từ thư mục của chính tệp đó. Chỉ các dòng bảng mở đầu bằng liên kết mã bài và dấu · được dùng làm bài học. Không đổi mã nếu muốn giữ tiến độ. Các ví dụ hồi quy trong E2E kiểm tra D1, D2 và tìm HyDE ở H3.
 
 ## Muốn sửa một bài
 
