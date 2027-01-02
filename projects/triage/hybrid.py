@@ -10,7 +10,13 @@ from urllib.request import urlopen
 
 from sample import HERE, normalize, GROUPS, SPLITS, URL, bank, sample
 from decision import PRIMARY, classify, route
-from verify_triage import previous
+
+def previous():
+    saved=json.loads((HERE.parent/"intent/round2.json").read_text())
+    by_split={s["split"]:[r[:2]+[r[3]] for r in s["rows"]] for s in saved["runs"]}
+    by_split["regression"]=[[str(r["case"]),r["gold"],r["semantic"]["intent"]]
+                            for r in saved["integration"]["pairs"]]
+    return by_split
 
 
 def combine(event,topic):
