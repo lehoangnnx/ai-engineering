@@ -1,4 +1,6 @@
-# Kết quả chạy dự án hoàn tiền
+# Thí nghiệm ban đầu với Qwen3 1.7B
+
+**Đây là số liệu lịch sử.** Tiếp tục với [bài thực hành xác định chiều chuyển tiền](../intent/README.md) và [kết quả mới trên ba LLM](../intent/results.md).
 
 [Hướng dẫn thực hành](README.md) · [Log lần đầu](https://github.com/lehoangnnx/ai-engineering/actions/runs/53217828839/job/164801220007) · [Log lần mở rộng](https://github.com/lehoangnnx/ai-engineering/actions/runs/53218257111/job/164802586480) · [Dữ liệu theo từng ticket](evidence.json)
 

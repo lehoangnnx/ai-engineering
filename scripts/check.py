@@ -281,6 +281,7 @@ if __name__ == "__main__":
     check_agent_examples()
     check_practice()
     check_live()
+    print(run(["scripts/intent_check.py"], ROOT).strip())
     print(run(["scripts/refund_check.py"], ROOT).strip())
     print(run(["projects/architecture/test_workshop.py"], ROOT).strip())
     print(run(["scripts/field_report.py"], ROOT).strip())

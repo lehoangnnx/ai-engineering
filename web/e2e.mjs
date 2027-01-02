@@ -143,6 +143,10 @@ async function exercise(context, mobile) {
   const refund=page.url();
   await follow(page,page.locator('article a[href="doc-projects-refund-results.html"]').first());
   await page.locator('article #eval').waitFor({state:'attached'});
+  await follow(page,page.locator('article a[href="doc-projects-intent-readme.html"]').first());
+  await follow(page,page.locator('article a[href="doc-projects-intent-results.html"]').first());
+  await page.locator('article #doi-chieu').waitFor({state:'attached'});
+  console.log('Refund direction and model comparison OK');
   for (let n=1;n<=4;n++) {
     await page.goto(new URL('bai-k'+n+'.html#tich-hop',home).href);
     await follow(page,page.locator('article a[href="doc-projects-refund-readme.html#k'+n+'"]'),refund);
