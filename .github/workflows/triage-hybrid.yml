@@ -1,0 +1,23 @@
+name: Refund shadow replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['projects/triage/hybrid.py','.github/workflows/triage-hybrid.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        split: [old16,new32]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install --only-binary=:all: pyarrow==22.0.0 onnxruntime==1.23.2 tokenizers==0.22.1 scikit-learn==1.7.2 numpy==2.2.6
+          python3 -Bu projects/triage/hybrid.py "${{ matrix.split }}"
