@@ -8,7 +8,7 @@ Chọn **Bắt đầu học** ở lần đầu. Những lần sau, bấm **Học
 
 **[Bản đồ kiến thức AI Software Engineer](paths/master/README.md)** · [6 bài chuyên sâu](paths/master/H1.md) · [7 hệ thống doanh nghiệp](projects/systems/README.md)
 
-**[Dự án K1–K4 · Hoàn tiền qua AI Gateway và LangGraph](projects/refund/README.md)** · [Thực hành phân biệt người trả và người nhận](projects/intent/README.md) · [Bốn LLM và bốn tập kiểm tra](projects/intent/results.md). Chạy bằng `bash projects/refund/run.sh` từ thư mục gốc với Docker Compose.
+**[Dự án K1–K4 · Hoàn tiền qua AI Gateway và LangGraph](projects/refund/README.md)** · [Thực hành phân biệt người trả và người nhận](projects/intent/README.md) · [Điều tra 16 lỗi và thử tính chi phí](projects/triage/README.md) · [So sánh 9B và 12B trên 224 câu](projects/triage/results.md). Chạy bản mới bằng `bash projects/refund/run.sh v3` từ thư mục gốc với Docker Compose.
 
 **[Kiến trúc AI trong doanh nghiệp · 4 bài từ báo cáo InfoQ 2026](projects/architecture/README.md)** · [Học từ K1](paths/master/K1.md). Thử mất tuyến model, dừng tiến trình sau khi ghi, đánh giá thay đổi và kiểm tra kiến trúc bằng FINOS CALM.
 

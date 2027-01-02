@@ -147,6 +147,20 @@ async function exercise(context, mobile) {
   await follow(page,page.locator('article a[href="doc-projects-intent-results.html"]').first());
   await page.locator('article #doi-chieu').waitFor({state:'attached'});
   console.log('Refund direction and model comparison OK');
+  await follow(page,page.locator('article a[href="doc-projects-triage-readme.html"]').first());
+  const strict=page.locator('[data-metric="intent"]');
+  await strict.getByText(/128 đúng/).waitFor();
+  await page.locator('#tr-set').selectOption('bank');
+  await page.locator('#tr-model').selectOption('gemma3:12b');
+  await strict.getByText(/64 đúng/).waitFor();
+  await page.locator('#tr-cost').fill('12');
+  assert.equal(await page.locator('#tr-factor').textContent(),'12 lần');
+  await page.locator('#tr-set').selectOption('all');
+  await strict.getByText(/224 đúng/).waitFor();
+  await checkWidth(page);
+  await follow(page,page.locator('article a[href="doc-projects-triage-results.html"]').first());
+  await page.locator('article #sai-sot').waitFor({state:'attached'});
+  console.log('Triage calculator and audit of 16 errors OK');
   for (let n=1;n<=4;n++) {
     await page.goto(new URL('bai-k'+n+'.html#tich-hop',home).href);
     await follow(page,page.locator('article a[href="doc-projects-refund-readme.html#k'+n+'"]'),refund);

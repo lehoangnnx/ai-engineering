@@ -45,7 +45,30 @@ for (const page of pages) {
 const catalog = [];
 let diagrams=0, math=0;
 for (const page of pages) {
-  const {body,toc} = render(page, page.md, routes, repo, localImage);
+  let {body,toc} = render(page, page.md, routes, repo, localImage);
+  if (page.file==='projects/triage/README.md') {
+    const marker='<a id="thu-cham"></a>';
+    assert.ok(body.includes(marker));
+    const {runs}=JSON.parse(read('projects/triage/measurements.json'));
+    // Only publish the score triples. External dataset texts stay out of Pages.
+    const matrix=runs.filter(r=>['qwen3.5:9b','gemma3:12b'].includes(r.model))
+      .map(({model,split,intent,support})=>({model,split,intent,support}));
+    assert.equal(matrix.length,14);
+    const payload=JSON.stringify(matrix).replaceAll('<','\\u003c');
+    body=body.replace(marker,marker+`<section class="triage" aria-label="Thử chấm kết quả">
+      <div class="triage-filters">
+        <label>Model<select id="tr-model"><option value="qwen3.5:9b">Qwen3.5 9B</option><option value="gemma3:12b">Gemma 3 12B</option></select></label>
+        <label>Tập câu<select id="tr-set"><option value="prior">128 câu cũ</option><option value="vn">64 câu tiếng Việt cũ</option><option value="pairs">32 câu theo cặp mới</option><option value="bank">64 câu GreenNode</option><option value="all">Toàn bộ 224 câu</option></select></label>
+      </div>
+      <label>Chi phí một đề nghị nhầm so với một ca bỏ sót
+        <strong id="tr-factor"></strong><input id="tr-cost" type="range" min="1" max="30" value="5"></label>
+      <div aria-live="polite" id="tr-out"></div>
+      <small>Điểm phạt chỉ để thử giả định. Chỉ cột yêu cầu mới được dùng khi xem xét quyền tạo đề nghị.</small>
+      <script type="application/json" id="tr-data">${payload}</script>
+      <script defer src="triage.js"></script>
+    </section>`);
+    copy('web/triage.js','triage.js');
+  }
   if (page.id) {
     assert(!body.includes('** · [←') && !body.includes('practice/map.md#chang-'),page.file);
     for (const [,id] of page.md.matchAll(/<a id="([\w-]+)">/g)) assert(body.includes('id="'+id+'"'), page.file+'#'+id);
@@ -85,7 +108,7 @@ if (!process.argv.includes('--html-only')) {
       faces += `@font-face{font-family:Be;font-style:normal;font-weight:${weight};font-display:swap;src:url("vendor/${f}") format("woff2");unicode-range:${code}}\n`;
     }
   }
-  write('style.css',faces+read('web/style.css'));
+  write('style.css',faces+read('web/style.css')+'\n'+read('web/triage.css'));
 }
 for (const url of new Set(routes.values())) {
   const text=read(out+'/'+url);

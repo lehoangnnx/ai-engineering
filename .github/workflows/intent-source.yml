@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'projects/triage/*.json'
+      - 'projects/triage/verify_triage.py'
+      - 'projects/triage/sample.py'
       - 'projects/intent/*.json'
       - 'projects/intent/sets.py'
       - 'scripts/role_bench.py'
@@ -21,3 +24,7 @@ jobs:
           persist-credentials: false
       - name: Rebuild both Bitext samples at the pinned revision
         run: python3 -B scripts/intent_check.py --remote
+      - name: Rebuild Vietnamese splits and compare the archived rows
+        run: |
+          python3 -m pip install --only-binary=:all: pyarrow==22.0.0
+          python3 -B projects/triage/verify_triage.py --remote

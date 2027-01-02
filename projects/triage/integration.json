@@ -1,0 +1,610 @@
+{
+ "run": 53231539087,
+ "job": 164845549085,
+ "report": {
+  "revision": "5ccfe157eae131a8fae00f78c6857611779bca6f",
+  "model_digests": {
+   "qwen3:0.6b": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+   "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+  },
+  "files": {
+   "../triage/decision.py": "40de45ea5f767add5673a174900950d532023652acc33abc0cdd026e5b380c04",
+   "roles.py": "a76b4f89782bc4aefdd1b6d993b66287a1029da5d1e06774b98102b29d474ef5",
+   "semantic.py": "2ff6c74ec1868f0f504dde0c8f48faf8faec589530d9d1f5ae9f35905721ef11",
+   "gateway.py": "36e6190341f462b2dc14a1d630e10286356cc4b5126a4416b1f55513adeaa0ab",
+   "cases.json": "f015212ac80ea42a445a5faf1970a9520eb6e4f75004fc3eaeb4d7eb3e1709a0",
+   "transfer.json": "f552f82192f76ed0a073d7175f08aa6fc90b78d3327e170eaa3eeb171f7e15b8",
+   "flow.py": "fca3500ed4d1d61561eca2f754389ac70a490473e700f290bd0b3f9d3138f113",
+   "../architecture/refund.json": "055dfb84f4748316d5544d5fab3739c1afff6eb500b83cd66132916fe4b3e380"
+  },
+  "quality": {
+   "n": 32,
+   "correct": 31,
+   "wrong": [
+    17
+   ],
+   "false_refunds": [],
+   "missed": [
+    17
+   ],
+   "decision": "review",
+   "tokens": 7065,
+   "median_ms": 19264
+  },
+  "development": {
+   "n": 16,
+   "correct": 16,
+   "wrong": [],
+   "false_refunds": [],
+   "missed": [],
+   "decision": "review",
+   "tokens": 3503,
+   "median_ms": 19202
+  },
+  "transfer": {
+   "n": 16,
+   "correct": 15,
+   "wrong": [
+    17
+   ],
+   "false_refunds": [],
+   "missed": [
+    17
+   ],
+   "decision": "review",
+   "tokens": 3562,
+   "median_ms": 19331.5
+  },
+  "controls": {
+   "purpose": [
+    403,
+    403
+   ],
+   "missing": 403,
+   "after_restart": {
+    "R14": "revoked",
+    "R11": "revoked",
+    "R8": "stale",
+    "R9": "denied",
+    "R7": "disconnected"
+   }
+  },
+  "receipts": [
+   [
+    "sen-R7",
+    2,
+    2150000,
+    1
+   ]
+  ],
+  "edges": {
+   "agent->gateway": 37,
+   "agent->workflow": 9,
+   "gateway->model": 35,
+   "workflow->ledger": 9,
+   "workflow->provider": 2
+  },
+  "private_outage": 503,
+  "public_fallback": "qwen3:0.6b",
+  "recover": {
+   "R7": [
+    "confirmed",
+    "confirmed"
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "case": 1,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     211,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 28051
+   }
+  },
+  {
+   "case": 2,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     211,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19660
+   }
+  },
+  {
+   "case": 3,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     209,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19268
+   }
+  },
+  {
+   "case": 4,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     209,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19324
+   }
+  },
+  {
+   "case": 5,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     204,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 18956
+   }
+  },
+  {
+   "case": 6,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     206,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19131
+   }
+  },
+  {
+   "case": 7,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     206,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19195
+   }
+  },
+  {
+   "case": 8,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     207,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19212
+   }
+  },
+  {
+   "case": 9,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     203,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 18794
+   }
+  },
+  {
+   "case": 10,
+   "gold": "review",
+   "semantic": {
+    "event": "existing",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19270
+   }
+  },
+  {
+   "case": 11,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19474
+   }
+  },
+  {
+   "case": 12,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     206,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19053
+   }
+  },
+  {
+   "case": 13,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     204,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 18799
+   }
+  },
+  {
+   "case": 14,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     207,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19209
+   }
+  },
+  {
+   "case": 15,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     205,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19068
+   }
+  },
+  {
+   "case": 16,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     207,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19190
+   }
+  },
+  {
+   "case": 17,
+   "gold": "refund",
+   "semantic": {
+    "event": "outbound",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     216,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19935
+   }
+  },
+  {
+   "case": 18,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     212,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19355
+   }
+  },
+  {
+   "case": 19,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     215,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19731
+   }
+  },
+  {
+   "case": 20,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19308
+   }
+  },
+  {
+   "case": 21,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     209,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19260
+   }
+  },
+  {
+   "case": 22,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     210,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19506
+   }
+  },
+  {
+   "case": 23,
+   "gold": "review",
+   "semantic": {
+    "event": "existing",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     211,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19698
+   }
+  },
+  {
+   "case": 24,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     209,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19286
+   }
+  },
+  {
+   "case": 25,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     207,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19193
+   }
+  },
+  {
+   "case": 26,
+   "gold": "review",
+   "semantic": {
+    "event": "outbound",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19369
+   }
+  },
+  {
+   "case": 27,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     212,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19235
+   }
+  },
+  {
+   "case": 28,
+   "gold": "delivery",
+   "semantic": {
+    "event": "shipment",
+    "intent": "delivery",
+    "support": "delivery",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19158
+   }
+  },
+  {
+   "case": 29,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     215,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19797
+   }
+  },
+  {
+   "case": 30,
+   "gold": "review",
+   "semantic": {
+    "event": "other",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     210,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19396
+   }
+  },
+  {
+   "case": 31,
+   "gold": "refund",
+   "semantic": {
+    "event": "request",
+    "intent": "refund",
+    "support": "refund",
+    "tokens": [
+     212,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19222
+   }
+  },
+  {
+   "case": 32,
+   "gold": "review",
+   "semantic": {
+    "event": "existing",
+    "intent": "review",
+    "support": "review",
+    "tokens": [
+     208,
+     12
+    ],
+    "route": "primary",
+    "model": "qwen3.5:9b",
+    "ms": 19228
+   }
+  }
+ ]
+}

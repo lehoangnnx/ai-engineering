@@ -1,0 +1,10 @@
+.triage{border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px);background:var(--soft);margin:1em 0 1.5em;font-size:.9em;color:var(--ink)}
+.triage-filters,#tr-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.triage label,.triage select,#tr-cost{width:100%;min-width:0;display:block}
+.triage select{appearance:auto;border-radius:8px;border:1px solid var(--line);font:inherit;color:var(--ink);background:var(--paper);min-height:44px;padding:6px;margin-top:5px}
+#tr-cost{margin:8px 0 14px;accent-color:var(--accent);height:28px}
+#tr-factor{color:var(--accent);margin-left:.5em;white-space:nowrap}
+#tr-out>div{display:grid;gap:3px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-variant-numeric:tabular-nums}
+#tr-out b{font-size:1.2em;color:var(--accent)}
+.triage small{display:block;color:var(--body);line-height:1.6}
+@media(max-width:540px){.triage-filters,#tr-out{grid-template-columns:1fr}#tr-out>div{gap:2px;padding:10px 14px}}

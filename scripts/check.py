@@ -281,6 +281,8 @@ if __name__ == "__main__":
     check_agent_examples()
     check_practice()
     check_live()
+    print(run(["projects/triage/test_policy.py"], ROOT).strip())
+    print(run(["projects/triage/verify_triage.py"], ROOT).strip())
     print(run(["scripts/intent_check.py"], ROOT).strip())
     print(run(["scripts/payer_check.py"], ROOT).strip())
     print(run(["scripts/refund_check.py"], ROOT).strip())

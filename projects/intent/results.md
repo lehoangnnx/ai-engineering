@@ -4,6 +4,8 @@
 
 <a id="doi-chieu"></a>
 
+**Bài tiếp theo** · [Điều tra 16 lỗi và thử đổi chi phí sai sót](../triage/README.md) · [Đối chiếu hai model lớn hơn](../triage/results.md).
+
 ## 1. Cùng một câu, ba model cùng sai
 
 “Đề nghị xuất lại hóa đơn đã thanh toán” và “Tôi muốn trả lại tiền đã nhận nhầm cho cửa hàng” từng bị đánh dấu là yêu cầu hoàn mới. Với hợp đồng sáu sự kiện, **cả ba model đều sửa được ca 14 nhưng vẫn nhầm ca 26**. Nếu lấy đa số phiếu ở ca 26, kết quả vẫn sai tuyệt đối. Đây là ví dụ về lỗi tương quan giữa các model.
