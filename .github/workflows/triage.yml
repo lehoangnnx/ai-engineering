@@ -33,5 +33,6 @@ jobs:
         with:
           persist-credentials: false
       - if: startsWith(matrix.split, 'bank')
-        run: python3 -m pip install --only-binary=:all: pyarrow==22.0.0
+        run: |
+          python3 -m pip install --only-binary=:all: pyarrow==22.0.0
       - run: python3 -Bu projects/triage/bench.py "${{ matrix.model }}" "${{ matrix.split }}"
