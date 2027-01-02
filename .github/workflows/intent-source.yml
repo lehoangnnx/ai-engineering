@@ -1,0 +1,23 @@
+name: Verify intent samples
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/intent/*.json'
+      - 'projects/intent/sets.py'
+      - 'scripts/role_bench.py'
+      - 'scripts/intent_check.py'
+      - '.github/workflows/intent-source.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild both Bitext samples at the pinned revision
+        run: python3 -B scripts/intent_check.py --remote

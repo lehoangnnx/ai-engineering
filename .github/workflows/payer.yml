@@ -1,0 +1,24 @@
+name: Payer replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/payer_study.py'
+      - '.github/workflows/payer.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ['qwen3:4b-instruct','qwen3:8b']
+        group: [local,external]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -Bu scripts/payer_study.py "${{ matrix.model }}" "${{ matrix.group }}"
