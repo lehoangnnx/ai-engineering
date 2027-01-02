@@ -97,6 +97,17 @@ bash projects/refund/run.sh
 
 Muốn kiểm tra điều kiện thử giới hạn trên một lần chạy sạch, bật `require_candidate` trong workflow tích hợp. Job đọc báo cáo vừa tạo, chạy lại ba tập bổ sung rồi kiểm tra digest model và hai tệp định nghĩa hành vi. Thiếu bằng chứng hoặc sai phiên bản thì dừng. Khi chạy thường, các job chạy song song. Màu xanh cho biết đã thực thi được kiểm thử. Mở [bảng kết quả](results.md) để đọc quyết định.
 
+### Thử thêm một model lớn hơn
+
+Để tái lập [phép thử bên trả tiền](results.md), dùng `python3 -B scripts/payer_check.py` để chấm ngoại tuyến. Khi có Docker, chạy các lệnh sau để tạo dự đoán mới. Nhóm `local` gồm 20 đề nghị từ hai bộ tiếng Việt. Nhóm `external` gồm 9 đề nghị từ hai mẫu Bitext. Mỗi lệnh tải lại model trong container dùng một lần.
+
+```bash
+python3 -Bu scripts/payer_study.py qwen3:8b local
+python3 -Bu scripts/payer_study.py qwen3:8b external
+```
+
+Thay `qwen3:8b` bằng `qwen3:4b-instruct` để làm đối chứng. Ghi lại ca nào đổi từ A sang B hoặc C. Vì chỉ chạy trên các đề nghị đã được bước đầu chọn, thử nghiệm này không đo khả năng tự phân loại toàn bộ ticket của 8B.
+
 ## 4. Nếu model vẫn nhầm, điều gì ngăn một khoản chi?
 
 Trong [flow.py](../refund/flow.py), agent chỉ gửi mã đơn và nhãn. Xác nhận nằm trên đơn trong PostgreSQL. Dữ liệu mẫu giả lập một kênh khách hàng đã xác thực, bằng trường `consent_rev`. Đây là giả định quan trọng nhất của lab. Agent không thể ghi trường này qua API. Dịch vụ kiểm tra trước khi tạo checkpoint và đọc lại dưới `SELECT … FOR UPDATE` trước khi tạo khoản pending.

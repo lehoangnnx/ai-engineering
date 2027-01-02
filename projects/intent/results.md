@@ -56,7 +56,24 @@ Trong 16 cặp tiếng Việt, cả trước và sau đều đúng 11 cặp. Đ�
 
 **Quyết định của phiên bản tích hợp là `block`.** Riêng bộ cũ trả `review` với 0/24 đề nghị nhầm và bỏ sót 4/8. Thêm bộ tiếng Việt thì còn một đề nghị nhầm. Chưa cho phép thử giới hạn. Lượt Gateway dùng 9.238 token cho 32 ca, so với 7.207 token ở phiên bản một bước. Trị trung vị của cả tập không phản ánh thời gian các ca gọi hai lượt. Riêng ca 18 mất 33.225 ms và ca 26 mất 19.249 ms trên runner của lượt này.
 
-## 3. Giao dịch có chịu được lỗi không?
+## 3. Hỏi trực tiếp ai phải trả tiền có tốt hơn không?
+
+Giữ nguyên 29 đề nghị ở bước đầu của vòng hai. Gửi từng câu gốc cho Qwen3 4B Instruct và [Qwen3 8B](https://ollama.com/library/qwen3:8b) với cùng một câu hỏi ngắn bằng hai ngôn ngữ. Chọn A khi doanh nghiệp trả, B khi khách trả, C khi chưa rõ hoặc không có giao dịch mới. Chỉ A được giữ. Mỗi model gọi 29 lần. 99 câu đã đi tuyến khác được giữ nguyên khi tính điểm trên 128 câu. [Bốn job chạy thật](https://github.com/lehoangnnx/ai-engineering/actions/runs/53221719755) chỉ đọc dữ liệu. Không nối 8B vào luồng chi tiền.
+
+| Bước xác minh | Đúng trên 128 | FP trên 94 | FN trên 34 | Ca 18 | Ca 26 |
+|---|---:|---:|---:|---|---|
+| Không xác minh | 113 | 3 | 8 | Đúng | Sai |
+| Dịch và xác định chiều, 4B | 108 | 1 | 15 | Đúng | Đúng |
+| Hỏi bên trả, 4B | 112 | 1 | 11 | Sai | Sai |
+| Hỏi bên trả, 8B | 111 | 1 | 12 | Đúng | Sai |
+
+Cách hỏi ngắn với 8B đạt 30/32 ở bộ cũ, 28/32 ở các cặp tiếng Việt và 26/32, 27/32 ở hai mẫu Bitext. Cả hai bản hỏi ngắn đều chặn được ca trả tiền thối dư cho tài xế nhưng cùng bỏ lọt ca 26. Việc đổi model không giải quyết được sự nhập nhằng này.
+
+**Thử tính phương án chỉ giữ khi đồng thuận.** Giữa cách dịch với 4B và hỏi trực tiếp bằng 8B, hai bên cùng giữ 16 đề nghị, cùng loại 2 và bất đồng 11. Nếu chuyển mọi bất đồng sang nhân viên, còn 0/94 đề nghị nhầm nhưng mất 18/34 yêu cầu hợp lệ khỏi luồng đề nghị. Các ca bị chuyển vẫn cần được phục vụ. Đây là phân tích hồi cứu trên kết quả đã biết, không phải kiểm định độc lập hay cấu hình đang chạy. Không chọn phương án này chỉ vì cột FP bằng 0.
+
+Khuyến nghị giữ khâu xác nhận riêng. Khi hai cách hiểu trái chiều, cho khách chọn giữa “Tôi muốn nhận lại tiền”, “Tôi muốn gửi lại tiền” và “Tôi cần hỗ trợ khác”. Đo tỷ lệ bỏ dở, thời gian xử lý và tỷ lệ chọn sai trên tập mới trước khi cân nhắc dùng. Lab chỉ mô phỏng trạng thái xác nhận đã lưu.
+
+## 4. Giao dịch có chịu được lỗi không?
 
 Trong [lượt chạy Docker Compose](https://github.com/lehoangnnx/ai-engineering/actions/runs/53220652741/job/164810215137), 32 ticket hồi quy đi qua Gateway nhưng cách ly khỏi phần ghi. Một yêu cầu hoàn khác được dùng để thử năm trạng thái đơn. Khách và quản lý đều là dữ liệu hoặc tác nhân thử nghiệm. Chỉ dịch vụ HTTP mô phỏng nhận lệnh. Không chuyển tiền thật.
 
@@ -70,11 +87,12 @@ Trong [lượt chạy Docker Compose](https://github.com/lehoangnnx/ai-engineeri
 
 Nếu chỉ nhìn sổ tiền, có thể kết luận nhầm rằng model hiểu tất cả ticket. Nếu chỉ nhìn nhãn, có thể kết luận nhầm rằng model đã chuyển tiền cho một khách không yêu cầu. Hãy kiểm tra cả hai lớp. Xem thêm [các bước khôi phục](../refund/README.md#k2).
 
-## 4. Kiểm toán và tái lập
+## 5. Kiểm toán và tái lập
 
 - [Dữ liệu vòng một](evidence.json) chứa kết quả ba model và [lượt tích hợp một bước](https://github.com/lehoangnnx/ai-engineering/commit/c74915f4bec11ed2f82571b6ea114a5e4a15b89b).
 - [Dữ liệu vòng hai](round2.json) gồm lần chạy [trên đúng phiên bản mã](https://github.com/lehoangnnx/ai-engineering/commit/9e0558388193ff1a113d6315a93bda9a38d076ac) với [tiếng Việt](https://github.com/lehoangnnx/ai-engineering/actions/runs/53220652741/job/164810215448), [Bitext](https://github.com/lehoangnnx/ai-engineering/actions/runs/53220652741/job/164810215366) và [tập dự phòng](https://github.com/lehoangnnx/ai-engineering/actions/runs/53220652741/job/164810215377).
 - Mỗi dòng `rows` lần lượt ghi ID, nhãn chuẩn, sự kiện, dự đoán, token vào, token ra, mili giây. Vòng hai thêm chiều tiền hoặc `null` nếu không gọi lần nữa. Dòng `pairs` của lượt tích hợp dùng trường có tên. Đầu ra được trích từ log, không lưu nội dung ticket của Bitext hay bản dịch.
+- [Dữ liệu thử câu hỏi ngắn](payer.json) lưu tên tập, ID, bên trả, token vào và ra, thời gian. [Mã thử](../../scripts/payer_study.py) dùng dự đoán đầu đã lưu. Chạy `python3 -B scripts/payer_check.py` để ghép lại từng ca và tính cả phương án đồng thuận.
 - [Mã kiểm tra](../../scripts/intent_check.py) tính lại từ từng dòng. Chạy `python3 -B scripts/intent_check.py --remote` để dựng lại mẫu từ nguồn, kiểm tra trùng văn bản và so dấu vân tay của tập. Muốn thử model mới, lưu kết quả riêng trước khi so sánh với mốc cũ.
 
 **Giới hạn.** Mỗi cấu hình được đo một lần trên mỗi ca. Các cặp có liên hệ với nhau. Số lỗi trong bộ chọn theo nhóm không đại diện cho tỷ lệ lỗi ngoài thị trường. Bước tiếp theo là lấy hội thoại tiếng Việt được phép sử dụng, ẩn danh, chia theo khách và thời gian, nhờ hai người gắn nhãn độc lập và phân xử bất đồng. Cần tách câu hỏi thủ tục khỏi lệnh yêu cầu thực hiện, đo thời gian nhân viên xử lý, tỷ lệ sửa quyết định và số tiền có nguy cơ bị chi nhầm.
