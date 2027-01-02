@@ -17,10 +17,26 @@ lock = Lock()  # single worker in this lab, transaction + keys protect writes
 with PostgresSaver.from_conn_string(DSN) as saver:
     saver.setup()
 with psycopg.connect(DSN) as db:
-    db.execute("CREATE TABLE IF NOT EXISTS orders(id text PRIMARY KEY, rev int, amount int, consent_rev int)")
+    db.execute("CREATE TABLE IF NOT EXISTS orders(id text PRIMARY KEY, rev int, amount int, consent_rev int, purpose text NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS refunds(id text PRIMARY KEY, rev int, amount int, state text)")
-    db.execute("""INSERT INTO orders VALUES ('sen-R7',2,2150000,2),('sen-R8',1,120000,1),
-               ('sen-R9',1,50000,1),('sen-R10',1,35000,NULL),('sen-R11',1,40000,1) ON CONFLICT DO NOTHING""")
+    # Seed only. A restart must never restore a revoked or changed confirmation.
+    db.execute("""INSERT INTO orders VALUES
+        ('sen-R7',2,2150000,2,'refund_to_customer'),
+        ('sen-R8',1,120000,1,'refund_to_customer'),
+        ('sen-R9',1,50000,1,'refund_to_customer'),
+        ('sen-R10',1,35000,NULL,'refund_to_customer'),
+        ('sen-R11',1,40000,1,'refund_to_customer'),
+        ('sen-R12',1,55000,1,'customer_pays'),
+        ('sen-R13',1,65000,1,'guidance'),
+        ('sen-R14',1,75000,1,'refund_to_customer')
+        ON CONFLICT DO NOTHING""")
+
+
+def authorized_order(db,key,*,lock_row=False):
+    sql="SELECT rev,amount,consent_rev,purpose FROM orders WHERE id=%s"
+    row=db.execute(sql+(" FOR UPDATE" if lock_row else ""),(key,)).fetchone()
+    valid=bool(row and row[0]==row[2] and row[3]=="refund_to_customer")
+    return (row[:2] if row else None),valid
 
 
 class State(TypedDict, total=False):
@@ -32,9 +48,10 @@ class State(TypedDict, total=False):
 
 def read(state):
     with psycopg.connect(DSN) as db:
-        rev,amount,consent = db.execute("SELECT rev,amount,consent_rev FROM orders WHERE id=%s",(state["id"],)).fetchone()
-    if consent!=rev:
+        order,valid=authorized_order(db,state["id"])
+    if not valid:
         raise HTTPException(403,"customer confirmation required")
+    rev,amount=order
     edge("workflow","ledger","read")
     return {"rev":rev,"amount":amount,"state":"waiting"}
 
@@ -54,12 +71,12 @@ def settle(state):
     key = state["id"]
     tx = payment(state)
     with psycopg.connect(DSN) as db:
-        current = db.execute("SELECT rev,amount,consent_rev FROM orders WHERE id=%s FOR UPDATE",(key,)).fetchone()
+        current,valid=authorized_order(db,key,lock_row=True)
         prior = db.execute("SELECT rev,amount,state FROM refunds WHERE id=%s",(key,)).fetchone()
         if not prior:
-            if not current or current[:2]!=(tx["rev"],tx["amount"]):
+            if not current or current!=(tx["rev"],tx["amount"]):
                 return {"state":"stale"}
-            if current[2]!=tx["rev"]:
+            if not valid:
                 return {"state":"revoked"}
             db.execute("INSERT INTO refunds VALUES (%s,%s,%s,'pending')",(key,tx["rev"],tx["amount"]))
         elif prior[:2]!=(tx["rev"],tx["amount"]):
@@ -100,12 +117,12 @@ graph.add_edge("settle",END)
 
 
 class Proposal(Strict):
-    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11"]
+    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11","sen-R12","sen-R13","sen-R14"]
     intent: Literal["refund"]
 
 
 class Decision(Strict):
-    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11"]
+    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11","sen-R12","sen-R13","sen-R14"]
     rev: int
     amount: int
     approved: bool
@@ -121,7 +138,8 @@ def execute(key,action,body=None):
                 raise HTTPException(409,"already exists")
             # Reject before creating a persistent checkpoint. Re-read in the graph too.
             with psycopg.connect(DSN) as db:
-                if not db.execute("SELECT 1 FROM orders WHERE id=%s AND consent_rev=rev",(key,)).fetchone():
+                _,valid=authorized_order(db,key)
+                if not valid:
                     raise HTTPException(403,"customer confirmation required")
             data={"id":key}
         elif action=="approve" and snap.next==("review",):

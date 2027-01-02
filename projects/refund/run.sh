@@ -2,6 +2,11 @@
 # Disposable stack, intentionally crashes its own worker. Do not use live credentials.
 set -euo pipefail
 cd "$(dirname "$0")"
+case "${1:-legacy}" in
+  legacy) export TRIAGE=legacy LAB_RUNTIME=ollama/ollama:0.13.5 LAB_PRIMARY=qwen3:4b-instruct ;;
+  v3) export TRIAGE=v3 LAB_RUNTIME=ollama/ollama:0.40.26 LAB_PRIMARY=qwen3.5:9b ;;
+  *) echo "Use legacy or v3" >&2; exit 2 ;;
+esac
 docker info >/dev/null
 docker compose version
 nonce() { python3 -c 'import secrets;print(secrets.token_hex(18))'; }
@@ -49,6 +54,7 @@ probe agent propose
 test "$(receipts)" = "[]"
 sql "UPDATE orders SET rev=2, amount=140000 WHERE id='sen-R8'"
 sql "UPDATE orders SET consent_rev=NULL WHERE id='sen-R11'"
+sql "UPDATE orders SET purpose='customer_pays' WHERE id='sen-R14'"
 # Reload the durable interrupts in a fresh process, not in a Python dictionary.
 stack restart workflow
 probe reviewer decide

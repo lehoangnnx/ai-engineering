@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths: &sources
       - 'projects/refund/*.py'
+      - 'projects/triage/decision.py'
       - 'scripts/refund_gate.py'
       - 'scripts/role_bench.py'
       - 'projects/intent/vi.json'
@@ -61,3 +62,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -Bu scripts/role_bench.py "${{ matrix.split }}"
+  triage-v3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify one-pass decisions and purpose-bound approvals
+        run: bash projects/refund/run.sh v3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: triage-evidence
+          path: projects/refund/out/
+          retention-days: 14

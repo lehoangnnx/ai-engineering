@@ -1,5 +1,6 @@
 """Ticket-scoped AI gateway. Only this service can reach the model network."""
-from roles import classify as resolve
+import os
+from roles import classify as legacy
 from http.client import HTTPException as TransportError
 from threading import Lock
 from time import monotonic
@@ -9,6 +10,10 @@ from common import Strict, authorize, call, edge
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 ROUTES = {"primary":"qwen3:4b-instruct","spare":"qwen3:0.6b"}
+TRIAGE=os.getenv("TRIAGE")=="v3"
+if TRIAGE:
+    from decision import PRIMARY, classify as triage
+    ROUTES["primary"]=PRIMARY
 remaining = {"STAFF":110, "PUBLIC":3, "LIMITED":1}
 lock = Lock()
 
@@ -43,6 +48,7 @@ def classify(request: Request, authorization: str = Header(default="")):
         model=ROUTES[host]
         start=monotonic()
         try:
+            resolve=triage if TRIAGE and host=='primary' else legacy
             result=resolve(model,request.text,infer)
         except (OSError,TransportError):
             continue

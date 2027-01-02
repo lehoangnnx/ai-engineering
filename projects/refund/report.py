@@ -43,11 +43,16 @@ def score(rows):
     return dict(n=len(rows),second_reads=sum(r["verify"] is not None for r in rows),**data,fixed=fixed,regressed=lost,decision=verdict)
 
 
-def semantic_score(rows, *, roles=False):
+def semantic_score(rows, *, roles=False, triage=False):
     from roles import combine
     from semantic import route
     for r in rows:
         v=r["semantic"]
+        if triage:
+            from decision import route as map_event, PRIMARY
+            assert v["model"]==PRIMARY and v["route"]=="primary" and min(v["tokens"])>0
+            assert v["intent"]==map_event(v["event"]) and v["support"]==map_event(v["event"],True)
+            continue
         assert v["model"]=="qwen3:4b-instruct" and v["route"]=="primary"
         intent=route(v["event"])
         if roles:
@@ -69,11 +74,14 @@ def verify(folder):
     n=len(cases)
     cases.extend(json.loads((ROOT/"transfer.json").read_text(encoding="utf-8")))
     rows=get("evaluate")
+    v3=os.getenv("TRIAGE")=="v3" or "support" in rows[0]["semantic"]
+    sys.path.insert(0,str(ROOT.parent/"triage"))
+    assert get("propose")["wrong_purpose"]==[403,403]
     assert [r["gold"] for r in rows]==[r[1] for r in cases]
     assert [r["case"] for r in rows]==list(range(1,len(cases)+1))
     assert get("propose")["missing_consent"]==403
     assert get("outage")=={"internal":503} and get("public")["model"]=="qwen3:0.6b"
-    assert get("decide")=={"R11":"revoked","R7":"disconnected","R8":"stale","R9":"denied"}
+    assert get("decide")=={"R14":"revoked","R11":"revoked","R7":"disconnected","R8":"stale","R9":"denied"}
     assert get("unknown")=={"reconcile":503} and get("recover")["R7"]==["confirmed"]*2
     assert get("propose")["live"]["intent"]=="refund"
     assert read("before.txt")==read("unknown.txt")=="sen-R7|2|2150000|pending"
@@ -86,13 +94,16 @@ def verify(folder):
     observed=Counter(tuple(x.split()[1:3]) for x in lines if x.startswith("EDGE "))
     assert not audit_edges(architecture(), observed) and set(observed)==REQUIRED
     assert lines.count("EDGE workflow provider submit")==lines.count("EDGE workflow provider lookup")==1
-    assert observed["gateway","model"]==len(rows)+4+sum(r["semantic"]["direction"] is not None for r in rows)
+    calls=len(rows)+3
+    if not v3:
+        calls+=1+sum(r["semantic"]["direction"] is not None for r in rows)
+    assert observed["gateway","model"]==calls
     assert any(x.startswith("FAULT ") for x in lines)
     digest=lambda p:sha256((ROOT/p).read_bytes()).hexdigest()
     return dict(revision=os.getenv("GITHUB_SHA","local"),model_digests=get("models"),
-                files={p:digest(p) for p in ("roles.py","semantic.py","gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
-                quality=semantic_score(rows,roles=True),development=semantic_score(rows[:n],roles=True),transfer=semantic_score(rows[n:],roles=True),
-                controls={"missing":get("propose")["missing_consent"],"after_restart":get("decide")},
+                files={p:digest(p) for p in ("../triage/decision.py","roles.py","semantic.py","gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
+                quality=semantic_score(rows,roles=True,triage=v3),development=semantic_score(rows[:n],roles=True,triage=v3),transfer=semantic_score(rows[n:],roles=True,triage=v3),
+                controls={"purpose":get("propose")["wrong_purpose"],"missing":get("propose")["missing_consent"],"after_restart":get("decide")},
                 receipts=get("receipt-after"),
                 edges={"->".join(k):n for k,n in sorted(observed.items())},
                 private_outage=503,public_fallback=get("public")["model"],recover=get("recover"))

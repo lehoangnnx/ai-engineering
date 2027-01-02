@@ -57,11 +57,13 @@ def propose():
         raise RuntimeError(("review required",live))
     # A positive label alone must not open a refund on an unconfirmed order.
     check("workflow","/propose",dict(PROPOSAL,id="sen-R10"),"SUBMIT",403)
-    for key in ["sen-R7","sen-R8","sen-R9","sen-R11"]:
+    for key in ["sen-R12","sen-R13"]:
+        check("workflow","/propose",dict(PROPOSAL,id=key),"SUBMIT",403)
+    for key in ["sen-R7","sen-R8","sen-R9","sen-R11","sen-R14"]:
         result=check("workflow","/propose",dict(PROPOSAL,id=key,intent=live["intent"]),"SUBMIT")
         assert result["state"]=="waiting"
     check("workflow","/propose",PROPOSAL,"SUBMIT",409)
-    return {"live":live,"missing_consent":403,"proposals":4,"auth":403,"override":422,"quota":429,
+    return {"live":live,"missing_consent":403,"wrong_purpose":[403,403],"proposals":5,"auth":403,"override":422,"quota":429,
             "unauthorized_approval":403,"non_refund":422,"duplicate":409}
 
 
@@ -70,12 +72,14 @@ def decide():
     stale=check("workflow","/decide",dict(id="sen-R8",amount=120000,rev=1,approved=True),"MANAGER")
     no=check("workflow","/decide",dict(id="sen-R9",amount=50000,rev=1,approved=False),"MANAGER")
     revoked=check("workflow","/decide",dict(id="sen-R11",amount=40000,rev=1,approved=True),"MANAGER")
+    switch=check("workflow","/decide",dict(id="sen-R14",amount=75000,rev=1,approved=True),"MANAGER")
+    assert switch["state"]=="revoked"
     assert revoked["state"]=="revoked"
     assert stale["state"]=="stale" and no["state"]=="denied"
     try:
         check("workflow","/decide",APPROVAL,"MANAGER")
     except (RemoteDisconnected,ConnectionResetError):
-        return {"R11":"revoked","R8":"stale","R9":"denied","R7":"disconnected"}
+        return {"R14":"revoked","R11":"revoked","R8":"stale","R9":"denied","R7":"disconnected"}
     raise RuntimeError("expected a process crash")
 
 
