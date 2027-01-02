@@ -48,6 +48,7 @@ probe agent evaluate
 probe agent propose
 test "$(receipts)" = "[]"
 sql "UPDATE orders SET rev=2, amount=140000 WHERE id='sen-R8'"
+sql "UPDATE orders SET consent_rev=NULL WHERE id='sen-R11'"
 # Reload the durable interrupts in a fresh process, not in a Python dictionary.
 stack restart workflow
 probe reviewer decide

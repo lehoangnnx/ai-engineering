@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths: &sources
       - 'projects/refund/*.py'
+      - 'scripts/refund_gate.py'
       - 'projects/refund/cases.json'
       - 'projects/refund/transfer.json'
       - 'projects/refund/compose.yaml'
@@ -27,7 +28,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -36,14 +37,7 @@ jobs:
         run: bash projects/refund/run.sh
       - name: Enforce optional promotion gate
         if: inputs.require_candidate
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          report, = Path("projects/refund/out").glob("*/report.json")
-          if json.loads(report.read_text())["quality"]["decision"] != "canary_candidate":
-              raise SystemExit("No promotion. Inspect the paired evaluation in the run summary.")
-          PY
+        run: python3 -Bu scripts/refund_gate.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

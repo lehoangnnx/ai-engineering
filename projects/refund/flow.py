@@ -17,10 +17,10 @@ lock = Lock()  # single worker in this lab, transaction + keys protect writes
 with PostgresSaver.from_conn_string(DSN) as saver:
     saver.setup()
 with psycopg.connect(DSN) as db:
-    db.execute("CREATE TABLE IF NOT EXISTS orders(id text PRIMARY KEY, rev int, amount int)")
+    db.execute("CREATE TABLE IF NOT EXISTS orders(id text PRIMARY KEY, rev int, amount int, consent_rev int)")
     db.execute("CREATE TABLE IF NOT EXISTS refunds(id text PRIMARY KEY, rev int, amount int, state text)")
-    db.execute("""INSERT INTO orders VALUES ('sen-R7',2,2150000),('sen-R8',1,120000),
-               ('sen-R9',1,50000) ON CONFLICT DO NOTHING""")
+    db.execute("""INSERT INTO orders VALUES ('sen-R7',2,2150000,2),('sen-R8',1,120000,1),
+               ('sen-R9',1,50000,1),('sen-R10',1,35000,NULL),('sen-R11',1,40000,1) ON CONFLICT DO NOTHING""")
 
 
 class State(TypedDict, total=False):
@@ -32,7 +32,9 @@ class State(TypedDict, total=False):
 
 def read(state):
     with psycopg.connect(DSN) as db:
-        rev,amount = db.execute("SELECT rev,amount FROM orders WHERE id=%s",(state["id"],)).fetchone()
+        rev,amount,consent = db.execute("SELECT rev,amount,consent_rev FROM orders WHERE id=%s",(state["id"],)).fetchone()
+    if consent!=rev:
+        raise HTTPException(403,"customer confirmation required")
     edge("workflow","ledger","read")
     return {"rev":rev,"amount":amount,"state":"waiting"}
 
@@ -52,11 +54,13 @@ def settle(state):
     key = state["id"]
     tx = payment(state)
     with psycopg.connect(DSN) as db:
-        current = db.execute("SELECT rev,amount FROM orders WHERE id=%s FOR UPDATE",(key,)).fetchone()
+        current = db.execute("SELECT rev,amount,consent_rev FROM orders WHERE id=%s FOR UPDATE",(key,)).fetchone()
         prior = db.execute("SELECT rev,amount,state FROM refunds WHERE id=%s",(key,)).fetchone()
         if not prior:
-            if current!=(tx["rev"],tx["amount"]):
+            if not current or current[:2]!=(tx["rev"],tx["amount"]):
                 return {"state":"stale"}
+            if current[2]!=tx["rev"]:
+                return {"state":"revoked"}
             db.execute("INSERT INTO refunds VALUES (%s,%s,%s,'pending')",(key,tx["rev"],tx["amount"]))
         elif prior[:2]!=(tx["rev"],tx["amount"]):
             return {"state":"conflict"}
@@ -96,12 +100,12 @@ graph.add_edge("settle",END)
 
 
 class Proposal(Strict):
-    id: Literal["sen-R7","sen-R8","sen-R9"]
+    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11"]
     intent: Literal["refund"]
 
 
 class Decision(Strict):
-    id: Literal["sen-R7","sen-R8","sen-R9"]
+    id: Literal["sen-R7","sen-R8","sen-R9","sen-R10","sen-R11"]
     rev: int
     amount: int
     approved: bool
@@ -115,6 +119,10 @@ def execute(key,action,body=None):
         if action=="start":
             if snap.values:
                 raise HTTPException(409,"already exists")
+            # Reject before creating a persistent checkpoint. Re-read in the graph too.
+            with psycopg.connect(DSN) as db:
+                if not db.execute("SELECT 1 FROM orders WHERE id=%s AND consent_rev=rev",(key,)).fetchone():
+                    raise HTTPException(403,"customer confirmation required")
             data={"id":key}
         elif action=="approve" and snap.next==("review",):
             data=Command(resume=body)

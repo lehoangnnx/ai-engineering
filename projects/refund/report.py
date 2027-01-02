@@ -43,6 +43,21 @@ def score(rows):
     return dict(n=len(rows),second_reads=sum(r["verify"] is not None for r in rows),**data,fixed=fixed,regressed=lost,decision=verdict)
 
 
+def semantic_score(rows):
+    from semantic import route
+    for r in rows:
+        v=r["semantic"]
+        assert v["model"]=="qwen3:4b-instruct" and v["route"]=="primary"
+        assert min(v["tokens"])>0 and route(v["event"])==v["intent"]
+    wrong=[r for r in rows if r["semantic"]["intent"]!=r["gold"]]
+    fp=[r["case"] for r in wrong if r["semantic"]["intent"]=="refund"]
+    fn=[r["case"] for r in wrong if r["gold"]=="refund"]
+    return dict(n=len(rows),correct=len(rows)-len(wrong),wrong=[r["case"] for r in wrong],
+                false_refunds=fp,missed=fn,decision="block" if fp else "review",
+                tokens=sum(sum(r["semantic"]["tokens"]) for r in rows),
+                median_ms=median(r["semantic"]["ms"] for r in rows))
+
+
 def verify(folder):
     read=lambda name:(folder/name).read_text(encoding="utf-8").strip()
     get=lambda name:json.loads(read(name+".json"))
@@ -52,12 +67,9 @@ def verify(folder):
     rows=get("evaluate")
     assert [r["gold"] for r in rows]==[r[1] for r in cases]
     assert [r["case"] for r in rows]==list(range(1,len(cases)+1))
-    for r in rows:
-        for v in ("baseline","candidate"):
-            assert r[v]["model"]=="qwen3:1.7b" and r[v]["route"]=="primary"
-            assert min(r[v]["tokens"])>0 and r[v]["variant"]==v
+    assert get("propose")["missing_consent"]==403
     assert get("outage")=={"internal":503} and get("public")["model"]=="qwen3:0.6b"
-    assert get("decide")=={"R7":"disconnected","R8":"stale","R9":"denied"}
+    assert get("decide")=={"R11":"revoked","R7":"disconnected","R8":"stale","R9":"denied"}
     assert get("unknown")=={"reconcile":503} and get("recover")["R7"]==["confirmed"]*2
     assert get("propose")["live"]["intent"]=="refund"
     assert read("before.txt")==read("unknown.txt")=="sen-R7|2|2150000|pending"
@@ -70,12 +82,13 @@ def verify(folder):
     observed=Counter(tuple(x.split()[1:3]) for x in lines if x.startswith("EDGE "))
     assert not audit_edges(architecture(), observed) and set(observed)==REQUIRED
     assert lines.count("EDGE workflow provider submit")==lines.count("EDGE workflow provider lookup")==1
-    assert observed["gateway","model"]==len(rows)*2+4+sum(r["verify"] is not None for r in rows)
+    assert observed["gateway","model"]==len(rows)+3
     assert any(x.startswith("FAULT ") for x in lines)
     digest=lambda p:sha256((ROOT/p).read_bytes()).hexdigest()
     return dict(revision=os.getenv("GITHUB_SHA","local"),model_digests=get("models"),
-                files={p:digest(p) for p in ("gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
-                quality=score(rows),development=score(rows[:n]),transfer=score(rows[n:]),
+                files={p:digest(p) for p in ("semantic.py","gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
+                quality=semantic_score(rows),development=semantic_score(rows[:n]),transfer=semantic_score(rows[n:]),
+                controls={"missing":get("propose")["missing_consent"],"after_restart":get("decide")},
                 receipts=get("receipt-after"),
                 edges={"->".join(k):n for k,n in sorted(observed.items())},
                 private_outage=503,public_fallback=get("public")["model"],recover=get("recover"))
@@ -94,13 +107,12 @@ if __name__=="__main__":
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
             print("## Refund · "+decision+"\n",file=out)
-            print("| Set | N | Baseline | Candidate | Guarded | False refunds (guarded) | Regressions |",file=out)
-            print("|---|---|---|---|---|---|---|",file=out)
+            print("| Set | N | Correct | False refunds | Missed |",file=out)
+            print("|---|---|---|---|---|",file=out)
             for part in ("development","transfer","quality"):
                 row=report[part]
-                print("|",part,"|",row["n"],"|",row["baseline"]["correct"],"|",
-                      row["candidate"]["correct"],"|",row["guarded"]["correct"],"|",len(row["guarded"]["false_refunds"]),
-                      "|",len(row["regressed"]),"|",file=out)
+                print("|",part,"|",row["n"],"|",row["correct"],"|",len(row["false_refunds"]),
+                      "|",len(row["missed"]),"|",file=out)
             print("\nIntegration success does not approve model promotion. No real payment was sent.",file=out)
     for row in json.loads((folder/"evaluate.json").read_text()):
         print("PAIR",json.dumps(row))
