@@ -1,4 +1,4 @@
-"""Re-run both additional splits for the preselected model before any limited trial."""
+"""Re-run three additional splits for the preselected model before any limited trial."""
 import json
 import sys
 from pathlib import Path
@@ -8,8 +8,8 @@ sys.path.insert(0,str(ROOT/"intent"))
 from sets import PRIMARY
 
 
-def decide(scores):
-    if set(scores)!={"regression","vi","bitext"} or any(v["n"]!=32 for v in scores.values()):
+def decide(scores, *, reserve=False):
+    if set(scores)!=({"regression","vi","bitext"}|({"reserve"} if reserve else set())) or any(v["n"]!=32 for v in scores.values()):
         raise ValueError("incomplete experiment")
     if any(v["fp"] for v in scores.values()):
         return "block"
@@ -27,8 +27,8 @@ if __name__=="__main__":
     scores={"regression":dict(n=q["n"],correct=q["correct"],fp=len(q["false_refunds"]),fn=len(q["missed"]))}
     # bench prints a machine-readable summary at the end of each model run.
     import subprocess
-    for split in ("vi","bitext"):
-        child=subprocess.Popen([sys.executable,"-Bu",str(ROOT/"intent/bench.py"),PRIMARY,split],
+    for split in ("vi","bitext","reserve"):
+        child=subprocess.Popen([sys.executable,"-Bu",str(ROOT.parent/"scripts/role_bench.py"),split],
                                text=True,stdout=subprocess.PIPE)
         summaries=[]
         for line in child.stdout:
@@ -39,10 +39,10 @@ if __name__=="__main__":
             raise SystemExit("Missing evidence")
         s,=summaries
         if (s["weights"]!=report["model_digests"][PRIMARY] or s["model"]!=PRIMARY or s["split"]!=split
-                or s["contract"]!=report["files"]["semantic.py"]):
+                or s["files"]!={p:report["files"][p] for p in ("semantic.py","roles.py")}):
             raise SystemExit("Mixed revisions")
-        scores[split]=dict(s,n=32)
-    result=decide(scores)
+        scores[split]=s
+    result=decide(scores,reserve=True)
     print("LIMITED_TRIAL",result)
     if result!="canary_candidate":
         raise SystemExit(1)

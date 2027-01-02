@@ -1,5 +1,5 @@
 """Ticket-scoped AI gateway. Only this service can reach the model network."""
-from semantic import build, parse
+from roles import classify as resolve
 from http.client import HTTPException as TransportError
 from threading import Lock
 from time import monotonic
@@ -28,26 +28,25 @@ def classify(request: Request, authorization: str = Header(default="")):
     edge("agent","gateway","classify")
     # Budget is per credential, per upstream attempt, including failed attempts.
     for host in (["primary","spare"] if role=="PUBLIC" else ["primary"]):
-        with lock:
-            if remaining[role] <= 0:
-                raise HTTPException(429,"attempt limit")
-            remaining[role] -= 1
-        model = ROUTES[host]
-        start = monotonic()
+        def infer(payload):
+            with lock:
+                if remaining[role] <= 0:
+                    raise HTTPException(429,"attempt limit")
+                remaining[role] -= 1
+            status,data=call(host,"/api/chat",payload,port=11434)
+            if status>=500:
+                raise OSError("upstream failed")
+            if status!=200:
+                raise HTTPException(502,"incomplete")
+            edge("gateway","model",host)
+            return data
+        model=ROUTES[host]
+        start=monotonic()
         try:
-            status, data = call(host,"/api/chat",build(model,request.text),port=11434)
+            result=resolve(model,request.text,infer)
         except (OSError,TransportError):
             continue
-        if status>=500:
-            continue
-        if status!=200 or not data.get("done") or data.get("model")!=model or data.get("done_reason")!="stop":
-            raise HTTPException(502,"incomplete")
-        try:
-            result = parse(data,model)
-        except (KeyError, ValueError, TypeError):
+        except (KeyError,ValueError,TypeError,AttributeError):
             raise HTTPException(502,"invalid output") from None
-        edge("gateway","model",host)
-        return {**result,"route":host,"model":model,
-                "tokens":[data["prompt_eval_count"],data["eval_count"]],
-                "ms":round(1000*(monotonic()-start))}
+        return {**result,"route":host,"model":model,"ms":round(1000*(monotonic()-start))}
     raise HTTPException(503,"no permitted route")

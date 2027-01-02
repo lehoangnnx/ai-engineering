@@ -11,6 +11,9 @@ on:
     paths: &sources
       - 'projects/refund/*.py'
       - 'scripts/refund_gate.py'
+      - 'scripts/role_bench.py'
+      - 'projects/intent/vi.json'
+      - 'projects/intent/sets.py'
       - 'projects/refund/cases.json'
       - 'projects/refund/transfer.json'
       - 'projects/refund/compose.yaml'
@@ -28,7 +31,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -45,3 +48,16 @@ jobs:
           path: projects/refund/out/
           if-no-files-found: warn
           retention-days: 14
+  verify-direction:
+    if: ${{ !inputs.require_candidate }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        split: [vi, bitext, reserve]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -Bu scripts/role_bench.py "${{ matrix.split }}"

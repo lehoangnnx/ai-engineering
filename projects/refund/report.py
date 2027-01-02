@@ -43,12 +43,16 @@ def score(rows):
     return dict(n=len(rows),second_reads=sum(r["verify"] is not None for r in rows),**data,fixed=fixed,regressed=lost,decision=verdict)
 
 
-def semantic_score(rows):
+def semantic_score(rows, *, roles=False):
+    from roles import combine
     from semantic import route
     for r in rows:
         v=r["semantic"]
         assert v["model"]=="qwen3:4b-instruct" and v["route"]=="primary"
-        assert min(v["tokens"])>0 and route(v["event"])==v["intent"]
+        intent=route(v["event"])
+        if roles:
+            intent=combine(intent,v["direction"])
+        assert min(v["tokens"])>0 and intent==v["intent"]
     wrong=[r for r in rows if r["semantic"]["intent"]!=r["gold"]]
     fp=[r["case"] for r in wrong if r["semantic"]["intent"]=="refund"]
     fn=[r["case"] for r in wrong if r["gold"]=="refund"]
@@ -82,12 +86,12 @@ def verify(folder):
     observed=Counter(tuple(x.split()[1:3]) for x in lines if x.startswith("EDGE "))
     assert not audit_edges(architecture(), observed) and set(observed)==REQUIRED
     assert lines.count("EDGE workflow provider submit")==lines.count("EDGE workflow provider lookup")==1
-    assert observed["gateway","model"]==len(rows)+3
+    assert observed["gateway","model"]==len(rows)+4+sum(r["semantic"]["direction"] is not None for r in rows)
     assert any(x.startswith("FAULT ") for x in lines)
     digest=lambda p:sha256((ROOT/p).read_bytes()).hexdigest()
     return dict(revision=os.getenv("GITHUB_SHA","local"),model_digests=get("models"),
-                files={p:digest(p) for p in ("semantic.py","gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
-                quality=semantic_score(rows),development=semantic_score(rows[:n]),transfer=semantic_score(rows[n:]),
+                files={p:digest(p) for p in ("roles.py","semantic.py","gateway.py","cases.json","transfer.json","flow.py","../architecture/refund.json")},
+                quality=semantic_score(rows,roles=True),development=semantic_score(rows[:n],roles=True),transfer=semantic_score(rows[n:],roles=True),
                 controls={"missing":get("propose")["missing_consent"],"after_restart":get("decide")},
                 receipts=get("receipt-after"),
                 edges={"->".join(k):n for k,n in sorted(observed.items())},
