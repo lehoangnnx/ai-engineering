@@ -1,0 +1,114 @@
+[
+  [
+    "deposit",
+    "Tôi đã đặt cọc phòng, giờ xin khách sạn gửi lại tiền cọc cho tôi.",
+    "refund",
+    "Tôi đã nhận dư cọc phòng, giờ tôi cần gửi lại tiền cọc cho khách sạn.",
+    "review"
+  ],
+  [
+    "proof",
+    "Thẻ đã trừ 320 nghìn cho buổi học bị hủy. Gửi cho tôi biên lai khoản đó.",
+    "review",
+    "Thẻ đã trừ 320 nghìn cho buổi học bị hủy. Gửi trả cho tôi khoản đó.",
+    "refund"
+  ],
+  [
+    "timing",
+    "Đơn thuốc đã hủy. Hoàn vào ví cho mình nhé.",
+    "refund",
+    "Đơn thuốc đã hủy. Khoản hoàn vào ví cho mình tới đâu rồi?",
+    "review"
+  ],
+  [
+    "conditional",
+    "Nếu vé bị huỷ thì bên anh có trả lại tiền không?",
+    "review",
+    "Vé đã bị huỷ rồi, bên anh trả lại tiền giúp tôi nhé.",
+    "refund"
+  ],
+  [
+    "exchange",
+    "Đôi này chật quá, cho mình đổi sang cỡ lớn.",
+    "review",
+    "Đôi này chật quá, trả lại tiền mua giày giúp mình.",
+    "refund"
+  ],
+  [
+    "quoted",
+    "Nhân viên nhắn 'gửi yêu cầu hoàn phí'. Câu này nghĩa là sao?",
+    "review",
+    "Tôi làm theo hướng dẫn của nhân viên, nay đề nghị hoàn lại phí đã nộp.",
+    "refund"
+  ],
+  [
+    "scope",
+    "Không cần đổi chuyến nữa. Làm ơn hoàn khoản chênh lệch vào thẻ của tôi.",
+    "refund",
+    "Không cần hoàn khoản chênh lệch nữa. Làm ơn đổi chuyến cho tôi.",
+    "review"
+  ],
+  [
+    "direction",
+    "Tài xế thối dư, chỉ tôi cách chuyển lại phần dư cho tài xế.",
+    "review",
+    "Tôi chuyển dư cước, làm ơn chuyển lại phần dư cho tôi.",
+    "refund"
+  ],
+  [
+    "handoff",
+    "Cho mình xin thời gian giao bộ lọc nước.",
+    "delivery",
+    "Cho mình xin phiếu bảo hành bộ lọc nước.",
+    "review"
+  ],
+  [
+    "routing",
+    "Nhà có việc, dời lịch nhận bưu kiện sang chiều thứ bảy.",
+    "delivery",
+    "Nhà có việc, dời lịch lắp đặt sang chiều thứ bảy.",
+    "review"
+  ],
+  [
+    "mixed",
+    "Đơn trước được hoàn rồi. Bây giờ giúp tôi tra kiện hàng mới đang ở đâu.",
+    "delivery",
+    "Đơn trước được hoàn rồi. Bây giờ giúp tôi tra khoản hoàn đang ở đâu.",
+    "review"
+  ],
+  [
+    "status",
+    "Tôi không xin trả tiền. Tôi muốn biết lúc nào xe giao đến.",
+    "delivery",
+    "Tôi không xin trả tiền. Tôi muốn biết lúc nào bên bạn xuất chứng từ.",
+    "review"
+  ],
+  [
+    "noaccent",
+    "minh tra phi 2 lan, shop gui lai tien thu du cho minh nhe",
+    "refund",
+    "minh nhan tien hai lan, minh gui lai tien du cho shop nhu nao",
+    "review"
+  ],
+  [
+    "code-switch",
+    "Please reverse the duplicate charge về thẻ của tôi.",
+    "refund",
+    "Please send the receipt cho giao dịch trùng trên thẻ của tôi.",
+    "review"
+  ],
+  [
+    "subject",
+    "Cho tôi theo dõi tiến trình gửi kiện hàng về nhà.",
+    "delivery",
+    "Cho tôi theo dõi tiến trình gửi tiền về thẻ.",
+    "review"
+  ],
+  [
+    "deadline",
+    "Tiền đã về thẻ rồi. Đổi ngày giao phần hàng còn lại sang thứ ba giúp tôi.",
+    "delivery",
+    "Tiền đã về thẻ rồi. Đổi màu phần hàng còn lại sang màu tím giúp tôi.",
+    "review"
+  ]
+]
