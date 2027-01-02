@@ -1,0 +1,23 @@
+name: Inspect Vietnamese source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vi-source.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read dataset metadata without logging messages
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          import json
+          data=json.load(urlopen("https://huggingface.co/api/datasets/GreenNode/banking77-vn",timeout=30))
+          print("REVISION",data["sha"])
+          print("FILES",[f["rfilename"] for f in data["siblings"]][:20])
+          print("DATA",str(data.get("cardData",""))[:700])
+          PY

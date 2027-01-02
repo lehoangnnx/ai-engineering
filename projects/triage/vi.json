@@ -1,0 +1,114 @@
+[
+ [
+  "phim",
+  "Vé bị thu hai lượt. Rạp trả lại mình tiền một vé nha.",
+  "refund",
+  "Rạp chuyển bù hai lượt. Mình gửi lại rạp tiền một vé nha.",
+  "review"
+ ],
+ [
+  "do-an",
+  "Bữa trưa bị hủy rồi, cho em xin lại số tiền trừ trong app.",
+  "refund",
+  "Bữa trưa bị hủy rồi, em xin lại hóa đơn số tiền trừ trong app.",
+  "review"
+ ],
+ [
+  "kho",
+  "Tiền thuê kho tháng cuối tôi trả thừa, phiền bên mình chuyển phần dư về cho tôi.",
+  "refund",
+  "Tiền thuê kho tháng cuối tôi trả thiếu, cho tôi số tài khoản để bù phần thiếu.",
+  "review"
+ ],
+ [
+  "thu-ho",
+  "Bạn thu hộ quán mình dư một lần, nhờ bạn chuyển trả phần đó vào ví của mình.",
+  "refund",
+  "Mình cầm dư tiền thu hộ của bên bạn, nhờ hướng dẫn cách nộp lại.",
+  "review"
+ ],
+ [
+  "ban-giao",
+  "Gửi mình tiền thế chân xe máy sau khi bàn giao hôm qua nhé.",
+  "refund",
+  "Gửi mình biên bản bàn giao xe máy ghi tiền thế chân hôm qua nhé.",
+  "review"
+ ],
+ [
+  "chuyen",
+  "Hoàn vé chuyến bị hủy vào thẻ cũ giúp cô.",
+  "refund",
+  "Vé chuyến bị hủy hôm trước đã được hoàn vào thẻ cũ chưa cháu?",
+  "review"
+ ],
+ [
+  "khoa-hoc",
+  "Tôi muốn lấy lại học phí vì lớp không mở.",
+  "refund",
+  "Tôi muốn học lớp khác vì lớp này không mở, khỏi trả học phí.",
+  "review"
+ ],
+ [
+  "tien-le",
+  "tui ck du, gui tra tui phan le voi",
+  "refund",
+  "shop gui du tien le, tui muon ck tra shop",
+  "review"
+ ],
+ [
+  "hoa-hong",
+  "Sàn trừ nhầm hoa hồng hai lần, trả lại giúp tôi phần bị trừ lặp.",
+  "refund",
+  "Sàn cộng nhầm hoa hồng hai lần, tôi phải trả lại phần cộng lặp cho ai?",
+  "review"
+ ],
+ [
+  "bao-hiem",
+  "Trả lại tiền mua gói bảo hành mà tôi chưa đăng ký đi.",
+  "refund",
+  "Nếu gói bảo hành chưa kích hoạt thì có chính sách trả tiền không?",
+  "review"
+ ],
+ [
+  "sua-chua",
+  "Gia đình tôi quyết định không sửa nữa. Xin nhận lại khoản ứng trước.",
+  "refund",
+  "Gia đình tôi quyết định sửa tiếp. Không cần hoàn khoản ứng trước.",
+  "review"
+ ],
+ [
+  "tai-khoan",
+  "Bên em chuyển ngược khoản phí đã thu sang tài khoản của anh giúp anh.",
+  "refund",
+  "Anh nhận dư tiền rồi, để anh chuyển ngược sang tài khoản bên em.",
+  "review"
+ ],
+ [
+  "sach",
+  "Tra giúp bưu phẩm sách đang ở trạm nào rồi.",
+  "delivery",
+  "Tra giúp khoản bồi hoàn tiền sách tới bước nào rồi.",
+  "review"
+ ],
+ [
+  "lap-dat",
+  "Dời ngày giao tủ bếp sang thứ năm giúp chị.",
+  "delivery",
+  "Dời ngày đo đạc tủ bếp sang thứ năm giúp chị.",
+  "review"
+ ],
+ [
+  "thanh-toan",
+  "Đã thanh toán đủ, bao giờ nhận được máy ảnh?",
+  "delivery",
+  "Đã thanh toán đủ, bao giờ nhận được biên lai?",
+  "review"
+ ],
+ [
+  "hai-don",
+  "Đơn cũ đã xong, cho hỏi đơn mới giao khoảng mấy giờ.",
+  "delivery",
+  "Đơn cũ đã xong, cho hỏi đơn mới được đổi màu không.",
+  "review"
+ ]
+]
