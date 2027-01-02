@@ -1,0 +1,22 @@
+name: Multilingual help queue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/triage/assist.py'
+      - '.github/workflows/triage-assist.yml'
+permissions:
+  contents: read
+jobs:
+  help:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Encode and classify without loading remote code
+        run: |
+          python3 -m pip install --only-binary=:all: pyarrow==22.0.0 onnxruntime==1.23.2 tokenizers==0.22.1 scikit-learn==1.7.2 numpy==2.2.6
+          python3 -Bu projects/triage/assist.py
